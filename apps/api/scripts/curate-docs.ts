@@ -23,6 +23,7 @@ import {
   OFFICIAL_DOC_HOSTS,
   TRACK_SLUGS,
   isOfficialDocUrl,
+  looksGarbled,
   validateTrackContent,
   type TrackContent,
   type TrackDocContent,
@@ -47,7 +48,7 @@ Regras:
 - Para HTML, CSS, JavaScript, HTTP e APIs do navegador, prefira a MDN em pt-BR (https://developer.mozilla.org/pt-BR/docs/...).
 - Prefira páginas específicas do assunto a páginas iniciais genéricas.
 - Só indique URLs que você tem certeza de que existem. Na dúvida, indique menos links.
-- "title" é um título curto em português descrevendo a página.`;
+- "title" é um título curto em português descrevendo a página, com acentuação correta.`;
 
 interface Suggestion {
   title: string;
@@ -151,7 +152,30 @@ async function verify(
     return `redirecionou para fora (${finalUrl})`;
   const weakFinal = weakDocReason(finalUrl);
   if (weakFinal) return `${weakFinal} (${finalUrl})`;
-  return { title: suggestion.title.trim(), url: finalUrl };
+  // O título da IA só entra se estiver íntegro; senão, vale o <title> real da
+  // página (foi um título da IA com tokens corrompidos que chegou à produção
+  // como "Documenta1 aficiac do Vim").
+  const title = suggestion.title.trim();
+  if (!looksGarbled(title)) return { title, url: finalUrl };
+  const pageTitle = htmlTitle(await response.text());
+  if (!pageTitle || looksGarbled(pageTitle)) return 'título corrompido';
+  return { title: pageTitle, url: finalUrl };
+}
+
+/** `<title>` da página, sem entidades HTML e com espaços normalizados. */
+export function htmlTitle(html: string): string | null {
+  const match = /<title[^>]*>([\s\S]*?)<\/title>/i.exec(html);
+  if (!match) return null;
+  const text = match[1]
+    .replace(/&#(\d+);/g, (_, code: string) => String.fromCodePoint(+code))
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text || null;
 }
 
 async function get(url: string): Promise<Response | null> {

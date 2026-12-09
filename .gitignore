@@ -31,3 +31,5 @@ coverage/
 
 # Deploy
 DEPLOY.md
+apps/api/link-report.md
+apps/api/.outbox/

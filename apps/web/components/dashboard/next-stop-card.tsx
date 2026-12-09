@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { weeklyGoalSummary } from "@estudeai/shared-types";
 import type { RoadmapListItemDto } from "@estudeai/shared-types";
 import { RouteLine } from "@/components/brand/route-line";
 import { buttonVariants } from "@/components/ui/button";
@@ -100,12 +101,13 @@ export function WeekCard({ roadmap }: { roadmap: RoadmapListItemDto }) {
   if (stats.isError) return null;
 
   const { currentStreak, weeklyGoalMinutes, weeks } = stats.data;
-  const thisWeek = weeks[weeks.length - 1]?.minutes ?? 0;
-  const goalShare =
-    weeklyGoalMinutes && weeklyGoalMinutes > 0
-      ? Math.min(Math.round((thisWeek / weeklyGoalMinutes) * 100), 100)
-      : null;
+  const week = weeklyGoalSummary(
+    weeks[weeks.length - 1]?.minutes ?? 0,
+    weeklyGoalMinutes,
+    stats.data.today,
+  );
   const area = AREA_LABELS[roadmap.targetArea];
+  const daysLeft = `${week.daysLeft} ${week.daysLeft === 1 ? "dia restante" : "dias restantes"} na semana`;
 
   return (
     <section
@@ -127,29 +129,54 @@ export function WeekCard({ roadmap }: { roadmap: RoadmapListItemDto }) {
           <ArrowRight className="size-3.5" />
         </Link>
       </header>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <p className="flex items-baseline gap-2">
-          <span className="font-heading text-3xl leading-none font-extrabold">
-            {currentStreak}
-          </span>
-          <span className="text-muted-foreground">
-            {currentStreak === 1 ? "dia seguido" : "dias seguidos"}
-          </span>
-        </p>
-        <div className="flex flex-col gap-2">
-          <p className="text-sm">
-            <span className="font-semibold">{formatMinutes(thisWeek)}</span>
-            <span className="text-muted-foreground">
-              {weeklyGoalMinutes
-                ? ` de ${formatMinutes(weeklyGoalMinutes)} da sua meta`
-                : " de estudo esta semana"}
-            </span>
+      {week.idle ? (
+        // B.1: sem nenhuma atividade na semana, zeros desanimam. Um convite
+        // concreto no lugar, e a meta como referência (sem "0 min de").
+        <div className="flex flex-col gap-1">
+          <p className="font-semibold">
+            Estude 10 minutos hoje para começar sua sequência.
           </p>
-          {goalShare !== null && (
-            <Progress value={goalShare} aria-label="Meta da semana" />
-          )}
+          <p className="text-muted-foreground text-sm">
+            {week.goalMinutes
+              ? `Sua meta é ${formatMinutes(week.goalMinutes)} por semana · ${daysLeft}.`
+              : `${daysLeft[0].toUpperCase()}${daysLeft.slice(1)}.`}
+          </p>
         </div>
-      </div>
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {/* A sequência só aparece quando já existe uma. */}
+          {currentStreak > 0 && (
+            <p className="flex items-baseline gap-2">
+              <span className="font-heading text-3xl leading-none font-extrabold">
+                {currentStreak}
+              </span>
+              <span className="text-muted-foreground">
+                {currentStreak === 1 ? "dia seguido" : "dias seguidos"}
+              </span>
+            </p>
+          )}
+          <div className={cn("flex flex-col gap-2", currentStreak === 0 && "sm:col-span-2")}>
+            <p className="text-sm">
+              <span className="font-semibold">{formatMinutes(week.minutes)}</span>
+              <span className="text-muted-foreground">
+                {week.goalMinutes
+                  ? ` de ${formatMinutes(week.goalMinutes)} da sua meta (${week.percent}%)`
+                  : " de estudo esta semana"}
+              </span>
+            </p>
+            {week.percent !== null && (
+              <Progress value={week.percent} aria-label="Meta da semana" />
+            )}
+            <p className="data-label text-ink-faint">
+              {week.remainingMinutes
+                ? `Faltam ${formatMinutes(week.remainingMinutes)} · ${daysLeft}`
+                : week.goalMinutes
+                  ? `Meta da semana batida · ${daysLeft}`
+                  : daysLeft}
+            </p>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

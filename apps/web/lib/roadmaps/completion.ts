@@ -1,4 +1,5 @@
 import type {
+  AchievementSummaryDto,
   PersistedModuleDto,
   PersistedTopicDto,
 } from "@estudeai/shared-types";
@@ -19,8 +20,10 @@ export type CompletionMilestone =
       /** Primeira parada da próxima estação, se houver. */
       nextModuleStart: PersistedTopicDto | null;
       nextModule: PersistedModuleDto | null;
+      /** C3 — conquista registrada pela API (só quando a estação fechou inteira). */
+      achievement?: AchievementSummaryDto | null;
     }
-  | { kind: "roadmap" };
+  | { kind: "roadmap"; achievement?: AchievementSummaryDto | null };
 
 function byOrder<T extends { order: number }>(items: T[]): T[] {
   return [...items].sort((a, b) => a.order - b.order);

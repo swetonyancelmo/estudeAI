@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -88,6 +88,10 @@ export function AppNav() {
               className="sm:hidden"
             >
               Meus roadmaps
+            </DropdownMenuLinkItem>
+            <DropdownMenuLinkItem render={<Link href="/conta" />}>
+              <Settings aria-hidden="true" />
+              Sua conta
             </DropdownMenuLinkItem>
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut aria-hidden="true" />

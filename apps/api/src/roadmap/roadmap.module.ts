@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { LinksModule } from '../links/links.module';
+import { AchievementsModule } from '../achievements/achievements.module';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { RoadmapController } from './roadmap.controller';
 import { RoadmapService } from './roadmap.service';
@@ -30,6 +32,9 @@ import { TrackChallenge } from '../tracks/entities/track-challenge.entity';
 
 @Module({
   imports: [
+    // Links quebrados somem do detalhe do roadmap (A.5).
+    LinksModule,
+    AchievementsModule,
     TypeOrmModule.forFeature([
       RoadmapTemplate,
       Roadmap,

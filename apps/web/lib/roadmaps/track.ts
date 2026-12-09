@@ -1,7 +1,8 @@
-import type {
-  PersistedModuleDto,
-  ResourceDto,
-  TargetArea,
+import {
+  countSteps,
+  type PersistedModuleDto,
+  type StepCounts,
+  type TargetArea,
 } from "@estudeai/shared-types";
 
 /**
@@ -69,9 +70,8 @@ export function moduleHours(module: PersistedModuleDto): number {
 
 export interface RoadmapFacts {
   stations: number;
-  /** Paradas de estudo (`kind: "topic"`), sem contar os checkpoints. */
-  stops: number;
-  checkpoints: number;
+  /** Etapas = paradas + checkpoints (a mesma conta da barra de progresso). */
+  steps: StepCounts;
   totalHours: number;
 }
 
@@ -80,33 +80,9 @@ export interface RoadmapFacts {
  * nível nem pré-requisitos no contrato ainda (pendência P5).
  */
 export function roadmapFacts(modules: PersistedModuleDto[]): RoadmapFacts {
-  const topics = modules.flatMap((module) => module.topics);
   return {
     stations: modules.length,
-    stops: topics.filter((topic) => topic.kind !== "project").length,
-    checkpoints: topics.filter((topic) => topic.kind === "project").length,
+    steps: countSteps(modules.flatMap((module) => module.topics)),
     totalHours: modules.reduce((total, module) => total + moduleHours(module), 0),
   };
-}
-
-export interface ResourceCounts {
-  videos: number;
-  docs: number;
-  readings: number;
-}
-
-/**
- * Recursos de uma parada por tipo (D18), na mesma divisão da sala de estudo:
- * vídeos do YouTube, documentação oficial e o resto como leitura.
- */
-export function resourceCounts(resources: ResourceDto[]): ResourceCounts {
-  let videos = 0;
-  let docs = 0;
-  let readings = 0;
-  for (const resource of resources) {
-    if (resource.source === "docs") docs += 1;
-    else if (resource.source === "youtube" && resource.type !== "article") videos += 1;
-    else readings += 1;
-  }
-  return { videos, docs, readings };
 }

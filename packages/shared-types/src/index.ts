@@ -7,3 +7,9 @@ export interface HealthStatusDto {
 export * from "./auth";
 export * from "./roadmap";
 
+export * from "./steps";
+export * from "./admin";
+export * from "./goal";
+export * from "./sharing";
+export * from "./notifications";
+export * from "./achievements";

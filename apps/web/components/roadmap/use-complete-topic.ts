@@ -40,9 +40,9 @@ export function useCompleteTopic(
     setJustCompleted(completing ? topicId : null);
 
     toggle.mutate(topicId, {
-      onSuccess: () => {
+      onSuccess: (result) => {
         if (reached) {
-          setMilestone(reached);
+          setMilestone({ ...reached, achievement: result.achievement ?? null });
           return;
         }
         if (!completing || !announce) return;

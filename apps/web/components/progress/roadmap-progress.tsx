@@ -142,26 +142,43 @@ function ProgressView({
       </header>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* B.1: sequência zerada vira convite, não um "0 dias". */}
         <StatTile
           label="Sequência"
-          value={`${stats.currentStreak} ${stats.currentStreak === 1 ? "dia" : "dias"}`}
-          detail="seguidos com estudo, em todas as trilhas"
+          value={
+            stats.currentStreak > 0
+              ? `${stats.currentStreak} ${stats.currentStreak === 1 ? "dia" : "dias"}`
+              : "Comece hoje"
+          }
+          detail={
+            stats.currentStreak > 0
+              ? "seguidos com estudo, em todas as trilhas"
+              : "10 minutos de estudo hoje já começam a sua sequência"
+          }
         />
         <StatTile
           label="Melhor sequência"
-          value={`${stats.bestStreak} ${stats.bestStreak === 1 ? "dia" : "dias"}`}
-          detail="o seu recorde até aqui"
+          value={
+            stats.bestStreak > 0
+              ? `${stats.bestStreak} ${stats.bestStreak === 1 ? "dia" : "dias"}`
+              : "—"
+          }
+          detail={stats.bestStreak > 0 ? "o seu recorde até aqui" : "aparece depois do primeiro dia de estudo"}
         />
         <StatTile
           label="Esta semana"
-          value={formatMinutes(thisWeek.minutes)}
+          value={thisWeek.minutes > 0 ? formatMinutes(thisWeek.minutes) : "—"}
           detail={
-            stats.weeklyGoalMinutes
+            thisWeek.minutes === 0
+              ? stats.weeklyGoalMinutes
+                ? `sua meta é ${formatMinutes(stats.weeklyGoalMinutes)} por semana`
+                : "nenhum estudo ainda esta semana"
+              : stats.weeklyGoalMinutes
               ? `de ${formatMinutes(stats.weeklyGoalMinutes)} da sua meta`
-              : `${thisWeek.topicsCompleted} ${thisWeek.topicsCompleted === 1 ? "tópico concluído" : "tópicos concluídos"}`
+              : `${thisWeek.topicsCompleted} ${thisWeek.topicsCompleted === 1 ? "etapa concluída" : "etapas concluídas"}`
           }
         >
-          {goalShare !== null && (
+          {goalShare !== null && thisWeek.minutes > 0 && (
             <Progress
               className="mt-2"
               value={Math.round(goalShare * 100)}
@@ -212,7 +229,7 @@ function ProgressView({
                 <tr>
                   <th className="py-1 pr-4 font-medium">Semana</th>
                   <th className="py-1 pr-4 font-medium">Tempo de estudo</th>
-                  <th className="py-1 font-medium">Tópicos concluídos</th>
+                  <th className="py-1 font-medium">Etapas concluídas</th>
                 </tr>
               </thead>
               <tbody>

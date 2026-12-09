@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -17,6 +17,9 @@ import {
 import { toast } from "sonner";
 import {
   QUIZ_PASS_RATIO,
+  countMaterials,
+  effectiveResourceStatus,
+  materialsBreakdown,
   type ResourceDto,
   type RoadmapDetailDto,
   type UpdateResourceProgressRequestDto,
@@ -169,7 +172,17 @@ function StudyLayout({
     return () => setHideNav(false);
   }, [focus, setHideNav]);
 
-  const resources = topic.resources;
+  // Parada concluída conta todos os materiais como vistos (regra única do
+  // pacote compartilhado): contador, marcas e abas leem o mesmo status.
+  const resources = useMemo(
+    () =>
+      topic.resources.map((resource) => ({
+        ...resource,
+        status: effectiveResourceStatus(resource, topic.isCompleted),
+      })),
+    [topic.resources, topic.isCompleted],
+  );
+  const materials = countMaterials(topic);
   const playable = resources.filter(
     (resource) =>
       resource.source === "youtube" && parseYoutubeUrl(resource.url) !== null,
@@ -178,7 +191,7 @@ function StudyLayout({
   const readings = resources.filter(
     (resource) => !playable.includes(resource) && resource.source !== "docs",
   );
-  const seen = resources.filter((resource) => resource.status === "completed").length;
+  const seen = materials.seen;
 
   const [selectedId, setSelectedId] = useState<string | null>(
     () =>
@@ -566,8 +579,8 @@ function StudyLayout({
                 {/* No checkpoint, as horas ficam no bloco "O que construir". */}
                 {[
                   !isProject && topic.estimatedHours !== undefined && `~${topic.estimatedHours}h`,
-                  resources.length > 0 &&
-                    `${seen} de ${resources.length} ${resources.length === 1 ? "material" : "materiais"}`,
+                  materials.total > 0 &&
+                    `${seen} de ${materials.total} ${materials.total === 1 ? "material visto" : "materiais vistos"} (${materialsBreakdown(materials)})`,
                   isProject ? "checkpoint da estação" : null,
                   topic.isCompleted && (isProject ? "concluído" : "parada concluída"),
                 ]

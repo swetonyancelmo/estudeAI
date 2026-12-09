@@ -18,10 +18,21 @@ export default function RegisterPage() {
       passwordHint="Mínimo de 8 caracteres."
       footer={
         <>
-          Já tem conta?{" "}
-          <Link href="/login" className="text-brand-ink font-semibold underline-offset-4 hover:underline">
-            Entrar
-          </Link>
+          <span className="block">
+            Já tem conta?{" "}
+            <Link href="/login" className="text-brand-ink font-semibold underline-offset-4 hover:underline">
+              Entrar
+            </Link>
+          </span>
+          {/* C4 / LGPD: aviso de coleta antes de criar a conta. */}
+          <span className="text-muted-foreground mt-3 block text-xs">
+            Guardamos seu e-mail, seu progresso e registros de uso sem dados sensíveis
+            (ex.: cadastro, etapas concluídas, dias de acesso) para o app funcionar e
+            melhorar. Nada de anúncio nem venda de dados.{" "}
+            <Link href="/privacidade" className="underline underline-offset-2">
+              Como tratamos seus dados
+            </Link>
+          </span>
         </>
       }
     />
