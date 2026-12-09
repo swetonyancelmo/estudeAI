@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/require-await -- dublês assíncronos de repositório/banco */
 import type { ConfigService } from '@nestjs/config';
 import type { DataSource } from 'typeorm';
 import type { Mailer } from './mailer';
@@ -87,7 +88,9 @@ const NOW = new Date('2026-12-09T22:30:00Z'); // 19:30 em São Paulo
 
 describe('ReminderService — idempotência', () => {
   it('rodar o cron duas vezes manda UM e-mail', async () => {
-    const send = jest.fn(async (_email: unknown) => ({ id: 'msg-1' }));
+    const send = jest.fn((email: unknown) =>
+      Promise.resolve({ id: 'msg-1', email }),
+    );
     const { service } = setup(send);
     expect(await service.runDue(NOW)).toMatchObject({ sent: 1, duplicates: 0 });
     expect(await service.runDue(NOW)).toMatchObject({ sent: 0, duplicates: 1 });
@@ -99,7 +102,9 @@ describe('ReminderService — idempotência', () => {
   });
 
   it('duas rodadas ao mesmo tempo: a segunda nem começa (lock)', async () => {
-    const send = jest.fn(async (_email: unknown) => ({ id: 'msg-1' }));
+    const send = jest.fn((email: unknown) =>
+      Promise.resolve({ id: 'msg-1', email }),
+    );
     const { service } = setup(send);
     const [a, b] = await Promise.all([
       service.runDue(NOW),

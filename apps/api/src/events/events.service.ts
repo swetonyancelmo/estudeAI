@@ -136,7 +136,7 @@ export class EventsService {
   }
 
   async metrics(): Promise<ProductMetricsDto> {
-    const [row] = (await this.dataSource.query(METRICS_SQL)) as MetricsRow[];
+    const [row] = await this.dataSource.query<MetricsRow[]>(METRICS_SQL);
     return toMetrics(row);
   }
 }
