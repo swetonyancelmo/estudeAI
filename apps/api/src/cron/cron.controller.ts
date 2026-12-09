@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { SkipThrottle } from '@nestjs/throttler';
 import { LinkCheckService } from '../links/link-check.service';
+import { ReminderService } from '../notifications/reminder.service';
 import { CronSecretGuard } from './cron-secret.guard';
 
 /**
@@ -21,13 +22,26 @@ import { CronSecretGuard } from './cron-secret.guard';
 export class CronController {
   private readonly logger = new Logger(CronController.name);
 
-  constructor(private readonly links: LinkCheckService) {}
+  constructor(
+    private readonly links: LinkCheckService,
+    private readonly reminders: ReminderService,
+  ) {}
 
   @Post('link-check')
   @HttpCode(HttpStatus.ACCEPTED)
   linkCheck(): { accepted: true } {
     void this.links.runAll().catch((error: unknown) => {
       this.logger.error(`Checagem de links falhou: ${String(error)}`);
+    });
+    return { accepted: true };
+  }
+
+  /** De hora em hora: cada pessoa recebe no horário e fuso que escolheu. */
+  @Post('reminders')
+  @HttpCode(HttpStatus.ACCEPTED)
+  runReminders(): { accepted: true } {
+    void this.reminders.runDue().catch((error: unknown) => {
+      this.logger.error(`Rodada de lembretes falhou: ${String(error)}`);
     });
     return { accepted: true };
   }

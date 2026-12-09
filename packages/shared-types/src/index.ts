@@ -11,3 +11,4 @@ export * from "./steps";
 export * from "./admin";
 export * from "./goal";
 export * from "./sharing";
+export * from "./notifications";
