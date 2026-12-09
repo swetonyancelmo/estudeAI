@@ -22,7 +22,7 @@ import type {
   UpdateResourceProgressRequestDto,
   WizardAnswers,
 } from '@estudeai/shared-types';
-import { WEEKLY_HOURS } from '@estudeai/shared-types';
+import { WEEKLY_HOURS, stepProgress } from '@estudeai/shared-types';
 import { Roadmap } from './entities/roadmap.entity';
 // A entidade se chama Module (ARCHITETURE.md §4); o alias evita ler como o
 // decorator @Module do Nest, mesmo padrão de roadmap.module.ts.
@@ -703,12 +703,12 @@ export class UserRoadmapService {
     return this.toProgress(completed, topics.length);
   }
 
-  /** Fórmula única do percentual — lista, detalhe e toggle não podem divergir. */
+  /**
+   * Fórmula única do percentual — lista, detalhe e toggle não podem divergir.
+   * Vem de `@estudeai/shared-types` (etapas = paradas + checkpoints), a mesma
+   * que o web usa.
+   */
   private toProgress(completed: number, total: number): RoadmapProgressDto {
-    return {
-      completedTopics: completed,
-      totalTopics: total,
-      percent: total === 0 ? 0 : Math.round((completed / total) * 100),
-    };
+    return stepProgress(completed, total);
   }
 }

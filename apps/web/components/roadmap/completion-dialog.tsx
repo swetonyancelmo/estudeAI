@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChartColumn, Plus } from "lucide-react";
-import type { RoadmapDetailDto } from "@estudeai/shared-types";
+import { countSteps, stepsLabel, type RoadmapDetailDto } from "@estudeai/shared-types";
 import { RouteLine } from "@/components/brand/route-line";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -92,7 +92,7 @@ function ModuleSummary({
 }) {
   const stats = useStats(roadmap.id);
   const { module, moduleIndex, pendingProject, nextModule, nextModuleStart } = milestone;
-  const studyStops = module.topics.filter((topic) => topic.kind !== "project").length;
+  const steps = countSteps(module.topics);
   const quiz = stats.data?.quizByModule.find((item) => item.moduleId === module.id);
   const hours = moduleHours(module);
 
@@ -106,7 +106,7 @@ function ModuleSummary({
         <DialogDescription render={<div />}>
           <Facts
             items={[
-              `${studyStops} ${studyStops === 1 ? "parada concluída" : "paradas concluídas"}`,
+              `${steps.completed} de ${stepsLabel(steps.total)} concluídas`,
               hours > 0 && `~${hours}h estimadas`,
               quiz && quiz.answered > 0 && `${quiz.correct} de ${quiz.answered} certas no quiz`,
             ]}

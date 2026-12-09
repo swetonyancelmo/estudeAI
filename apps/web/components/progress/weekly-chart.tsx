@@ -52,7 +52,7 @@ export function WeeklyChart({
                   <button
                     type="button"
                     className="group relative flex h-full items-end justify-center outline-none"
-                    aria-label={`Semana de ${shortDate(week.weekStart)}: ${formatMinutes(week.minutes)}, ${week.topicsCompleted} ${week.topicsCompleted === 1 ? "tópico concluído" : "tópicos concluídos"}`}
+                    aria-label={`Semana de ${shortDate(week.weekStart)}: ${formatMinutes(week.minutes)}, ${week.topicsCompleted} ${week.topicsCompleted === 1 ? "etapa concluída" : "etapas concluídas"}`}
                   />
                 }
               >
@@ -78,7 +78,7 @@ export function WeeklyChart({
                   {formatMinutes(week.minutes)} · semana de {shortDate(week.weekStart)}
                 </strong>
                 {week.topicsCompleted}{" "}
-                {week.topicsCompleted === 1 ? "tópico concluído" : "tópicos concluídos"}
+                {week.topicsCompleted === 1 ? "etapa concluída" : "etapas concluídas"}
               </TooltipContent>
             </Tooltip>
           ))}
