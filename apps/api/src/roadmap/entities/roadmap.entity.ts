@@ -63,4 +63,22 @@ export class Roadmap {
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
+
+  /**
+   * C1 — link público. Slug aleatório criado na primeira publicação e mantido
+   * ao despublicar (republicar devolve o mesmo link). Público só com
+   * `isPublic`: slug sozinho não abre nada.
+   */
+  @Column({ type: 'varchar', name: 'share_slug', nullable: true })
+  shareSlug: string | null;
+
+  @Column({ type: 'boolean', name: 'is_public', default: false })
+  isPublic: boolean;
+
+  /** Mostrar o % concluído na página pública. */
+  @Column({ type: 'boolean', name: 'share_progress', default: true })
+  shareProgress: boolean;
+
+  @Column({ type: 'timestamptz', name: 'published_at', nullable: true })
+  publishedAt: Date | null;
 }
