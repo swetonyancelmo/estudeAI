@@ -1,5 +1,8 @@
 import {
+  countMaterials,
   countSteps,
+  effectiveResourceStatus,
+  materialsBreakdown,
   stepPercent,
   stepProgress,
   stepsBreakdown,
@@ -64,5 +67,66 @@ describe('etapas (shared-types/steps)', () => {
     expect(
       stepsBreakdown({ total: 1, completed: 0, stops: 1, checkpoints: 0 }),
     ).toBe('1 parada');
+  });
+});
+
+describe('materiais da parada (shared-types/steps)', () => {
+  const vim = (isCompleted: boolean) => ({
+    isCompleted,
+    resources: [
+      {
+        source: 'docs' as const,
+        type: 'article' as const,
+        status: 'not_started' as const,
+      },
+      {
+        source: 'youtube' as const,
+        type: 'video' as const,
+        status: 'not_started' as const,
+      },
+      {
+        source: 'youtube' as const,
+        type: 'video' as const,
+        status: 'completed' as const,
+      },
+    ],
+  });
+
+  it('parada concluída conta todos os materiais como vistos', () => {
+    expect(countMaterials(vim(true))).toEqual({
+      total: 3,
+      seen: 3,
+      videos: 2,
+      docs: 1,
+      readings: 0,
+    });
+  });
+
+  it('parada pendente mostra o andamento real de cada material', () => {
+    expect(countMaterials(vim(false)).seen).toBe(1);
+    expect(effectiveResourceStatus({ status: 'in_progress' }, false)).toBe(
+      'in_progress',
+    );
+    expect(effectiveResourceStatus({ status: 'not_started' }, true)).toBe(
+      'completed',
+    );
+  });
+
+  it('o detalhamento soma o mesmo total do contador', () => {
+    const counts = countMaterials(vim(false));
+    expect(materialsBreakdown(counts)).toBe('2 vídeos, 1 doc');
+    expect(counts.videos + counts.docs + counts.readings).toBe(counts.total);
+  });
+
+  it('artigo do YouTube e link da web contam como leitura', () => {
+    const counts = countMaterials({
+      isCompleted: false,
+      resources: [
+        { source: 'youtube', type: 'article', status: 'not_started' },
+        { source: 'web', type: 'article', status: 'not_started' },
+      ],
+    });
+    expect(counts).toMatchObject({ readings: 2, videos: 0, total: 2 });
+    expect(materialsBreakdown(counts)).toBe('2 leituras');
   });
 });

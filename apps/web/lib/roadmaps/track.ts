@@ -1,7 +1,6 @@
 import {
   countSteps,
   type PersistedModuleDto,
-  type ResourceDto,
   type StepCounts,
   type TargetArea,
 } from "@estudeai/shared-types";
@@ -86,26 +85,4 @@ export function roadmapFacts(modules: PersistedModuleDto[]): RoadmapFacts {
     steps: countSteps(modules.flatMap((module) => module.topics)),
     totalHours: modules.reduce((total, module) => total + moduleHours(module), 0),
   };
-}
-
-export interface ResourceCounts {
-  videos: number;
-  docs: number;
-  readings: number;
-}
-
-/**
- * Recursos de uma parada por tipo (D18), na mesma divisão da sala de estudo:
- * vídeos do YouTube, documentação oficial e o resto como leitura.
- */
-export function resourceCounts(resources: ResourceDto[]): ResourceCounts {
-  let videos = 0;
-  let docs = 0;
-  let readings = 0;
-  for (const resource of resources) {
-    if (resource.source === "docs") docs += 1;
-    else if (resource.source === "youtube" && resource.type !== "article") videos += 1;
-    else readings += 1;
-  }
-  return { videos, docs, readings };
 }
