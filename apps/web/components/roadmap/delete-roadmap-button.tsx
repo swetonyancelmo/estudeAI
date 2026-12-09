@@ -61,7 +61,7 @@ export function DeleteRoadmapButton({ roadmapId }: { roadmapId: string }) {
         <AlertDialogHeader>
           <AlertDialogTitle>Excluir este roadmap?</AlertDialogTitle>
           <AlertDialogDescription>
-            Excluir este roadmap apaga também todos os módulos, tópicos e o
+            Excluir este roadmap apaga também todas as estações, etapas e o
             progresso que você já marcou. Não dá para desfazer.
           </AlertDialogDescription>
         </AlertDialogHeader>
