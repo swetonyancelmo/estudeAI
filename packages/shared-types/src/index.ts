@@ -12,3 +12,4 @@ export * from "./admin";
 export * from "./goal";
 export * from "./sharing";
 export * from "./notifications";
+export * from "./achievements";

@@ -15,17 +15,11 @@ import { Roadmap } from '../roadmap/entities/roadmap.entity';
 import { Track } from '../tracks/entities/track.entity';
 import { LinkCheckService } from '../links/link-check.service';
 import {
+  AREA_TITLES,
   SHARE_SLUG_PATTERN,
   newShareSlug,
   toPublicRoadmap,
 } from './public-roadmap';
-
-const AREA_TITLES = {
-  frontend: 'Desenvolvimento Frontend',
-  backend: 'Desenvolvimento Backend',
-  fullstack: 'Desenvolvimento Fullstack',
-  devops: 'DevOps e Cloud',
-} as const;
 
 @Injectable()
 export class ShareService {
