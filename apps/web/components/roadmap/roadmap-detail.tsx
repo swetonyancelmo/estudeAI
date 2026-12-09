@@ -362,11 +362,13 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
                         </span>
                       </span>
                       <span className="flex shrink-0 items-center gap-2">
+                        {/* A contagem já está à esquerda: aqui só o sinal de concluída. */}
                         {state === "done" && (
-                          <span className="data-label text-success-ink flex items-center gap-1 tracking-normal">
-                            <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                            {completed}/{total}
-                          </span>
+                          <Check
+                            className="text-success-ink size-4"
+                            strokeWidth={3}
+                            aria-hidden="true"
+                          />
                         )}
                         <ChevronDown className="text-ink-faint size-4 transition-transform group-data-[panel-open]/station:rotate-180" />
                       </span>

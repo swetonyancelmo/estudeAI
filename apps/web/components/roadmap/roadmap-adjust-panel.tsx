@@ -91,7 +91,7 @@ export function RoadmapAdjustPanel({
             <SheetTitle className="text-xl">Reajustar rota</SheetTitle>
             <SheetDescription>
               Conte como sua rotina mudou. Só o que falta é reorganizado: os
-              tópicos que você já concluiu ficam como estão.
+              etapas que você já concluiu ficam como estão.
             </SheetDescription>
           </SheetHeader>
 
