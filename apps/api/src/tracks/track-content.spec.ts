@@ -7,6 +7,7 @@ import {
   TRACK_SLUGS,
   isOfficialDocUrl,
   loadTrack,
+  looksGarbled,
   validateTrackContent,
   type TrackContent,
 } from './track-content';
@@ -209,6 +210,38 @@ describe('docs — documentação oficial por tópico (Fase 2)', () => {
         expect.stringContaining('docs deve ser uma lista'),
       ]),
     );
+  });
+
+  it('recusa título de doc corrompido pela IA', () => {
+    const problems = problemsOf(
+      track([
+        topic('a', {
+          docs: [
+            {
+              title: 'Documenta1 aficiac do Vim',
+              url: 'https://www.vim.org/docs.php',
+            },
+          ],
+        }),
+      ]),
+    );
+    expect(problems).toEqual([
+      expect.stringContaining(
+        'título de doc corrompido "Documenta1 aficiac do Vim"',
+      ),
+    ]);
+  });
+
+  it.each([
+    ['Documenta1 aficiac do Vim', true],
+    ['DocumentaÃ§Ã£o oficial', true],
+    ['Documenta\uFFFD\uFFFDo', true],
+    ['Documentação oficial do Vim', false],
+    ['Documentação do Bash no Linux man7.org', false],
+    ['Guia do HTML5 e CSS3', false],
+    ['Amazon S3 e EC2', false],
+  ])('looksGarbled(%s) = %s', (value, expected) => {
+    expect(looksGarbled(value)).toBe(expected);
   });
 
   it.each([
