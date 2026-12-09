@@ -414,6 +414,22 @@ export function validateTrackContent(
   return track as TrackContent;
 }
 
+/**
+ * Texto com cara de corrompido: caractere de substituição (U+FFFD), mojibake
+ * de UTF-8 lido como Latin-1 ("Ã§", "â€") ou uma palavra colada num dígito
+ * seguida de outra minúscula ("Documenta1 aficiac", saída truncada da IA).
+ *
+ * Só serve para títulos ESCRITOS POR IA (as docs): títulos de vídeo vêm do
+ * oEmbed e podem ter "Aula2" ou "Techt4lks" de verdade.
+ */
+export function looksGarbled(value: string): boolean {
+  return (
+    value.includes('\uFFFD') ||
+    /Ã[\u0080-\u00BF]|â€/.test(value) ||
+    /\p{Ll}{4,}\d\s+\p{Ll}/u.test(value)
+  );
+}
+
 /** Regras do campo `docs` de um tópico. Devolve os problemas encontrados. */
 function validateDocs(docs: unknown, at: string): string[] {
   if (!Array.isArray(docs)) return [`${at}: docs deve ser uma lista`];
@@ -425,6 +441,9 @@ function validateDocs(docs: unknown, at: string): string[] {
   const seen = new Set<string>();
   for (const doc of docs as Partial<TrackDocContent>[]) {
     if (!isText(doc?.title)) problems.push(`${at}: doc sem title`);
+    else if (looksGarbled(doc.title)) {
+      problems.push(`${at}: título de doc corrompido "${doc.title}"`);
+    }
     if (!isText(doc?.url) || !isOfficialDocUrl(doc.url)) {
       problems.push(
         `${at}: doc "${String(doc?.url)}" não é https num domínio oficial`,

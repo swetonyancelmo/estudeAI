@@ -20,7 +20,9 @@ import {
  * (Fase 2): cada tópico de usuário nascido de um tópico da trilha ganha os
  * links que ainda não tem, e as que já tem seguem a ordem de leitura do JSON.
  * Nunca apaga — doc tirada do JSON continua no roadmap de quem já tinha, junto
- * com o "lido" que a pessoa marcou nela.
+ * com o "lido" que a pessoa marcou nela. O título acompanha o JSON: é conteúdo
+ * curado, não dado do usuário, e é assim que uma correção de texto (ex.: um
+ * título corrompido) chega às cópias já salvas.
  */
 const COPY_DOCS_TO_USER_TOPICS_SQL = `
   INSERT INTO "topic_resources" ("topic_id", "title", "url", "type", "source", "order_index")
@@ -30,7 +32,7 @@ const COPY_DOCS_TO_USER_TOPICS_SQL = `
   CROSS JOIN LATERAL jsonb_array_elements(tt."docs") WITH ORDINALITY AS d(doc, position)
   WHERE tt."track_id" = $1
   ON CONFLICT ("topic_id", "url") DO UPDATE
-    SET "order_index" = EXCLUDED."order_index"
+    SET "order_index" = EXCLUDED."order_index", "title" = EXCLUDED."title"
     WHERE "topic_resources"."source" = 'docs'
 `;
 
@@ -49,7 +51,7 @@ const COPY_VIDEOS_TO_USER_TOPICS_SQL = `
   CROSS JOIN LATERAL jsonb_array_elements(tt."videos") WITH ORDINALITY AS v(video, position)
   WHERE tt."track_id" = $1
   ON CONFLICT ("topic_id", "url") DO UPDATE
-    SET "order_index" = EXCLUDED."order_index"
+    SET "order_index" = EXCLUDED."order_index", "title" = EXCLUDED."title"
     WHERE "topic_resources"."source" = 'youtube'
 `;
 
