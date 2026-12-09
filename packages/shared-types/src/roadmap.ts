@@ -322,6 +322,8 @@ export interface ToggleTopicResponseDto {
   topicId: string;
   isCompleted: boolean;
   progress: RoadmapProgressDto;
+  /** C3 — conquista registrada quando a etapa fechou uma estação ou a rota. */
+  achievement?: import("./achievements").AchievementSummaryDto | null;
 }
 
 // ---------------------------------------------------------------------------

@@ -402,6 +402,44 @@ describe('UserRoadmapService (FR-03.2 / FR-03.3 — Etapa 6)', () => {
   });
 
   describe('toggleTopic e progresso (FR-03.3)', () => {
+    it('C3: concluir pede a conquista e devolve o código; desmarcar não pede', async () => {
+      const recordCompletion = jest
+        .fn()
+        .mockResolvedValue({ code: 'ABCDE-FGHJK', kind: 'station' });
+      const withAchievements = new UserRoadmapService(
+        roadmaps as never,
+        topics as never,
+        resources as never,
+        undefined,
+        { recordCompletion } as never,
+      );
+      roadmaps.findOne.mockResolvedValue(makePersistedRoadmap());
+      const done = await withAchievements.toggleTopic(
+        OWNER,
+        'roadmap-1',
+        'topic-2',
+      );
+      expect(done.achievement).toEqual({
+        code: 'ABCDE-FGHJK',
+        kind: 'station',
+      });
+      expect(recordCompletion).toHaveBeenCalledWith(
+        expect.objectContaining({ id: 'roadmap-1', userId: OWNER }),
+        'topic-2',
+      );
+
+      recordCompletion.mockClear();
+      roadmaps.findOne.mockResolvedValue(makePersistedRoadmap());
+      const undone = await withAchievements.toggleTopic(
+        OWNER,
+        'roadmap-1',
+        'topic-1',
+      );
+      expect(undone.isCompleted).toBe(false);
+      expect(undone.achievement).toBeNull();
+      expect(recordCompletion).not.toHaveBeenCalled();
+    });
+
     it('inverte o tópico do dono e devolve o progresso recalculado', async () => {
       roadmaps.findOne.mockResolvedValue(makePersistedRoadmap());
 
@@ -412,6 +450,7 @@ describe('UserRoadmapService (FR-03.2 / FR-03.3 — Etapa 6)', () => {
         topicId: 'topic-2',
         isCompleted: true,
         progress: { completedTopics: 2, totalTopics: 3, percent: 67 },
+        achievement: null,
       });
       expect(topics.save).toHaveBeenCalledWith(
         expect.objectContaining({ id: 'topic-2', isCompleted: true }),

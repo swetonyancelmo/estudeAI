@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChartColumn, Plus } from "lucide-react";
-import type { RoadmapDetailDto } from "@estudeai/shared-types";
+import { ArrowRight, BadgeCheck, ChartColumn, Plus } from "lucide-react";
+import { countSteps, stepsLabel, type RoadmapDetailDto } from "@estudeai/shared-types";
 import { RouteLine } from "@/components/brand/route-line";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -13,6 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { achievementPath } from "@/lib/achievements/format";
 import { useRoadmapStats } from "@/lib/roadmaps/api";
 import type { CompletionMilestone } from "@/lib/roadmaps/completion";
 import { studyHref } from "@/lib/roadmaps/study";
@@ -47,7 +48,7 @@ export function CompletionDialog({
           <ModuleSummary roadmap={roadmap} milestone={milestone} onClose={onClose} />
         )}
         {milestone?.kind === "roadmap" && (
-          <RoadmapSummary roadmap={roadmap} onClose={onClose} />
+          <RoadmapSummary roadmap={roadmap} milestone={milestone} onClose={onClose} />
         )}
       </DialogContent>
     </Dialog>
@@ -81,6 +82,27 @@ function Facts({ items }: { items: (string | false | null | undefined)[] }) {
   );
 }
 
+/** C3 — link para a página pública e verificável da conquista. */
+function AchievementLink({
+  achievement,
+  onClose,
+}: {
+  achievement?: { code: string } | null;
+  onClose: () => void;
+}) {
+  if (!achievement) return null;
+  return (
+    <Link
+      href={achievementPath(achievement.code)}
+      onClick={onClose}
+      className={buttonVariants({ variant: "outline" })}
+    >
+      <BadgeCheck className="size-4" />
+      Ver e compartilhar a conquista
+    </Link>
+  );
+}
+
 function ModuleSummary({
   roadmap,
   milestone,
@@ -92,7 +114,10 @@ function ModuleSummary({
 }) {
   const stats = useStats(roadmap.id);
   const { module, moduleIndex, pendingProject, nextModule, nextModuleStart } = milestone;
-  const studyStops = module.topics.filter((topic) => topic.kind !== "project").length;
+  // O marco foi calculado ANTES do clique; a contagem vem do roadmap atual
+  // (já com a etapa concluída), senão o resumo diria "6 de 7" numa estação fechada.
+  const current = roadmap.modules.find((candidate) => candidate.id === module.id) ?? module;
+  const steps = countSteps(current.topics);
   const quiz = stats.data?.quizByModule.find((item) => item.moduleId === module.id);
   const hours = moduleHours(module);
 
@@ -106,7 +131,7 @@ function ModuleSummary({
         <DialogDescription render={<div />}>
           <Facts
             items={[
-              `${studyStops} ${studyStops === 1 ? "parada concluída" : "paradas concluídas"}`,
+              `${steps.completed} de ${stepsLabel(steps.total)} concluídas`,
               hours > 0 && `~${hours}h estimadas`,
               quiz && quiz.answered > 0 && `${quiz.correct} de ${quiz.answered} certas no quiz`,
             ]}
@@ -118,7 +143,7 @@ function ModuleSummary({
           Falta o checkpoint da estação: {pendingProject.title}.
         </p>
       )}
-      <div className="flex flex-col gap-2 sm:flex-row-reverse sm:justify-start">
+      <div className="flex flex-col gap-2 sm:flex-row-reverse sm:flex-wrap sm:justify-start">
         {pendingProject ? (
           <Link
             href={studyHref(roadmap.id, pendingProject.id)}
@@ -134,7 +159,7 @@ function ModuleSummary({
             <Link
               href={studyHref(roadmap.id, nextModuleStart.id)}
               onClick={onClose}
-              className={cn(buttonVariants(), "h-auto min-h-11 py-2 whitespace-normal")}
+              className={cn(buttonVariants(), "h-auto min-h-11 max-w-full py-2 whitespace-normal")}
             >
               Seguir para a Estação {moduleIndex + 2}: {nextModule.title}
               <ArrowRight className="size-4 shrink-0" />
@@ -149,6 +174,7 @@ function ModuleSummary({
           <ChartColumn className="size-4" />
           Ver minha evolução
         </Link>
+        <AchievementLink achievement={milestone.achievement} onClose={onClose} />
       </div>
     </>
   );
@@ -156,9 +182,11 @@ function ModuleSummary({
 
 function RoadmapSummary({
   roadmap,
+  milestone,
   onClose,
 }: {
   roadmap: RoadmapDetailDto;
+  milestone: Extract<CompletionMilestone, { kind: "roadmap" }>;
   onClose: () => void;
 }) {
   const stats = useStats(roadmap.id);
@@ -187,7 +215,7 @@ function RoadmapSummary({
           />
         </DialogDescription>
       </DialogHeader>
-      <div className="flex flex-col gap-2 sm:flex-row-reverse sm:justify-start">
+      <div className="flex flex-col gap-2 sm:flex-row-reverse sm:flex-wrap sm:justify-start">
         <Link
           href={`/roadmaps/${roadmap.id}/evolucao`}
           onClick={onClose}
@@ -200,6 +228,7 @@ function RoadmapSummary({
           <Plus className="size-4" />
           Novo roadmap
         </Link>
+        <AchievementLink achievement={milestone.achievement} onClose={onClose} />
       </div>
     </>
   );

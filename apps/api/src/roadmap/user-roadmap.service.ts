@@ -2,6 +2,7 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { EntityManager, In, Repository } from 'typeorm';
@@ -22,7 +23,10 @@ import type {
   UpdateResourceProgressRequestDto,
   WizardAnswers,
 } from '@estudeai/shared-types';
-import { WEEKLY_HOURS } from '@estudeai/shared-types';
+import { WEEKLY_HOURS, stepProgress } from '@estudeai/shared-types';
+import { AchievementService } from '../achievements/achievement.service';
+import { EventsService } from '../events/events.service';
+import { LinkCheckService } from '../links/link-check.service';
 import { Roadmap } from './entities/roadmap.entity';
 // A entidade se chama Module (ARCHITETURE.md §4); o alias evita ler como o
 // decorator @Module do Nest, mesmo padrão de roadmap.module.ts.
@@ -119,6 +123,10 @@ export class UserRoadmapService {
     private readonly topics: Repository<Topic>,
     @InjectRepository(Resource)
     private readonly resources: Repository<Resource>,
+    /** Opcional só para os testes de unidade; o módulo sempre fornece. */
+    @Optional() private readonly links?: LinkCheckService,
+    @Optional() private readonly achievements?: AchievementService,
+    @Optional() private readonly events?: EventsService,
   ) {}
 
   /**
@@ -163,6 +171,11 @@ export class UserRoadmapService {
     // cascade:['insert'] grava roadmap + módulos + tópicos + recursos numa
     // transação só.
     const saved = await this.roadmaps.save(roadmap);
+    await this.events?.track('roadmap_created', {
+      userId,
+      roadmapId: saved.id,
+      dedupeKey: saved.id,
+    });
 
     // Relemos pelo caminho normal: a resposta do POST fica byte a byte igual à
     // do GET /roadmap/:id, sem depender de quais colunas o save() devolve.
@@ -236,7 +249,33 @@ export class UserRoadmapService {
     roadmapId: string,
   ): Promise<RoadmapDetailDto> {
     const roadmap = await this.loadOwned(userId, roadmapId);
-    return this.toDetailDto(roadmap);
+    return this.withoutBrokenLinks(this.toDetailDto(roadmap));
+  }
+
+  /**
+   * Links confirmados como quebrados pela checagem automática (A.5) somem da
+   * tela. A linha continua no banco, com o andamento da pessoa: se o link
+   * voltar a responder, ele reaparece sozinho na próxima checagem.
+   */
+  private async withoutBrokenLinks(
+    detail: RoadmapDetailDto,
+  ): Promise<RoadmapDetailDto> {
+    if (!this.links) return detail;
+    const urls = detail.modules.flatMap((module) =>
+      module.topics.flatMap((topic) => topic.resources.map((r) => r.url)),
+    );
+    const broken = await this.links.brokenUrls(urls);
+    if (broken.size === 0) return detail;
+    return {
+      ...detail,
+      modules: detail.modules.map((module) => ({
+        ...module,
+        topics: module.topics.map((topic) => ({
+          ...topic,
+          resources: topic.resources.filter((r) => !broken.has(r.url)),
+        })),
+      })),
+    };
   }
 
   /**
@@ -262,12 +301,28 @@ export class UserRoadmapService {
     topic.completedAt = topic.isCompleted ? new Date() : null;
     await this.topics.save(topic);
 
+    // C4 — só a primeira etapa concluída da pessoa conta (chave = userId).
+    if (topic.isCompleted) {
+      await this.events?.track('first_topic_completed', {
+        userId,
+        roadmapId,
+        dedupeKey: userId,
+      });
+    }
+
+    // C3 — fechou uma estação ou a rota: registra a conquista (idempotente).
+    const achievement =
+      topic.isCompleted && this.achievements
+        ? await this.achievements.recordCompletion(roadmap, topic.id)
+        : null;
+
     // A árvore em memória já reflete o toggle — o progresso sai dela, sem
     // uma segunda ida ao banco.
     return {
       topicId: topic.id,
       isCompleted: topic.isCompleted,
       progress: this.progressOf(roadmap),
+      achievement,
     };
   }
 
@@ -703,12 +758,12 @@ export class UserRoadmapService {
     return this.toProgress(completed, topics.length);
   }
 
-  /** Fórmula única do percentual — lista, detalhe e toggle não podem divergir. */
+  /**
+   * Fórmula única do percentual — lista, detalhe e toggle não podem divergir.
+   * Vem de `@estudeai/shared-types` (etapas = paradas + checkpoints), a mesma
+   * que o web usa.
+   */
   private toProgress(completed: number, total: number): RoadmapProgressDto {
-    return {
-      completedTopics: completed,
-      totalTopics: total,
-      percent: total === 0 ? 0 : Math.round((completed / total) * 100),
-    };
+    return stepProgress(completed, total);
   }
 }

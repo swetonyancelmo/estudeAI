@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen, FileText, Play } from "lucide-react";
 import type { PersistedTopicDto } from "@estudeai/shared-types";
 import { Checkbox } from "@/components/ui/checkbox";
 import { stopState } from "@/lib/roadmaps/study";
-import { resourceCounts } from "@/lib/roadmaps/track";
+import { countMaterials, materialsBreakdown } from "@estudeai/shared-types";
 import { cn } from "@/lib/utils";
 
 /** Marcação pós-reajuste (FR-04.2), só até o usuário sair da tela. */
@@ -58,7 +58,7 @@ export function TopicCheckbox({
 }: TopicCheckboxProps) {
   const isProject = topic.kind === "project";
   const state = stopState(topic);
-  const counts = resourceCounts(topic.resources);
+  const counts = countMaterials(topic);
   const kind = isProject ? "checkpoint" : "parada";
 
   return (
@@ -125,6 +125,11 @@ export function TopicCheckbox({
           <ResourceCount icon={Play} count={counts.videos} one="vídeo" many="vídeos" />
           <ResourceCount icon={BookOpen} count={counts.docs} one="doc" many="docs" />
           <ResourceCount icon={FileText} count={counts.readings} one="leitura" many="leituras" />
+          {counts.total > 0 && (
+            <span className="sr-only">
+              {`${counts.seen} de ${counts.total} materiais vistos (${materialsBreakdown(counts)})`}
+            </span>
+          )}
           <ArrowRight className="text-brand-ink hidden size-4 transition-transform group-hover/stop:translate-x-0.5 sm:block" />
         </span>
       </Link>

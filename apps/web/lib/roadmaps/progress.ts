@@ -1,6 +1,8 @@
-import type {
-  PersistedModuleDto,
-  RoadmapProgressDto,
+import {
+  countSteps,
+  stepProgress,
+  type PersistedModuleDto,
+  type RoadmapProgressDto,
 } from "@estudeai/shared-types";
 
 /**
@@ -12,13 +14,6 @@ import type {
 export function computeProgress(
   modules: PersistedModuleDto[],
 ): RoadmapProgressDto {
-  const topics = modules.flatMap((module) => module.topics);
-  const completed = topics.filter((topic) => topic.isCompleted).length;
-
-  return {
-    completedTopics: completed,
-    totalTopics: topics.length,
-    percent:
-      topics.length === 0 ? 0 : Math.round((completed / topics.length) * 100),
-  };
+  const steps = countSteps(modules.flatMap((module) => module.topics));
+  return stepProgress(steps.completed, steps.total);
 }

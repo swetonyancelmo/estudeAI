@@ -4,6 +4,7 @@ import "./globals.css";
 import { AuthProvider } from "@/components/auth/auth-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE_URL } from "@/lib/site";
 
 /** Display — títulos. Personalidade sem virar decoração. */
 const bricolage = Bricolage_Grotesque({
@@ -27,6 +28,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "estudeAI: seu roadmap de estudos em programação",
   description:
     "Responda até 6 perguntas e receba um roadmap de estudos em Frontend, Backend, Fullstack ou DevOps, dividido em módulos, com horas estimadas e materiais gratuitos para cada tópico.",
