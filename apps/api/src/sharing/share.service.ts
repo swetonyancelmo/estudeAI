@@ -81,6 +81,19 @@ export class ShareService {
     return { settings: this.toSettings(roadmap), published };
   }
 
+  /**
+   * Id do roadmap publicado com esse slug, para contar a abertura do link
+   * (C4). Nulo se não existe ou não está público: aí nada é contado.
+   */
+  async publicRoadmapId(slug: string): Promise<string | null> {
+    if (!SHARE_SLUG_PATTERN.test(slug)) return null;
+    const roadmap = await this.roadmaps.findOne({
+      where: { shareSlug: slug, isPublic: true },
+      select: { id: true },
+    });
+    return roadmap?.id ?? null;
+  }
+
   /** Página pública. Privado, despublicado ou inexistente: o mesmo 404. */
   async findPublic(slug: string): Promise<PublicRoadmapDto> {
     if (!SHARE_SLUG_PATTERN.test(slug)) throw new NotFoundException();

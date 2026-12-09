@@ -15,6 +15,7 @@ import { AdminModule } from './admin/admin.module';
 import { CronModule } from './cron/cron.module';
 import { SharingModule } from './sharing/sharing.module';
 import { NotificationsModule } from './notifications/notifications.module';
+import { EventsModule } from './events/events.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { NotificationsModule } from './notifications/notifications.module';
     CronModule,
     SharingModule,
     NotificationsModule,
+    EventsModule,
   ],
   providers: [
     {

@@ -25,6 +25,7 @@ import type {
 } from '@estudeai/shared-types';
 import { WEEKLY_HOURS, stepProgress } from '@estudeai/shared-types';
 import { AchievementService } from '../achievements/achievement.service';
+import { EventsService } from '../events/events.service';
 import { LinkCheckService } from '../links/link-check.service';
 import { Roadmap } from './entities/roadmap.entity';
 // A entidade se chama Module (ARCHITETURE.md §4); o alias evita ler como o
@@ -125,6 +126,7 @@ export class UserRoadmapService {
     /** Opcional só para os testes de unidade; o módulo sempre fornece. */
     @Optional() private readonly links?: LinkCheckService,
     @Optional() private readonly achievements?: AchievementService,
+    @Optional() private readonly events?: EventsService,
   ) {}
 
   /**
@@ -169,6 +171,11 @@ export class UserRoadmapService {
     // cascade:['insert'] grava roadmap + módulos + tópicos + recursos numa
     // transação só.
     const saved = await this.roadmaps.save(roadmap);
+    await this.events?.track('roadmap_created', {
+      userId,
+      roadmapId: saved.id,
+      dedupeKey: saved.id,
+    });
 
     // Relemos pelo caminho normal: a resposta do POST fica byte a byte igual à
     // do GET /roadmap/:id, sem depender de quais colunas o save() devolve.
@@ -293,6 +300,15 @@ export class UserRoadmapService {
     topic.isCompleted = !topic.isCompleted;
     topic.completedAt = topic.isCompleted ? new Date() : null;
     await this.topics.save(topic);
+
+    // C4 — só a primeira etapa concluída da pessoa conta (chave = userId).
+    if (topic.isCompleted) {
+      await this.events?.track('first_topic_completed', {
+        userId,
+        roadmapId,
+        dedupeKey: userId,
+      });
+    }
 
     // C3 — fechou uma estação ou a rota: registra a conquista (idempotente).
     const achievement =
