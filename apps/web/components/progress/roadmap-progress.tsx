@@ -158,7 +158,7 @@ function ProgressView({
           detail={
             stats.weeklyGoalMinutes
               ? `de ${formatMinutes(stats.weeklyGoalMinutes)} da sua meta`
-              : `${thisWeek.topicsCompleted} ${thisWeek.topicsCompleted === 1 ? "tópico concluído" : "tópicos concluídos"}`
+              : `${thisWeek.topicsCompleted} ${thisWeek.topicsCompleted === 1 ? "etapa concluída" : "etapas concluídas"}`
           }
         >
           {goalShare !== null && (
@@ -212,7 +212,7 @@ function ProgressView({
                 <tr>
                   <th className="py-1 pr-4 font-medium">Semana</th>
                   <th className="py-1 pr-4 font-medium">Tempo de estudo</th>
-                  <th className="py-1 font-medium">Tópicos concluídos</th>
+                  <th className="py-1 font-medium">Etapas concluídas</th>
                 </tr>
               </thead>
               <tbody>

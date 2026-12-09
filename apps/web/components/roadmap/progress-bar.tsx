@@ -1,4 +1,4 @@
-import type { RoadmapProgressDto } from "@estudeai/shared-types";
+import { stepsLabel, type RoadmapProgressDto } from "@estudeai/shared-types";
 import { RouteLine } from "@/components/brand/route-line";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,7 @@ export function RouteProgress({
       aria-valuenow={percent}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuetext={`${completedTopics} de ${totalTopics} etapas concluídas`}
+      aria-valuetext={`${completedTopics} de ${stepsLabel(totalTopics)} concluídas`}
     >
       <div className="flex items-end justify-between gap-3">
         <span className="font-heading text-3xl leading-none font-extrabold">
@@ -41,7 +41,7 @@ export function RouteProgress({
           <span className="text-xl">%</span>
         </span>
         <span className="data-label text-ink-faint pb-0.5">
-          {completedTopics}/{totalTopics} etapas
+          {completedTopics}/{stepsLabel(totalTopics)}
         </span>
       </div>
       <RouteLine

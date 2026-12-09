@@ -11,10 +11,13 @@ import {
   ChevronDown,
   ShieldCheck,
 } from "lucide-react";
-import type {
-  AdjustmentChangesDto,
-  PersistedModuleDto,
-  RoadmapDetailDto,
+import {
+  countSteps,
+  stepsBreakdown,
+  stepsLabel,
+  type AdjustmentChangesDto,
+  type PersistedModuleDto,
+  type RoadmapDetailDto,
 } from "@estudeai/shared-types";
 import { RerouteIcon } from "@/components/brand/icons";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -147,9 +150,8 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
 
   const factsLine = [
     `${facts.stations} ${facts.stations === 1 ? "estação" : "estações"}`,
-    `${facts.stops} ${facts.stops === 1 ? "parada" : "paradas"}`,
-    facts.checkpoints > 0 &&
-      `${facts.checkpoints} ${facts.checkpoints === 1 ? "checkpoint" : "checkpoints"}`,
+    // Etapas = paradas + checkpoints: a mesma conta da barra logo abaixo.
+    `${stepsLabel(facts.steps.total)} (${stepsBreakdown(facts.steps)})`,
     hoursLeft > 0 && `~${hoursLeft}h pela frente`,
     weeksLeft !== null &&
       `≈ ${weeksLeft} ${weeksLeft === 1 ? "semana" : "semanas"} no seu ritmo`,
@@ -275,8 +277,8 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
                   <ShieldCheck className="text-success-ink size-4 shrink-0" />
                   {adjustment.changes.preservedTopicIds.length}{" "}
                   {adjustment.changes.preservedTopicIds.length === 1
-                    ? "tópico concluído foi preservado."
-                    : "tópicos concluídos foram preservados."}
+                    ? "etapa concluída foi preservada."
+                    : "etapas concluídas foram preservadas."}
                 </span>
               )}
             </AlertDescription>
@@ -294,8 +296,7 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
         {roadmap.modules.map((module, index) => {
           const state = states[index];
           const open = isOpen(module, state);
-          const completed = module.topics.filter((topic) => topic.isCompleted).length;
-          const total = module.topics.length;
+          const { completed, total } = countSteps(module.topics);
           const hours = moduleHours(module);
 
           return (
@@ -355,7 +356,7 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
                         </span>
                         {/* D3: contagem e horas da própria estação. */}
                         <span className="data-label text-ink-faint font-sans tracking-normal">
-                          {completed}/{total} {total === 1 ? "parada" : "paradas"}
+                          {completed}/{stepsLabel(total)}
                           {hours > 0 && ` · ~${hours}h`}
                           {state === "done" && <span className="sr-only"> (concluída)</span>}
                         </span>
@@ -373,7 +374,7 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
                   </h2>
                   <Progress
                     value={total > 0 ? Math.round((completed / total) * 100) : 0}
-                    aria-label={`Estação ${index + 1}: ${completed} de ${total} paradas`}
+                    aria-label={`Estação ${index + 1}: ${completed} de ${stepsLabel(total)}`}
                     className="px-4 pb-3 sm:px-5 [&_[data-slot=progress-track]]:h-1"
                   />
 
