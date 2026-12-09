@@ -21,3 +21,11 @@ export function clearAuthFlag(): void {
   if (typeof document === "undefined") return;
   document.cookie = `${AUTH_FLAG_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
 }
+
+/** Há sinal de sessão neste navegador? Sem ele, nem vale tentar o refresh. */
+export function hasAuthFlag(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.cookie
+    .split(";")
+    .some((part) => part.trim().startsWith(`${AUTH_FLAG_COOKIE}=1`));
+}
