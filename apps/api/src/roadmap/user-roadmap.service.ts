@@ -2,6 +2,7 @@ import {
   ForbiddenException,
   Injectable,
   NotFoundException,
+  Optional,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { EntityManager, In, Repository } from 'typeorm';
@@ -23,6 +24,7 @@ import type {
   WizardAnswers,
 } from '@estudeai/shared-types';
 import { WEEKLY_HOURS, stepProgress } from '@estudeai/shared-types';
+import { LinkCheckService } from '../links/link-check.service';
 import { Roadmap } from './entities/roadmap.entity';
 // A entidade se chama Module (ARCHITETURE.md §4); o alias evita ler como o
 // decorator @Module do Nest, mesmo padrão de roadmap.module.ts.
@@ -119,6 +121,8 @@ export class UserRoadmapService {
     private readonly topics: Repository<Topic>,
     @InjectRepository(Resource)
     private readonly resources: Repository<Resource>,
+    /** Opcional só para os testes de unidade; o módulo sempre fornece. */
+    @Optional() private readonly links?: LinkCheckService,
   ) {}
 
   /**
@@ -236,7 +240,33 @@ export class UserRoadmapService {
     roadmapId: string,
   ): Promise<RoadmapDetailDto> {
     const roadmap = await this.loadOwned(userId, roadmapId);
-    return this.toDetailDto(roadmap);
+    return this.withoutBrokenLinks(this.toDetailDto(roadmap));
+  }
+
+  /**
+   * Links confirmados como quebrados pela checagem automática (A.5) somem da
+   * tela. A linha continua no banco, com o andamento da pessoa: se o link
+   * voltar a responder, ele reaparece sozinho na próxima checagem.
+   */
+  private async withoutBrokenLinks(
+    detail: RoadmapDetailDto,
+  ): Promise<RoadmapDetailDto> {
+    if (!this.links) return detail;
+    const urls = detail.modules.flatMap((module) =>
+      module.topics.flatMap((topic) => topic.resources.map((r) => r.url)),
+    );
+    const broken = await this.links.brokenUrls(urls);
+    if (broken.size === 0) return detail;
+    return {
+      ...detail,
+      modules: detail.modules.map((module) => ({
+        ...module,
+        topics: module.topics.map((topic) => ({
+          ...topic,
+          resources: topic.resources.filter((r) => !broken.has(r.url)),
+        })),
+      })),
+    };
   }
 
   /**

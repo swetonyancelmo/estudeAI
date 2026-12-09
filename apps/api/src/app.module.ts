@@ -10,6 +10,9 @@ import { AuthModule } from './auth/auth.module';
 import { RoadmapModule } from './roadmap/roadmap.module';
 import { TracksModule } from './tracks/tracks.module';
 import { DocsModule } from './docs/docs.module';
+import { LinksModule } from './links/links.module';
+import { AdminModule } from './admin/admin.module';
+import { CronModule } from './cron/cron.module';
 
 @Module({
   imports: [
@@ -31,6 +34,9 @@ import { DocsModule } from './docs/docs.module';
     RoadmapModule,
     TracksModule,
     DocsModule,
+    LinksModule,
+    AdminModule,
+    CronModule,
   ],
   providers: [
     {
