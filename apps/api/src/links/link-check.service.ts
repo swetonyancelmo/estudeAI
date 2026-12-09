@@ -41,6 +41,30 @@ const USAGE_SQL = `
   WHERE u.url = ANY($1)
 `;
 
+/**
+ * Saúde dos links de cada trilha (B.3): só o catálogo curado, que é o que
+ * decide publicar ou não a trilha. "Sem revisão" = nunca checado ou sem
+ * resposta conclusiva.
+ */
+const BY_TRACK_SQL = `
+  WITH uses AS (
+    SELECT tt.track_id, d->>'url' AS url FROM track_topics tt CROSS JOIN LATERAL jsonb_array_elements(tt.docs) d
+    UNION SELECT tt.track_id, v->>'url' FROM track_topics tt CROSS JOIN LATERAL jsonb_array_elements(tt.videos) v
+    UNION SELECT tt.track_id, r.url FROM track_topic_resources r JOIN track_topics tt ON tt.id = r.track_topic_id
+  )
+  SELECT t.slug, t.title,
+         count(*)::int AS total,
+         count(*) FILTER (WHERE c.status = 'ok')::int AS ok,
+         count(*) FILTER (WHERE c.status = 'broken')::int AS broken,
+         count(*) FILTER (WHERE c.status = 'unknown')::int AS unknown,
+         count(*) FILTER (WHERE c.url IS NULL)::int AS unchecked
+  FROM uses u
+  JOIN tracks t ON t.id = u.track_id
+  LEFT JOIN link_checks c ON c.url = u.url
+  GROUP BY t.slug, t.title
+  ORDER BY t.slug
+`;
+
 export interface LinkCheckRunResult {
   skipped: boolean;
   checked: number;
@@ -187,6 +211,8 @@ export class LinkCheckService {
     const counts = await this.dataSource.query<{ status: string; n: string }[]>(
       `SELECT status, count(*) AS n FROM link_checks GROUP BY status`,
     );
+    const byTrack =
+      await this.dataSource.query<LinkReportDto['byTrack']>(BY_TRACK_SQL);
     const by = (status: string) =>
       Number(counts.find((row) => row.status === status)?.n ?? 0);
     return {
@@ -201,6 +227,10 @@ export class LinkCheckService {
           0,
         ),
       },
+      byTrack: byTrack.map((row) => ({
+        ...row,
+        needsReview: row.broken + row.unknown + row.unchecked,
+      })),
       broken: flagged.filter((row) => row.status === 'broken').map(toItem),
       unknown: flagged.filter((row) => row.status === 'unknown').map(toItem),
     };

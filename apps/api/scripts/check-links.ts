@@ -42,6 +42,15 @@ export function renderReport(report: LinkReportDto): string {
     `| ---: | ---: | ---: | ---: | ---: |`,
     `| ${report.totals.urls} | ${report.totals.ok} | ${report.totals.broken} | ${report.totals.unknown} | ${report.totals.unchecked} |`,
     '',
+    '## Por trilha (interno)',
+    '',
+    '| Trilha | links | ok | quebrados | sem confirmação | não checados | revisar |',
+    '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+    ...report.byTrack.map(
+      (t) =>
+        `| ${t.title} | ${t.total} | ${t.ok} | ${t.broken} | ${t.unknown} | ${t.unchecked} | ${t.needsReview} |`,
+    ),
+    '',
   ];
   const section = (title: string, items: LinkReportDto['broken']) => {
     lines.push(`## ${title} (${items.length})`, '');

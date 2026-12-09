@@ -25,6 +25,25 @@ export interface LinkReportDto {
   /** ISO 8601 da última checagem; nulo se nunca rodou. */
   lastCheckedAt: string | null;
   totals: { urls: number; ok: number; broken: number; unknown: number; unchecked: number };
+  /**
+   * B.3 — saúde dos links do catálogo de cada trilha, para decidir o que
+   * despublicar. Interno: nunca aparece para o usuário final.
+   */
+  byTrack: TrackLinkHealthDto[];
   broken: LinkReportItemDto[];
   unknown: LinkReportItemDto[];
+}
+
+export interface TrackLinkHealthDto {
+  slug: string;
+  title: string;
+  total: number;
+  ok: number;
+  broken: number;
+  /** Checado, mas sem resposta conclusiva (bloqueio, 5xx, rede). */
+  unknown: number;
+  /** Nunca checado. */
+  unchecked: number;
+  /** broken + unknown + unchecked: o que pede olho humano. */
+  needsReview: number;
 }
