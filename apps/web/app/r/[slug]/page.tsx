@@ -17,6 +17,7 @@ import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { SITE_URL, publicRoadmapPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { ShareViewBeacon } from "./view-beacon";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -84,6 +85,7 @@ export default async function PublicRoadmapPage({ params }: Props) {
 
   return (
     <div className={cn(TRACK_CLASS[roadmap.targetArea], "flex min-h-full flex-col")}>
+      <ShareViewBeacon slug={slug} />
       <script
         type="application/ld+json"
         // JSON.stringify não escapa "<": troca para não fechar a tag.

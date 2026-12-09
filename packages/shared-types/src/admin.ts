@@ -47,3 +47,39 @@ export interface TrackLinkHealthDto {
   /** broken + unknown + unchecked: o que pede olho humano. */
   needsReview: number;
 }
+
+// C4 — eventos de produto (tabela própria, sem ferramenta paga). Só ids e
+// datas: nada de e-mail, IP, navegador ou conteúdo de anotação.
+export const PRODUCT_EVENTS = [
+  "signup",
+  "active_day",
+  "roadmap_created",
+  "first_topic_completed",
+  "roadmap_published",
+  "share_opened",
+] as const;
+export type ProductEventName = (typeof PRODUCT_EVENTS)[number];
+
+/** Uma taxa: `count` de `base` pessoas (percent nulo quando base = 0). */
+export interface RateDto {
+  count: number;
+  base: number;
+  percent: number | null;
+}
+
+export interface ProductMetricsDto {
+  /** ISO do primeiro evento registrado (a contagem começa aí). */
+  since: string | null;
+  signups: number;
+  /** Cadastrados que criaram pelo menos um roadmap. */
+  createdRoadmap: RateDto;
+  /** Cadastrados que concluíram a primeira etapa. */
+  firstTopicCompleted: RateDto;
+  /** Voltaram no dia seguinte ao cadastro (base: quem se cadastrou há 2+ dias). */
+  returnedDay2: RateDto;
+  /** Voltaram entre o 7º e o 13º dia (base: cadastro há 14+ dias). */
+  returnedWeek2: RateDto;
+  /** Quem criou roadmap e publicou pelo menos um. */
+  publishedRoadmap: RateDto;
+  shareOpens: { total: number; last30Days: number };
+}

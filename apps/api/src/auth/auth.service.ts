@@ -1,6 +1,7 @@
 import {
   ConflictException,
   Injectable,
+  Optional,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -10,6 +11,7 @@ import { LessThan, Repository } from 'typeorm';
 import { randomBytes, createHash } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 import type { AuthResponse, UserDto } from '@estudeai/shared-types';
+import { EventsService } from '../events/events.service';
 import { UsersService } from '../users/users.service';
 import { User } from '../users/entities/user.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
@@ -36,6 +38,8 @@ export class AuthService {
     private readonly config: ConfigService,
     @InjectRepository(RefreshToken)
     private readonly refreshTokens: Repository<RefreshToken>,
+    /** C4 — opcional só para os testes de unidade. */
+    @Optional() private readonly events?: EventsService,
   ) {}
 
   async register(email: string, password: string): Promise<IssuedSession> {
@@ -45,6 +49,10 @@ export class AuthService {
     }
     const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
     const user = await this.usersService.create(email, passwordHash);
+    await this.events?.track('signup', {
+      userId: user.id,
+      dedupeKey: user.id,
+    });
     return this.issueSession(user);
   }
 
@@ -100,6 +108,8 @@ export class AuthService {
   private async issueSession(user: User): Promise<IssuedSession> {
     const payload: JwtPayload = { sub: user.id, email: user.email };
     const accessToken = await this.jwtService.signAsync(payload);
+    // C4 — cadastro, login e cada abertura do app (refresh) marcam o dia ativo.
+    await this.events?.activeDay(user.id);
 
     const rawToken = randomBytes(REFRESH_TOKEN_BYTES).toString('hex');
     const expiresAt = this.refreshExpiry();
