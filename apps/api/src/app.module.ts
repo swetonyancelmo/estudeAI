@@ -13,6 +13,7 @@ import { DocsModule } from './docs/docs.module';
 import { LinksModule } from './links/links.module';
 import { AdminModule } from './admin/admin.module';
 import { CronModule } from './cron/cron.module';
+import { SharingModule } from './sharing/sharing.module';
 
 @Module({
   imports: [
@@ -37,6 +38,7 @@ import { CronModule } from './cron/cron.module';
     LinksModule,
     AdminModule,
     CronModule,
+    SharingModule,
   ],
   providers: [
     {

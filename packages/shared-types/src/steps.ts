@@ -16,7 +16,8 @@ import type {
 
 export interface StepLike {
   kind?: TopicKind;
-  isCompleted: boolean;
+  /** Ausente na página pública com o progresso oculto: conta como pendente. */
+  isCompleted?: boolean;
 }
 
 export interface StepCounts {

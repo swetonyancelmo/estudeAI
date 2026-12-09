@@ -56,6 +56,7 @@ import { LineLegend } from "./line-legend";
 import { OriginStation, RailSegment, TerminalStation } from "./line-stations";
 import { RouteProgress } from "./progress-bar";
 import { RoadmapAdjustPanel } from "./roadmap-adjust-panel";
+import { ShareDialog } from "./share-dialog";
 import { TopicCheckbox, type TopicHighlight } from "./topic-checkbox";
 import { useCompleteTopic } from "./use-complete-topic";
 
@@ -188,13 +189,16 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
           <div className="flex flex-col gap-2">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <h1>Trilha {area}</h1>
-              <Link
-                href={`/roadmaps/${roadmap.id}/evolucao`}
-                className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-sm:h-11")}
-              >
-                <ChartColumn className="size-4" />
-                Sua evolução
-              </Link>
+              <div className="flex flex-wrap gap-2">
+                <ShareDialog roadmap={roadmap} />
+                <Link
+                  href={`/roadmaps/${roadmap.id}/evolucao`}
+                  className={cn(buttonVariants({ variant: "outline", size: "sm" }), "max-sm:h-11")}
+                >
+                  <ChartColumn className="size-4" />
+                  Sua evolução
+                </Link>
+              </div>
             </div>
             {/* Ficha (D1): quebra em mais linhas no celular, item a item. */}
             <p className="data-label text-ink-faint flex flex-wrap gap-x-2 gap-y-0.5">
