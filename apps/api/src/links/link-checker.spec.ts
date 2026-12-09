@@ -39,7 +39,7 @@ describe('classificação', () => {
     expect(classifyYoutube(200).status).toBe('ok');
     expect(classifyYoutube(401)).toMatchObject({
       status: 'ok',
-      reason: expect.stringContaining('incorporação'),
+      reason: expect.stringContaining('incorporação') as string,
     });
     for (const code of [400, 403, 404])
       expect(classifyYoutube(code).status).toBe('broken');
@@ -99,7 +99,7 @@ describe('checkLink', () => {
     await expect(checkLink('https://x.dev/a', impl)).resolves.toMatchObject({
       status: 'unknown',
       httpStatus: null,
-      reason: expect.stringContaining('ECONNRESET'),
+      reason: expect.stringContaining('ECONNRESET') as string,
     });
   });
 });

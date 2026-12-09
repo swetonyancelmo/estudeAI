@@ -86,7 +86,7 @@ export function classifyWeb(status: number): LinkVerdict {
 
 export async function checkLink(
   url: string,
-  fetchImpl: FetchLike = fetch as unknown as FetchLike,
+  fetchImpl: FetchLike = fetch,
   timeoutMs = 10_000,
 ): Promise<LinkVerdict> {
   const call = (target: string, method: string) =>
@@ -127,7 +127,7 @@ export async function mapWithConcurrency<T, R>(
   limit: number,
   worker: (item: T) => Promise<R>,
 ): Promise<R[]> {
-  const results: R[] = new Array(items.length);
+  const results: R[] = new Array<R>(items.length);
   let next = 0;
   async function lane() {
     while (next < items.length) {

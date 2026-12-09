@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/require-await -- dublês assíncronos de repositório/banco */
 import { ForbiddenException, NotFoundException } from '@nestjs/common';
 import type { Repository } from 'typeorm';
 import type { Roadmap } from '../roadmap/entities/roadmap.entity';

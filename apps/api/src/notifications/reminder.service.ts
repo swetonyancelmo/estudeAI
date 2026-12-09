@@ -80,6 +80,14 @@ export interface ReminderRunResult {
   failed: number;
 }
 
+interface RoadmapContextRow {
+  id: string;
+  targetArea: TargetArea;
+  weeklyTime: WeeklyTime | null;
+  topicId: string | null;
+  topicTitle: string | null;
+}
+
 @Injectable()
 export class ReminderService {
   private readonly logger = new Logger(ReminderService.name);
@@ -140,10 +148,10 @@ export class ReminderService {
   /** E-mail de teste pedido pela própria pessoa nas configurações. */
   async sendTest(userId: string): Promise<void> {
     const prefs = await this.settings.ensure(userId);
-    const [user] = (await this.dataSource.query(
+    const [user] = await this.dataSource.query<{ email: string }[]>(
       'SELECT email FROM users WHERE id = $1',
       [userId],
-    )) as { email: string }[];
+    );
     const context = await this.contextOf(userId, prefs.unsubscribeToken);
     const content = inactivityEmail({
       daysInactive: prefs.inactivityDays,
@@ -167,11 +175,11 @@ export class ReminderService {
     candidate: Candidate,
     plan: PlannedReminder,
   ): Promise<'sent' | 'duplicates' | 'failed'> {
-    const claimed = (await this.dataSource.query(CLAIM_SQL, [
+    const claimed = await this.dataSource.query<unknown[]>(CLAIM_SQL, [
       candidate.userId,
       plan.kind,
       plan.periodKey,
-    ])) as unknown[];
+    ]);
     // TypeORM devolve [linhas, contagem] para INSERT … RETURNING no Postgres.
     const rows = Array.isArray(claimed[0])
       ? (claimed[0] as { id: string }[])
@@ -221,16 +229,16 @@ export class ReminderService {
     }
     const weekStart = plan.weekStart!;
     const weekEnd = shiftDay(weekStart, 6);
-    const [{ minutes }] = (await this.dataSource.query(
+    const [{ minutes }] = await this.dataSource.query<{ minutes: number }[]>(
       `SELECT COALESCE(sum(minutes), 0)::int AS minutes FROM study_days WHERE user_id = $1 AND day BETWEEN $2 AND $3`,
       [candidate.userId, weekStart, weekEnd],
-    )) as { minutes: number }[];
-    const [{ steps }] = (await this.dataSource.query(
+    );
+    const [{ steps }] = await this.dataSource.query<{ steps: number }[]>(
       `SELECT count(*)::int AS steps FROM roadmap_topics t
          JOIN roadmap_modules m ON m.id = t.module_id JOIN roadmaps r ON r.id = m.roadmap_id
         WHERE r.user_id = $1 AND (t.completed_at AT TIME ZONE $4)::date BETWEEN $2 AND $3`,
       [candidate.userId, weekStart, weekEnd, candidate.timezone],
-    )) as { steps: number }[];
+    );
     return weeklySummaryEmail({
       minutes,
       goalMinutes: context.goalMinutes,
@@ -252,7 +260,7 @@ export class ReminderService {
     const web = (
       this.config.get<string>('WEB_ORIGIN') ?? 'http://localhost:3000'
     ).replace(/\/$/, '');
-    const [roadmap] = (await this.dataSource.query(
+    const [roadmap] = await this.dataSource.query<RoadmapContextRow[]>(
       `SELECT r.id, r.target_area AS "targetArea", r.answers->>'weeklyTime' AS "weeklyTime",
               nt.id AS "topicId", nt.title AS "topicTitle"
          FROM roadmaps r
@@ -265,13 +273,7 @@ export class ReminderService {
         ORDER BY (SELECT max(s.day) FROM study_days s WHERE s.roadmap_id = r.id) DESC NULLS LAST, r.created_at DESC
         LIMIT 1`,
       [userId],
-    )) as {
-      id: string;
-      targetArea: TargetArea;
-      weeklyTime: WeeklyTime | null;
-      topicId: string | null;
-      topicTitle: string | null;
-    }[];
+    );
     const hours = roadmap?.weeklyTime
       ? WEEKLY_HOURS[roadmap.weeklyTime]
       : undefined;

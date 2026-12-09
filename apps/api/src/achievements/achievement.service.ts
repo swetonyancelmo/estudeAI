@@ -92,11 +92,11 @@ export class AchievementService {
     const reached = achievementsReached(roadmap.id, roadmap.modules, topicId);
     if (reached.length === 0) return null;
     try {
-      const [{ minutes }] = (await manager.query(
+      const [{ minutes }] = await manager.query<{ minutes: number }[]>(
         `SELECT COALESCE(SUM(minutes), 0)::int AS minutes
            FROM study_days WHERE user_id = $1 AND roadmap_id = $2`,
         [roadmap.userId, roadmap.id],
-      )) as { minutes: number }[];
+      );
       const trackTitle = await this.trackTitle(roadmap, manager);
 
       let best: AchievementSummaryDto | null = null;
@@ -123,10 +123,10 @@ export class AchievementService {
     manager: EntityManager,
   ): Promise<string> {
     if (roadmap.trackSlug) {
-      const rows = (await manager.query(
+      const rows = await manager.query<{ title: string }[]>(
         `SELECT title FROM tracks WHERE slug = $1`,
         [roadmap.trackSlug],
-      )) as { title: string }[];
+      );
       if (rows[0]) return rows[0].title;
     }
     return AREA_TITLES[roadmap.targetArea];
@@ -152,7 +152,7 @@ export class AchievementService {
     // Colisão de código é quase impossível; mesmo assim, tenta outro.
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const rows = (await manager.query(
+        const rows = await manager.query<{ code: string }[]>(
           `INSERT INTO achievements
              (code, user_id, roadmap_id, kind, dedupe_key, target_area, track_title,
               station_title, station_number, stations_total, percent, minutes_studied)
@@ -174,7 +174,7 @@ export class AchievementService {
             a.percent,
             a.minutes,
           ],
-        )) as { code: string }[];
+        );
         return rows[0].code;
       } catch (error) {
         const pg = error as { code?: string; constraint?: string };
@@ -190,27 +190,27 @@ export class AchievementService {
   async findPublic(rawCode: string): Promise<PublicAchievementDto> {
     const code = normalizeCode(rawCode);
     if (!code) throw new NotFoundException();
-    const rows = (await this.dataSource.query(
+    const rows = await this.dataSource.query<AchievementRow[]>(
       `${SELECT_PUBLIC} WHERE a.code = $1`,
       [code],
-    )) as AchievementRow[];
+    );
     if (!rows[0]) throw new NotFoundException();
     return toPublicAchievement(rows[0]);
   }
 
   async listMine(userId: string): Promise<PublicAchievementDto[]> {
-    const rows = (await this.dataSource.query(
+    const rows = await this.dataSource.query<AchievementRow[]>(
       `${SELECT_PUBLIC} WHERE a.user_id = $1 ORDER BY a.completed_at DESC`,
       [userId],
-    )) as AchievementRow[];
+    );
     return rows.map(toPublicAchievement);
   }
 
   async getProfile(userId: string): Promise<ProfileDto> {
-    const rows = (await this.dataSource.query(
+    const rows = await this.dataSource.query<{ public_name: string | null }[]>(
       `SELECT public_name FROM users WHERE id = $1`,
       [userId],
-    )) as { public_name: string | null }[];
+    );
     return { publicName: rows[0]?.public_name ?? null };
   }
 
