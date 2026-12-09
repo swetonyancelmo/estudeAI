@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { NotificationSettings } from "@/components/account/notification-settings";
+import { PublicNameForm } from "@/components/account/public-name-form";
+import { MyAchievements } from "@/components/achievements/my-achievements";
 
 export const metadata: Metadata = {
   title: "Sua conta",
@@ -21,6 +23,17 @@ export default function AccountPage() {
           </p>
         </div>
         <NotificationSettings />
+      </section>
+      <section aria-labelledby="conquistas" className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
+          <h2 id="conquistas">Conquistas</h2>
+          <p className="text-muted-foreground">
+            Registros de progresso das estações e trilhas que você concluiu, com página
+            pública para compartilhar.
+          </p>
+        </div>
+        <PublicNameForm />
+        <MyAchievements />
       </section>
     </div>
   );

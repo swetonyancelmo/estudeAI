@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type {
+  PublicAchievementDto,
   PublicRoadmapDto,
   PublicSitemapEntryDto,
   TargetArea,
@@ -27,6 +28,22 @@ export const fetchPublicRoadmap = cache(
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`API respondeu ${response.status}`);
     return (await response.json()) as PublicRoadmapDto;
+  },
+);
+
+/**
+ * C3 — conquista pelo código, ou `null` se não existe. Sem cache de dados: o
+ * nome pode ser retirado a qualquer momento e tem de sumir na hora.
+ */
+export const fetchPublicAchievement = cache(
+  async (code: string): Promise<PublicAchievementDto | null> => {
+    const response = await fetch(
+      `${API_URL}/public/achievements/${encodeURIComponent(code)}`,
+      { cache: "no-store" },
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+    return (await response.json()) as PublicAchievementDto;
   },
 );
 

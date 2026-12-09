@@ -40,6 +40,14 @@ export interface PublicSource {
   }[];
 }
 
+/** Título da trilha quando o roadmap não tem trilha curada vinculada. */
+export const AREA_TITLES = {
+  frontend: 'Desenvolvimento Frontend',
+  backend: 'Desenvolvimento Backend',
+  fullstack: 'Desenvolvimento Fullstack',
+  devops: 'DevOps e Cloud',
+} as const;
+
 export function toPublicRoadmap(
   source: PublicSource,
   trackTitle: string,

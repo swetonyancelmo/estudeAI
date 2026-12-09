@@ -24,6 +24,7 @@ import type {
   WizardAnswers,
 } from '@estudeai/shared-types';
 import { WEEKLY_HOURS, stepProgress } from '@estudeai/shared-types';
+import { AchievementService } from '../achievements/achievement.service';
 import { LinkCheckService } from '../links/link-check.service';
 import { Roadmap } from './entities/roadmap.entity';
 // A entidade se chama Module (ARCHITETURE.md §4); o alias evita ler como o
@@ -123,6 +124,7 @@ export class UserRoadmapService {
     private readonly resources: Repository<Resource>,
     /** Opcional só para os testes de unidade; o módulo sempre fornece. */
     @Optional() private readonly links?: LinkCheckService,
+    @Optional() private readonly achievements?: AchievementService,
   ) {}
 
   /**
@@ -292,12 +294,19 @@ export class UserRoadmapService {
     topic.completedAt = topic.isCompleted ? new Date() : null;
     await this.topics.save(topic);
 
+    // C3 — fechou uma estação ou a rota: registra a conquista (idempotente).
+    const achievement =
+      topic.isCompleted && this.achievements
+        ? await this.achievements.recordCompletion(roadmap, topic.id)
+        : null;
+
     // A árvore em memória já reflete o toggle — o progresso sai dela, sem
     // uma segunda ida ao banco.
     return {
       topicId: topic.id,
       isCompleted: topic.isCompleted,
       progress: this.progressOf(roadmap),
+      achievement,
     };
   }
 
