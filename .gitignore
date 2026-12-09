@@ -30,4 +30,6 @@ coverage/
 *.tsbuildinfo
 
 # Deploy
-DEPLOY.mdapps/api/link-report.md
+DEPLOY.md
+apps/api/link-report.md
+apps/api/.outbox/
