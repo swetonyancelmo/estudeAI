@@ -67,7 +67,7 @@ describe('sanitizeMdnHtml', () => {
     expect(html).toBe('<a>a</a><a>b</a><a>c</a>');
   });
 
-  it('links da MDN viram absolutos em nova aba; âncoras continuam âncoras', () => {
+  it('links da MDN viram absolutos em nova aba; âncoras ganham o prefixo dos ids', () => {
     const html = sanitizeMdnHtml(
       '<a href="/pt-BR/docs/Glossary/Protocol">protocolo</a> <a href="#sintaxe">sintaxe</a>',
     );
@@ -75,7 +75,15 @@ describe('sanitizeMdnHtml', () => {
     expect(html).toContain(
       '<a href="https://developer.mozilla.org/pt-BR/docs/Glossary/Protocol" target="_blank" rel="noreferrer noopener">protocolo</a>',
     );
-    expect(html).toContain('<a href="#sintaxe">sintaxe</a>');
+    expect(html).toContain('<a href="#mdn-sintaxe">sintaxe</a>');
+  });
+
+  it('ids da MDN ganham prefixo (V12: sem DOM clobbering)', () => {
+    const html = sanitizeMdnHtml(
+      '<h2 id="location">Título</h2><div id="mdn-ja">x</div>',
+    );
+    expect(html).toContain('<h2 id="mdn-location">');
+    expect(html).toContain('<div id="mdn-ja">');
   });
 
   it('só aceita imagem da própria MDN', () => {

@@ -57,6 +57,8 @@ export const PRODUCT_EVENTS = [
   "first_topic_completed",
   "roadmap_published",
   "share_opened",
+  // V14 — alguém denunciou uma página pública (/r/[slug]).
+  "share_reported",
   // Escolha de momento na landing (visitante, sem pessoa associada).
   "entry_zero",
   "entry_some",
@@ -86,4 +88,15 @@ export interface ProductMetricsDto {
   /** Quem criou roadmap e publicou pelo menos um. */
   publishedRoadmap: RateDto;
   shareOpens: { total: number; last30Days: number };
+}
+
+/**
+ * V14 — página pública denunciada por visitantes. Só entra quem ainda está
+ * publicada; o admin pode despublicar daqui.
+ */
+export interface ReportedShareDto {
+  slug: string;
+  reports: number;
+  /** ISO da denúncia mais recente. */
+  lastReportedAt: string;
 }

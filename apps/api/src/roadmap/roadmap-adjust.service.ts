@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import type { AdjustRoadmapResponseDto } from '@estudeai/shared-types';
 import { RoadmapAiService } from './roadmap-ai.service';
 import { ResourceDiscoveryService } from './resource-discovery.service';
+import { cleanAdjustedRoadmap } from './ai-text-guard';
 import {
   UserRoadmapService,
   type AppliedAdjustment,
@@ -40,9 +41,10 @@ export class RoadmapAdjustService {
     // 404 se não existe, 403 se é de outro usuário (mesma regra da Etapa 6).
     const current = await this.userRoadmaps.findDetail(userId, roadmapId);
 
-    const adjusted = await this.aiService.adjustRoadmap(
-      current,
-      adjustmentRequest,
+    // V14 — o texto da IA pode ir para a página pública: sem links,
+    // e-mails, telefones nem textos enormes.
+    const adjusted = cleanAdjustedRoadmap(
+      await this.aiService.adjustRoadmap(current, adjustmentRequest),
     );
 
     // Fail-fast: valida ANTES de abrir transação. O plano definitivo é

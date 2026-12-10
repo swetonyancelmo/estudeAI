@@ -5,7 +5,7 @@ import {
   type MdnLocale,
   type MdnSectionDto,
 } from '@estudeai/shared-types';
-import { plainText, sanitizeMdnHtml } from './mdn-sanitize';
+import { plainText, prefixMdnId, sanitizeMdnHtml } from './mdn-sanitize';
 import { MDN_ORIGIN } from './mdn-url';
 
 /**
@@ -51,7 +51,7 @@ export function toMdnArticle(json: MdnJsonDocument): MdnArticleDto | null {
       const html = sanitizeMdnHtml(value.content ?? '').trim();
       if (html.length === 0) continue;
       sections.push({
-        id: value.id ?? null,
+        id: value.id ? prefixMdnId(value.id) : null,
         title: plainText(value.title),
         isH3: value.isH3 === true,
         html,

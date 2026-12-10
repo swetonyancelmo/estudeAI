@@ -66,13 +66,28 @@ function codeLanguage(className: string | undefined): string | undefined {
 }
 
 /**
+ * V12 — todo `id` vindo da MDN ganha este prefixo. Sem ele, um `id="..."` do
+ * HTML de fora poderia sobrescrever globais do navegador (`window.foo`, DOM
+ * clobbering) ou colidir com ids da própria página. As âncoras `#x` e os ids
+ * das seções (mdn-article.ts) recebem o mesmo prefixo, então o sumário e os
+ * links internos continuam funcionando.
+ */
+export const MDN_ID_PREFIX = 'mdn-';
+
+export function prefixMdnId(id: string): string {
+  return id.startsWith(MDN_ID_PREFIX) ? id : `${MDN_ID_PREFIX}${id}`;
+}
+
+/**
  * Link da MDN vira absoluto (o leitor não está em developer.mozilla.org),
  * âncora da própria página continua âncora, e o resto que não for http(s)
  * perde o href.
  */
 function absoluteHref(href: string | undefined): string | undefined {
   if (!href) return undefined;
-  if (href.startsWith('#')) return href;
+  if (href.startsWith('#')) {
+    return href.length > 1 ? `#${prefixMdnId(href.slice(1))}` : undefined;
+  }
   try {
     const url = new URL(href, MDN_ORIGIN);
     return url.protocol === 'https:' || url.protocol === 'http:'
@@ -148,6 +163,12 @@ export function sanitizeMdnHtml(html: string): string {
     allowedSchemes: ['https', 'http'],
     allowProtocolRelative: false,
     transformTags: {
+      '*': (tagName, attribs) => ({
+        tagName,
+        attribs: attribs.id
+          ? { ...attribs, id: prefixMdnId(attribs.id) }
+          : attribs,
+      }),
       a: (_tag, attribs) => {
         const href = absoluteHref(attribs.href);
         const next: Attributes = !href

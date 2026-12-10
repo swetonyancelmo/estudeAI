@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { config as loadEnv } from 'dotenv';
 import { DataSource } from 'typeorm';
 import { join } from 'node:path';
+import { rejectUnauthorized } from './db-ssl';
 
 // DataSource usado apenas pela CLI do TypeORM (migration:generate/run/revert).
 // A aplicação em si configura o TypeORM via buildTypeOrmConfig (typeorm.config.ts).
@@ -19,8 +20,10 @@ export default new DataSource(
     ? {
         type: 'postgres',
         url: dbUrl,
-        ssl: ssl ? { rejectUnauthorized: false } : false,
-        extra: ssl ? { ssl: { rejectUnauthorized: false } } : undefined,
+        ssl: ssl ? { rejectUnauthorized: rejectUnauthorized() } : false,
+        extra: ssl
+          ? { ssl: { rejectUnauthorized: rejectUnauthorized() } }
+          : undefined,
         entities: [join(__dirname, '..', '**', '*.entity.{ts,js}')],
         migrations: [join(__dirname, '..', 'migrations', '*.{ts,js}')],
         synchronize: false,
@@ -32,8 +35,10 @@ export default new DataSource(
         username: process.env.DB_USERNAME ?? 'postgres',
         password: process.env.DB_PASSWORD ?? 'postgres',
         database: process.env.DB_NAME ?? 'estudeai',
-        ssl: ssl ? { rejectUnauthorized: false } : false,
-        extra: ssl ? { ssl: { rejectUnauthorized: false } } : undefined,
+        ssl: ssl ? { rejectUnauthorized: rejectUnauthorized() } : false,
+        extra: ssl
+          ? { ssl: { rejectUnauthorized: rejectUnauthorized() } }
+          : undefined,
         entities: [join(__dirname, '..', '**', '*.entity.{ts,js}')],
         migrations: [join(__dirname, '..', 'migrations', '*.{ts,js}')],
         synchronize: false,
