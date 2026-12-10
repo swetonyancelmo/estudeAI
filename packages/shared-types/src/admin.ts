@@ -57,6 +57,10 @@ export const PRODUCT_EVENTS = [
   "first_topic_completed",
   "roadmap_published",
   "share_opened",
+  // Escolha de momento na landing (visitante, sem pessoa associada).
+  "entry_zero",
+  "entry_some",
+  "entry_working",
 ] as const;
 export type ProductEventName = (typeof PRODUCT_EVENTS)[number];
 

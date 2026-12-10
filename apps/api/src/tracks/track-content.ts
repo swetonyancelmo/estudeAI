@@ -106,6 +106,13 @@ export interface TrackProjectContent {
   title: string;
   description: string;
   estimatedHours: number;
+  // Roteiro da página pública do projeto. Opcional, mas os três vêm juntos.
+  /** O que entregar. */
+  deliverables?: string[];
+  /** Passo a passo. */
+  steps?: string[];
+  /** Como saber que terminou: itens que a própria pessoa consegue conferir. */
+  doneWhen?: string[];
 }
 
 export interface TrackModuleContent {
@@ -334,6 +341,15 @@ export function validateTrackContent(
       !isHours(project.estimatedHours)
     ) {
       problems.push(`${where}: project ausente ou incompleto`);
+    }
+
+    const guide = [project?.deliverables, project?.steps, project?.doneWhen];
+    const isList = (value: unknown) =>
+      Array.isArray(value) && value.length > 0 && value.every(isText);
+    if (guide.some((value) => value !== undefined) && !guide.every(isList)) {
+      problems.push(
+        `${where}: roteiro do projeto precisa de deliverables, steps e doneWhen, cada um com ao menos um texto`,
+      );
     }
 
     const topics = Array.isArray(module?.topics) ? module.topics : [];
