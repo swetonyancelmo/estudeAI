@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ForkIcon } from "@/components/brand/icons";
 import { RouteLine } from "@/components/brand/route-line";
 import { Wordmark } from "@/components/brand/wordmark";
+import { EntryMoments } from "@/components/landing/entry-moments";
 import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { trackFactsLine } from "@/lib/tracks/facts";
@@ -169,12 +170,7 @@ export default function Home() {
               sabe. Você recebe uma trilha de programação em módulos, com horas
               estimadas e links gratuitos para estudar cada tópico.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link href="/register" className={buttonVariants({ size: "lg" })}>
-                Montar meu roadmap
-              </Link>
-              <span className="data-label text-ink-faint">grátis · ~2 min</span>
-            </div>
+            <EntryMoments />
           </div>
 
           <HeroPreview />
