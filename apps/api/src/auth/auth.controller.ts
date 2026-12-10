@@ -13,8 +13,15 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Request, Response } from 'express';
-import type { AuthResponse, UserDto } from '@estudeai/shared-types';
-import { AuthService } from './auth.service';
+import type {
+  AuthResponse,
+  RegisterResponse,
+  UserDto,
+} from '@estudeai/shared-types';
+import { AuthService, toUserDto } from './auth.service';
+import { EmailVerificationService } from './email-verification.service';
+import { ConfirmEmailDto, ConfirmSignupDto } from './dto/confirm.dto';
+import { SameOriginGuard } from './guards/same-origin.guard';
 import {
   clearRefreshCookie,
   REFRESH_COOKIE,
@@ -31,23 +38,61 @@ import { UsersService } from '../users/users.service';
 import { User } from '../users/entities/user.entity';
 
 @Controller('auth')
+@UseGuards(SameOriginGuard)
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
+    private readonly verification: EmailVerificationService,
     private readonly usersService: UsersService,
     private readonly config: ConfigService,
   ) {}
 
+  /**
+   * V2/V10 — não cria conta nem abre sessão: manda o link para o e-mail. A
+   * resposta é a mesma para e-mail novo e para e-mail que já tem conta.
+   */
   @Throttle({ default: { limit: 10, ttl: 900000 } })
   @Post('register')
-  @HttpCode(HttpStatus.CREATED)
-  async register(
-    @Body() dto: RegisterDto,
+  @HttpCode(HttpStatus.ACCEPTED)
+  async register(@Body() dto: RegisterDto): Promise<RegisterResponse> {
+    await this.verification.requestSignup(dto.email, dto.password);
+    return { status: 'pending' };
+  }
+
+  /** Link do cadastro aberto + senha do cadastro: cria a conta e entra. */
+  @Throttle({ default: { limit: 10, ttl: 900000 } })
+  @Post('signup/confirm')
+  @HttpCode(HttpStatus.OK)
+  async confirmSignup(
+    @Body() dto: ConfirmSignupDto,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AuthResponse> {
-    const session = await this.authService.register(dto.email, dto.password);
+    const user = await this.verification.confirmSignup(dto.token, dto.password);
+    const session = await this.authService.signupSession(user);
     setRefreshCookie(res, session, this.config);
     return session.response;
+  }
+
+  /** Conta antiga sem e-mail confirmado: pede o link. */
+  @Throttle({ default: { limit: 3, ttl: 3_600_000 } })
+  @Post('email/confirm-request')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  requestEmailConfirmation(
+    @CurrentUser() current: AuthenticatedUser,
+  ): Promise<void> {
+    return this.verification.requestConfirmation(current.id);
+  }
+
+  @Throttle({ default: { limit: 10, ttl: 900000 } })
+  @Post('email/confirm')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.NO_CONTENT)
+  confirmEmail(
+    @CurrentUser() current: AuthenticatedUser,
+    @Body() dto: ConfirmEmailDto,
+  ): Promise<void> {
+    return this.verification.confirmEmail(current.id, dto.token);
   }
 
   @Throttle({ default: { limit: 10, ttl: 900000 } })
@@ -103,10 +148,6 @@ export class AuthController {
     if (!user) {
       throw new NotFoundException('Usuário não encontrado.');
     }
-    return {
-      id: user.id,
-      email: user.email,
-      createdAt: user.createdAt.toISOString(),
-    };
+    return toUserDto(user);
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable, Logger } from '@nestjs/common';
+import { ForbiddenException, Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DataSource } from 'typeorm';
 import {
@@ -43,6 +43,7 @@ const CANDIDATES_SQL = `
   FROM notification_preferences p
   JOIN users u ON u.id = p.user_id
   WHERE p.channel = 'email' AND (p.inactivity_enabled OR p.weekly_summary_enabled)
+    AND u.email_verified_at IS NOT NULL
 `;
 
 /**
@@ -148,10 +149,18 @@ export class ReminderService {
   /** E-mail de teste pedido pela própria pessoa nas configurações. */
   async sendTest(userId: string): Promise<void> {
     const prefs = await this.settings.ensure(userId);
-    const [user] = await this.dataSource.query<{ email: string }[]>(
-      'SELECT email FROM users WHERE id = $1',
+    const [user] = await this.dataSource.query<
+      { email: string; verified: boolean }[]
+    >(
+      'SELECT email, email_verified_at IS NOT NULL AS verified FROM users WHERE id = $1',
       [userId],
     );
+    // V2 — só e-mail confirmado recebe: senão a conta vira canhão de spam.
+    if (!user?.verified) {
+      throw new ForbiddenException(
+        'Confirme seu e-mail na tela da conta para receber lembretes.',
+      );
+    }
     const context = await this.contextOf(userId, prefs.unsubscribeToken);
     const content = inactivityEmail({
       daysInactive: prefs.inactivityDays,
