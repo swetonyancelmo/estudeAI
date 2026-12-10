@@ -9,6 +9,9 @@ import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { LocalStrategy } from './strategies/local.strategy';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { GoogleController } from './google/google.controller';
+import { GoogleAuthService } from './google/google-auth.service';
+import { googleStrategyProvider } from './google/google.strategy';
 
 @Module({
   imports: [
@@ -29,7 +32,13 @@ import { JwtStrategy } from './strategies/jwt.strategy';
       }),
     }),
   ],
-  controllers: [AuthController],
-  providers: [AuthService, LocalStrategy, JwtStrategy],
+  controllers: [AuthController, GoogleController],
+  providers: [
+    AuthService,
+    LocalStrategy,
+    JwtStrategy,
+    GoogleAuthService,
+    googleStrategyProvider,
+  ],
 })
 export class AuthModule {}
