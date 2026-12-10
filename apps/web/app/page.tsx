@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { ForkIcon } from "@/components/brand/icons";
 import { RouteLine } from "@/components/brand/route-line";
 import { Wordmark } from "@/components/brand/wordmark";
+import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { trackFactsLine } from "@/lib/tracks/facts";
 import { STEP_SHORT_LABELS, WIZARD_STEPS } from "@/lib/wizard/steps";
@@ -142,6 +143,9 @@ export default function Home() {
           <a href="#exemplo" className="hover:text-foreground hidden min-h-11 items-center md:flex">
             Exemplo
           </a>
+          <a href="#estudo" className="hover:text-foreground hidden min-h-11 items-center md:flex">
+            Como estudar
+          </a>
           <a href="#trilhas" className="hover:text-foreground hidden min-h-11 items-center md:flex">
             Trilhas
           </a>
@@ -263,6 +267,10 @@ export default function Home() {
                 ))}
               </dl>
             </div>
+          </RailSection>
+
+          <RailSection id="estudo" state="upcoming">
+            <StudyFeatures />
           </RailSection>
 
           <RailSection id="trilhas" state="upcoming">

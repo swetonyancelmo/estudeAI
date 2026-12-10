@@ -82,6 +82,32 @@ describe('conteúdo real das trilhas (src/tracks/content)', () => {
       }
     },
   );
+
+  // A landing afirma estes números (apps/web/lib/tracks/facts.ts e a seção
+  // "Como estudar"). Se este teste quebrar, atualize o texto de lá junto.
+  it.each([
+    ['frontend', 11],
+    ['backend', 0],
+    ['fullstack', 0],
+    ['devops', 0],
+  ] as const)('%s tem %i desafios de código', (slug, expected) => {
+    const total = loadTrack(slug)
+      .content.modules.flatMap((module) => module.topics)
+      .reduce((sum, item) => sum + (item.challenges?.length ?? 0), 0);
+
+    expect(total).toBe(expected);
+  });
+
+  // "Quiz em cada tópico" e "cada tópico aponta para a documentação".
+  it.each(TRACK_SLUGS)('%s: todo tópico tem quiz e docs', (slug) => {
+    const topics = loadTrack(slug).content.modules.flatMap(
+      (module) => module.topics,
+    );
+
+    expect(
+      topics.filter((item) => !item.quiz?.length || !item.docs?.length),
+    ).toEqual([]);
+  });
 });
 
 describe('validateTrackContent', () => {

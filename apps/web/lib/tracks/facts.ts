@@ -5,21 +5,22 @@ import type { TargetArea } from "@estudeai/shared-types";
  *
  * O web não tem leitura pública das trilhas (pendência P7), então os números
  * ficam aqui, copiados de `apps/api/src/tracks/content/{area}.json`
- * (`modules.length`, soma de `modules[].topics.length` e um `project` por
- * módulo), conferidos em 20/11/2026 e iguais à tabela de docs/TRILHAS.md §2.
- * Mudou o conteúdo de uma trilha, atualize aqui junto.
+ * (`modules.length`, soma de `modules[].topics.length`, um `project` por
+ * módulo e soma de `topics[].challenges.length`), conferidos em 10/12/2026.
+ * Mudou o conteúdo de uma trilha, atualize aqui junto: os desafios são
+ * conferidos por `track-content.spec.ts` na API.
  *
  * O roadmap de cada pessoa é um recorte disto: menos tempo por semana e o que
  * ela já sabe tiram paradas. Por isso a landing fala da trilha, não do roadmap.
  */
 export const TRACK_FACTS: Record<
   TargetArea,
-  { stations: number; stops: number; projects: number }
+  { stations: number; stops: number; projects: number; challenges: number }
 > = {
-  frontend: { stations: 9, stops: 52, projects: 9 },
-  backend: { stations: 9, stops: 53, projects: 9 },
-  fullstack: { stations: 9, stops: 53, projects: 9 },
-  devops: { stations: 9, stops: 52, projects: 9 },
+  frontend: { stations: 9, stops: 52, projects: 9, challenges: 11 },
+  backend: { stations: 9, stops: 53, projects: 9, challenges: 0 },
+  fullstack: { stations: 9, stops: 53, projects: 9, challenges: 0 },
+  devops: { stations: 9, stops: 52, projects: 9, challenges: 0 },
 };
 
 /** "9 estações · 52 paradas · 9 projetos". */
