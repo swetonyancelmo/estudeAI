@@ -8,7 +8,7 @@ import { TrackCta } from "@/components/public/track-cta";
 import { fetchPublicTrack } from "@/lib/public/api";
 import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
-import { SITE_URL, trackPath } from "@/lib/site";
+import { SITE_URL, projectPath, trackPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -117,6 +117,12 @@ export default async function TrackPage({ params }: Props) {
                   </span>
                   <h3 className="text-lg">{module.project.title}</h3>
                   <p className="text-muted-foreground text-sm">{module.project.description}</p>
+                  <Link
+                    href={projectPath(`${track.slug}-${module.slug}`)}
+                    className="text-brand-ink flex min-h-11 w-fit items-center text-sm font-semibold underline-offset-4 hover:underline"
+                  >
+                    Ver o projeto
+                  </Link>
                 </div>
               </div>
             </li>

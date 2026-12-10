@@ -7,6 +7,7 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const trackPath = (slug: string) => `/trilhas/${slug}`;
+export const projectPath = (slug: string) => `/projetos/${slug}`;
 export const publicRoadmapPath = (slug: string) => `/r/${slug}`;
 export const publicRoadmapUrl = (slug: string) => `${SITE_URL}${publicRoadmapPath(slug)}`;
 

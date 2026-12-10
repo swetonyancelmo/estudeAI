@@ -359,6 +359,9 @@ export default function Home() {
             <Link href="/trilhas" className="hover:text-foreground flex min-h-11 items-center">
               Trilhas
             </Link>
+            <Link href="/projetos" className="hover:text-foreground flex min-h-11 items-center">
+              Projetos
+            </Link>
             <Link href="/login" className="hover:text-foreground flex min-h-11 min-w-11 items-center">
               Entrar
             </Link>

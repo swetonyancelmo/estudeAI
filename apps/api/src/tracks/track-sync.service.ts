@@ -13,7 +13,9 @@ import {
   type TrackChallengeContent,
   type TrackQuizQuestionContent,
   type TrackSlug,
+  type TrackProjectContent,
 } from './track-content';
+import type { ProjectGuideDto } from '@estudeai/shared-types';
 
 /**
  * Leva a documentação oficial da trilha para os roadmaps que já existem
@@ -59,6 +61,14 @@ const COPY_VIDEOS_TO_USER_TOPICS_SQL = `
 const SYNC_LOCK_KEY = 'estudeai:track-sync';
 
 export type TrackSyncOutcome = 'unchanged' | 'created' | 'updated';
+
+/** A validação garante que os três campos vêm juntos ou nenhum. */
+function toProjectGuide(project: TrackProjectContent): ProjectGuideDto | null {
+  const { deliverables, steps, doneWhen } = project;
+  return deliverables && steps && doneWhen
+    ? { deliverables, steps, doneWhen }
+    : null;
+}
 
 /**
  * Leva o conteúdo dos JSONs (`./content`) para o banco, no boot.
@@ -161,6 +171,7 @@ export class TrackSyncService implements OnApplicationBootstrap {
             projectTitle: moduleContent.project.title,
             projectDescription: moduleContent.project.description,
             projectHours: moduleContent.project.estimatedHours,
+            projectGuide: toProjectGuide(moduleContent.project),
           },
         ),
       );

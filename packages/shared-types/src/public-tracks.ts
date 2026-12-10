@@ -41,3 +41,30 @@ export interface PublicTrackModuleDto {
 export interface PublicTrackDto extends PublicTrackSummaryDto {
   modules: PublicTrackModuleDto[];
 }
+
+/** Roteiro de um projeto de estação. */
+export interface ProjectGuideDto {
+  /** O que entregar. */
+  deliverables: string[];
+  /** Passo a passo. */
+  steps: string[];
+  /** Como saber que terminou. */
+  doneWhen: string[];
+}
+
+/** Item de `GET /public/projects`. */
+export interface PublicProjectSummaryDto extends PublicTrackProjectDto {
+  /** `<trilha>-<módulo>`, ex.: `frontend-css`. */
+  slug: string;
+  trackSlug: TargetArea;
+  moduleSlug: string;
+  moduleTitle: string;
+  /** Posição do módulo na trilha, começando em 1. */
+  stationNumber: number;
+}
+
+/** `GET /public/projects/:slug`. */
+export interface PublicProjectDto extends PublicProjectSummaryDto {
+  /** Nulo enquanto o roteiro daquela trilha não foi escrito. */
+  guide: ProjectGuideDto | null;
+}

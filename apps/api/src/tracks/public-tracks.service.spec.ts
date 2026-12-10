@@ -28,6 +28,10 @@ function trackRow(slug: string) {
     projectTitle: `Projeto ${order}`,
     projectDescription: 'Construa.',
     projectHours: 8,
+    projectGuide:
+      order === 0
+        ? { deliverables: ['Repo'], steps: ['Passo'], doneWhen: ['Abre'] }
+        : null,
     // Fora de ordem de propósito: quem ordena é o serviço.
     topics: [topic(1, 3, false), topic(0, 2, true)],
   });
@@ -133,4 +137,55 @@ describe('PublicTracksService', () => {
       NotFoundException,
     );
   });
+});
+
+describe('PublicTracksService — projetos', () => {
+  it('lista os projetos de todas as trilhas, em ordem', async () => {
+    const { service } = serviceWith([
+      trackRow('backend'),
+      trackRow('frontend'),
+    ]);
+
+    const projects = await service.listProjects();
+
+    expect(projects.map((p) => p.slug)).toEqual([
+      'frontend-m0',
+      'frontend-m1',
+      'backend-m0',
+      'backend-m1',
+    ]);
+    expect(projects[1]).toEqual({
+      slug: 'frontend-m1',
+      trackSlug: 'frontend',
+      moduleSlug: 'm1',
+      moduleTitle: 'Módulo 1',
+      stationNumber: 2,
+      title: 'Projeto 1',
+      description: 'Construa.',
+      estimatedHours: 8,
+    });
+  });
+
+  it('devolve o roteiro do projeto, ou nulo quando não foi escrito', async () => {
+    const { service } = serviceWith([trackRow('frontend')]);
+
+    await expect(service.findProject('frontend-m0')).resolves.toMatchObject({
+      title: 'Projeto 0',
+      guide: { deliverables: ['Repo'], steps: ['Passo'], doneWhen: ['Abre'] },
+    });
+    await expect(service.findProject('frontend-m1')).resolves.toMatchObject({
+      guide: null,
+    });
+  });
+
+  it.each(['frontend', 'frontend-nada', 'cobol-m0', ''])(
+    '404 para o projeto "%s"',
+    async (slug) => {
+      const { service } = serviceWith([trackRow('frontend')]);
+
+      await expect(service.findProject(slug)).rejects.toThrow(
+        NotFoundException,
+      );
+    },
+  );
 });
