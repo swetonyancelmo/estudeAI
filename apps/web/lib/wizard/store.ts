@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   UNDECIDED_AREA,
+  type EntryMoment,
   type KnownSkill,
   type WizardAnswers,
 } from "@estudeai/shared-types";
@@ -15,6 +16,10 @@ interface WizardState {
   /** Respostas parciais — sobrevivem ao voltar (FR-01.3). */
   answers: Partial<WizardAnswers>;
   direction: StepDirection;
+  /** Momento escolhido na landing que pré-marcou respostas (só para avisar). */
+  moment: EntryMoment | null;
+  /** Começa o diagnóstico de novo com as respostas do momento já marcadas. */
+  applyMoment: (moment: EntryMoment, prefill: Partial<WizardAnswers>) => void;
   /** Grava a resposta de uma pergunta de escolha única (sem avançar). */
   select: <K extends SingleField>(field: K, value: WizardAnswers[K]) => void;
   /** Liga/desliga uma habilidade na pergunta de múltipla escolha. */
@@ -30,6 +35,9 @@ export const useWizardStore = create<WizardState>((set) => ({
   stepIndex: 0,
   answers: {},
   direction: "forward",
+  moment: null,
+  applyMoment: (moment, prefill) =>
+    set({ stepIndex: 0, answers: { ...prefill }, direction: "forward", moment }),
   select: (field, value) =>
     set((s) => ({ answers: { ...s.answers, [field]: value } })),
   toggleSkill: (skill) =>
@@ -57,7 +65,8 @@ export const useWizardStore = create<WizardState>((set) => ({
       direction: "back",
       stepIndex: Math.max(s.stepIndex - 1, 0),
     })),
-  reset: () => set({ stepIndex: 0, answers: {}, direction: "forward" }),
+  reset: () =>
+    set({ stepIndex: 0, answers: {}, direction: "forward", moment: null }),
 }));
 
 /**

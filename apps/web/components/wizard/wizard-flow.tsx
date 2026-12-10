@@ -9,6 +9,7 @@ import { ForkIcon } from "@/components/brand/icons";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import { visibleSteps } from "@/lib/wizard/steps";
+import { clearMoment, MOMENTS, pendingMoment } from "@/lib/wizard/moments";
 import { toWizardAnswers, useWizardStore } from "@/lib/wizard/store";
 import { useGenerateRoadmap } from "@/lib/wizard/api";
 import { roadmapKeys } from "@/lib/roadmaps/api";
@@ -34,6 +35,8 @@ export function WizardFlow() {
     next,
     back,
     reset,
+    moment,
+    applyMoment,
   } = useWizardStore();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -58,6 +61,15 @@ export function WizardFlow() {
     reset();
     mutation.reset();
   }
+
+  // Escolha feita na landing: aplica uma vez e apaga, para não voltar depois.
+  useEffect(() => {
+    const pending = pendingMoment();
+    if (!pending) return;
+    clearMoment();
+    applyMoment(pending.id, pending.prefill);
+  }, [applyMoment]);
+  const momentLabel = MOMENTS.find((item) => item.id === moment)?.label;
 
   // Avanço automático: escolher já leva à próxima pergunta. O timer é
   // cancelado se o componente sair ou se outra escolha vier antes.
@@ -120,6 +132,13 @@ export function WizardFlow() {
   return (
     <div className="flex flex-col gap-10">
       <WizardProgress stepIndex={stepIndex} total={steps.length} />
+
+      {momentLabel && (
+        <p className="bg-brand-soft -my-4 rounded-lg px-4 py-3 text-sm">
+          Como você escolheu <strong className="font-semibold">{momentLabel}</strong>,
+          algumas respostas já vêm marcadas. Confira e mude o que quiser.
+        </p>
+      )}
 
       {step.kind === "single" ? (
         <WizardStep
