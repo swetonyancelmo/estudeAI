@@ -12,8 +12,8 @@ const SECTIONS: { title: string; items: string[] }[] = [
     title: "O que guardamos",
     items: [
       "Conta: seu e-mail e a senha em forma cifrada (nunca a senha em si).",
-      "Estudo: o roadmap, as etapas concluídas, o andamento dos materiais, o tempo de estudo por dia e as anotações que você escreve.",
-      "Registros de uso: cadastro, roadmap criado, primeira etapa concluída, dias em que você abriu o app, roadmap publicado e quantas vezes um link público foi aberto. Só o tipo do registro, a data e o id da conta ou do roadmap.",
+      "Estudo: o roadmap, as etapas concluídas, o andamento dos materiais, o tempo de estudo por dia, as anotações que você escreve e os itens que marca no checklist de portfólio.",
+      "Registros de uso: cadastro, roadmap criado, primeira etapa concluída, dias em que você abriu o app, roadmap publicado quantas vezes um link público foi aberto e qual opção de momento foi escolhida na página inicial. Só o tipo do registro, a data e, quando houver, o id da conta ou do roadmap.",
     ],
   },
   {

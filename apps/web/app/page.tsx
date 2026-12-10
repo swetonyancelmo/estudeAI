@@ -1,12 +1,14 @@
 import Link from "next/link";
-import { Check, FileText, Play } from "lucide-react";
+import { ArrowRight, Check, FileText, Play } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ForkIcon } from "@/components/brand/icons";
 import { RouteLine } from "@/components/brand/route-line";
 import { Wordmark } from "@/components/brand/wordmark";
+import { EntryMoments } from "@/components/landing/entry-moments";
 import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { trackPath } from "@/lib/site";
 import { trackFactsLine } from "@/lib/tracks/facts";
 import { STEP_SHORT_LABELS, WIZARD_STEPS } from "@/lib/wizard/steps";
 
@@ -169,12 +171,7 @@ export default function Home() {
               sabe. Você recebe uma trilha de programação em módulos, com horas
               estimadas e links gratuitos para estudar cada tópico.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <Link href="/register" className={buttonVariants({ size: "lg" })}>
-                Montar meu roadmap
-              </Link>
-              <span className="data-label text-ink-faint">grátis · ~2 min</span>
-            </div>
+            <EntryMoments />
           </div>
 
           <HeroPreview />
@@ -299,6 +296,13 @@ export default function Home() {
                     <p className="text-muted-foreground text-sm">{track.description}</p>
                     {/* Ficha da trilha completa; o roadmap de cada um é um recorte dela. */}
                     <p className="data-label text-ink-faint">{trackFactsLine(track.area)}</p>
+                    <Link
+                      href={trackPath(track.area)}
+                      className="text-brand-ink flex min-h-11 w-fit items-center gap-1 text-sm font-semibold underline-offset-4 hover:underline"
+                    >
+                      Ver a trilha {track.name} completa
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
                   </div>
 
                   <ol className="border-line ml-2 border-l-[3px] sm:mt-2.5 sm:ml-0 sm:grid sm:grid-cols-5 sm:border-l-0">
@@ -351,7 +355,13 @@ export default function Home() {
               Swetony Ancelmo
             </a>
           </span>
-          <span className="flex gap-5">
+          <span className="flex flex-wrap gap-x-5">
+            <Link href="/trilhas" className="hover:text-foreground flex min-h-11 items-center">
+              Trilhas
+            </Link>
+            <Link href="/projetos" className="hover:text-foreground flex min-h-11 items-center">
+              Projetos
+            </Link>
             <Link href="/login" className="hover:text-foreground flex min-h-11 min-w-11 items-center">
               Entrar
             </Link>

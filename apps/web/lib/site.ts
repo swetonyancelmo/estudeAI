@@ -6,6 +6,8 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
 ).replace(/\/$/, "");
 
+export const trackPath = (slug: string) => `/trilhas/${slug}`;
+export const projectPath = (slug: string) => `/projetos/${slug}`;
 export const publicRoadmapPath = (slug: string) => `/r/${slug}`;
 export const publicRoadmapUrl = (slug: string) => `${SITE_URL}${publicRoadmapPath(slug)}`;
 

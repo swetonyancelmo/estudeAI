@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { extractApiError } from "@/lib/auth/actions";
+import { pendingMoment } from "@/lib/wizard/moments";
 
 export interface AuthFormValues {
   email: string;
@@ -49,7 +50,8 @@ export function AuthForm({
     setFormError(null);
     try {
       await onSubmit(values);
-      router.replace("/dashboard");
+      // Quem escolheu um momento na landing veio para montar o roadmap.
+      router.replace(pendingMoment() ? "/wizard" : "/dashboard");
     } catch (error) {
       setFormError(extractApiError(error, "Não foi possível concluir. Tente novamente."));
     }

@@ -7,6 +7,7 @@ import {
   OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import type { ProjectGuideDto } from '@estudeai/shared-types';
 import { Track } from './track.entity';
 import { TrackTopic } from './track-topic.entity';
 
@@ -44,6 +45,10 @@ export class TrackModule {
 
   @Column({ type: 'int', name: 'project_hours' })
   projectHours: number;
+
+  /** Roteiro do projeto (o que entregar, passos, pronto). Nulo = não escrito. */
+  @Column({ type: 'jsonb', name: 'project_guide', nullable: true })
+  projectGuide: ProjectGuideDto | null;
 
   @OneToMany(() => TrackTopic, (topic) => topic.module)
   topics: TrackTopic[];

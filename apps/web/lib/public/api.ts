@@ -1,8 +1,12 @@
 import { cache } from "react";
 import type {
   PublicAchievementDto,
+  PublicProjectDto,
+  PublicProjectSummaryDto,
   PublicRoadmapDto,
   PublicSitemapEntryDto,
+  PublicTrackDto,
+  PublicTrackSummaryDto,
   TargetArea,
 } from "@estudeai/shared-types";
 
@@ -44,6 +48,48 @@ export const fetchPublicAchievement = cache(
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`API respondeu ${response.status}`);
     return (await response.json()) as PublicAchievementDto;
+  },
+);
+
+/**
+ * Catálogo das trilhas. Conteúdo curado, que só muda em um deploy da API:
+ * aqui o cache de uma hora vale a pena (diferente dos roadmaps de pessoas).
+ */
+const TRACKS_CACHE = { next: { revalidate: 3600 } };
+
+export const fetchPublicTracks = cache(async (): Promise<PublicTrackSummaryDto[]> => {
+  const response = await fetch(`${API_URL}/public/tracks`, TRACKS_CACHE);
+  if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+  return (await response.json()) as PublicTrackSummaryDto[];
+});
+
+export const fetchPublicTrack = cache(
+  async (slug: string): Promise<PublicTrackDto | null> => {
+    const response = await fetch(
+      `${API_URL}/public/tracks/${encodeURIComponent(slug)}`,
+      TRACKS_CACHE,
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+    return (await response.json()) as PublicTrackDto;
+  },
+);
+
+export const fetchPublicProjects = cache(async (): Promise<PublicProjectSummaryDto[]> => {
+  const response = await fetch(`${API_URL}/public/projects`, TRACKS_CACHE);
+  if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+  return (await response.json()) as PublicProjectSummaryDto[];
+});
+
+export const fetchPublicProject = cache(
+  async (slug: string): Promise<PublicProjectDto | null> => {
+    const response = await fetch(
+      `${API_URL}/public/projects/${encodeURIComponent(slug)}`,
+      TRACKS_CACHE,
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+    return (await response.json()) as PublicProjectDto;
   },
 );
 
