@@ -7,13 +7,15 @@ import { TrackTopic } from './entities/track-topic.entity';
 import { TrackTopicResource } from './entities/track-topic-resource.entity';
 import { TrackQuizQuestion } from './entities/track-quiz-question.entity';
 import { TrackChallenge } from './entities/track-challenge.entity';
+import { PublicTracksController } from './public-tracks.controller';
+import { PublicTracksService } from './public-tracks.service';
 import { TrackResourceSyncService } from './track-resource-sync.service';
 import { TrackSyncService } from './track-sync.service';
 
 /**
- * Catálogo de trilhas curadas (docs/TRILHAS.md). Nesta etapa só carrega o
- * conteúdo e preenche os recursos em segundo plano — nenhuma rota e nenhuma
- * mudança no fluxo de geração, que continua no RoadmapModule.
+ * Catálogo de trilhas curadas (docs/TRILHAS.md): carrega o conteúdo, preenche
+ * os recursos em segundo plano e serve as páginas públicas (`/public/tracks`).
+ * A geração de roadmaps continua no RoadmapModule.
  */
 @Module({
   imports: [
@@ -27,6 +29,7 @@ import { TrackSyncService } from './track-sync.service';
     ]),
     RoadmapModule,
   ],
-  providers: [TrackSyncService, TrackResourceSyncService],
+  controllers: [PublicTracksController],
+  providers: [TrackSyncService, TrackResourceSyncService, PublicTracksService],
 })
 export class TracksModule {}
