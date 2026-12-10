@@ -28,6 +28,8 @@ describe('AuthService', () => {
     id: 'user-1',
     email: 'dev@estude.ai',
     passwordHash: 'hash',
+    googleId: null,
+    sessionVersion: 0,
     createdAt: new Date('2026-01-01T00:00:00.000Z'),
     refreshTokens: [],
     ...over,
@@ -84,7 +86,9 @@ describe('AuthService', () => {
       expect(session.response.accessToken).toBe('access.jwt');
       expect(session.response.user.email).toBe('dev@estude.ai');
       expect(session.refreshToken).toEqual(expect.any(String));
-      expect(refreshRepo.save).toHaveBeenCalledTimes(1);
+      expect(refreshRepo.save).toHaveBeenCalledWith(
+        expect.objectContaining({ sessionVersion: 0 }),
+      );
     });
 
     it('lança Conflict quando o e-mail já existe', async () => {
@@ -113,6 +117,15 @@ describe('AuthService', () => {
       expect(result).toBeNull();
     });
 
+    it('conta sem senha (Google) falha como senha errada', async () => {
+      usersService.findByEmail.mockResolvedValue(
+        buildUser({ passwordHash: null, googleId: 'google-123' }),
+      );
+      await expect(
+        service.validateUser('dev@estude.ai', 'qualquer'),
+      ).resolves.toBeNull();
+    });
+
     it('retorna null quando o usuário não existe', async () => {
       usersService.findByEmail.mockResolvedValue(null);
       const result = await service.validateUser('nao@existe.ai', 'x');
@@ -128,6 +141,7 @@ describe('AuthService', () => {
         tokenHash: sha256('raw-token'),
         userId: user.id,
         user,
+        sessionVersion: 0,
         expiresAt: new Date(Date.now() + 60_000),
       });
 
@@ -139,6 +153,22 @@ describe('AuthService', () => {
       expect(refreshRepo.save).toHaveBeenCalledTimes(1);
       expect(session.refreshToken).not.toBe('raw-token');
       expect(session.response.accessToken).toBe('access.jwt');
+    });
+
+    it('rejeita token emitido antes do vínculo com o Google', async () => {
+      refreshRepo.findOne.mockResolvedValue({
+        id: 'rt-antigo',
+        tokenHash: sha256('raw-token'),
+        userId: 'user-1',
+        user: buildUser({ sessionVersion: 1 }),
+        sessionVersion: 0,
+        expiresAt: new Date(Date.now() + 60_000),
+      });
+      await expect(service.refresh('raw-token')).rejects.toBeInstanceOf(
+        UnauthorizedException,
+      );
+      expect(refreshRepo.delete).toHaveBeenCalledWith({ id: 'rt-antigo' });
+      expect(refreshRepo.save).not.toHaveBeenCalled();
     });
 
     it('rejeita token inexistente (possível reuso) com 401', async () => {
@@ -155,6 +185,7 @@ describe('AuthService', () => {
         tokenHash: sha256('raw-token'),
         userId: 'user-1',
         user: buildUser(),
+        sessionVersion: 0,
         expiresAt: new Date(Date.now() - 1000),
       });
       await expect(service.refresh('raw-token')).rejects.toBeInstanceOf(

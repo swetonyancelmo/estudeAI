@@ -15,8 +15,16 @@ export class User {
   @Column({ type: 'varchar', unique: true })
   email: string;
 
-  @Column({ type: 'varchar', name: 'password_hash' })
-  passwordHash: string;
+  /** Nulo em conta que entra só pelo Google. */
+  @Column({ type: 'varchar', name: 'password_hash', nullable: true })
+  passwordHash: string | null;
+
+  @Column({ type: 'varchar', name: 'google_id', nullable: true, unique: true })
+  googleId: string | null;
+
+  /** Sobe quando as credenciais mudam: sessões com versão antiga deixam de valer. */
+  @Column({ type: 'int', name: 'session_version', default: 0 })
+  sessionVersion: number;
 
   @CreateDateColumn({ name: 'created_at' })
   createdAt: Date;
