@@ -17,3 +17,13 @@ onlyBuiltDependencies:
   - unrs-resolver
   - sharp
   - bcrypt
+
+# Segurança (docs/AUDITORIA-SEGURANCA.md, V3): versões corrigidas de
+# dependências indiretas que os pacotes de cima ainda não puxam sozinhos.
+# Todas dentro da mesma versão maior que os pacotes de cima pedem.
+overrides:
+  '@modelcontextprotocol/sdk': ^1.32.2
+  zod: ^4.6.6
+  cross-spawn: ^7.1.1
+  brace-expansion@2: ^2.1.7
+  fast-uri: ^3.1.9
