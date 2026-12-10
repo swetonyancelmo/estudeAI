@@ -1,5 +1,5 @@
 import { NestFactory } from '@nestjs/core';
-import { ValidationPipe } from '@nestjs/common';
+import { Logger, ValidationPipe } from '@nestjs/common';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
@@ -12,6 +12,12 @@ async function bootstrap() {
 
   if (process.env.TRUST_PROXY === 'true') {
     app.set('trust proxy', 1);
+  } else if (process.env.NODE_ENV === 'production') {
+    // Atrás do proxy do Render, sem isto todo mundo tem o mesmo IP e o limite
+    // de tentativas de login de um vira o bloqueio de todos (V6).
+    new Logger('Bootstrap').warn(
+      'TRUST_PROXY não está ligado em produção: o rate limit vê o IP do proxy, não o do usuário.',
+    );
   }
 
   app.setGlobalPrefix('api/v1');

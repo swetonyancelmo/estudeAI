@@ -17,6 +17,7 @@ import { SharingModule } from './sharing/sharing.module';
 import { NotificationsModule } from './notifications/notifications.module';
 import { EventsModule } from './events/events.module';
 import { PortfolioModule } from './portfolio/portfolio.module';
+import { accountThrottler } from './common/account-throttle';
 
 @Module({
   imports: [
@@ -31,6 +32,7 @@ import { PortfolioModule } from './portfolio/portfolio.module';
         ttl: 60000, // 1 minuto
         limit: 100, // Máximo 100 requisições
       },
+      accountThrottler,
     ]),
     HealthModule,
     UsersModule,
