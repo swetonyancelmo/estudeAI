@@ -1,9 +1,8 @@
-import { cookies } from "next/headers";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/wordmark";
 import { BackButton } from "@/components/public/back-button";
 import { buttonVariants } from "@/components/ui/button";
-import { AUTH_FLAG_COOKIE } from "@/lib/auth/flag-cookie";
+import { hasSessionCookie } from "@/lib/auth/session-cookie";
 import { cn } from "@/lib/utils";
 
 /**
@@ -12,7 +11,7 @@ import { cn } from "@/lib/utils";
  * e a marca leva ao painel, não à landing.
  */
 export async function PublicHeader() {
-  const hasSession = (await cookies()).has(AUTH_FLAG_COOKIE);
+  const hasSession = await hasSessionCookie();
 
   return (
     <header className="border-border bg-card flex items-center justify-between gap-3 border-b px-5 py-2 sm:px-10">

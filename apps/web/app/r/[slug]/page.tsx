@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, Check, FileText, Play } from "lucide-react";
+import { BookOpen, Check, FileText, Play } from "lucide-react";
 import {
   countSteps,
   stepsBreakdown,
@@ -10,8 +9,8 @@ import {
   type PublicResourceDto,
 } from "@estudeai/shared-types";
 import { PublicHeader } from "@/components/public/public-header";
+import { SignupInvite } from "@/components/public/signup-invite";
 import { RouteProgress } from "@/components/roadmap/progress-bar";
-import { buttonVariants } from "@/components/ui/button";
 import { fetchPublicRoadmap } from "@/lib/public/api";
 import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
@@ -167,17 +166,7 @@ export default async function PublicRoadmapPage({ params }: Props) {
           ))}
         </ol>
 
-        <section className="border-border bg-card flex flex-col items-start gap-3 rounded-lg border p-5 sm:p-8">
-          <h2 className="text-xl">Monte o seu roadmap</h2>
-          <p className="text-muted-foreground">
-            Responda até 6 perguntas e receba uma trilha de Frontend, Backend, Fullstack ou DevOps
-            no seu ritmo, com materiais gratuitos para cada etapa.
-          </p>
-          <Link href="/register" className={cn(buttonVariants({ size: "lg" }), "min-h-12")}>
-            Montar meu roadmap
-            <ArrowRight className="size-5" />
-          </Link>
-        </section>
+        <SignupInvite />
       </main>
     </div>
   );
