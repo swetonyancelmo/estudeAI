@@ -82,6 +82,22 @@ function Facts({ items }: { items: (string | false | null | undefined)[] }) {
   );
 }
 
+/** Estação fechada = um projeto novo para mostrar. */
+function PortfolioInvite({ onClose }: { onClose: () => void }) {
+  return (
+    <p className="border-line border-l-[3px] pl-3 text-sm">
+      Que tal deixar o projeto pronto para mostrar?{" "}
+      <Link
+        href="/portfolio"
+        onClick={onClose}
+        className="text-brand-ink font-semibold underline underline-offset-4"
+      >
+        Abrir o checklist de portfólio
+      </Link>
+    </p>
+  );
+}
+
 /** C3 — link para a página pública e verificável da conquista. */
 function AchievementLink({
   achievement,
@@ -143,6 +159,8 @@ function ModuleSummary({
           Falta o checkpoint da estação: {pendingProject.title}.
         </p>
       )}
+      {/* Só com o projeto feito: antes disso não há o que mostrar. */}
+      {!pendingProject && <PortfolioInvite onClose={onClose} />}
       <div className="flex flex-col gap-2 sm:flex-row-reverse sm:flex-wrap sm:justify-start">
         {pendingProject ? (
           <Link
@@ -215,6 +233,7 @@ function RoadmapSummary({
           />
         </DialogDescription>
       </DialogHeader>
+      <PortfolioInvite onClose={onClose} />
       <div className="flex flex-col gap-2 sm:flex-row-reverse sm:flex-wrap sm:justify-start">
         <Link
           href={`/roadmaps/${roadmap.id}/evolucao`}
