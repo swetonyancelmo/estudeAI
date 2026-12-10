@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LinkHealth } from "@/components/admin/link-health";
 import { ProductMetrics } from "@/components/admin/product-metrics";
+import { ReportedShares } from "@/components/admin/reported-shares";
 
 export const metadata: Metadata = {
   title: "Área interna",
@@ -18,6 +19,10 @@ export default function AdminPage() {
       <section aria-labelledby="metricas" className="flex flex-col gap-4">
         <h2 id="metricas">Funil do produto</h2>
         <ProductMetrics />
+      </section>
+      <section aria-labelledby="denuncias" className="flex flex-col gap-4">
+        <h2 id="denuncias">Roadmaps denunciados</h2>
+        <ReportedShares />
       </section>
       <section aria-labelledby="links" className="flex flex-col gap-4">
         <h2 id="links">Links dos materiais</h2>

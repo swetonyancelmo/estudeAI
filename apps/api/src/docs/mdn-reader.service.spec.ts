@@ -7,6 +7,7 @@ import type { MdnArticleDto } from '@estudeai/shared-types';
 import { toMdnArticle, type MdnJsonDocument } from './mdn-article';
 import {
   MDN_ARTICLE_FORMAT,
+  readJsonLimited,
   MDN_CACHE_TTL_MS,
   MdnReaderService,
 } from './mdn-reader.service';
@@ -60,14 +61,41 @@ function mdnJson(locale: string): MdnJsonDocument {
 }
 
 function response(status: number, body: unknown, url: string): Response {
-  return {
-    status,
-    ok: status >= 200 && status < 300,
-    url,
-    headers: new Headers({ 'content-length': '1000' }),
-    json: () => Promise.resolve(body),
-  } as unknown as Response;
+  const real = new Response(JSON.stringify(body), { status });
+  Object.defineProperty(real, 'url', { value: url });
+  return real;
 }
+
+describe('readJsonLimited (V11)', () => {
+  it('lê corpo dentro do limite', async () => {
+    await expect(
+      readJsonLimited(new Response('{"a":1}'), 100),
+    ).resolves.toEqual({ a: 1 });
+  });
+
+  it('desiste de corpo grande mesmo sem content-length (chunked)', async () => {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        for (let i = 0; i < 10; i++) controller.enqueue(new Uint8Array(50));
+        controller.close();
+      },
+    });
+    const big = new Response(stream);
+    expect(big.headers.get('content-length')).toBeNull();
+    await expect(readJsonLimited(big, 200)).rejects.toThrow(
+      'resposta grande demais',
+    );
+  });
+
+  it('recusa pelo content-length declarado', async () => {
+    const declared = new Response('{}', {
+      headers: { 'content-length': '5000' },
+    });
+    await expect(readJsonLimited(declared, 100)).rejects.toThrow(
+      'resposta grande demais',
+    );
+  });
+});
 
 describe('toMdnArticle', () => {
   it('converte seções, especificações e compatibilidade', () => {
@@ -96,7 +124,7 @@ describe('toMdnArticle', () => {
         html: '<p><strong>HTTP</strong> é um protocolo.</p>',
       },
       {
-        id: 'sintaxe',
+        id: 'mdn-sintaxe',
         title: 'Usando fetch',
         isH3: true,
         html: '<pre data-language="js">fetch(url)</pre>',
