@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm, type Resolver } from "react-hook-form";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -117,6 +118,11 @@ export function AuthForm({
           {isSubmitting ? pendingLabel : submitLabel}
         </Button>
       </form>
+
+      {/* useSearchParams exige Suspense numa página gerada no build. */}
+      <Suspense>
+        <GoogleSignIn />
+      </Suspense>
 
       <p className="text-muted-foreground text-sm">{footer}</p>
     </div>
