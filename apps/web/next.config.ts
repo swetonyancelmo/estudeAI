@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
+  // V7 — CSP, anti-clickjacking, HSTS e afins em toda resposta do web.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders(process.env.NODE_ENV !== "production"),
+      },
+    ];
+  },
   // O PDF de conclusão lê as fontes do disco: elas precisam ir junto da função.
   outputFileTracingIncludes: {
     "/conquista/[code]/pdf": ["./lib/pdf/fonts/**"],
