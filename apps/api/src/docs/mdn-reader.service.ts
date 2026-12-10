@@ -19,10 +19,40 @@ import { mdnJsonUrl, parseMdnUrl } from './mdn-url';
 /** A MDN muda pouco: uma semana de cache poupa a fonte e deixa o leitor instantâneo. */
 export const MDN_CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 /** Sobe a cada mudança no sanitizador ou no mapeamento (ver MdnArticle). */
-export const MDN_ARTICLE_FORMAT = 1;
+export const MDN_ARTICLE_FORMAT = 2;
 const FETCH_TIMEOUT_MS = 8_000;
 /** Páginas da MDN têm 100–500 KB; acima disso algo está errado. */
-const MAX_RESPONSE_BYTES = 3 * 1024 * 1024;
+export const MAX_RESPONSE_BYTES = 3 * 1024 * 1024;
+
+/**
+ * V11 — lê o corpo em pedaços e desiste ao passar do limite. O
+ * `content-length` sozinho não basta: resposta chunked não manda o header.
+ */
+export async function readJsonLimited(
+  response: Response,
+  maxBytes: number,
+): Promise<unknown> {
+  const declared = Number(response.headers.get('content-length') ?? 0);
+  if (declared > maxBytes) {
+    throw new Error(`resposta grande demais (${declared} bytes)`);
+  }
+  if (!response.body) return JSON.parse(await response.text()) as unknown;
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new Error(`resposta grande demais (mais de ${maxBytes} bytes)`);
+    }
+    chunks.push(value);
+  }
+  return JSON.parse(Buffer.concat(chunks).toString('utf8')) as unknown;
+}
 
 /**
  * Leitor da MDN dentro do estudeAI (Fase 2). Único lugar da API que fala com a
@@ -107,12 +137,12 @@ export class MdnReaderService {
       if (!response.ok) {
         throw new Error(`MDN respondeu ${response.status}`);
       }
-      const length = Number(response.headers.get('content-length') ?? 0);
-      if (length > MAX_RESPONSE_BYTES) {
-        throw new Error(`resposta grande demais (${length} bytes)`);
-      }
-
-      const article = toMdnArticle((await response.json()) as MdnJsonDocument);
+      const article = toMdnArticle(
+        (await readJsonLimited(
+          response,
+          MAX_RESPONSE_BYTES,
+        )) as MdnJsonDocument,
+      );
       if (!article) throw new Error('JSON da MDN em formato inesperado');
       return article;
     }

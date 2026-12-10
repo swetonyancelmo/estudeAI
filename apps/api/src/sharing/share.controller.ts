@@ -4,6 +4,7 @@ import {
   Get,
   HttpCode,
   HttpStatus,
+  Logger,
   NotFoundException,
   Optional,
   Param,
@@ -63,6 +64,8 @@ export class ShareController {
 /** Rotas SEM autenticação: só leem o que a pessoa escolheu publicar. */
 @Controller('public')
 export class PublicController {
+  private readonly logger = new Logger(PublicController.name);
+
   constructor(
     private readonly shares: ShareService,
     @Optional() private readonly events?: EventsService,
@@ -85,6 +88,22 @@ export class PublicController {
     if (slug.length > 64) return;
     const roadmapId = await this.shares.publicRoadmapId(slug);
     if (roadmapId) await this.events?.track('share_opened', { roadmapId });
+  }
+
+  /**
+   * V14 — denúncia de página pública, sem login. Só registra (roadmap e
+   * hora) para o admin revisar: denúncia sozinha não despublica nada, senão
+   * qualquer um derrubaria a página dos outros.
+   */
+  @Post('roadmaps/:slug/report')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  @Throttle({ default: { limit: 5, ttl: 3_600_000 } })
+  async report(@Param('slug') slug: string): Promise<void> {
+    if (slug.length > 64) return;
+    const roadmapId = await this.shares.publicRoadmapId(slug);
+    if (!roadmapId) return;
+    this.logger.warn(`Página pública denunciada: ${slug}`);
+    await this.events?.track('share_reported', { roadmapId });
   }
 
   @Get('sitemap')
