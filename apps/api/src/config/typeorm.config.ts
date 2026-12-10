@@ -1,6 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
 import { join } from 'node:path';
+import { rejectUnauthorized } from './db-ssl';
 
 export function buildTypeOrmConfig(
   config: ConfigService,
@@ -21,8 +22,10 @@ export function buildTypeOrmConfig(
     migrations: [join(__dirname, '..', 'migrations', '*.{ts,js}')],
     retryAttempts: 3,
     retryDelay: 2000,
-    ssl: sslEnabled ? { rejectUnauthorized: false } : false,
-    extra: sslEnabled ? { ssl: { rejectUnauthorized: false } } : undefined,
+    ssl: sslEnabled ? { rejectUnauthorized: rejectUnauthorized() } : false,
+    extra: sslEnabled
+      ? { ssl: { rejectUnauthorized: rejectUnauthorized() } }
+      : undefined,
   };
 
   if (databaseUrl) {

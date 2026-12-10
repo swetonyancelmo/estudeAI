@@ -16,6 +16,7 @@ import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { SITE_URL, publicRoadmapPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { ReportButton } from "./report-button";
 import { ShareViewBeacon } from "./view-beacon";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -167,6 +168,7 @@ export default async function PublicRoadmapPage({ params }: Props) {
         </ol>
 
         <SignupInvite />
+        <ReportButton slug={slug} />
       </main>
     </div>
   );

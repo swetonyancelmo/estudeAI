@@ -8,6 +8,7 @@ import { Repository } from 'typeorm';
 import type {
   PublicRoadmapDto,
   PublicSitemapEntryDto,
+  ReportedShareDto,
   ShareSettingsDto,
   UpdateShareSettingsRequestDto,
 } from '@estudeai/shared-types';
@@ -124,6 +125,36 @@ export class ShareService {
       track?.title ?? AREA_TITLES[roadmap.targetArea],
       await this.links.brokenUrls(urls),
     );
+  }
+
+  /** V14 — páginas publicadas que receberam denúncia, mais recentes primeiro. */
+  async reported(): Promise<ReportedShareDto[]> {
+    const rows = await this.roadmaps.query<
+      { slug: string; reports: string; last: Date }[]
+    >(
+      `SELECT r.share_slug AS slug, COUNT(*) AS reports, MAX(e.occurred_at) AS last
+         FROM product_events e
+         JOIN roadmaps r ON r.id = e.roadmap_id
+        WHERE e.name = 'share_reported' AND r.is_public AND r.share_slug IS NOT NULL
+        GROUP BY r.share_slug
+        ORDER BY MAX(e.occurred_at) DESC
+        LIMIT 200`,
+    );
+    return rows.map((row) => ({
+      slug: row.slug,
+      reports: Number(row.reports),
+      lastReportedAt: new Date(row.last).toISOString(),
+    }));
+  }
+
+  /** V14 — o admin tira do ar uma página denunciada. O dono pode republicar. */
+  async unpublishBySlug(slug: string): Promise<void> {
+    if (!SHARE_SLUG_PATTERN.test(slug)) throw new NotFoundException();
+    const result = await this.roadmaps.update(
+      { shareSlug: slug, isPublic: true },
+      { isPublic: false },
+    );
+    if (!result.affected) throw new NotFoundException();
   }
 
   /** Só o que está publicado agora entra no sitemap. */
