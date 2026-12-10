@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, Settings } from "lucide-react";
+import { FolderCheck, LogOut, Settings } from "lucide-react";
 import { Wordmark } from "@/components/brand/wordmark";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -60,6 +60,18 @@ export function AppNav() {
         >
           Meus roadmaps
         </Link>
+        <Link
+          href="/portfolio"
+          aria-current={pathname === "/portfolio" ? "page" : undefined}
+          className={cn(
+            "hidden min-h-11 items-center rounded-md text-sm font-semibold transition-colors sm:flex",
+            pathname === "/portfolio"
+              ? "text-foreground"
+              : "text-muted-foreground hover:text-foreground",
+          )}
+        >
+          Portfólio
+        </Link>
       </div>
 
       <div className="flex items-center gap-1">
@@ -88,6 +100,13 @@ export function AppNav() {
               className="sm:hidden"
             >
               Meus roadmaps
+            </DropdownMenuLinkItem>
+            <DropdownMenuLinkItem
+              render={<Link href="/portfolio" />}
+              className="sm:hidden"
+            >
+              <FolderCheck aria-hidden="true" />
+              Portfólio
             </DropdownMenuLinkItem>
             <DropdownMenuLinkItem render={<Link href="/conta" />}>
               <Settings aria-hidden="true" />
