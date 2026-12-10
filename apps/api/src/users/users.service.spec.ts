@@ -28,21 +28,32 @@ describe('UsersService', () => {
     service = moduleRef.get(UsersService);
   });
 
-  it('findByEmail consulta pelo e-mail', async () => {
+  it('findByEmail normaliza o e-mail antes de buscar (V1)', async () => {
     repo.findOne.mockResolvedValue(null);
-    await service.findByEmail('dev@estude.ai');
+    await service.findByEmail('  Dev@Estude.AI ');
     expect(repo.findOne).toHaveBeenCalledWith({
       where: { email: 'dev@estude.ai' },
     });
   });
 
-  it('create monta e persiste o usuário', async () => {
-    const user = await service.create('dev@estude.ai', 'hashed');
+  it('createVerified grava o e-mail normalizado e já confirmado', async () => {
+    const user = await service.createVerified('Dev@Estude.ai', 'hashed');
     expect(repo.create).toHaveBeenCalledWith({
       email: 'dev@estude.ai',
       passwordHash: 'hashed',
+      emailVerifiedAt: expect.any(Date),
     });
     expect(repo.save).toHaveBeenCalled();
     expect(user.id).toBe('user-1');
+  });
+
+  it('conta do Google nasce com o e-mail confirmado', async () => {
+    await service.createFromGoogle('Dev@Estude.ai', 'g-1');
+    expect(repo.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        email: 'dev@estude.ai',
+        emailVerifiedAt: expect.any(Date),
+      }),
+    );
   });
 });

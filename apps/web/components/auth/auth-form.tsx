@@ -25,6 +25,8 @@ interface AuthFormProps {
   pendingLabel: string;
   resolver: Resolver<AuthFormValues>;
   onSubmit: (values: AuthFormValues) => Promise<void>;
+  /** Depois do envio bem-sucedido. Sem ele, entra no app (login). */
+  onSuccess?: (values: AuthFormValues) => void;
   passwordHint?: string;
   footer: React.ReactNode;
 }
@@ -36,6 +38,7 @@ export function AuthForm({
   pendingLabel,
   resolver,
   onSubmit,
+  onSuccess,
   passwordHint,
   footer,
 }: AuthFormProps) {
@@ -51,6 +54,10 @@ export function AuthForm({
     setFormError(null);
     try {
       await onSubmit(values);
+      if (onSuccess) {
+        onSuccess(values);
+        return;
+      }
       // Quem escolheu um momento na landing veio para montar o roadmap.
       router.replace(pendingMoment() ? "/wizard" : "/dashboard");
     } catch (error) {

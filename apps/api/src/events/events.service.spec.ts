@@ -90,7 +90,7 @@ describe('eventos do compartilhamento', () => {
       { update } as unknown as ShareService,
       { track } as never,
     );
-    const user = { id: 'u1', email: 'x' };
+    const user = { id: 'u1', email: 'x', emailVerified: true };
     await controller.update(user, 'r1', { isPublic: true });
     await controller.update(user, 'r1', {
       isPublic: true,

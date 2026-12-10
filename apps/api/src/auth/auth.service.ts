@@ -1,14 +1,14 @@
 import {
-  ConflictException,
   Injectable,
+  Logger,
   Optional,
   UnauthorizedException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
-import { LessThan, Repository } from 'typeorm';
-import { randomBytes, createHash } from 'node:crypto';
+import { IsNull, LessThan, Repository } from 'typeorm';
+import { randomBytes, randomUUID, createHash } from 'node:crypto';
 import * as bcrypt from 'bcrypt';
 import type { AuthResponse, UserDto } from '@estudeai/shared-types';
 import { EventsService } from '../events/events.service';
@@ -17,8 +17,40 @@ import { User } from '../users/entities/user.entity';
 import { RefreshToken } from './entities/refresh-token.entity';
 import type { JwtPayload } from './strategies/jwt.strategy';
 
-const BCRYPT_COST = 12;
+import { BCRYPT_COST } from './email-verification.service';
+
 const REFRESH_TOKEN_BYTES = 32;
+/**
+ * Duas abas recarregando juntas mandam o mesmo refresh token quase ao mesmo
+ * tempo: a segunda chega depois da rotação. Dentro desta janela, e só se a
+ * família ainda estiver viva, isso é corrida normal e não roubo.
+ */
+export const REFRESH_REUSE_GRACE_MS = 30_000;
+
+/** Rotação atômica: só a requisição que revoga a linha emite o próximo token. */
+const ROTATE_SQL = `
+  UPDATE refresh_tokens SET revoked_at = now()
+   WHERE token_hash = $1 AND revoked_at IS NULL
+  RETURNING user_id AS "userId", family_id AS "familyId",
+            session_version AS "sessionVersion", expires_at AS "expiresAt"`;
+
+const REVOKE_FAMILY_SQL = `
+  UPDATE refresh_tokens SET revoked_at = now()
+   WHERE family_id = $1 AND revoked_at IS NULL`;
+
+interface RotatedRow {
+  userId: string;
+  familyId: string;
+  sessionVersion: number;
+  expiresAt: Date;
+}
+
+/** No Postgres, `query` de UPDATE devolve [linhas, contagem]. */
+function rowsOf<T>(result: unknown): T[] {
+  if (Array.isArray(result) && Array.isArray(result[0]))
+    return result[0] as T[];
+  return (result ?? []) as T[];
+}
 /**
  * Hash de um valor que ninguém conhece, para conta sem senha gastar o mesmo
  * tempo de bcrypt que uma senha errada.
@@ -40,6 +72,8 @@ export interface IssuedSession {
 
 @Injectable()
 export class AuthService {
+  private readonly logger = new Logger(AuthService.name);
+
   constructor(
     private readonly usersService: UsersService,
     private readonly jwtService: JwtService,
@@ -50,13 +84,8 @@ export class AuthService {
     @Optional() private readonly events?: EventsService,
   ) {}
 
-  async register(email: string, password: string): Promise<IssuedSession> {
-    const existing = await this.usersService.findByEmail(email);
-    if (existing) {
-      throw new ConflictException('E-mail já cadastrado.');
-    }
-    const passwordHash = await bcrypt.hash(password, BCRYPT_COST);
-    const user = await this.usersService.create(email, passwordHash);
+  /** Conta recém-criada pelo link do cadastro: registra e abre a sessão. */
+  async signupSession(user: User): Promise<IssuedSession> {
     await this.events?.track('signup', {
       userId: user.id,
       dedupeKey: user.id,
@@ -67,14 +96,11 @@ export class AuthService {
   /** Usado pela LocalStrategy. Retorna o usuário quando as credenciais batem. */
   async validateUser(email: string, password: string): Promise<User | null> {
     const user = await this.usersService.findByEmail(email);
-    if (!user) {
-      return null;
-    }
     const matches = await bcrypt.compare(
       password,
-      user.passwordHash ?? NO_PASSWORD_HASH,
+      user?.passwordHash ?? NO_PASSWORD_HASH,
     );
-    return matches && user.passwordHash ? user : null;
+    return matches && user?.passwordHash ? user : null;
   }
 
   /** Login: o usuário já foi validado (LocalStrategy ou Google). */
@@ -83,45 +109,76 @@ export class AuthService {
   }
 
   /**
-   * Rotação: valida o refresh token do cookie, invalida o registro atual e emite
-   * um novo par. Um token bruto que não existe mais no banco (mas era válido)
-   * indica reuso → revogamos todas as sessões do usuário por segurança.
+   * Rotação (V4): revoga o token do cookie e emite o próximo na mesma
+   * família. Um token já revogado que volta fora da janela de corrida é sinal
+   * de que alguém copiou o cookie: a família inteira cai.
    */
   async refresh(rawToken: string): Promise<IssuedSession> {
     const tokenHash = this.hashToken(rawToken);
-    const record = await this.refreshTokens.findOne({
-      where: { tokenHash },
-      relations: { user: true },
-    });
+    const [rotated] = rowsOf<RotatedRow>(
+      await this.refreshTokens.query(ROTATE_SQL, [tokenHash]),
+    );
+    if (rotated) return this.continueFamily(rotated);
 
-    if (!record) {
+    const old = await this.refreshTokens.findOne({ where: { tokenHash } });
+    if (!old?.revokedAt) {
       throw new UnauthorizedException('Refresh token inválido.');
     }
-
-    if (record.expiresAt.getTime() <= Date.now()) {
-      await this.refreshTokens.delete({ id: record.id });
-      throw new UnauthorizedException('Refresh token expirado.');
+    const withinGrace =
+      Date.now() - old.revokedAt.getTime() <= REFRESH_REUSE_GRACE_MS;
+    if (withinGrace && (await this.familyAlive(old.familyId))) {
+      return this.continueFamily(old);
     }
-
-    // Rotação: o token atual não pode ser reutilizado.
-    await this.refreshTokens.delete({ id: record.id });
-    // Cobre a sessão gravada por uma requisição que corria durante o vínculo.
-    if (record.sessionVersion !== record.user.sessionVersion) {
-      throw new UnauthorizedException('Sessão encerrada.');
-    }
-    return this.issueSession(record.user);
+    await this.refreshTokens.query(REVOKE_FAMILY_SQL, [old.familyId]);
+    this.logger.warn(
+      `Reuso de refresh token revogado: família ${old.familyId} encerrada.`,
+    );
+    throw new UnauthorizedException('Sessão encerrada por segurança.');
   }
 
-  /** Logout: invalida o refresh token atual (idempotente). */
+  private async continueFamily(row: RotatedRow): Promise<IssuedSession> {
+    if (new Date(row.expiresAt).getTime() <= Date.now()) {
+      throw new UnauthorizedException('Refresh token expirado.');
+    }
+    const user = await this.usersService.findById(row.userId);
+    // Cobre a sessão gravada por uma requisição que corria durante o vínculo.
+    if (!user || row.sessionVersion !== user.sessionVersion) {
+      throw new UnauthorizedException('Sessão encerrada.');
+    }
+    return this.issueSession(user, row.familyId);
+  }
+
+  private async familyAlive(familyId: string): Promise<boolean> {
+    return (
+      (await this.refreshTokens.count({
+        where: { familyId, revokedAt: IsNull() },
+      })) > 0
+    );
+  }
+
+  /** Logout: encerra a família do token atual (idempotente). */
   async logout(rawToken: string | undefined): Promise<void> {
     if (!rawToken) {
       return;
     }
-    await this.refreshTokens.delete({ tokenHash: this.hashToken(rawToken) });
+    const record = await this.refreshTokens.findOne({
+      where: { tokenHash: this.hashToken(rawToken) },
+    });
+    if (record) {
+      await this.refreshTokens.query(REVOKE_FAMILY_SQL, [record.familyId]);
+    }
   }
 
-  private async issueSession(user: User): Promise<IssuedSession> {
-    const payload: JwtPayload = { sub: user.id, email: user.email };
+  private async issueSession(
+    user: User,
+    familyId: string = randomUUID(),
+  ): Promise<IssuedSession> {
+    // `sv` (V5): o access token cai junto quando a versão da sessão sobe.
+    const payload: JwtPayload = {
+      sub: user.id,
+      email: user.email,
+      sv: user.sessionVersion,
+    };
     const accessToken = await this.jwtService.signAsync(payload);
     // C4 — cadastro, login e cada abertura do app (refresh) marcam o dia ativo.
     await this.events?.activeDay(user.id);
@@ -134,13 +191,14 @@ export class AuthService {
       this.refreshTokens.create({
         tokenHash: this.hashToken(rawToken),
         userId: user.id,
+        familyId,
         sessionVersion: user.sessionVersion,
         expiresAt,
       }),
     );
 
     return {
-      response: { accessToken, user: this.toUserDto(user) },
+      response: { accessToken, user: toUserDto(user) },
       refreshToken: rawToken,
       refreshTokenExpiresAt: expiresAt,
     };
@@ -162,12 +220,13 @@ export class AuthService {
       expiresAt: LessThan(new Date()),
     });
   }
+}
 
-  private toUserDto(user: User): UserDto {
-    return {
-      id: user.id,
-      email: user.email,
-      createdAt: user.createdAt.toISOString(),
-    };
-  }
+export function toUserDto(user: User): UserDto {
+  return {
+    id: user.id,
+    email: user.email,
+    createdAt: user.createdAt.toISOString(),
+    emailVerified: user.emailVerifiedAt != null,
+  };
 }

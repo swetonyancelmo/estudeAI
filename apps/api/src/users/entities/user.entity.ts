@@ -12,6 +12,7 @@ export class User {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
+  /** Sempre em minúsculas (`normalizeEmail`); índice único em LOWER(email). */
   @Column({ type: 'varchar', unique: true })
   email: string;
 
@@ -21,6 +22,13 @@ export class User {
 
   @Column({ type: 'varchar', name: 'google_id', nullable: true, unique: true })
   googleId: string | null;
+
+  /**
+   * Quando o dono do e-mail provou que é dele (link do cadastro ou Google).
+   * Nulo em conta antiga, criada antes da verificação existir.
+   */
+  @Column({ type: 'timestamptz', name: 'email_verified_at', nullable: true })
+  emailVerifiedAt: Date | null;
 
   /** Sobe quando as credenciais mudam: sessões com versão antiga deixam de valer. */
   @Column({ type: 'int', name: 'session_version', default: 0 })

@@ -39,7 +39,9 @@ describe('AdminGuard', () => {
     new AdminGuard({ get: () => emails } as unknown as ConfigService);
 
   it('só e-mails da lista, sem diferença de caixa', () => {
-    const ok = context({ user: { id: '1', email: 'Dono@Site.dev' } });
+    const ok = context({
+      user: { id: '1', email: 'Dono@Site.dev', emailVerified: true },
+    });
     expect(guard(' dono@site.dev , outra@x.dev').canActivate(ok)).toBe(true);
     expect(() => guard('outra@x.dev').canActivate(ok)).toThrow(
       'Área restrita.',
