@@ -9,7 +9,7 @@ import {
   type PublicRoadmapDto,
   type PublicResourceDto,
 } from "@estudeai/shared-types";
-import { Wordmark } from "@/components/brand/wordmark";
+import { PublicHeader } from "@/components/public/public-header";
 import { RouteProgress } from "@/components/roadmap/progress-bar";
 import { buttonVariants } from "@/components/ui/button";
 import { fetchPublicRoadmap } from "@/lib/public/api";
@@ -91,12 +91,7 @@ export default async function PublicRoadmapPage({ params }: Props) {
         // JSON.stringify não escapa "<": troca para não fechar a tag.
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="border-border bg-card flex items-center justify-between gap-3 border-b px-5 py-2 sm:px-10">
-        <Wordmark href="/" />
-        <Link href="/register" className={cn(buttonVariants({ size: "sm" }), "max-sm:h-11")}>
-          Montar meu roadmap
-        </Link>
-      </header>
+      <PublicHeader />
 
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:px-10">
         <section className="border-border bg-card overflow-hidden rounded-lg border">
