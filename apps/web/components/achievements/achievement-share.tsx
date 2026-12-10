@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, FileDown } from "lucide-react";
 import type { PublicAchievementDto } from "@estudeai/shared-types";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { achievementUrl, readmeMarkdown } from "@/lib/achievements/format";
+import { achievementUrl, completionPdfPath, readmeMarkdown } from "@/lib/achievements/format";
 import { shareLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -37,6 +37,16 @@ export function AchievementShare({ achievement }: { achievement: PublicAchieveme
           {copied === "link" ? <Check className="size-4" /> : <Copy className="size-4" />}
           {copied === "link" ? "Link copiado" : "Copiar link"}
         </Button>
+        {achievement.kind === "roadmap" && (
+          <a
+            href={completionPdfPath(achievement.code)}
+            download
+            className={cn(buttonVariants({ variant: "outline" }), "max-sm:h-11")}
+          >
+            <FileDown className="size-4" />
+            Baixar PDF
+          </a>
+        )}
       </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="readme-snippet">Badge para o README do GitHub (Markdown)</Label>
