@@ -485,3 +485,42 @@ describe('challenges — desafios de código (Fase 4)', () => {
     );
   });
 });
+
+describe('project — roteiro do projeto (o que entregar, passos, pronto)', () => {
+  const withProject = (extra: Record<string, unknown>) => {
+    const raw = track([topic('a')]) as {
+      modules: { project: Record<string, unknown> }[];
+    };
+    Object.assign(raw.modules[0].project, extra);
+    return raw;
+  };
+  const guide = {
+    deliverables: ['Um repositório'],
+    steps: ['Crie.', 'Publique.'],
+    doneWhen: ['O link abre'],
+  };
+
+  it('aceita projeto sem roteiro ou com os três campos', () => {
+    expect(problemsOf(withProject({}))).toEqual([]);
+    expect(problemsOf(withProject(guide))).toEqual([]);
+  });
+
+  it.each([
+    [{ deliverables: ['x'] }],
+    [{ ...guide, steps: [] }],
+    [{ ...guide, doneWhen: [''] }],
+    [{ ...guide, steps: 'um texto' }],
+  ])('recusa roteiro incompleto: %j', (extra) => {
+    expect(problemsOf(withProject(extra))).toEqual([
+      expect.stringContaining('roteiro do projeto'),
+    ]);
+  });
+
+  it('frontend: todos os projetos têm roteiro', () => {
+    const { modules } = loadTrack('frontend').content;
+
+    expect(
+      modules.filter((m) => !m.project.doneWhen?.length).map((m) => m.slug),
+    ).toEqual([]);
+  });
+});

@@ -7,7 +7,10 @@ import { TrackTopic } from './entities/track-topic.entity';
 import { TrackTopicResource } from './entities/track-topic-resource.entity';
 import { TrackQuizQuestion } from './entities/track-quiz-question.entity';
 import { TrackChallenge } from './entities/track-challenge.entity';
-import { PublicTracksController } from './public-tracks.controller';
+import {
+  PublicProjectsController,
+  PublicTracksController,
+} from './public-tracks.controller';
 import { PublicTracksService } from './public-tracks.service';
 import { TrackResourceSyncService } from './track-resource-sync.service';
 import { TrackSyncService } from './track-sync.service';
@@ -29,7 +32,7 @@ import { TrackSyncService } from './track-sync.service';
     ]),
     RoadmapModule,
   ],
-  controllers: [PublicTracksController],
+  controllers: [PublicTracksController, PublicProjectsController],
   providers: [TrackSyncService, TrackResourceSyncService, PublicTracksService],
 })
 export class TracksModule {}

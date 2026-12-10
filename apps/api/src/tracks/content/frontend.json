@@ -532,7 +532,27 @@
       "project": {
         "title": "Diário de estudos no GitHub",
         "description": "Crie um repositório público com um README em Markdown que registre sua trilha de estudos, usando branches e pull requests para cada atualização. Exercita terminal, Git e GitHub, e vira o ponto de partida do seu portfólio.",
-        "estimatedHours": 4
+        "estimatedHours": 4,
+        "deliverables": [
+          "O link de um repositório público no GitHub",
+          "Um README.md com quem você é, o que quer aprender e um diário com pelo menos três registros",
+          "Pelo menos dois pull requests já mesclados na branch principal"
+        ],
+        "steps": [
+          "Crie um repositório público no GitHub com um README e clone na sua máquina pelo terminal.",
+          "Crie uma branch chamada apresentacao e escreva no README quem você é e por que está estudando.",
+          "Faça o commit, envie a branch com git push e abra um pull request.",
+          "Leia o próprio diff na aba Files changed, mescle o pull request e atualize a branch principal local com git pull.",
+          "Em outra branch, adicione uma seção Diário com a data, o que você estudou e uma dúvida que ficou. Repita o mesmo ciclo.",
+          "Acrescente mais dois registros em dias diferentes, cada um em um commit com uma mensagem que diga o que mudou."
+        ],
+        "doneWhen": [
+          "O repositório abre em uma janela anônima, sem login",
+          "O README usa pelo menos um título, uma lista e um link, e eles aparecem formatados",
+          "A aba Pull requests mostra pelo menos dois pull requests mesclados",
+          "O histórico tem pelo menos cinco commits, nenhum com mensagem genérica como \"update\" ou \"teste\"",
+          "Você consegue clonar o repositório em uma pasta nova usando só o terminal"
+        ]
       }
     },
     {
@@ -979,7 +999,30 @@
       "project": {
         "title": "Currículo online em HTML",
         "description": "Monte seu currículo como uma página em HTML puro, com estrutura semântica, formulário de contato e textos alternativos em todas as imagens. Exercita tags semânticas, formulários e acessibilidade básica.",
-        "estimatedHours": 5
+        "estimatedHours": 5,
+        "deliverables": [
+          "Um repositório com um arquivo index.html, sem CSS nem JavaScript",
+          "O currículo com apresentação, formação, projetos ou experiências e contato",
+          "Um formulário de contato com nome, e-mail e mensagem"
+        ],
+        "steps": [
+          "Escreva o conteúdo do currículo em texto simples antes de abrir o editor.",
+          "Crie o index.html com lang=\"pt-BR\", charset, viewport e um title com o seu nome.",
+          "Divida a página com header, main, section e footer, e use um único h1.",
+          "Organize cada seção com h2 e use listas para formação, habilidades e projetos.",
+          "Adicione uma imagem com um alt que descreva o que ela mostra.",
+          "Monte o formulário com um label para cada campo, type=\"email\" no e-mail e required nos obrigatórios.",
+          "Navegue pela página inteira usando só a tecla Tab e corrija o que não receber foco em uma ordem que faça sentido.",
+          "Passe o arquivo no validador em validator.w3.org e corrija os erros."
+        ],
+        "doneWhen": [
+          "O validador do W3C não aponta nenhum erro",
+          "Há exatamente um h1 e nenhum nível de título é pulado",
+          "Toda imagem tem o atributo alt",
+          "Clicar no texto de cada label coloca o cursor no campo correspondente",
+          "Enviar o formulário com o e-mail inválido faz o navegador avisar antes de enviar",
+          "Dá para usar a página inteira só com o teclado"
+        ]
       }
     },
     {
@@ -1521,7 +1564,30 @@
       "project": {
         "title": "Landing page responsiva",
         "description": "Recrie a landing page de um produto fictício com cabeçalho, seções de benefícios em Grid, cards em Flexbox e rodapé, funcionando do celular ao desktop. Publique no GitHub Pages. Exercita box model, Flexbox, Grid e media queries.",
-        "estimatedHours": 10
+        "estimatedHours": 10,
+        "deliverables": [
+          "Um repositório com o HTML e o CSS da página",
+          "O endereço da página publicada no GitHub Pages",
+          "Um README com o link publicado e uma captura de tela no celular e outra no computador"
+        ],
+        "steps": [
+          "Invente o produto e escreva os textos: chamada principal, três benefícios, três cards e rodapé.",
+          "Monte primeiro o HTML semântico, sem estilo nenhum.",
+          "Defina cores, fonte e espaçamentos base, usando rem para os textos.",
+          "Estilize pensando na tela de celular: uma coluna e nada que passe da largura.",
+          "Alinhe o cabeçalho e os cards com Flexbox.",
+          "Monte a seção de benefícios com CSS Grid.",
+          "Adicione media queries para telas médias e grandes, aumentando o número de colunas.",
+          "Publique pelo GitHub Pages, nas configurações do repositório, e teste o link no seu celular."
+        ],
+        "doneWhen": [
+          "O link publicado abre no celular e no computador",
+          "Em 360px de largura (modo responsivo do DevTools) não aparece rolagem horizontal",
+          "Os benefícios ficam em uma coluna no celular e em pelo menos três no computador",
+          "O código usa Flexbox, Grid e pelo menos uma media query",
+          "Nenhum texto fica ilegível por falta de contraste com o fundo",
+          "O README mostra as duas capturas e o link"
+        ]
       }
     },
     {
@@ -2165,7 +2231,29 @@
       "project": {
         "title": "Controle de gastos no console",
         "description": "Escreva um programa em JavaScript que cadastra gastos em uma lista de objetos e calcula total por categoria, maior gasto e média mensal, organizado em módulos. Exercita funções, arrays, objetos, map/filter/reduce e módulos ES.",
-        "estimatedHours": 6
+        "estimatedHours": 6,
+        "deliverables": [
+          "Um repositório com o programa separado em pelo menos dois módulos",
+          "Uma lista de pelo menos dez gastos com descrição, categoria, valor e data",
+          "Um README com o comando para rodar e um exemplo da saída"
+        ],
+        "steps": [
+          "Crie a pasta do projeto com um package.json contendo \"type\": \"module\".",
+          "Em gastos.js, exporte uma lista de objetos com gastos de pelo menos três categorias e dois meses diferentes.",
+          "Em relatorio.js, escreva uma função que soma o total de uma lista usando reduce.",
+          "Escreva a função de total por categoria.",
+          "Escreva a função que devolve o maior gasto.",
+          "Escreva a média mensal: o total dividido pela quantidade de meses diferentes na lista.",
+          "Trate a lista vazia em todas as funções, para o programa não mostrar NaN nem quebrar.",
+          "Em index.js, importe tudo e imprima o relatório no console."
+        ],
+        "doneWhen": [
+          "node index.js roda sem erro e imprime total, total por categoria, maior gasto e média mensal",
+          "A soma dos totais por categoria é igual ao total geral",
+          "Trocar a lista por uma vazia não quebra o programa nem mostra NaN",
+          "As funções recebem a lista como parâmetro em vez de usar uma variável global",
+          "O código usa map, filter ou reduce, e import e export entre os arquivos"
+        ]
       }
     },
     {
@@ -2752,7 +2840,31 @@
       "project": {
         "title": "Buscador de filmes com API pública",
         "description": "Construa uma página que busca filmes em uma API pública, exibe resultados em cards, trata estados de carregamento e erro e permite salvar favoritos. Exercita DOM, eventos, async/await, fetch e, opcionalmente, localStorage.",
-        "estimatedHours": 10
+        "estimatedHours": 10,
+        "deliverables": [
+          "Um repositório com HTML, CSS e JavaScript",
+          "Busca por nome com os resultados em cards",
+          "Estados visíveis de carregando, sem resultados e erro",
+          "Uma lista de favoritos"
+        ],
+        "steps": [
+          "Escolha uma API pública de filmes (OMDb e TMDB têm chave gratuita) e teste a busca no navegador. Não envie a sua chave para o GitHub: deixe em um arquivo listado no .gitignore.",
+          "Monte a página com um formulário de busca e uma área vazia para os resultados.",
+          "No envio do formulário, use preventDefault e faça a requisição com fetch e async/await.",
+          "Crie um card para cada filme com título, ano e pôster, tratando filme sem imagem.",
+          "Mostre um aviso de carregando enquanto a resposta não chega.",
+          "Trate separadamente a busca sem resultado e a falha de rede, com try/catch e checando response.ok.",
+          "Adicione um botão de favoritar em cada card e uma seção com os favoritos.",
+          "Opcional: salve os favoritos no localStorage para sobreviverem a um recarregamento."
+        ],
+        "doneWhen": [
+          "Buscar um filme conhecido mostra os cards sem recarregar a página",
+          "Buscar um texto sem sentido mostra uma mensagem de nenhum resultado",
+          "Com o DevTools em Offline, a busca mostra uma mensagem de erro e a página continua funcionando",
+          "Dá para favoritar e desfavoritar, e o mesmo filme não entra duas vezes",
+          "O console não mostra erros durante o uso normal",
+          "A chave da API não aparece em nenhum commit do repositório"
+        ]
       }
     },
     {
@@ -3288,7 +3400,29 @@
       "project": {
         "title": "Buscador de filmes em TypeScript",
         "description": "Migre o buscador de filmes do módulo anterior para um projeto Vite com TypeScript, tipando as respostas da API com interfaces e eliminando erros apontados pelo compilador. Exercita npm, Vite, tipos, interfaces e generics.",
-        "estimatedHours": 6
+        "estimatedHours": 6,
+        "deliverables": [
+          "O buscador de filmes rodando em um projeto Vite com TypeScript",
+          "Interfaces para as respostas da API",
+          "Um README com os comandos para instalar e rodar, e um .env.example sem a chave real"
+        ],
+        "steps": [
+          "Crie o projeto com npm create vite@latest escolhendo o modelo Vanilla com TypeScript.",
+          "Copie o HTML e o CSS do buscador e confirme que a página abre com npm run dev.",
+          "Mova a chave da API para um arquivo .env com o prefixo VITE_ e crie o .env.example.",
+          "Renomeie o JavaScript para .ts e leia os erros antes de corrigir qualquer um.",
+          "Escreva as interfaces do filme e da resposta da busca a partir de uma resposta real da API.",
+          "Separe a chamada à API em um módulo próprio, com o tipo de retorno declarado.",
+          "Crie uma função genérica para o fetch que receba o tipo esperado da resposta.",
+          "Corrija os erros restantes sem usar any e sem // @ts-ignore."
+        ],
+        "doneWhen": [
+          "npm run build termina sem nenhum erro de tipo",
+          "Procurar por any e @ts-ignore no código não encontra nada",
+          "Busca, estados de erro e favoritos funcionam como antes da migração",
+          "O arquivo .env está no .gitignore e o .env.example está no repositório",
+          "Quem clonar o projeto consegue rodá-lo seguindo só o README"
+        ]
       }
     },
     {
@@ -3875,7 +4009,32 @@
       "project": {
         "title": "Gerenciador de tarefas em React",
         "description": "Desenvolva um app de tarefas com React e TypeScript que permite criar, editar, filtrar e concluir tarefas, com tema claro/escuro via Context e dados iniciais vindos de uma API. Exercita componentes, estado, formulários, useEffect, Context e hooks customizados.",
-        "estimatedHours": 12
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com o app em React e TypeScript",
+          "Criar, editar, concluir, excluir e filtrar tarefas",
+          "Tema claro e escuro compartilhado por Context",
+          "Um README com os comandos e uma captura de tela"
+        ],
+        "steps": [
+          "Crie o projeto com Vite usando o modelo React com TypeScript.",
+          "Defina o tipo Tarefa e desenhe no papel quais componentes a tela vai ter.",
+          "Mostre uma lista fixa de tarefas, usando um id como key.",
+          "Faça o formulário controlado de criação, recusando título vazio.",
+          "Adicione concluir, excluir e editar, sempre criando um novo array em vez de alterar o atual.",
+          "Crie os filtros todas, pendentes e concluídas, calculando a lista filtrada a partir do estado em vez de guardá-la.",
+          "Busque as tarefas iniciais em uma API (por exemplo, jsonplaceholder.typicode.com/todos) dentro de um useEffect, com carregando e erro.",
+          "Crie o contexto de tema e um hook useTema para consumi-lo.",
+          "Mova a lógica das tarefas para um hook useTarefas."
+        ],
+        "doneWhen": [
+          "Dá para criar, editar, concluir e excluir uma tarefa sem recarregar a página",
+          "Não é possível criar uma tarefa só com espaços",
+          "Os três filtros mostram as tarefas certas, inclusive logo após concluir uma",
+          "Trocar o tema muda a tela inteira",
+          "O console não mostra o aviso de key faltando nem outros erros",
+          "npm run build termina sem erros"
+        ]
       }
     },
     {
@@ -4394,7 +4553,31 @@
       "project": {
         "title": "Catálogo de produtos com Next.js",
         "description": "Construa um catálogo com listagem, página de detalhe por rota dinâmica e busca, carregando dados de uma API no servidor e publicado na Vercel com domínio próprio. Exercita App Router, Server e Client Components, busca de dados com cache e deploy.",
-        "estimatedHours": 12
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com o catálogo em Next.js",
+          "Uma página de listagem, uma de detalhe por produto e uma busca",
+          "O endereço publicado na Vercel (com domínio próprio, se você tiver um)",
+          "Um README com o link, os comandos e as variáveis de ambiente necessárias"
+        ],
+        "steps": [
+          "Crie o projeto com npx create-next-app@latest usando TypeScript e App Router.",
+          "Escolha uma API de produtos (dummyjson.com não pede chave) e guarde o endereço em uma variável de ambiente.",
+          "Faça a listagem como Server Component, buscando os dados no servidor.",
+          "Crie a rota dinâmica do detalhe e use notFound para um produto que não existe.",
+          "Adicione loading.tsx e error.tsx.",
+          "Faça a busca guardando o termo na URL, com o campo em um Client Component pequeno.",
+          "Defina por quanto tempo os dados ficam em cache e escreva um comentário explicando a escolha.",
+          "Importe o repositório na Vercel, configure a variável de ambiente e publique."
+        ],
+        "doneWhen": [
+          "O link publicado abre em uma janela anônima",
+          "Abrir direto o endereço de um produto funciona, sem passar pela listagem",
+          "Um id que não existe mostra a página de não encontrado",
+          "Recarregar a página depois de buscar mantém a busca",
+          "Ver o código-fonte da listagem mostra os nomes dos produtos, o que prova que vieram renderizados do servidor",
+          "npm run build termina sem erros"
+        ]
       }
     },
     {
@@ -4841,7 +5024,30 @@
       "project": {
         "title": "Catálogo testado e com CI",
         "description": "Adicione ao catálogo em Next.js testes unitários para as funções utilitárias e testes de componentes para busca e listagem, garantindo que rodem antes de cada deploy. Exercita Vitest e Testing Library e, para quem fez os opcionais, Playwright e GitHub Actions.",
-        "estimatedHours": 8
+        "estimatedHours": 8,
+        "deliverables": [
+          "O catálogo em Next.js com testes de funções utilitárias e de componentes",
+          "Um comando npm test que roda tudo uma vez",
+          "Os testes rodando antes de cada deploy",
+          "Uma seção no README explicando como rodar os testes"
+        ],
+        "steps": [
+          "Instale Vitest e Testing Library e configure o ambiente seguindo o guia de testes da documentação do Next.js.",
+          "Extraia para funções puras a lógica de formatar preço e de filtrar produtos.",
+          "Teste essas funções, incluindo lista vazia, termo sem resultado e diferença entre maiúsculas e minúsculas.",
+          "Teste o campo de busca simulando a digitação e verificando o que ele faz.",
+          "Teste a listagem com produtos de exemplo e com a lista vazia.",
+          "Faça o script de build rodar os testes antes (por exemplo, \"build\": \"vitest run && next build\") e publique.",
+          "Quebre uma função de propósito, confirme que o deploy falha e desfaça.",
+          "Opcional: adicione um teste com Playwright e um workflow do GitHub Actions que rode os testes em cada pull request."
+        ],
+        "doneWhen": [
+          "npm test passa em uma cópia recém-clonada do projeto",
+          "Há pelo menos cinco testes de funções e três de componentes",
+          "Os testes de componente procuram elementos por texto ou papel, não por classe CSS",
+          "Um teste quebrado impede o deploy, e você viu isso acontecer",
+          "O README diz como rodar os testes"
+        ]
       }
     }
   ]

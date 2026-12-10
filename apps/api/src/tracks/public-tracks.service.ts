@@ -3,6 +3,8 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
   TARGET_AREAS,
+  type PublicProjectDto,
+  type PublicProjectSummaryDto,
   type PublicTrackDto,
   type PublicTrackModuleDto,
   type PublicTrackSummaryDto,
@@ -59,6 +61,19 @@ function toSummary(
   };
 }
 
+function toProjectSummaries(track: Track): PublicProjectSummaryDto[] {
+  return byOrder(track.modules).map((module, index) => ({
+    slug: `${track.slug}-${module.slug}`,
+    trackSlug: track.slug as TargetArea,
+    moduleSlug: module.slug,
+    moduleTitle: module.title,
+    stationNumber: index + 1,
+    title: module.projectTitle,
+    description: module.projectDescription,
+    estimatedHours: module.projectHours,
+  }));
+}
+
 /** Catálogo das trilhas para as páginas públicas (sem login). */
 @Injectable()
 export class PublicTracksService {
@@ -67,13 +82,50 @@ export class PublicTracksService {
   ) {}
 
   async list(): Promise<PublicTrackSummaryDto[]> {
+    const rows = await this.allInProductOrder();
+    return rows.map((track) => toSummary(track, toPublicModules(track)));
+  }
+
+  async listProjects(): Promise<PublicProjectSummaryDto[]> {
+    const rows = await this.allInProductOrder();
+    return rows.flatMap(toProjectSummaries);
+  }
+
+  /** O slug é `<trilha>-<módulo>`; nomes de módulo se repetem entre trilhas. */
+  async findProject(slug: string): Promise<PublicProjectDto> {
+    const trackSlug = slug.split('-', 1)[0];
+    const track = isTrackSlug(trackSlug)
+      ? await this.tracks.findOne({
+          where: { slug: trackSlug },
+          relations: { modules: true },
+        })
+      : null;
+    const summary =
+      track && toProjectSummaries(track).find((item) => item.slug === slug);
+    if (!track || !summary) {
+      throw new NotFoundException('Projeto não encontrado.');
+    }
+    const module = track.modules.find((m) => m.slug === summary.moduleSlug);
+    const guide = module?.projectGuide;
+    return {
+      ...summary,
+      guide: guide
+        ? {
+            deliverables: guide.deliverables,
+            steps: guide.steps,
+            doneWhen: guide.doneWhen,
+          }
+        : null,
+    };
+  }
+
+  private async allInProductOrder(): Promise<Track[]> {
     const rows = await this.tracks.find({ relations: RELATIONS });
     const position = (slug: string) =>
       (TARGET_AREAS as readonly string[]).indexOf(slug);
     return rows
       .filter((track) => isTrackSlug(track.slug))
-      .sort((a, b) => position(a.slug) - position(b.slug))
-      .map((track) => toSummary(track, toPublicModules(track)));
+      .sort((a, b) => position(a.slug) - position(b.slug));
   }
 
   async findBySlug(slug: string): Promise<PublicTrackDto> {

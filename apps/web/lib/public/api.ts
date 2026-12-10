@@ -1,6 +1,8 @@
 import { cache } from "react";
 import type {
   PublicAchievementDto,
+  PublicProjectDto,
+  PublicProjectSummaryDto,
   PublicRoadmapDto,
   PublicSitemapEntryDto,
   PublicTrackDto,
@@ -70,6 +72,24 @@ export const fetchPublicTrack = cache(
     if (response.status === 404) return null;
     if (!response.ok) throw new Error(`API respondeu ${response.status}`);
     return (await response.json()) as PublicTrackDto;
+  },
+);
+
+export const fetchPublicProjects = cache(async (): Promise<PublicProjectSummaryDto[]> => {
+  const response = await fetch(`${API_URL}/public/projects`, TRACKS_CACHE);
+  if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+  return (await response.json()) as PublicProjectSummaryDto[];
+});
+
+export const fetchPublicProject = cache(
+  async (slug: string): Promise<PublicProjectDto | null> => {
+    const response = await fetch(
+      `${API_URL}/public/projects/${encodeURIComponent(slug)}`,
+      TRACKS_CACHE,
+    );
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`API respondeu ${response.status}`);
+    return (await response.json()) as PublicProjectDto;
   },
 );
 
