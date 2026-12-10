@@ -28,6 +28,10 @@ export class RefreshToken {
   @JoinColumn({ name: 'user_id' })
   user: User;
 
+  /** Cópia de `users.session_version` no momento em que a sessão foi aberta. */
+  @Column({ type: 'int', name: 'session_version', default: 0 })
+  sessionVersion: number;
+
   @Column({ type: 'timestamptz', name: 'expires_at' })
   expiresAt: Date;
 

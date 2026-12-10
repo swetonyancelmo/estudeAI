@@ -19,6 +19,14 @@ import type { JwtPayload } from './strategies/jwt.strategy';
 
 const BCRYPT_COST = 12;
 const REFRESH_TOKEN_BYTES = 32;
+/**
+ * Hash de um valor que ninguém conhece, para conta sem senha gastar o mesmo
+ * tempo de bcrypt que uma senha errada.
+ */
+const NO_PASSWORD_HASH = bcrypt.hashSync(
+  randomBytes(32).toString('hex'),
+  BCRYPT_COST,
+);
 
 /**
  * Resultado de qualquer operação que emite sessão. O `refreshToken` é o valor
@@ -62,11 +70,14 @@ export class AuthService {
     if (!user) {
       return null;
     }
-    const matches = await bcrypt.compare(password, user.passwordHash);
-    return matches ? user : null;
+    const matches = await bcrypt.compare(
+      password,
+      user.passwordHash ?? NO_PASSWORD_HASH,
+    );
+    return matches && user.passwordHash ? user : null;
   }
 
-  /** Login: o usuário já foi validado pela LocalStrategy/LocalAuthGuard. */
+  /** Login: o usuário já foi validado (LocalStrategy ou Google). */
   login(user: User): Promise<IssuedSession> {
     return this.issueSession(user);
   }
@@ -94,6 +105,10 @@ export class AuthService {
 
     // Rotação: o token atual não pode ser reutilizado.
     await this.refreshTokens.delete({ id: record.id });
+    // Cobre a sessão gravada por uma requisição que corria durante o vínculo.
+    if (record.sessionVersion !== record.user.sessionVersion) {
+      throw new UnauthorizedException('Sessão encerrada.');
+    }
     return this.issueSession(record.user);
   }
 
@@ -119,6 +134,7 @@ export class AuthService {
       this.refreshTokens.create({
         tokenHash: this.hashToken(rawToken),
         userId: user.id,
+        sessionVersion: user.sessionVersion,
         expiresAt,
       }),
     );
