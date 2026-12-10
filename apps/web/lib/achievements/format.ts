@@ -33,3 +33,11 @@ export function badgeMessage(a: Pick<PublicAchievementDto, "kind" | "targetArea"
 export function readmeMarkdown(a: PublicAchievementDto): string {
   return `[![estudeAI: ${badgeMessage(a)}](${badgeUrl(a.code)})](${achievementUrl(a.code)})`;
 }
+
+/** PDF de conclusão: só para conquista de rota inteira. */
+export const completionPdfPath = (code: string) => `${achievementPath(code)}/pdf`;
+
+/** "estudeai-trilha-backend-ABCDE-FGHJK.pdf" (ASCII, seguro em cabeçalho). */
+export function completionPdfFilename(a: Pick<PublicAchievementDto, "targetArea" | "code">): string {
+  return `estudeai-trilha-${a.targetArea}-${a.code}.pdf`;
+}

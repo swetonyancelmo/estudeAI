@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, ChartColumn, Plus } from "lucide-react";
+import { ArrowRight, BadgeCheck, ChartColumn, FileDown, Plus } from "lucide-react";
 import { countSteps, stepsLabel, type RoadmapDetailDto } from "@estudeai/shared-types";
 import { RouteLine } from "@/components/brand/route-line";
 import { buttonVariants } from "@/components/ui/button";
@@ -13,7 +13,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { achievementPath } from "@/lib/achievements/format";
+import { achievementPath, completionPdfPath } from "@/lib/achievements/format";
 import { useRoadmapStats } from "@/lib/roadmaps/api";
 import type { CompletionMilestone } from "@/lib/roadmaps/completion";
 import { studyHref } from "@/lib/roadmaps/study";
@@ -229,7 +229,26 @@ function RoadmapSummary({
           Novo roadmap
         </Link>
         <AchievementLink achievement={milestone.achievement} onClose={onClose} />
+        {milestone.achievement && (
+          <a
+            href={completionPdfPath(milestone.achievement.code)}
+            download
+            className={buttonVariants({ variant: "outline" })}
+          >
+            <FileDown className="size-4" />
+            Baixar PDF de conclusão
+          </a>
+        )}
       </div>
+      {milestone.achievement && (
+        <p className="text-muted-foreground text-sm">
+          O PDF usa o nome público da sua conta. Para incluir ou mudar, acesse{" "}
+          <Link href="/conta" onClick={onClose} className="underline underline-offset-2">
+            Sua conta
+          </Link>
+          .
+        </p>
+      )}
     </>
   );
 }
