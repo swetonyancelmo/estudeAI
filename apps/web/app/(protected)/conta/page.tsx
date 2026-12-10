@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EmailVerification } from "@/components/account/email-verification";
 import { NotificationSettings } from "@/components/account/notification-settings";
 import { PublicNameForm } from "@/components/account/public-name-form";
 import { MyAchievements } from "@/components/achievements/my-achievements";
@@ -14,6 +15,7 @@ export default function AccountPage() {
       <header className="flex flex-col gap-2">
         <h1>Sua conta</h1>
       </header>
+      <EmailVerification />
       <section aria-labelledby="lembretes" className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <h2 id="lembretes">Lembretes</h2>

@@ -5,6 +5,9 @@ import { PassportModule } from '@nestjs/passport';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { UsersModule } from '../users/users.module';
 import { RefreshToken } from './entities/refresh-token.entity';
+import { EmailToken } from './entities/email-token.entity';
+import { EmailVerificationService } from './email-verification.service';
+import { NotificationsModule } from '../notifications/notifications.module';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { LocalStrategy } from './strategies/local.strategy';
@@ -17,7 +20,8 @@ import { googleStrategyProvider } from './google/google.strategy';
   imports: [
     UsersModule,
     PassportModule,
-    TypeOrmModule.forFeature([RefreshToken]),
+    NotificationsModule,
+    TypeOrmModule.forFeature([RefreshToken, EmailToken]),
     JwtModule.registerAsync({
       inject: [ConfigService],
       imports: [ConfigModule],
@@ -35,6 +39,7 @@ import { googleStrategyProvider } from './google/google.strategy';
   controllers: [AuthController, GoogleController],
   providers: [
     AuthService,
+    EmailVerificationService,
     LocalStrategy,
     JwtStrategy,
     GoogleAuthService,
