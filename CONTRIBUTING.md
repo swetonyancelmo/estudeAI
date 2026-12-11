@@ -6,7 +6,7 @@ Obrigado pelo interesse! O estudeAI é um projeto em **ambiente de testes** e mu
 
 1. Abra uma **issue** descrevendo o que você quer fazer, principalmente se for algo grande (nova trilha, mudança no wizard, mudança no banco). Assim a gente evita trabalho repetido ou fora da direção do projeto.
 2. Para correções pequenas (typo, link quebrado, bug claro) pode abrir o PR direto.
-3. Leia o [`README.md`](README.md) para rodar o projeto e o [`docs/TRILHAS.md`](docs/TRILHAS.md) para entender como as trilhas funcionam.
+3. Leia o [`README.md`](README.md) para rodar o projeto e a seção "Contribuindo com conteúdo" abaixo para entender como as trilhas funcionam.
 
 ## Rodando localmente
 
@@ -48,7 +48,7 @@ pnpm --filter api content:scan            # procura texto corrompido nos JSONs
 pnpm --filter api links:check             # confere se os links respondem
 pnpm --filter api docs:curate <trilha>    # sugere docs oficiais (Gemini) e valida os links
 pnpm --filter api quiz:curate <trilha>    # sugere quizzes (Gemini)
-pnpm --filter api videos list <trilha>    # lista tópicos para o prompt de docs/PROMPT-VIDEOS.md
+pnpm --filter api videos list <trilha>    # lista os tópicos para você pedir sugestões de vídeo a uma IA
 pnpm --filter api videos import <trilha> <arquivo.json>   # valida e grava videoaulas
 ```
 
@@ -70,7 +70,7 @@ Só use material que você pode compartilhar: links para fontes públicas, nunca
 - **Nunca apague tópicos concluídos** ao reajustar um roadmap. O progresso da pessoa tem que ser preservado.
 - **Banco:** mudanças de schema entram como migration em `apps/api/src/migrations`, nunca com `synchronize`. Use `pnpm --filter api migration:generate`.
 - **Testes:** serviços da API novos ou alterados precisam de teste unitário. O front ainda não tem testes, então descreva no PR como você validou.
-- **Segurança:** não adicione dependência sem necessidade, não exponha segredos e siga o que a auditoria em [`docs/AUDITORIA-SEGURANCA.md`](docs/AUDITORIA-SEGURANCA.md) já resolveu.
+- **Segurança:** não adicione dependência sem necessidade e não exponha segredos. Mudanças em autenticação, cookies ou headers pedem cuidado extra na revisão.
 
 Antes de abrir o PR, rode:
 

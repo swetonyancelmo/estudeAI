@@ -29,11 +29,11 @@ Plataforma que monta um **roadmap de estudos personalizado** de Frontend, Backen
 
 ## Decisões técnicas
 
-- **Conteúdo curado em vez de gerado:** a escolha da trilha e o recorte são regras fixas e testáveis (ver [`docs/TRILHAS.md`](docs/TRILHAS.md)). A IA fica onde agrega: a justificativa e o reajuste.
+- **Conteúdo curado em vez de gerado:** a escolha da trilha e o recorte são regras fixas e testáveis. A IA fica onde agrega: a justificativa e o reajuste.
 - **IA isolada em serviços próprios** (`TrackJustificationService`, `RoadmapAdjustService`): o controller nunca chama o Gemini diretamente, o que facilita trocar de provedor.
 - **Contrato compartilhado** em `packages/shared-types`: web e API usam os mesmos DTOs, então uma mudança de payload quebra a compilação dos dois lados.
 - **A geração não espera pelos recursos:** os links são buscados por uma fila em segundo plano, e os roadmaps criados antes recebem os links quando eles chegam.
-- **Segurança:** JWT de acesso curto com refresh, rate limiting, Helmet e proteção contra poluição de parâmetros. A auditoria está em [`docs/AUDITORIA-SEGURANCA.md`](docs/AUDITORIA-SEGURANCA.md).
+- **Segurança:** JWT de acesso curto com refresh, rate limiting, Helmet e proteção contra poluição de parâmetros.
 - **Tarefas agendadas pelo GitHub Actions** (`.github/workflows/cron.yml`): lembretes por e-mail e checagem de links chamam rotas `/cron/*` protegidas por `CRON_SECRET`, porque o cron do plano gratuito da Vercel roda no máximo uma vez por dia.
 
 Os requisitos estão em [`REQUIREMENTS.md`](REQUIREMENTS.md) e a arquitetura em [`ARCHITETURE.md`](ARCHITETURE.md).
@@ -47,7 +47,6 @@ apps/
   web/        Next.js (App Router): login, wizard, dashboard, roadmap, trilhas, portfólio
 packages/
   shared-types/   DTOs compartilhados entre web e api
-docs/             especificações e decisões (TRILHAS.md é a principal)
 ```
 
 ## Como rodar
