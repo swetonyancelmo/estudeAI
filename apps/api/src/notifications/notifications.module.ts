@@ -9,7 +9,7 @@ import {
   UnsubscribeController,
 } from './notifications.controller';
 
-/** C2 — lembretes por e-mail (Resend) com idempotência e descadastro. */
+/** C2 — lembretes por e-mail (Mailer: SMTP via Nodemailer, Resend ou outbox) com idempotência e descadastro. */
 @Module({
   imports: [TypeOrmModule.forFeature([NotificationPreference])],
   controllers: [NotificationsController, UnsubscribeController],
