@@ -1,64 +1,65 @@
-# CLAUDE.md - Web Dev Roadmap AI
+# CLAUDE.md - estudeAI
 
-> Este arquivo é a fonte de contexto para qualquer agente (Claude Code) trabalhando neste repositório.
-> Fontes de verdade para requisitos e arquitetura: `REQUIREMENTS.md` e `ARCHITECTURE.md`. Este arquivo resolve as ambiguidades que esses dois deixaram em aberto e define convenções de execução.
+> Fonte de contexto para qualquer agente (Claude Code) trabalhando neste repositório.
+> Requisitos em `REQUIREMENTS.md`, arquitetura em `ARCHITETURE.md`, como contribuir em `CONTRIBUTING.md`. Quando este arquivo e eles divergirem do código, o código vence: atualize o documento.
 
 ## 1. O que é o projeto
 
-> **Atualização (nov/2026):** o conteúdo do roadmap passou a vir de trilhas curadas (Frontend, Backend, Fullstack, DevOps) em vez de ser gerado pelo Gemini. `docs/TRILHAS.md` é a fonte de verdade dessa parte e prevalece sobre o que este arquivo diz de geração por IA e cache (§3, §5 e §6). O Gemini continua na justificativa da trilha e no reajuste.
+Plataforma que aplica um wizard de diagnóstico (objetivo, área, o que a pessoa já sabe, tempo semanal e estilo de aprendizado) e entrega um roadmap de estudos de uma de 4 **trilhas curadas** (Frontend, Backend, Fullstack, DevOps), organizado em módulos e tópicos. Usuário autenticado acompanha progresso, estuda com vídeos, docs, quizzes e desafios de código, e pode pedir reajuste do roadmap.
 
-Plataforma que aplica um wizard de diagnóstico (objetivo, tempo semanal, afinidade, estilo de aprendizado) e usa a API do Gemini para gerar um roadmap de estudos personalizado (Frontend, Backend ou Fullstack), organizado em módulos e tópicos. Usuário autenticado acompanha progresso e pode pedir reajuste dinâmico do roadmap.
+O conteúdo das trilhas **não é gerado a cada pedido**: vem de JSONs versionados em `apps/api/src/tracks/content/*.json`, sincronizados com o banco ao subir a API. O Gemini fica só na **justificativa** da trilha e no **reajuste** do roadmap, e na geração de candidatos de quiz e docs pelos scripts de curadoria (que sempre passam por revisão humana).
 
-## 2. Escopo desta fase
+Status: **ambiente de testes**, em planos gratuitos (Neon, Render, Vercel), sem domínio próprio.
 
-Escopo **completo**, conforme `REQUIREMENTS.md` — todos os FRs (FR-01 a FR-04) fazem parte do plano, incluindo o reajuste dinâmico (FR-04). Ordem de implementação sugerida (respeitando dependências):
+## 2. Estado atual e próximos passos
 
-1. Monorepo + skeleton (`apps/web`, `apps/api`, `packages/shared-types`)
-2. Auth (FR-03.1) — necessário porque roadmap é vinculado a usuário desde o início
-3. Wizard (FR-01) end-to-end, sem IA ainda (mock de resposta)
-4. Integração Gemini + Structured Output (FR-02.1)
-5. Cache de roadmaps pré-gerados (FR-02.2)
-6. Persistência do roadmap + progresso (FR-03.2, FR-03.3)
-7. Reajuste dinâmico (FR-04)
+Todos os FRs de `REQUIREMENTS.md` estão implementados (FR-01 a FR-09). Em aberto:
 
-Não pule etapas — cada uma deve ter testes básicos passando antes de avançar pra próxima (spec-driven: a spec de cada etapa vem do REQUIREMENTS.md, e o "done" dela é o comportamento descrito lá).
+- Ampliar as trilhas: o Backend hoje ensina só Node.js; a ideia é permitir outras linguagens (Go, Java...). Novos roadmaps além dos 4.
+- Testes E2E do fluxo do wizard no front (hoje só há testes unitários na API).
+- Domínio próprio e saída do ambiente de testes.
 
-## 3. Decisões técnicas (resolvendo os "ou" do ARCHITECTURE.md)
+## 3. Decisões técnicas
 
 | Decisão | Escolha | Motivo |
 |---|---|---|
-| ORM | **TypeORM** | Consistência com a stack que o dev usa no estágio |
-| Gerenciador de workspace | pnpm | Mais rápido e eficiente em disco para monorepo |
-| Estratégia de cache (FR-02.2) | **Match exato** dos critérios do wizard (targetArea + faixa de tempo semanal + preferência de afinidade + estilo de aprendizado) | Simplicidade: uma constraint composta/hash dos critérios na tabela de roadmaps pré-gerados, sem necessidade de embeddings/similaridade nessa fase |
-| Auth | JWT + Passport (email/senha no MVP; social provider fica como extensão, não bloqueia o resto) | Reduz escopo da primeira entrega de auth sem violar FR-03.1 |
+| Conteúdo | Trilhas curadas em JSON, no banco | Qualidade revisável, geração instantânea, sem depender de IA para o roadmap |
+| ORM | TypeORM, com migrations (`migrationsRun`, sem `synchronize`) | Consistência com a stack já usada |
+| Workspace | pnpm | Rápido e eficiente em disco para monorepo |
+| Auth | JWT de acesso curto + refresh em cookie, Passport; Google opcional | Reduz escopo sem violar FR-03.1 |
+| Cache de roadmaps (`roadmap_templates`) | **Legado**, não é mais usado na geração | Substituído pelas trilhas curadas |
+| Recursos de estudo | Vídeos e docs no JSON da trilha; fila em segundo plano busca vídeos extras no YouTube | A cota do YouTube é pequena (~100 buscas/dia) |
+| Tarefas agendadas | GitHub Actions chama rotas `/cron/*` com `CRON_SECRET` | O cron grátis da Vercel roda só 1x por dia |
+| E-mail | Nodemailer (SMTP) ou Resend (HTTP) | O plano grátis do Render bloqueia SMTP; lá use Resend |
+| Deploy | Neon (banco) + Render (API) + Vercel (web) | Planos gratuitos |
 
 ## 4. Stack
 
-- **apps/web:** Next.js (App Router), Tailwind + Shadcn UI, TanStack Query (server state) + Zustand (estado do wizard)
-- **apps/api:** NestJS, TypeORM, PostgreSQL, JWT/Passport, `@google/genai`
-- **packages/shared-types:** DTOs/interfaces compartilhados (contrato entre web e api — sempre atualizar aqui antes de mudar payloads)
+- **apps/web:** Next.js 16 (App Router), Tailwind + Shadcn UI, TanStack Query (estado do servidor) + Zustand (estado do wizard), Sandpack (desafios de código)
+- **apps/api:** NestJS 11, TypeORM, PostgreSQL 16, JWT/Passport, `@google/genai`, Nodemailer/Resend
+- **packages/shared-types:** DTOs, constantes e funções puras compartilhados (contrato entre web e api). Sempre atualizar aqui antes de mudar payloads.
 
-## 5. Modelo de dados (base — ver ARCHITECTURE.md seção 4)
+Em `apps/web`, leia o `AGENTS.md` antes de escrever código: esta versão do Next.js tem mudanças que podem diferir do que você conhece.
 
-Adições necessárias para as decisões acima:
-- `RoadmapCriteria` (ou colunas indexadas em `Roadmap`): `targetArea`, `weeklyTimeRange`, `affinityPreference`, `learningStyle` — usados como chave de match exato do cache.
-- `Roadmap.status`: enum sugerido `draft | active | archived`.
-- Histórico de reajustes (FR-04.2) precisa manter o progresso: **nunca deletar Topics concluídos ao recalcular** — a IA deve receber o progresso atual como contexto e reorganizar apenas o que resta.
+## 5. Regras de dados
+
+- Cada roadmap do usuário é uma **cópia própria** da trilha. Mudar o JSON de uma trilha não altera roadmaps já criados.
+- **Nunca apagar tópicos concluídos** ao reajustar: a IA recebe o progresso atual como contexto e reorganiza apenas o que resta.
+- O progresso conta **etapas** = tópicos de estudo + projetos de módulo. Use as funções de `packages/shared-types` (`steps.ts`); não crie outra fórmula.
+- Mudança de schema entra como migration em `apps/api/src/migrations`.
 
 ## 6. Integração com Gemini
 
-- System Instructions devem forçar Structured Output (JSON Schema estrito) — sem parsing manual no frontend (NFR-01).
-- Toda chamada ao Gemini passa por uma camada de serviço isolada em `apps/api` (ex: `RoadmapAiService`), nunca chamada direto do controller — facilita trocar de provider de IA depois.
-- Fallback do cache (FR-02.2) acontece **antes** dessa camada: se houver match exato, não chama o Gemini.
+- Saída estruturada (JSON Schema) e validação da resposta antes de usar: sem parsing manual no frontend (NFR-01).
+- Toda chamada ao Gemini passa por serviços isolados em `apps/api` (`TrackJustificationService`, `RoadmapAdjustService`), nunca direto do controller.
+- Lista de modelos em `GEMINI_MODELS`, com retry, backoff e tempo total limitado. Falha vira 502, 503 ou 504.
+- A justificativa tem texto de reserva por regra: a geração do roadmap **nunca** falha por erro de IA.
 
-## 7. Convenções de execução (vibecoding)
+## 7. Convenções de execução
 
-- Cada FR implementado = 1 branch/PR, sempre referenciando o número do FR no título do commit (ex: `feat(FR-01): wizard multi-step com Zustand`).
-- Testes: unitários no NestJS (services) e ao menos smoke test no fluxo crítico do wizard no Next.js.
-- Nunca commitar API key do Gemini — usar `.env` + `.env.example` documentado.
-- Todo endpoint novo em `apps/api` precisa do DTO correspondente criado/atualizado em `packages/shared-types` no mesmo PR.
-
-## 8. Em aberto (revisitar quando chegar na etapa)
-
-- Provider social de auth (Google? GitHub?) — decidir na etapa 2.
-- Deploy: seguir o mesmo padrão usado no BarberSync (Neon + Render + Vercel) ou definir outro? — decidir perto da etapa de deploy.
+- Branch por mudança e PR para a `main`. Commits no formato `tipo(escopo): resumo`, em português, referenciando o FR quando houver (ex: `feat(FR-05): quiz por tópico`).
+- Testes: unitários no NestJS (`pnpm --filter api test`), lint no front (`pnpm --filter web lint`) e `pnpm build` antes do PR.
+- Nunca commitar chave de API, senha ou `.env`. Variáveis novas entram documentadas em `apps/api/.env.example` ou `apps/web/.env.example`.
+- Todo endpoint novo em `apps/api` precisa do DTO correspondente em `packages/shared-types` no mesmo PR.
+- Conteúdo de trilha gerado com IA (quiz, docs, vídeos) passa por validação de links e **revisão do diff** antes de commitar. Scripts em `apps/api/scripts` (`docs:curate`, `quiz:curate`, `videos`, `links:check`, `content:scan`).
+- Anotações de trabalho (especificações internas, auditorias, pesquisas) não vão para o repositório. Se criar uma pasta `docs/` local, mantenha-a fora do commit.
