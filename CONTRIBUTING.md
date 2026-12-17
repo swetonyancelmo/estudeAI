@@ -24,7 +24,7 @@ Para a maioria das contribuições você **não precisa** de chave do Gemini, do
 
 ## Contribuindo com conteúdo
 
-As trilhas ficam em `apps/api/src/tracks/content/*.json` e são a fonte de verdade: mudar uma trilha é editar o JSON em um PR. Ao subir, a API compara o hash do arquivo e atualiza o banco sozinha.
+As trilhas ficam em `apps/api/src/tracks/content/*.json` e são a fonte de verdade: mudar uma trilha é editar o JSON em um PR. Ao subir, a API compara o hash da trilha e atualiza o banco sozinha.
 
 Cada trilha tem `modules`, cada módulo tem `topics` e um `project`. Um tópico tem, entre outros campos:
 
@@ -38,6 +38,8 @@ Cada trilha tem `modules`, cada módulo tem `topics` e um `project`. Um tópico 
 | `docs` | links de documentação oficial |
 | `quiz` | perguntas com 4 alternativas, `answerIndex` e `explanation` |
 | `videos` | até 4 vídeos, `{ title, url, channel }` com `url` no formato `https://www.youtube.com/watch?v=<id>` |
+
+Tópicos que não dependem de linguagem (Git, HTTP, SQL...) podem ser escritos uma vez só, em `shared-topics.json`. A trilha os usa com `{ "use": "<slug>" }` no lugar do tópico, e pode trocar apenas `prerequisites` e `required`. Corrigir um tópico ali corrige todas as trilhas que o usam.
 
 Regras que a validação cobra (veja `apps/api/src/tracks/track-content.spec.ts`): slugs únicos, pré-requisitos existentes e anteriores, nenhum tópico obrigatório dependendo de opcional, campos e valores dentro do combinado.
 

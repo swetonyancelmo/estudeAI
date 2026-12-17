@@ -4,6 +4,7 @@
  *   pnpm docs:curate frontend            # tópicos ainda sem `docs`
  *   pnpm docs:curate frontend --force    # refaz todos
  *   pnpm docs:curate frontend --limit 5  # só os 5 primeiros pendentes
+ *   pnpm docs:curate shared-topics       # os tópicos compartilhados entre trilhas
  *
  * O Gemini SUGERE links; nenhum entra sem passar por uma requisição de verdade:
  *  - MDN: a versão JSON da página precisa existir (pt-BR, senão en-US). Grava
@@ -16,24 +17,23 @@
  */
 import 'dotenv/config';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
 import {
   MAX_TOPIC_DOCS,
   OFFICIAL_DOC_HOSTS,
-  TRACK_SLUGS,
   isOfficialDocUrl,
   looksGarbled,
-  validateTrackContent,
-  type TrackContent,
   type TrackDocContent,
-  type TrackSlug,
 } from '../src/tracks/track-content';
 import { mdnJsonUrl, parseMdnUrl } from '../src/docs/mdn-url';
+import {
+  CONTENT_TARGETS,
+  isContentTarget,
+  openContentTarget,
+} from './content-target';
 import { generateJson, sleep } from './gemini-json';
 import { assertSameContent, setTopicDocs } from './track-json-docs';
 
-const CONTENT_DIR = join(__dirname, '..', 'src', 'tracks', 'content');
 const DOCS_PER_TOPIC = 3;
 const FETCH_TIMEOUT_MS = 20_000;
 const DELAY_MS = 1_500;
@@ -57,14 +57,14 @@ interface Suggestion {
 
 function parseArgs() {
   const [track, ...rest] = process.argv.slice(2);
-  if (!TRACK_SLUGS.includes(track as TrackSlug)) {
+  if (!isContentTarget(track)) {
     throw new Error(
-      `Uso: pnpm docs:curate <${TRACK_SLUGS.join('|')}> [--force] [--limit N]`,
+      `Uso: pnpm docs:curate <${CONTENT_TARGETS.join('|')}> [--force] [--limit N]`,
     );
   }
   const limitIndex = rest.indexOf('--limit');
   return {
-    track: track as TrackSlug,
+    track,
     force: rest.includes('--force'),
     limit: limitIndex >= 0 ? Number(rest[limitIndex + 1]) : Infinity,
   };
@@ -199,8 +199,8 @@ async function main() {
   if (!apiKey) throw new Error('GEMINI_API_KEY ausente no .env da API.');
   const ai = new GoogleGenAI({ apiKey });
 
-  const file = join(CONTENT_DIR, `${track}.json`);
-  const content = JSON.parse(readFileSync(file, 'utf8')) as TrackContent;
+  const content = openContentTarget(track);
+  const { file } = content;
 
   const pending = content.modules.flatMap((module) =>
     module.topics
@@ -254,14 +254,14 @@ async function main() {
     if (docs.length === 0) empty.push(topic.title);
 
     // Grava a cada tópico: interromper no meio não perde o que já foi checado.
-    validateTrackContent(content, track);
+    content.validate();
     // Só o bloco `docs` do tópico muda no texto: o diff mostra só as docs.
     const text = setTopicDocs(
       readFileSync(file, 'utf8'),
       topic.slug,
       topic.docs,
     );
-    assertSameContent(text, content);
+    assertSameContent(text, content.raw);
     writeFileSync(file, text);
   }
 
