@@ -4,6 +4,7 @@
  *   pnpm quiz:curate frontend            # tópicos ainda sem `quiz`
  *   pnpm quiz:curate frontend --force    # refaz todos
  *   pnpm quiz:curate frontend --limit 5  # só os 5 primeiros pendentes
+ *   pnpm quiz:curate shared-topics       # os tópicos compartilhados entre trilhas
  *
  * O Gemini escreve cada pergunta como enunciado + resposta certa + 3 erradas
  * + explicação. A POSIÇÃO da certa é decidida aqui, não pela IA: nas 4
@@ -17,22 +18,20 @@
 import 'dotenv/config';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { GoogleGenAI, Type } from '@google/genai';
 import { QUIZ_OPTION_COUNT } from '@estudeai/shared-types';
 import {
-  TRACK_SLUGS,
-  validateTrackContent,
-  type TrackContent,
-  type TrackModuleContent,
   type TrackQuizQuestionContent,
-  type TrackSlug,
   type TrackTopicContent,
 } from '../src/tracks/track-content';
+import {
+  CONTENT_TARGETS,
+  isContentTarget,
+  openContentTarget,
+} from './content-target';
 import { generateJson, sleep } from './gemini-json';
 import { assertSameContent, setTopicQuiz } from './track-json-docs';
 
-const CONTENT_DIR = join(__dirname, '..', 'src', 'tracks', 'content');
 const QUESTIONS_PER_TOPIC = 4;
 /** Pedimos mais do que usamos: as regras descartam parte das perguntas. */
 const DRAFTS_PER_CALL = 6;
@@ -66,14 +65,14 @@ interface DraftQuestion {
 
 function parseArgs() {
   const [track, ...rest] = process.argv.slice(2);
-  if (!TRACK_SLUGS.includes(track as TrackSlug)) {
+  if (!isContentTarget(track)) {
     throw new Error(
-      `Uso: pnpm quiz:curate <${TRACK_SLUGS.join('|')}> [--force] [--limit N]`,
+      `Uso: pnpm quiz:curate <${CONTENT_TARGETS.join('|')}> [--force] [--limit N]`,
     );
   }
   const limitIndex = rest.indexOf('--limit');
   return {
-    track: track as TrackSlug,
+    track,
     force: rest.includes('--force'),
     limit: limitIndex >= 0 ? Number(rest[limitIndex + 1]) : Infinity,
   };
@@ -197,14 +196,14 @@ function toQuestion(
 
 async function draftQuiz(
   ai: GoogleGenAI,
-  track: TrackContent,
-  module: TrackModuleContent,
+  trackTitle: string,
+  moduleTitle: string,
   topic: TrackTopicContent,
 ): Promise<DraftQuestion[]> {
   const docs = (topic.docs ?? []).map((doc) => `- ${doc.title}`).join('\n');
   const prompt = [
-    `Trilha: ${track.title}`,
-    `Módulo: ${module.title}`,
+    `Trilha: ${trackTitle}`,
+    `Módulo: ${moduleTitle}`,
     `Tópico: ${topic.title}`,
     `Nível: ${topic.level}`,
     docs ? `Documentação que a pessoa estudou:\n${docs}` : '',
@@ -245,8 +244,8 @@ async function main() {
   if (!apiKey) throw new Error('GEMINI_API_KEY ausente no .env da API.');
   const ai = new GoogleGenAI({ apiKey });
 
-  const file = join(CONTENT_DIR, `${track}.json`);
-  const content = JSON.parse(readFileSync(file, 'utf8')) as TrackContent;
+  const content = openContentTarget(track);
+  const { file } = content;
 
   const pending = content.modules.flatMap((module) =>
     module.topics
@@ -269,7 +268,7 @@ async function main() {
     for (let attempt = 1; attempt <= MAX_TRIES_PER_TOPIC && !quiz; attempt++) {
       let drafts: DraftQuestion[];
       try {
-        drafts = await draftQuiz(ai, content, module, topic);
+        drafts = await draftQuiz(ai, content.title, module.title, topic);
       } catch (error) {
         console.log(
           `  ✗ Gemini falhou: ${String(error).slice(0, 160)} — parando aqui.`,
@@ -309,9 +308,9 @@ async function main() {
 
     topic.quiz = quiz;
     // Valida a trilha inteira antes de gravar: nada inválido chega ao arquivo.
-    validateTrackContent(content, track);
+    content.validate();
     const text = setTopicQuiz(readFileSync(file, 'utf8'), topic.slug, quiz);
-    assertSameContent(text, content);
+    assertSameContent(text, content.raw);
     writeFileSync(file, text);
     written++;
     console.log(`  ✓ ${quiz.length} perguntas`);

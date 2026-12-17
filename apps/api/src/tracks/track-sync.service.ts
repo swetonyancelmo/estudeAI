@@ -73,8 +73,9 @@ function toProjectGuide(project: TrackProjectContent): ProjectGuideDto | null {
 /**
  * Leva o conteúdo dos JSONs (`./content`) para o banco, no boot.
  *
- * O JSON é a fonte de verdade e o banco é o espelho: se o hash do arquivo bate
- * com `tracks.content_hash`, não há nada a fazer (o caso de quase todo boot).
+ * O JSON é a fonte de verdade e o banco é o espelho: se o hash da trilha
+ * montada bate com `tracks.content_hash`, não há nada a fazer (o caso de quase
+ * todo boot).
  *
  * Quando muda, a trilha é ATUALIZADA NO LUGAR, casando módulos e tópicos pelo
  * slug — nunca apagada e recriada. Isso mantém os ids estáveis, e é o que

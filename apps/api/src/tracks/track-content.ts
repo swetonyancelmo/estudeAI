@@ -12,6 +12,7 @@ import {
   type KnownSkill,
   type TrackTopicLevel,
 } from '@estudeai/shared-types';
+import { readSharedTopics, resolveSharedTopics } from './shared-topics';
 import { isCanonicalYoutubeUrl } from './youtube-video-url';
 
 /**
@@ -132,7 +133,10 @@ export interface TrackContent {
 
 export interface LoadedTrack {
   content: TrackContent;
-  /** SHA-256 do arquivo cru: muda com qualquer edição, inclusive de texto. */
+  /**
+   * SHA-256 da trilha montada, já com os tópicos compartilhados: corrigir um
+   * deles muda o hash de toda trilha que o usa, e só dessas.
+   */
   hash: string;
 }
 
@@ -630,22 +634,39 @@ function validateChallenges(
   return problems;
 }
 
-/** Lê, valida e calcula o hash de uma trilha. Lança se o conteúdo for inválido. */
+/**
+ * Lê uma trilha, troca as referências pelos tópicos compartilhados, valida o
+ * resultado e calcula o hash. Lança se o conteúdo for inválido.
+ */
 export function loadTrack(
   slug: TrackSlug,
   directory: string = join(__dirname, 'content'),
 ): LoadedTrack {
-  const file = readFileSync(join(directory, `${slug}.json`), 'utf8');
   let parsed: unknown;
+  let shared: unknown;
   try {
-    parsed = JSON.parse(file);
+    parsed = JSON.parse(readFileSync(join(directory, `${slug}.json`), 'utf8'));
+    shared = readSharedTopics(directory);
   } catch (error) {
+    if (!(error instanceof SyntaxError)) throw error;
     throw new InvalidTrackContentError(slug, [
-      `JSON malformado: ${error instanceof Error ? error.message : String(error)}`,
+      `JSON malformado: ${error.message}`,
     ]);
   }
+  const content = mountTrack(parsed, shared, slug);
   return {
-    content: validateTrackContent(parsed, slug),
-    hash: createHash('sha256').update(file).digest('hex'),
+    content,
+    hash: createHash('sha256').update(JSON.stringify(content)).digest('hex'),
   };
+}
+
+/** Monta a trilha com os tópicos compartilhados e valida o resultado. */
+export function mountTrack(
+  raw: unknown,
+  shared: unknown,
+  slug: TrackSlug,
+): TrackContent {
+  const { track, problems } = resolveSharedTopics(raw, shared);
+  if (problems.length > 0) throw new InvalidTrackContentError(slug, problems);
+  return validateTrackContent(track, slug);
 }

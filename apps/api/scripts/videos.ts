@@ -7,6 +7,7 @@
  *   pnpm videos import frontend aulas.json       # valida e grava no JSON da trilha
  *   pnpm videos import frontend aulas.json --dry-run   # só confere, não grava
  *   pnpm videos import frontend aulas.json --replace   # troca os vídeos atuais
+ *   pnpm videos list shared-topics               # os tópicos compartilhados
  *
  * O arquivo de entrada é o que o Claude web devolve (docs/PROMPT-VIDEOS.md):
  *
@@ -26,22 +27,22 @@
  * as aulas. Revise o diff antes de commitar.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
 import {
   MAX_TOPIC_VIDEOS,
-  TRACK_SLUGS,
-  validateTrackContent,
-  type TrackContent,
-  type TrackSlug,
   type TrackVideoContent,
 } from '../src/tracks/track-content';
 import {
   canonicalYoutubeUrl,
   parseYoutubeVideoId,
 } from '../src/tracks/youtube-video-url';
+import {
+  CONTENT_TARGETS,
+  isContentTarget,
+  openContentTarget,
+  type ContentTargetName,
+} from './content-target';
 import { assertSameContent, setTopicField } from './track-json-docs';
 
-const CONTENT_DIR = join(__dirname, '..', 'src', 'tracks', 'content');
 const OEMBED_URL = 'https://www.youtube.com/oembed';
 const FETCH_TIMEOUT_MS = 15_000;
 const DELAY_MS = 300;
@@ -58,18 +59,12 @@ interface Suggestion {
 }
 
 const USAGE = `Uso:
-  pnpm videos list <${TRACK_SLUGS.join('|')}> [--missing] [--module <slug>]
-  pnpm videos import <${TRACK_SLUGS.join('|')}> <arquivo.json> [--dry-run] [--replace]`;
+  pnpm videos list <${CONTENT_TARGETS.join('|')}> [--missing] [--module <slug>]
+  pnpm videos import <${CONTENT_TARGETS.join('|')}> <arquivo.json> [--dry-run] [--replace]`;
 
-function trackArg(value: string | undefined): TrackSlug {
-  if (!TRACK_SLUGS.includes(value as TrackSlug)) throw new Error(USAGE);
-  return value as TrackSlug;
-}
-
-function loadFile(track: TrackSlug) {
-  const file = join(CONTENT_DIR, `${track}.json`);
-  const content = JSON.parse(readFileSync(file, 'utf8')) as TrackContent;
-  return { file, content };
+function trackArg(value: string | undefined): ContentTargetName {
+  if (!isContentTarget(value)) throw new Error(USAGE);
+  return value;
 }
 
 /** Lista os tópicos no formato que o prompt pede: um por linha, com o slug. */
@@ -79,7 +74,7 @@ function list(argv: string[]) {
   const moduleIndex = argv.indexOf('--module');
   const onlyModule = moduleIndex >= 0 ? argv[moduleIndex + 1] : undefined;
 
-  const { content } = loadFile(track);
+  const content = openContentTarget(track);
   if (onlyModule && !content.modules.some((m) => m.slug === onlyModule)) {
     throw new Error(
       `Módulo "${onlyModule}" não existe. Módulos: ${content.modules
@@ -220,7 +215,8 @@ async function importVideos(argv: string[]) {
   const replace = argv.includes('--replace');
 
   const input = parseInput(readFileSync(inputPath, 'utf8'));
-  const { file, content } = loadFile(track);
+  const content = openContentTarget(track);
+  const { file } = content;
   const topics = new Map(
     content.modules.flatMap((module) =>
       module.topics.map((topic) => [topic.slug, topic] as const),
@@ -286,14 +282,14 @@ async function importVideos(argv: string[]) {
     if (dryRun) continue;
 
     // Grava a cada tópico: interromper no meio não perde o que já foi checado.
-    validateTrackContent(content, track);
+    content.validate();
     const text = setTopicField(
       readFileSync(file, 'utf8'),
       slug,
       'videos',
       topic.videos,
     );
-    assertSameContent(text, content);
+    assertSameContent(text, content.raw);
     writeFileSync(file, text);
   }
 
