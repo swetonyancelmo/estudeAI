@@ -24,6 +24,7 @@ export const STEP_SHORT_LABELS: Record<keyof WizardAnswers, string> = {
   goal: "Objetivo",
   area: "Área",
   affinity: "Afinidade",
+  technology: "Tecnologia",
   knownSkills: "Bagagem",
   weeklyTime: "Tempo",
   learningStyle: "Estilo",

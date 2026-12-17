@@ -23,7 +23,12 @@ import type {
   UpdateResourceProgressRequestDto,
   WizardAnswers,
 } from '@estudeai/shared-types';
-import { WEEKLY_HOURS, stepProgress } from '@estudeai/shared-types';
+import {
+  WEEKLY_HOURS,
+  findTrack,
+  stepProgress,
+  trackLabel,
+} from '@estudeai/shared-types';
 import { AchievementService } from '../achievements/achievement.service';
 import { EventsService } from '../events/events.service';
 import { LinkCheckService } from '../links/link-check.service';
@@ -54,6 +59,7 @@ interface NextTopicRow {
 interface RoadmapListRow {
   id: string;
   targetArea: RoadmapListItemDto['targetArea'];
+  trackSlug: string | null;
   status: RoadmapListItemDto['status'];
   createdAt: Date;
   totalTopics: string;
@@ -193,6 +199,7 @@ export class UserRoadmapService {
       .leftJoin('m.topics', 't')
       .select('r.id', 'id')
       .addSelect('r.targetArea', 'targetArea')
+      .addSelect('r.trackSlug', 'trackSlug')
       .addSelect('r.status', 'status')
       .addSelect('r.createdAt', 'createdAt')
       .addSelect('COUNT(t.id)', 'totalTopics')
@@ -207,6 +214,7 @@ export class UserRoadmapService {
     return rows.map((row) => ({
       id: row.id,
       targetArea: row.targetArea,
+      trackLabel: trackLabel(row.trackSlug, row.targetArea),
       status: row.status,
       createdAt: new Date(row.createdAt).toISOString(),
       progress: this.toProgress(
@@ -686,6 +694,8 @@ export class UserRoadmapService {
     return {
       id: roadmap.id,
       targetArea: roadmap.targetArea,
+      trackLabel: trackLabel(roadmap.trackSlug, roadmap.targetArea),
+      technology: findTrack(roadmap.trackSlug)?.technology ?? null,
       justification: roadmap.justification,
       status: roadmap.status,
       createdAt: roadmap.createdAt.toISOString(),
