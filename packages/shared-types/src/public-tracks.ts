@@ -1,11 +1,13 @@
 import type { TargetArea, TrackTopicLevel } from "./roadmap";
+import type { TrackSlug } from "./tracks";
 
 // Catálogo público das trilhas (`/trilhas`). Lista de campos fechada: quiz,
 // desafios e soluções não fazem parte deste contrato.
 
 /** Item de `GET /public/tracks`. */
 export interface PublicTrackSummaryDto {
-  slug: TargetArea;
+  slug: TrackSlug;
+  area: TargetArea;
   title: string;
   description: string;
   moduleCount: number;
@@ -56,7 +58,8 @@ export interface ProjectGuideDto {
 export interface PublicProjectSummaryDto extends PublicTrackProjectDto {
   /** `<trilha>-<módulo>`, ex.: `frontend-css`. */
   slug: string;
-  trackSlug: TargetArea;
+  trackSlug: TrackSlug;
+  area: TargetArea;
   moduleSlug: string;
   moduleTitle: string;
   /** Posição do módulo na trilha, começando em 1. */

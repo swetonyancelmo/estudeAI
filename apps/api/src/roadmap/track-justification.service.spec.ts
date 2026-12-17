@@ -27,7 +27,8 @@ const answers: WizardAnswers = {
 };
 
 const facts: JustificationFacts = {
-  area: 'frontend',
+  trackLabel: 'Frontend',
+  technology: 'react',
   areaChosenByUser: false,
   moduleCount: 9,
   topicCount: 44,
@@ -65,7 +66,13 @@ describe('buildRuleJustification', () => {
   it('quem escolheu a área não ouve que foi a afinidade que decidiu', () => {
     const text = buildRuleJustification(
       { ...answers, area: 'devops', affinity: undefined, knownSkills: [] },
-      { ...facts, area: 'devops', areaChosenByUser: true, knownTopicCount: 0 },
+      {
+        ...facts,
+        trackLabel: 'DevOps',
+        technology: null,
+        areaChosenByUser: true,
+        knownTopicCount: 0,
+      },
     );
 
     expect(text).toContain('Você escolheu a trilha de DevOps');
@@ -93,6 +100,24 @@ describe('buildJustificationPrompt', () => {
     expect(prompt).toContain('Trilha: Frontend');
     expect(prompt).toContain('Git, HTML e CSS');
     expect(prompt).toContain('44 tópicos em 9 módulos');
+  });
+
+  it('diz a tecnologia quando a trilha tem uma', () => {
+    const java = {
+      ...facts,
+      trackLabel: 'Backend com Java',
+      technology: 'java' as const,
+    };
+
+    expect(buildJustificationPrompt(answers, java)).toContain(
+      '- Tecnologia principal: Java',
+    );
+    expect(buildRuleJustification(answers, java)).toContain(
+      'a trilha de Backend com Java',
+    );
+    expect(
+      buildJustificationPrompt(answers, { ...facts, technology: null }),
+    ).not.toContain('Tecnologia principal');
   });
 });
 

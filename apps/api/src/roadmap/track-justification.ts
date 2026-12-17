@@ -1,7 +1,8 @@
-import type {
-  KnownSkill,
-  TargetArea,
-  WizardAnswers,
+import {
+  TECHNOLOGY_NAMES,
+  type KnownSkill,
+  type Technology,
+  type WizardAnswers,
 } from '@estudeai/shared-types';
 
 /**
@@ -15,7 +16,9 @@ import type {
 
 /** Números do roadmap já recortado, para a justificativa não inventar nenhum. */
 export interface JustificationFacts {
-  area: TargetArea;
+  /** Nome da trilha no catálogo, ex.: "Backend com Java". */
+  trackLabel: string;
+  technology: Technology | null;
   /** false = a regra escolheu por ela (respondeu "ainda não sei"). */
   areaChosenByUser: boolean;
   moduleCount: number;
@@ -23,13 +26,6 @@ export interface JustificationFacts {
   /** Tópicos que nascem concluídos pelas habilidades declaradas. */
   knownTopicCount: number;
 }
-
-export const AREA_NAMES: Record<TargetArea, string> = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  fullstack: 'Fullstack',
-  devops: 'DevOps',
-};
 
 const GOAL_TEXT: Record<WizardAnswers['goal'], string> = {
   mercado: 'entrar no mercado como desenvolvedor(a)',
@@ -87,13 +83,12 @@ export function buildRuleJustification(
   answers: WizardAnswers,
   facts: JustificationFacts,
 ): string {
-  const area = AREA_NAMES[facts.area];
   const goal = GOAL_TEXT[answers.goal];
 
   const why =
     facts.areaChosenByUser || !answers.affinity
-      ? `Você escolheu a trilha de ${area}, e ela serve bem ao seu objetivo de ${goal}.`
-      : `Pela sua afinidade com ${AFFINITY_TEXT[answers.affinity]} e pelo seu objetivo de ${goal}, a trilha de ${area} é a que mais combina com você.`;
+      ? `Você escolheu a trilha de ${facts.trackLabel}, e ela serve bem ao seu objetivo de ${goal}.`
+      : `Pela sua afinidade com ${AFFINITY_TEXT[answers.affinity]} e pelo seu objetivo de ${goal}, a trilha de ${facts.trackLabel} é a que mais combina com você.`;
 
   const size = `Com ${WEEKLY_TIME_TEXT[answers.weeklyTime]}, ${DEPTH_TEXT[answers.weeklyTime]}: ${plural(facts.topicCount, 'tópico', 'tópicos')} em ${plural(facts.moduleCount, 'módulo', 'módulos')}.`;
 
@@ -125,13 +120,16 @@ export function buildJustificationPrompt(
 
   return [
     'Dados do estudante e do roadmap montado:',
-    `- Trilha: ${AREA_NAMES[facts.area]} (${
+    `- Trilha: ${facts.trackLabel} (${
       facts.areaChosenByUser
         ? 'escolhida pelo próprio estudante'
         : `indicada pela afinidade com ${
             answers.affinity ? AFFINITY_TEXT[answers.affinity] : 'a área'
           }`
     })`,
+    ...(facts.technology
+      ? [`- Tecnologia principal: ${TECHNOLOGY_NAMES[facts.technology]}`]
+      : []),
     `- Objetivo: ${GOAL_TEXT[answers.goal]}`,
     `- Tempo disponível: ${WEEKLY_TIME_TEXT[answers.weeklyTime]}`,
     `- Estilo de aprendizado: ${answers.learningStyle}`,

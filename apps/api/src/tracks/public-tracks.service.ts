@@ -2,13 +2,15 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
-  TARGET_AREAS,
+  TRACK_CATALOG,
+  findTrack,
   type PublicProjectDto,
   type PublicProjectSummaryDto,
   type PublicTrackDto,
   type PublicTrackModuleDto,
   type PublicTrackSummaryDto,
-  type TargetArea,
+  type TrackCatalogEntry,
+  type TrackSlug,
 } from '@estudeai/shared-types';
 import { Track } from './entities/track.entity';
 
@@ -17,8 +19,23 @@ const RELATIONS = { modules: { topics: true } };
 const byOrder = <T extends { order: number }>(items: T[]) =>
   [...items].sort((a, b) => a.order - b.order);
 
-const isTrackSlug = (value: string): value is TargetArea =>
-  (TARGET_AREAS as readonly string[]).includes(value);
+/** Trilha em produção não aparece aqui nem por link direto. */
+const isPublic = (slug: string) => findTrack(slug)?.published === true;
+
+/**
+ * Trilhas a que o slug de um projeto (`<trilha>-<módulo>`) pode pertencer. Os
+ * dois lados têm hífen, então `backend-java-apis` casa com `backend-java` e com
+ * `backend`: a mais específica vem primeiro.
+ */
+export function projectTrackCandidates(
+  slug: string,
+  catalog: readonly TrackCatalogEntry[] = TRACK_CATALOG,
+): string[] {
+  return catalog
+    .filter((track) => track.published && slug.startsWith(`${track.slug}-`))
+    .map((track) => track.slug)
+    .sort((a, b) => b.length - a.length);
+}
 
 /**
  * Monta o contrato público campo a campo: nada da entidade passa por
@@ -49,7 +66,8 @@ function toSummary(
 ): PublicTrackSummaryDto {
   const topics = modules.flatMap((module) => module.topics);
   return {
-    slug: track.slug as TargetArea,
+    slug: track.slug as TrackSlug,
+    area: findTrack(track.slug)!.area,
     title: track.title,
     description: track.description,
     moduleCount: modules.length,
@@ -64,7 +82,8 @@ function toSummary(
 function toProjectSummaries(track: Track): PublicProjectSummaryDto[] {
   return byOrder(track.modules).map((module, index) => ({
     slug: `${track.slug}-${module.slug}`,
-    trackSlug: track.slug as TargetArea,
+    trackSlug: track.slug as TrackSlug,
+    area: findTrack(track.slug)!.area,
     moduleSlug: module.slug,
     moduleTitle: module.title,
     stationNumber: index + 1,
@@ -93,43 +112,42 @@ export class PublicTracksService {
 
   /** O slug é `<trilha>-<módulo>`; nomes de módulo se repetem entre trilhas. */
   async findProject(slug: string): Promise<PublicProjectDto> {
-    const trackSlug = slug.split('-', 1)[0];
-    const track = isTrackSlug(trackSlug)
-      ? await this.tracks.findOne({
-          where: { slug: trackSlug },
-          relations: { modules: true },
-        })
-      : null;
-    const summary =
-      track && toProjectSummaries(track).find((item) => item.slug === slug);
-    if (!track || !summary) {
-      throw new NotFoundException('Projeto não encontrado.');
+    for (const trackSlug of projectTrackCandidates(slug)) {
+      const track = await this.tracks.findOne({
+        where: { slug: trackSlug },
+        relations: { modules: true },
+      });
+      const summary =
+        track && toProjectSummaries(track).find((item) => item.slug === slug);
+      if (!summary) continue;
+
+      const module = track.modules.find((m) => m.slug === summary.moduleSlug);
+      const guide = module?.projectGuide;
+      return {
+        ...summary,
+        guide: guide
+          ? {
+              deliverables: guide.deliverables,
+              steps: guide.steps,
+              doneWhen: guide.doneWhen,
+            }
+          : null,
+      };
     }
-    const module = track.modules.find((m) => m.slug === summary.moduleSlug);
-    const guide = module?.projectGuide;
-    return {
-      ...summary,
-      guide: guide
-        ? {
-            deliverables: guide.deliverables,
-            steps: guide.steps,
-            doneWhen: guide.doneWhen,
-          }
-        : null,
-    };
+    throw new NotFoundException('Projeto não encontrado.');
   }
 
   private async allInProductOrder(): Promise<Track[]> {
     const rows = await this.tracks.find({ relations: RELATIONS });
     const position = (slug: string) =>
-      (TARGET_AREAS as readonly string[]).indexOf(slug);
+      TRACK_CATALOG.findIndex((track) => track.slug === slug);
     return rows
-      .filter((track) => isTrackSlug(track.slug))
+      .filter((track) => isPublic(track.slug))
       .sort((a, b) => position(a.slug) - position(b.slug));
   }
 
   async findBySlug(slug: string): Promise<PublicTrackDto> {
-    const track = isTrackSlug(slug)
+    const track = isPublic(slug)
       ? await this.tracks.findOne({ where: { slug }, relations: RELATIONS })
       : null;
     if (!track) throw new NotFoundException('Trilha não encontrada.');

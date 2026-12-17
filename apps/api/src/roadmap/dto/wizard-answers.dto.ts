@@ -1,20 +1,38 @@
-import { ArrayUnique, IsArray, IsIn, ValidateIf } from 'class-validator';
+import {
+  ArrayUnique,
+  IsArray,
+  IsIn,
+  ValidateBy,
+  ValidateIf,
+  type ValidationArguments,
+} from 'class-validator';
 import {
   AFFINITIES,
   KNOWN_SKILLS,
   LEARNING_GOALS,
   LEARNING_STYLES,
+  TECHNOLOGIES,
   UNDECIDED_AREA,
   WEEKLY_TIMES,
   WIZARD_AREAS,
+  publishedTracks,
   type Affinity,
   type KnownSkill,
   type LearningGoal,
   type LearningStyle,
+  type Technology,
   type WeeklyTime,
   type WizardAnswers,
   type WizardArea,
 } from '@estudeai/shared-types';
+
+function isTechnologyOfArea(value: unknown, area: WizardArea): boolean {
+  if (!TECHNOLOGIES.includes(value as Technology)) return false;
+  return (
+    area === UNDECIDED_AREA ||
+    publishedTracks(area).some((track) => track.technology === value)
+  );
+}
 
 /**
  * Payload de POST /roadmap/generate. Valida cada campo contra os const arrays
@@ -38,6 +56,22 @@ export class WizardAnswersDto implements WizardAnswers {
   )
   @IsIn(AFFINITIES, { message: 'Preferência de afinidade inválida.' })
   affinity?: Affinity;
+
+  /**
+   * Opcional ("não sei, escolham por mim"). Se vier, precisa ser de uma trilha
+   * publicada da área escolhida. Com a área indefinida o campo é ignorado, mas
+   * ainda tem de ser um valor conhecido, como em `affinity`.
+   */
+  @ValidateIf((answers: WizardAnswersDto) => answers.technology !== undefined)
+  @ValidateBy({
+    name: 'isTechnologyOfArea',
+    validator: {
+      validate: (value: unknown, args?: ValidationArguments) =>
+        isTechnologyOfArea(value, (args?.object as WizardAnswersDto).area),
+      defaultMessage: () => 'Tecnologia inválida para a área escolhida.',
+    },
+  })
+  technology?: Technology;
 
   /** Lista vazia é resposta válida: "estou começando do zero". */
   @IsArray({ message: 'Habilidades inválidas.' })

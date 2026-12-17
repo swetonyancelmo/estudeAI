@@ -8,8 +8,10 @@ import {
   KNOWN_SKILLS,
   QUIZ_OPTION_COUNT,
   type ChallengeTemplate,
+  TRACK_CATALOG,
   TRACK_TOPIC_LEVELS,
   type KnownSkill,
+  type TrackSlug,
   type TrackTopicLevel,
 } from '@estudeai/shared-types';
 import { readSharedTopics, resolveSharedTopics } from './shared-topics';
@@ -24,14 +26,11 @@ import { isCanonicalYoutubeUrl } from './youtube-video-url';
  * conteúdo íntegro.
  */
 
-/** As trilhas que existem. Um arquivo `<slug>.json` por item. */
-export const TRACK_SLUGS = [
-  'frontend',
-  'backend',
-  'fullstack',
-  'devops',
-] as const;
-export type TrackSlug = (typeof TRACK_SLUGS)[number];
+/**
+ * As trilhas do catálogo, publicadas ou não. Um arquivo `<slug>.json` por item.
+ */
+export const TRACK_SLUGS = TRACK_CATALOG.map((track) => track.slug);
+export type { TrackSlug };
 
 /** Link para a documentação oficial de um tópico (Fase 2). */
 export interface TrackDocContent {

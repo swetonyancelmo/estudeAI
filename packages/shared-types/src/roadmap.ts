@@ -4,6 +4,8 @@
 // única dos valores enum — reusados por class-validator (api), pela função mock
 // e pelas listas de opções do wizard (web).
 
+import type { Technology } from "./tracks";
+
 /** Objetivo do estudante (FR-01.2). */
 export const LEARNING_GOALS = ["mercado", "startup"] as const;
 export type LearningGoal = (typeof LEARNING_GOALS)[number];
@@ -30,7 +32,7 @@ export type Affinity = (typeof AFFINITIES)[number];
 export const LEARNING_STYLES = ["pratico", "teorico", "audiovisual"] as const;
 export type LearningStyle = (typeof LEARNING_STYLES)[number];
 
-/** Área do roadmap (FR-02.1) — uma trilha curada por valor (docs/TRILHAS.md). */
+/** Área do roadmap (FR-02.1). As trilhas de cada área estão em `TRACK_CATALOG`. */
 export const TARGET_AREAS = [
   "frontend",
   "backend",
@@ -74,6 +76,12 @@ export interface WizardAnswers {
    * escolheu a área não é perguntado, e a API descarta o campo se vier.
    */
   affinity?: Affinity;
+  /**
+   * Tecnologia escolhida dentro da área. Ausente = "não sei, escolham por mim":
+   * vale a trilha padrão. Sem `area` definida não é perguntada, e a API
+   * descarta o campo se vier.
+   */
+  technology?: Technology;
   /** O que a pessoa já domina. Vazio = começando do zero. */
   knownSkills: KnownSkill[];
   weeklyTime: WeeklyTime;
@@ -271,6 +279,8 @@ export interface PersistedModuleDto {
 export interface RoadmapListItemDto {
   id: string;
   targetArea: TargetArea;
+  /** Nome da trilha, ex.: "Backend com Java". */
+  trackLabel: string;
   status: RoadmapStatus;
   progress: RoadmapProgressDto;
   /** ISO 8601. */
@@ -292,6 +302,10 @@ export interface NextTopicDto {
 export interface RoadmapDetailDto {
   id: string;
   targetArea: TargetArea;
+  /** Nome da trilha, ex.: "Backend com Java". */
+  trackLabel: string;
+  /** Nula quando a trilha não tem uma, ou em roadmaps sem trilha de origem. */
+  technology: Technology | null;
   justification: string;
   status: RoadmapStatus;
   /** ISO 8601. */

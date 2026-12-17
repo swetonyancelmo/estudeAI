@@ -52,7 +52,7 @@ export class RoadmapService {
     input: WizardAnswers,
   ): Promise<RoadmapDetailDto> {
     const answers = this.normalize(input);
-    const slug = chooseTrack(answers);
+    const { slug, area, label, technology } = chooseTrack(answers);
 
     const track = await this.tracks.findOne({
       where: { slug },
@@ -76,7 +76,8 @@ export class RoadmapService {
 
     const topics = plan.flatMap((module) => module.topics);
     const justification = await this.justification.write(answers, {
-      area: slug,
+      trackLabel: label,
+      technology,
       areaChosenByUser: answers.area !== UNDECIDED_AREA,
       moduleCount: plan.length,
       topicCount: topics.length,
@@ -88,7 +89,7 @@ export class RoadmapService {
     );
 
     return this.userRoadmaps.createFrom(userId, {
-      targetArea: slug,
+      targetArea: area,
       justification,
       trackSlug: slug,
       answers,
@@ -165,7 +166,8 @@ export class RoadmapService {
   /**
    * Respostas como serão guardadas no roadmap: objeto simples (o que chega é a
    * instância do DTO) e sem `affinity` para quem escolheu a área — ali ela não
-   * decidiu nada, e guardá-la faria parecer que decidiu.
+   * decidiu nada, e guardá-la faria parecer que decidiu. `technology` é o
+   * inverso: só vale para quem escolheu a área.
    */
   private normalize(input: WizardAnswers): WizardAnswers {
     return {
@@ -173,6 +175,9 @@ export class RoadmapService {
       area: input.area,
       ...(input.area === UNDECIDED_AREA && input.affinity
         ? { affinity: input.affinity }
+        : {}),
+      ...(input.area !== UNDECIDED_AREA && input.technology
+        ? { technology: input.technology }
         : {}),
       knownSkills: [...input.knownSkills],
       weeklyTime: input.weeklyTime,
