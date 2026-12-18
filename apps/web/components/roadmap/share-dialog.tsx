@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { useShareSettings, useUpdateShare } from "@/lib/roadmaps/share";
 import { publicRoadmapUrl, shareLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -35,7 +34,7 @@ export function ShareDialog({ roadmap }: { roadmap: RoadmapDetailDto }) {
 
   const data = settings.data;
   const url = data?.slug ? publicRoadmapUrl(data.slug) : null;
-  const area = AREA_LABELS[roadmap.targetArea];
+  const area = roadmap.trackLabel;
   const shareText = data?.showProgress
     ? `Meu roadmap de ${area} no estudeAI: ${roadmap.progress.percent}% concluído.`
     : `Meu roadmap de estudos de ${area} no estudeAI.`;

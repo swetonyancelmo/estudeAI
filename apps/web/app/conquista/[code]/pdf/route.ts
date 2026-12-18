@@ -2,7 +2,6 @@ import { renderToBuffer } from "@react-pdf/renderer";
 import { CompletionDocument } from "@/lib/pdf/completion-document";
 import { achievementUrl, completionPdfFilename } from "@/lib/achievements/format";
 import { TRACK_COLORS, fetchPublicAchievement } from "@/lib/public/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 
 /**
  * PDF de conclusão de trilha. Só existe para conquista de ROTA inteira;
@@ -21,7 +20,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
     CompletionDocument({
       holderName: achievement.holderName,
       trackTitle: achievement.trackTitle,
-      areaLabel: AREA_LABELS[achievement.targetArea],
+      areaLabel: achievement.trackLabel,
       stationsTotal: achievement.stationsTotal,
       minutesStudied: achievement.minutesStudied,
       completedAt: achievement.completedAt,

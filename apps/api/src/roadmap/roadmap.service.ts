@@ -7,6 +7,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import {
   UNDECIDED_AREA,
+  UNDECIDED_TECHNOLOGY,
   type RoadmapDetailDto,
   type WizardAnswers,
 } from '@estudeai/shared-types';
@@ -167,7 +168,7 @@ export class RoadmapService {
    * Respostas como serão guardadas no roadmap: objeto simples (o que chega é a
    * instância do DTO) e sem `affinity` para quem escolheu a área — ali ela não
    * decidiu nada, e guardá-la faria parecer que decidiu. `technology` é o
-   * inverso: só vale para quem escolheu a área.
+   * inverso: só fica quando a pessoa escolheu a área e uma tecnologia.
    */
   private normalize(input: WizardAnswers): WizardAnswers {
     return {
@@ -176,7 +177,9 @@ export class RoadmapService {
       ...(input.area === UNDECIDED_AREA && input.affinity
         ? { affinity: input.affinity }
         : {}),
-      ...(input.area !== UNDECIDED_AREA && input.technology
+      ...(input.area !== UNDECIDED_AREA &&
+      input.technology &&
+      input.technology !== UNDECIDED_TECHNOLOGY
         ? { technology: input.technology }
         : {}),
       knownSkills: [...input.knownSkills],

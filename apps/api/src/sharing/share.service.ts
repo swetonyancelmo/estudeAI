@@ -5,12 +5,13 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import type {
-  PublicRoadmapDto,
-  PublicSitemapEntryDto,
-  ReportedShareDto,
-  ShareSettingsDto,
-  UpdateShareSettingsRequestDto,
+import {
+  trackLabel,
+  type PublicRoadmapDto,
+  type PublicSitemapEntryDto,
+  type ReportedShareDto,
+  type ShareSettingsDto,
+  type UpdateShareSettingsRequestDto,
 } from '@estudeai/shared-types';
 import { Roadmap } from '../roadmap/entities/roadmap.entity';
 import { Track } from '../tracks/entities/track.entity';
@@ -123,6 +124,7 @@ export class ShareService {
         modules: roadmap.modules,
       },
       track?.title ?? AREA_TITLES[roadmap.targetArea],
+      trackLabel(roadmap.trackSlug, roadmap.targetArea),
       await this.links.brokenUrls(urls),
     );
   }

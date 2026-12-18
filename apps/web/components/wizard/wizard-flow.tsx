@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ForkIcon } from "@/components/brand/icons";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
-import { visibleSteps } from "@/lib/wizard/steps";
+import { stepOptions, visibleSteps } from "@/lib/wizard/steps";
 import { clearMoment, MOMENTS, pendingMoment } from "@/lib/wizard/moments";
 import { toWizardAnswers, useWizardStore } from "@/lib/wizard/store";
 import { useGenerateRoadmap } from "@/lib/wizard/api";
@@ -128,6 +128,7 @@ export function WizardFlow() {
   }
 
   const canAdvance = answers[step.field] !== undefined;
+  const options = stepOptions(step, answers);
 
   return (
     <div className="flex flex-col gap-10">
@@ -147,7 +148,7 @@ export function WizardFlow() {
           direction={direction}
           title={step.title}
           subtitle={step.subtitle}
-          options={step.options as StepOptions}
+          options={options as StepOptions}
           selected={answers[step.field]}
           onSelect={handleSelect}
           onPick={handlePick}
@@ -204,7 +205,7 @@ export function WizardFlow() {
       {/* Os atalhos numéricos só existem nas perguntas de escolha única. */}
       {step.kind === "single" && (
         <p className="text-ink-faint hidden text-sm sm:block">
-          Dica: use as teclas de <Kbd>1</Kbd> a <Kbd>{step.options.length}</Kbd> para
+          Dica: use as teclas de <Kbd>1</Kbd> a <Kbd>{options.length}</Kbd> para
           responder, ou as setas e <Kbd>Enter</Kbd>.
         </p>
       )}

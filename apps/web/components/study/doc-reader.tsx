@@ -26,7 +26,6 @@ import {
   useToggleTopic,
   useUpdateResourceProgress,
 } from "@/lib/roadmaps/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import {
   locateTopic,
   studyHref,
@@ -145,7 +144,7 @@ function Reader({
     >
       <StudyBreadcrumb
         trackHref={`/roadmaps/${roadmap.id}`}
-        trackLabel={`Trilha ${AREA_LABELS[roadmap.targetArea]}`}
+        trackLabel={`Trilha ${roadmap.trackLabel}`}
         station={`Estação ${moduleIndex + 1}: ${module.title}`}
         items={[
           { label: topic.title, href: backHref },

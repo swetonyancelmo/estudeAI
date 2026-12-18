@@ -1,11 +1,12 @@
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { InjectDataSource } from '@nestjs/typeorm';
 import type { DataSource, EntityManager } from 'typeorm';
-import type {
-  AchievementSummaryDto,
-  ProfileDto,
-  PublicAchievementDto,
-  TargetArea,
+import {
+  trackLabel,
+  type AchievementSummaryDto,
+  type ProfileDto,
+  type PublicAchievementDto,
+  type TargetArea,
 } from '@estudeai/shared-types';
 import { AREA_TITLES } from '../sharing/public-roadmap';
 import {
@@ -34,6 +35,8 @@ interface AchievementRow {
   kind: 'station' | 'roadmap';
   target_area: TargetArea;
   track_title: string;
+  /** Da trilha de origem; nulo se o roadmap foi apagado. */
+  track_slug: string | null;
   station_title: string | null;
   station_number: number | null;
   stations_total: number;
@@ -46,9 +49,10 @@ interface AchievementRow {
 const SELECT_PUBLIC = `
   SELECT a.code, a.kind, a.target_area, a.track_title, a.station_title,
          a.station_number, a.stations_total, a.percent, a.minutes_studied,
-         a.completed_at, u.public_name
+         a.completed_at, u.public_name, r.track_slug
     FROM achievements a
-    JOIN users u ON u.id = a.user_id`;
+    JOIN users u ON u.id = a.user_id
+    LEFT JOIN roadmaps r ON r.id = a.roadmap_id`;
 
 /**
  * Monta campo a campo (como no roadmap público): e-mail, ids e anotações
@@ -61,6 +65,7 @@ export function toPublicAchievement(row: AchievementRow): PublicAchievementDto {
     kind: row.kind,
     targetArea: row.target_area,
     trackTitle: row.track_title,
+    trackLabel: trackLabel(row.track_slug, row.target_area),
     stationTitle: row.station_title,
     stationNumber: row.station_number,
     stationsTotal: row.stations_total,

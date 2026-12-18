@@ -4,7 +4,7 @@
 // única dos valores enum — reusados por class-validator (api), pela função mock
 // e pelas listas de opções do wizard (web).
 
-import type { Technology } from "./tracks";
+import type { Technology, WizardTechnology } from "./tracks";
 
 /** Objetivo do estudante (FR-01.2). */
 export const LEARNING_GOALS = ["mercado", "startup"] as const;
@@ -77,11 +77,11 @@ export interface WizardAnswers {
    */
   affinity?: Affinity;
   /**
-   * Tecnologia escolhida dentro da área. Ausente = "não sei, escolham por mim":
-   * vale a trilha padrão. Sem `area` definida não é perguntada, e a API
-   * descarta o campo se vier.
+   * Tecnologia escolhida dentro da área. Ausente ou "nao-sei": vale a trilha
+   * padrão. Só é perguntada quando a área tem mais de uma trilha publicada, e
+   * a API descarta o campo quando ele não decidiu nada.
    */
-  technology?: Technology;
+  technology?: WizardTechnology;
   /** O que a pessoa já domina. Vazio = começando do zero. */
   knownSkills: KnownSkill[];
   weeklyTime: WeeklyTime;
