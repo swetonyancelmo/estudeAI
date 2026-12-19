@@ -10,7 +10,6 @@ import { buttonVariants } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRoadmap, useRoadmapStats } from "@/lib/roadmaps/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { locateTopic, studyHref } from "@/lib/roadmaps/study";
 import { TRACK_CLASS, moduleStates } from "@/lib/roadmaps/track";
 import { formatMinutes, localTimeZone, localToday } from "@/lib/study/time";
@@ -33,7 +32,7 @@ export function NextStopCard({ roadmap }: { roadmap: RoadmapListItemDto }) {
 
   const location = detail.data ? locateTopic(detail.data.modules, next.id) : null;
   const states = detail.data ? moduleStates(detail.data.modules) : null;
-  const area = AREA_LABELS[roadmap.targetArea];
+  const area = roadmap.trackLabel;
   const started = roadmap.progress.percent > 0;
 
   return (
@@ -106,7 +105,7 @@ export function WeekCard({ roadmap }: { roadmap: RoadmapListItemDto }) {
     weeklyGoalMinutes,
     stats.data.today,
   );
-  const area = AREA_LABELS[roadmap.targetArea];
+  const area = roadmap.trackLabel;
   const daysLeft = `${week.daysLeft} ${week.daysLeft === 1 ? "dia restante" : "dias restantes"} na semana`;
 
   return (

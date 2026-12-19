@@ -1,5 +1,4 @@
 import type { PublicAchievementDto } from "@estudeai/shared-types";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { SITE_URL } from "@/lib/site";
 
 export const achievementPath = (code: string) => `/conquista/${code}`;
@@ -10,7 +9,7 @@ export const badgeUrl = (code: string) => `${SITE_URL}${achievementPath(code)}/b
 export function achievementTitle(a: PublicAchievementDto): string {
   return a.kind === "station"
     ? `Estação ${a.stationNumber} concluída: ${a.stationTitle}`
-    : `Trilha ${AREA_LABELS[a.targetArea]} concluída`;
+    : `Trilha ${a.trackLabel} concluída`;
 }
 
 /** Data no fuso do Brasil: a página é renderizada no servidor. */
@@ -24,8 +23,8 @@ export function achievementDate(iso: string): string {
 }
 
 /** Texto do lado direito do badge: % na estação, "concluída" na rota. */
-export function badgeMessage(a: Pick<PublicAchievementDto, "kind" | "targetArea" | "percent">): string {
-  const area = AREA_LABELS[a.targetArea];
+export function badgeMessage(a: Pick<PublicAchievementDto, "kind" | "trackLabel" | "percent">): string {
+  const area = a.trackLabel;
   return a.kind === "roadmap" ? `${area} concluída` : `${area} ${a.percent}%`;
 }
 

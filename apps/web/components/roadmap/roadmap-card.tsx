@@ -4,11 +4,7 @@ import type { RoadmapListItemDto } from "@estudeai/shared-types";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { RouteProgress } from "./progress-bar";
-import {
-  AREA_LABELS,
-  STATUS_LABELS,
-  formatCreatedAt,
-} from "@/lib/roadmaps/labels";
+import { STATUS_LABELS, formatCreatedAt } from "@/lib/roadmaps/labels";
 import { studyHref } from "@/lib/roadmaps/study";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 
@@ -44,7 +40,7 @@ export function RoadmapCard({ roadmap }: { roadmap: RoadmapListItemDto }) {
               href={`/roadmaps/${roadmap.id}`}
               className="font-heading text-xl font-bold after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none"
             >
-              Trilha {AREA_LABELS[roadmap.targetArea]}
+              Trilha {roadmap.trackLabel}
             </Link>
           </span>
           <span className="data-label text-ink-faint">

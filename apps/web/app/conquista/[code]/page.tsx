@@ -11,7 +11,6 @@ import {
   achievementUrl,
   badgeUrl,
 } from "@/lib/achievements/format";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { formatMinutes } from "@/lib/study/time";
 import { cn } from "@/lib/utils";
@@ -46,7 +45,7 @@ export default async function AchievementPage({ params }: Props) {
   if (!achievement) notFound();
 
   const facts: [string, string][] = [
-    ["Trilha", `${achievement.trackTitle} (${AREA_LABELS[achievement.targetArea]})`],
+    ["Trilha", `${achievement.trackTitle} (${achievement.trackLabel})`],
     ...(achievement.kind === "station"
       ? ([["Estação", `${achievement.stationNumber} de ${achievement.stationsTotal}: ${achievement.stationTitle}`]] as [string, string][])
       : []),

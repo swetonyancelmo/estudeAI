@@ -20,6 +20,11 @@ export interface PublicAchievementDto {
   kind: AchievementKind;
   targetArea: TargetArea;
   trackTitle: string;
+  /**
+   * Nome curto da trilha, ex.: "Backend com Java". Se o roadmap de origem foi
+   * apagado, fica o nome da área.
+   */
+  trackLabel: string;
   /** Só em conquista de estação. */
   stationTitle: string | null;
   stationNumber: number | null;

@@ -52,6 +52,7 @@ describe('WizardAnswersDto', () => {
     ['ainda não publicada', { area: 'backend', technology: 'java' }, false],
     ['desconhecida', { technology: 'cobol' }, false],
     ['nula', { technology: null }, false],
+    ['"não sei"', { technology: 'nao-sei' }, true],
     [
       'ignorada sem área',
       { area: 'nao-sei', affinity: 'visual', technology: 'nodejs' },

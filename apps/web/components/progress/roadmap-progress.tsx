@@ -36,7 +36,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useReviewQueue } from "@/lib/review/api";
 import { useRoadmap, useRoadmapStats } from "@/lib/roadmaps/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import {
   formatMinutes,
@@ -118,7 +117,7 @@ function ProgressView({
               render={<Link href={`/roadmaps/${roadmap.id}`} />}
               className="flex min-h-11 items-center font-medium"
             >
-              Trilha {AREA_LABELS[roadmap.targetArea]}
+              Trilha {roadmap.trackLabel}
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -135,7 +134,7 @@ function ProgressView({
           <h1>Sua evolução</h1>
           <p className="text-muted-foreground max-w-2xl">
             {hasAnyStudy
-              ? `Tempo de estudo, constância e o que você já domina na Trilha ${AREA_LABELS[roadmap.targetArea]}.`
+              ? `Tempo de estudo, constância e o que você já domina na Trilha ${roadmap.trackLabel}.`
               : "O tempo de estudo começa a contar quando você estuda um tópico: aulas, leituras, exercícios e desafios."}
           </p>
         </div>

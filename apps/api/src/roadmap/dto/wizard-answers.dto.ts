@@ -12,6 +12,7 @@ import {
   LEARNING_GOALS,
   LEARNING_STYLES,
   TECHNOLOGIES,
+  UNDECIDED_TECHNOLOGY,
   UNDECIDED_AREA,
   WEEKLY_TIMES,
   WIZARD_AREAS,
@@ -21,12 +22,14 @@ import {
   type LearningGoal,
   type LearningStyle,
   type Technology,
+  type WizardTechnology,
   type WeeklyTime,
   type WizardAnswers,
   type WizardArea,
 } from '@estudeai/shared-types';
 
 function isTechnologyOfArea(value: unknown, area: WizardArea): boolean {
+  if (value === UNDECIDED_TECHNOLOGY) return true;
   if (!TECHNOLOGIES.includes(value as Technology)) return false;
   return (
     area === UNDECIDED_AREA ||
@@ -58,7 +61,8 @@ export class WizardAnswersDto implements WizardAnswers {
   affinity?: Affinity;
 
   /**
-   * Opcional ("não sei, escolham por mim"). Se vier, precisa ser de uma trilha
+   * Opcional, e "nao-sei" vale o mesmo que ausente. Se vier outra, precisa ser
+   * de uma trilha
    * publicada da área escolhida. Com a área indefinida o campo é ignorado, mas
    * ainda tem de ser um valor conhecido, como em `affinity`.
    */
@@ -71,7 +75,7 @@ export class WizardAnswersDto implements WizardAnswers {
       defaultMessage: () => 'Tecnologia inválida para a área escolhida.',
     },
   })
-  technology?: Technology;
+  technology?: WizardTechnology;
 
   /** Lista vazia é resposta válida: "estou começando do zero". */
   @IsArray({ message: 'Habilidades inválidas.' })

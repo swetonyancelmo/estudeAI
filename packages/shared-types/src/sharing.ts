@@ -55,6 +55,8 @@ export interface PublicRoadmapDto {
   targetArea: TargetArea;
   /** Nome da trilha curada ("Desenvolvimento Frontend"). */
   trackTitle: string;
+  /** Nome curto da trilha, ex.: "Backend com Java". */
+  trackLabel: string;
   /** ISO 8601. */
   publishedAt: string;
   totalHours: number;

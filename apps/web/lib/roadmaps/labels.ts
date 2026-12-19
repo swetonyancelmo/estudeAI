@@ -1,12 +1,20 @@
-import type { RoadmapStatus, TargetArea } from "@estudeai/shared-types";
+import { findTrack, type RoadmapStatus, type TargetArea } from "@estudeai/shared-types";
 
-/** Rótulos de exibição — lista e detalhe precisam falar a mesma língua. */
+/**
+ * Nome das ÁREAS (filtros, modelos de README). O nome de uma trilha vem do
+ * catálogo: `trackLabel` nos DTOs de roadmap, ou `publicTrackLabel`.
+ */
 export const AREA_LABELS: Record<TargetArea, string> = {
   frontend: "Frontend",
   backend: "Backend",
   fullstack: "Fullstack",
   devops: "DevOps",
 };
+
+/** Nome curto de uma trilha do catálogo, ex.: "Backend com Java". */
+export function publicTrackLabel(slug: string): string {
+  return findTrack(slug)?.label ?? slug;
+}
 
 export const STATUS_LABELS: Record<RoadmapStatus, string> = {
   draft: "Rascunho",

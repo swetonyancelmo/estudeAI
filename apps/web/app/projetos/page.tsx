@@ -6,7 +6,7 @@ import { TARGET_AREAS, type TargetArea } from "@estudeai/shared-types";
 import { PublicHeader } from "@/components/public/public-header";
 import { TrackCta } from "@/components/public/track-cta";
 import { fetchPublicProjects } from "@/lib/public/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
+import { AREA_LABELS, publicTrackLabel } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { SITE_URL, projectPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -37,7 +37,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
   await connection();
   const [{ trilha }, projects] = await Promise.all([searchParams, fetchPublicProjects()]);
   const selected = TARGET_AREAS.find((area) => area === trilha) ?? null;
-  const visible = selected ? projects.filter((p) => p.trackSlug === selected) : projects;
+  const visible = selected ? projects.filter((p) => p.area === selected) : projects;
   const filters: { area: TargetArea | null; label: string }[] = [
     { area: null, label: "Todas" },
     ...TARGET_AREAS.map((area) => ({ area, label: AREA_LABELS[area] })),
@@ -85,14 +85,14 @@ export default async function ProjectsPage({ searchParams }: Props) {
               <Link
                 href={projectPath(project.slug)}
                 className={cn(
-                  TRACK_CLASS[project.trackSlug],
+                  TRACK_CLASS[project.area],
                   "group border-border bg-card flex overflow-hidden rounded-lg border transition-shadow hover:shadow-[0_3px_0_var(--border)]",
                 )}
               >
                 <span className="bg-line w-2 shrink-0" aria-hidden="true" />
                 <span className="flex min-w-0 flex-1 flex-col gap-1.5 p-4 sm:p-5">
                   <span className="data-label text-ink-faint">
-                    {AREA_LABELS[project.trackSlug]} · estação {project.stationNumber} · ~
+                    {publicTrackLabel(project.trackSlug)} · estação {project.stationNumber} · ~
                     {project.estimatedHours}h
                   </span>
                   <span className="flex items-center justify-between gap-3">

@@ -39,7 +39,6 @@ import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import { useRoadmap } from "@/lib/roadmaps/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { firstPendingTopic, studyHref } from "@/lib/roadmaps/study";
 import {
   TRACK_CLASS,
@@ -130,7 +129,7 @@ function RoadmapLine({ roadmap }: { roadmap: RoadmapDetailDto }) {
   const isFinished = roadmap.progress.percent === 100;
   const nextTopic = firstPendingTopic(roadmap.modules);
   const started = roadmap.progress.completedTopics > 0;
-  const area = AREA_LABELS[roadmap.targetArea];
+  const area = roadmap.trackLabel;
 
   function highlightOf(topicId: string): TopicHighlight | undefined {
     if (!changes) return undefined;

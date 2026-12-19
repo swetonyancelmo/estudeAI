@@ -324,6 +324,15 @@ describe('RoadmapService (geração por trilha curada)', () => {
     expect(saved[1]).not.toHaveProperty('technology');
   });
 
+  it('"não sei" na tecnologia vale a trilha padrão e não é guardado', async () => {
+    await service.generate(userId, { ...answers, technology: 'nao-sei' });
+
+    expect(tracks.findOne).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { slug: 'frontend' } }),
+    );
+    expect(draft().answers).not.toHaveProperty('technology');
+  });
+
   it('responde 503 e não cria nada se a trilha não está no banco', async () => {
     tracks.findOne.mockResolvedValue(null);
 

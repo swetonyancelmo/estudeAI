@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { UNDECIDED_AREA, type WizardAnswers } from "@estudeai/shared-types";
+import {
+  UNDECIDED_AREA,
+  UNDECIDED_TECHNOLOGY,
+  type WizardAnswers,
+} from "@estudeai/shared-types";
 import { optionLabel, type SingleField } from "@/lib/wizard/steps";
 
 /** Rótulo da opção escolhida num campo ("entrar no mercado", "cerca de 15h"…). */
@@ -13,7 +17,9 @@ function labelOf(field: SingleField, answers: WizardAnswers): string {
 function trackStage(answers: WizardAnswers): string {
   return answers.area === UNDECIDED_AREA
     ? `Escolhendo a trilha a partir de: ${labelOf("affinity", answers)}`
-    : `Abrindo a trilha de ${optionLabel("area", answers.area)}`;
+    : answers.technology && answers.technology !== UNDECIDED_TECHNOLOGY
+      ? `Abrindo a trilha de ${optionLabel("area", answers.area)} com ${optionLabel("technology", answers.technology)}`
+      : `Abrindo a trilha de ${optionLabel("area", answers.area)}`;
 }
 
 function skillsStage(answers: WizardAnswers): string {

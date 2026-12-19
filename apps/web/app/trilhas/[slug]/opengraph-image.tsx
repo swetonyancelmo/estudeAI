@@ -19,7 +19,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           ? `${track.moduleCount} estações · ${track.topicCount} paradas · ~${track.totalHours}h`
           : "Frontend · Backend · Fullstack · DevOps"
       }
-      color={track ? TRACK_COLORS[track.slug] : "#f0562e"}
+      color={track ? TRACK_COLORS[track.area] : "#f0562e"}
     />,
     size,
   );

@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import {
   UNDECIDED_AREA,
+  hasTechnologyChoice,
   type EntryMoment,
   type KnownSkill,
   type WizardAnswers,
@@ -39,7 +40,12 @@ export const useWizardStore = create<WizardState>((set) => ({
   applyMoment: (moment, prefill) =>
     set({ stepIndex: 0, answers: { ...prefill }, direction: "forward", moment }),
   select: (field, value) =>
-    set((s) => ({ answers: { ...s.answers, [field]: value } })),
+    set((s) => {
+      const answers = { ...s.answers, [field]: value };
+      // A tecnologia é da área: trocar a área apaga a escolha anterior.
+      if (field === "area" && value !== s.answers.area) delete answers.technology;
+      return { answers };
+    }),
   toggleSkill: (skill) =>
     set((s) => {
       const current = s.answers.knownSkills ?? [];
@@ -73,12 +79,13 @@ export const useWizardStore = create<WizardState>((set) => ({
  * Monta o payload do POST a partir das respostas parciais, ou `null` se ainda
  * falta alguma. A afinidade só vai junto quando decidiu a trilha: quem
  * respondeu "não sei", escolheu a afinidade e depois voltou para escolher uma
- * área não envia a resposta que ficou para trás.
+ * área não envia a resposta que ficou para trás. A tecnologia, só quando a
+ * área tem o que escolher.
  */
 export function toWizardAnswers(
   answers: Partial<WizardAnswers>,
 ): WizardAnswers | null {
-  const { goal, area, affinity, knownSkills, weeklyTime, learningStyle } =
+  const { goal, area, affinity, technology, knownSkills, weeklyTime, learningStyle } =
     answers;
   if (
     goal === undefined ||
@@ -91,7 +98,10 @@ export function toWizardAnswers(
   }
 
   if (area !== UNDECIDED_AREA) {
-    return { goal, area, knownSkills, weeklyTime, learningStyle };
+    // Só vai se a pergunta apareceu: sem escolha na área, vale a trilha padrão.
+    const chosen =
+      technology !== undefined && hasTechnologyChoice(area) ? { technology } : {};
+    return { goal, area, ...chosen, knownSkills, weeklyTime, learningStyle };
   }
   if (affinity === undefined) {
     return null;
