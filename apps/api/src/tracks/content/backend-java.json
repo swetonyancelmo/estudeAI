@@ -1,0 +1,1342 @@
+{
+  "slug": "backend-java",
+  "title": "Desenvolvimento Backend com Java",
+  "description": "Trilha completa do zero absoluto até o nível de vaga júnior em backend, usando Java 25, Spring Boot e PostgreSQL. Ao final, você será capaz de projetar e construir APIs REST seguras e testadas, modelar bancos de dados relacionais e colocar sua aplicação no ar em containers na nuvem.",
+  "modules": [
+    {
+      "slug": "fundamentos-e-ferramentas",
+      "title": "Fundamentos da Web e Ferramentas",
+      "description": "Como a web funciona e as ferramentas básicas de todo desenvolvedor backend: JDK, editor, terminal, Git e GitHub.",
+      "topics": [
+        { "use": "como-a-web-funciona" },
+        {
+          "slug": "ambiente-java",
+          "title": "Configurando o ambiente: JDK 25, IntelliJ IDEA ou VS Code e o primeiro programa",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 2,
+          "knownSkill": null,
+          "prerequisites": [],
+          "searchQuery": "como instalar java jdk e intellij idea para iniciantes",
+          "docs": [
+            {
+              "title": "Primeiros passos com Java (dev.java)",
+              "url": "https://dev.java/learn/first-steps/first-java-code/getting-started/"
+            },
+            {
+              "title": "Rodando um programa de um arquivo só com o comando java",
+              "url": "https://dev.java/learn/first-steps/first-java-code/launch-simple-source-code-programs/"
+            },
+            {
+              "title": "Criando e executando sua primeira aplicação no IntelliJ IDEA",
+              "url": "https://www.jetbrains.com/help/idea/creating-and-running-your-first-java-application.html"
+            },
+            {
+              "title": "Java no Visual Studio Code",
+              "url": "https://code.visualstudio.com/docs/java/java-tutorial"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ambiente-java-1",
+              "question": "O que é necessário instalar primeiro para conseguir compilar e executar códigos Java em uma máquina de desenvolvimento?",
+              "options": [
+                "JRE",
+                "JVM",
+                "IDE",
+                "JDK"
+              ],
+              "answerIndex": 3,
+              "explanation": "O JDK (Java Development Kit) inclui o compilador e as ferramentas necessárias para escrever e rodar códigos. A JRE e a JVM executam programas prontos, mas não criam novos."
+            },
+            {
+              "id": "ambiente-java-2",
+              "question": "Qual é a principal função da JVM (Java Virtual Machine) durante a execução de um programa Java?",
+              "options": [
+                "Traduzir o código fonte escrito pelo desenvolvedor em arquivo .java.",
+                "Gerenciar o salvamento dos arquivos no disco rígido do computador.",
+                "Traduzir o bytecode para código de máquina nativo.",
+                "Criar a interface gráfica do usuário na IDE utilizada."
+              ],
+              "answerIndex": 2,
+              "explanation": "A JVM lê o bytecode gerado pelo compilador e o converte para instruções que o sistema operacional entende. O código fonte é tratado pelo compilador do JDK."
+            },
+            {
+              "id": "ambiente-java-3",
+              "question": "Um arquivo de código-fonte declara a classe `public class Gastos`. Qual deve ser o nome desse arquivo?",
+              "options": [
+                "Qualquer nome, desde que termine em .java.",
+                "Gastos.java, o mesmo nome da classe pública.",
+                "Main.java, porque é ali que fica o método main.",
+                "Gastos.class, a extensão do código-fonte Java."
+              ],
+              "answerIndex": 1,
+              "explanation": "Uma classe pública precisa ficar num arquivo com exatamente o mesmo nome dela e a extensão .java. O .class é o bytecode que o compilador gera a partir dele."
+            },
+            {
+              "id": "ambiente-java-4",
+              "question": "Qual destas assinaturas é a forma clássica do método `main`, aceita como ponto de entrada em qualquer versão do Java?",
+              "options": [
+                "public static void main(String[] args)",
+                "public void main(String args)",
+                "static int main(String[] args)",
+                "public static void start(String[] args)"
+              ],
+              "answerIndex": 0,
+              "explanation": "A JVM sempre aceitou `public static void main(String[] args)`. Desde o Java 25 ela também aceita formas mais curtas, como `void main()`, mas as outras alternativas não são pontos de entrada válidos."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Configuração do Ambiente Java para Iniciantes | Instalando JDK 21 e Entendendo JDK, JRE e JVM",
+              "url": "https://www.youtube.com/watch?v=pkBM7AaOnAg",
+              "channel": "Vinícius de Sousa"
+            },
+            {
+              "title": "Como Baixar e Instalar o Intellij Community e o Java JDK 21? Aprenda na Prática",
+              "url": "https://www.youtube.com/watch?v=8rUv6P0l5ro",
+              "channel": "Do Back ao Front - Programação FullStack"
+            },
+            {
+              "title": "Como Instalar Java JDK e Intellij idea no Windows",
+              "url": "https://www.youtube.com/watch?v=81BIbuLuu0c",
+              "channel": "Área Tech Brasil"
+            }
+          ]
+        },
+        { "use": "terminal-basico" },
+        { "use": "git-fundamentos" },
+        { "use": "github-repositorios-remotos" },
+        { "use": "linux-permissoes-processos" }
+      ],
+      "project": {
+        "title": "Diário de estudos no GitHub",
+        "description": "Crie um repositório público com um README em Markdown que registre sua trilha de estudos, usando branches e pull requests para cada atualização. Exercita terminal, Git e GitHub, e vira o ponto de partida do seu portfólio.",
+        "estimatedHours": 4,
+        "deliverables": [
+          "Um repositório público no GitHub com um README.md",
+          "No README, o seu objetivo, o que está estudando agora e uma lista de tópicos concluídos",
+          "Uma pasta com o primeiro programa em Java, que roda com o comando java",
+          "Pelo menos três pull requests mesclados, um para cada atualização do diário"
+        ],
+        "steps": [
+          "Crie uma pasta para o projeto pelo terminal, entre nela e rode git init.",
+          "Escreva o README.md com um título, o seu objetivo de estudo e uma seção \"Diário\" com a data de hoje.",
+          "Faça o primeiro commit com uma mensagem que diga o que mudou, crie o repositório no GitHub e envie com git push.",
+          "Crie uma branch, adicione a pasta primeiro-programa com um arquivo Ola.java que imprime uma mensagem e rode-o com java Ola.java.",
+          "Envie a branch, abra um pull request no GitHub, revise as mudanças na aba Files changed e mescle.",
+          "Volte para a main, rode git pull e apague a branch antiga.",
+          "Repita o ciclo de branch, commit e pull request a cada novo tópico estudado.",
+          "Adicione um .gitignore que ignore os arquivos .class e a pasta da IDE (.idea ou .vscode)."
+        ],
+        "doneWhen": [
+          "O README aparece formatado na página do repositório, com títulos e listas",
+          "Na aba Pull requests há pelo menos três pull requests mesclados",
+          "git log --oneline mostra commits com mensagens que explicam o que mudou",
+          "Quem clonar o repositório consegue rodar java Ola.java na pasta do programa",
+          "Nenhum arquivo .class nem pasta da IDE aparece no repositório"
+        ]
+      }
+    },
+    {
+      "slug": "logica-com-java",
+      "title": "Lógica de Programação com Java",
+      "description": "Os fundamentos da programação usando Java: variáveis e tipos, decisões, repetições, métodos, arrays e textos, e como depurar o código na IDE.",
+      "topics": [
+        {
+          "slug": "java-variaveis-tipos-operadores",
+          "title": "Java: variáveis, tipos primitivos e operadores",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "java",
+          "prerequisites": [
+            "ambiente-java"
+          ],
+          "searchQuery": "java para iniciantes variáveis tipos primitivos operadores",
+          "docs": [
+            {
+              "title": "Criando variáveis e dando nomes a elas",
+              "url": "https://dev.java/learn/language/constructs/basics/variables/"
+            },
+            {
+              "title": "Tipos primitivos",
+              "url": "https://dev.java/learn/language/constructs/basics/primitive-types/"
+            },
+            {
+              "title": "Usando operadores",
+              "url": "https://dev.java/learn/language/constructs/basics/using-operators/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-variaveis-tipos-operadores-1",
+              "question": "Qual tipo primitivo em Java é o mais adequado para armazenar a idade de uma pessoa?",
+              "options": [
+                "double",
+                "boolean",
+                "char",
+                "int"
+              ],
+              "answerIndex": 3,
+              "explanation": "O tipo int armazena números inteiros, que é o formato padrão para idades. Double é para decimais e boolean para verdadeiro ou falso."
+            },
+            {
+              "id": "java-variaveis-tipos-operadores-2",
+              "question": "Qual é o resultado da expressão aritmética 5 / 2 utilizando apenas tipos inteiros em Java?",
+              "options": [
+                "2",
+                "2.5",
+                "2.0",
+                "3"
+              ],
+              "answerIndex": 0,
+              "explanation": "Como ambos os operandos são inteiros, a divisão inteira descarta a parte fracionária, resultando em 2."
+            },
+            {
+              "id": "java-variaveis-tipos-operadores-3",
+              "question": "Qual operador lógico em Java retorna verdadeiro apenas se ambos os operandos forem verdadeiros?",
+              "options": [
+                "||",
+                "&&",
+                "!",
+                "=="
+              ],
+              "answerIndex": 1,
+              "explanation": "O operador E lógico (&&) exige que todas as condições sejam verdadeiras. O operador || retorna verdadeiro se pelo menos uma for verdadeira."
+            },
+            {
+              "id": "java-variaveis-tipos-operadores-4",
+              "question": "Qual destas declarações de variável e atribuição está correta em Java?",
+              "options": [
+                "int = 10 total;",
+                "total int = 10;",
+                "int total = 10;",
+                "var total: int = 10;"
+              ],
+              "answerIndex": 2,
+              "explanation": "A sintaxe correta exige o tipo seguido pelo nome da variável e o valor. O Java não usa dois pontos para tipagem explícita nesta estrutura básica."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Java 11: Variáveis - Tipos Primitivos",
+              "url": "https://www.youtube.com/watch?v=aqiB58NpKLw",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "Curso de Java 13: Operadores (Aritiméticos, Lógicos e Relacionais)",
+              "url": "https://www.youtube.com/watch?v=199tKAE6sxo",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "11 - Tipos primitivos pt 02 - declaração e tamanho em memória",
+              "url": "https://www.youtube.com/watch?v=veDgI_zZ7uk",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "java-condicionais-lacos",
+          "title": "Condicionais e laços de repetição em Java",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-variaveis-tipos-operadores"
+          ],
+          "searchQuery": "java if else switch for while exercícios lógica",
+          "docs": [
+            {
+              "title": "Estruturas de controle de fluxo",
+              "url": "https://dev.java/learn/language/constructs/basics/controlling-flow/"
+            },
+            {
+              "title": "O comando for (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html"
+            },
+            {
+              "title": "Os comandos while e do-while (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-condicionais-lacos-1",
+              "question": "Qual é a principal diferença entre a estrutura while e a estrutura do-while em Java?",
+              "options": [
+                "O while aceita apenas variáveis booleanas, enquanto o do-while aceita números inteiros.",
+                "O do-while não precisa de uma condição lógica para encerrar sua execução.",
+                "O bloco do-while executa os comandos ao menos uma vez antes de validar a condição.",
+                "O while é utilizado exclusivamente para contagens regressivas."
+              ],
+              "answerIndex": 2,
+              "explanation": "No do-while, o teste lógico é feito no final, garantindo que o bloco seja rodado pelo menos uma vez. No while comum, se a condição for falsa de início, nada roda."
+            },
+            {
+              "id": "java-condicionais-lacos-2",
+              "question": "Qual é a forma correta de escrever uma instrução condicional simples em Java?",
+              "options": [
+                "if x > 0 then { System.out.println(\"Positivo\"); }",
+                "if [x > 0] { System.out.println(\"Positivo\"); }",
+                "conditional (x > 0) { System.out.println(\"Positivo\"); }",
+                "if (x > 0) { System.out.println(\"Positivo\"); }"
+              ],
+              "answerIndex": 3,
+              "explanation": "A sintaxe em Java exige que a condição do if esteja obrigatoriamente entre parênteses. O uso de chaves é recomendado e a palavra 'then' não existe na linguagem."
+            },
+            {
+              "id": "java-condicionais-lacos-3",
+              "question": "Como criar um loop infinito intencional usando a estrutura while em Java?",
+              "options": [
+                "while (true) { }",
+                "while (1) { }",
+                "while (infinite) { }",
+                "while (loop) { }"
+              ],
+              "answerIndex": 0,
+              "explanation": "O while espera um valor booleano puro. Passar o valor 'true' mantém a condição sempre verdadeira, gerando um loop infinito. Em Java, números inteiros não representam booleanos."
+            },
+            {
+              "id": "java-condicionais-lacos-4",
+              "question": "Quando devemos dar preferência ao uso do laço for em vez do while?",
+              "options": [
+                "Quando o número de repetições depende exclusivamente de entradas imprevisíveis do usuário.",
+                "Quando sabemos previamente a quantidade exata de repetições que o laço fará.",
+                "Quando precisamos obrigatoriamente que o código rode ao menos uma vez.",
+                "Quando estamos trabalhando com dados que mudam a cada segundo na internet."
+              ],
+              "answerIndex": 1,
+              "explanation": "O laço for possui inicialização, condição e incremento estruturados em uma única linha, sendo ideal para contagens definidas. Para repetições baseadas em eventos imprevisíveis, o while é melhor."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Java 14: Condicionais If-Else",
+              "url": "https://www.youtube.com/watch?v=KJYSXTYgL_o",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "27 - Estruturas de Repetição pt 01 - Laços de repetição while, do while, for",
+              "url": "https://www.youtube.com/watch?v=hEl67ZAU_Hg",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Curso de Java 17:  Loop for",
+              "url": "https://www.youtube.com/watch?v=HrfWrbmFUKQ",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "25 - Estruturas Condicionais pt 06 - Switch",
+              "url": "https://www.youtube.com/watch?v=AYMtqJSrQTU",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "java-metodos-escopo",
+          "title": "Métodos, parâmetros, retorno e escopo em Java",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-condicionais-lacos"
+          ],
+          "searchQuery": "java métodos parâmetros retorno escopo aula",
+          "docs": [
+            {
+              "title": "Definindo métodos",
+              "url": "https://dev.java/learn/language/oop/classes-objects/defining-methods/"
+            },
+            {
+              "title": "Passando informações para métodos (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html"
+            },
+            {
+              "title": "Retornando valores de um método (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/returnvalue.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-metodos-escopo-1",
+              "question": "O que indica a palavra-chave `void` na assinatura de um método em Java?",
+              "options": [
+                "O método recebe apenas parâmetros vazios.",
+                "O método executa sem precisar ser chamado.",
+                "O método possui um escopo global na classe.",
+                "O método não retorna nenhum valor."
+              ],
+              "answerIndex": 3,
+              "explanation": "A palavra-chave void serve justamente para sinalizar que o método executa sua lógica interna, mas não devolve nenhum resultado através da instrução return."
+            },
+            {
+              "id": "java-metodos-escopo-2",
+              "question": "O que acontece ao tentar acessar uma variável local declarada dentro de um método em outra parte do código?",
+              "options": [
+                "A variável assume o valor padrão zero ou null.",
+                "O valor dela é acessível se o método for público.",
+                "O código não compila devido ao escopo restrito.",
+                "Ocorre um erro apenas durante a execução do programa."
+              ],
+              "answerIndex": 2,
+              "explanation": "Variáveis locais possuem escopo limitado ao bloco onde foram criadas, tornando-se invisíveis e inacessíveis fora dele, gerando erro de compilação."
+            },
+            {
+              "id": "java-metodos-escopo-3",
+              "question": "Qual é a forma correta de retornar um número inteiro de um método chamado `calcular`?",
+              "options": [
+                "Usar `public int calcular() { return 10; }`",
+                "Usar `public void calcular() { return 10; }`",
+                "Usar `public int calcular() { print(10); }`",
+                "Usar `public return calcular() { int 10; }`"
+              ],
+              "answerIndex": 0,
+              "explanation": "O tipo de retorno declarado na assinatura do método deve ser compatível com o valor enviado pela instrução return no corpo do método."
+            },
+            {
+              "id": "java-metodos-escopo-4",
+              "question": "Como um método em Java recebe dados externos para realizar um processamento?",
+              "options": [
+                "Através do tipo de retorno especificado na assinatura.",
+                "Através de parâmetros declarados entre parênteses.",
+                "Através de variáveis globais declaradas na classe.",
+                "Através de palavras-chave como `param` antes do nome."
+              ],
+              "answerIndex": 1,
+              "explanation": "Parâmetros funcionam como variáveis locais que recebem os valores passados (argumentos) no momento em que o método é invocado."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Java 60: Escopo de Variáveis",
+              "url": "https://www.youtube.com/watch?v=nZOJ5XxPu2o",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "Curso de Java 61: Passagem de parâmetros por valor e por referência",
+              "url": "https://www.youtube.com/watch?v=B2w7bESRZNU",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "49 - Orientação Objetos - Métodos pt 06 - Parâmetros tipo referência",
+              "url": "https://www.youtube.com/watch?v=C-tmxo4FcKs",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "java-arrays-strings",
+          "title": "Arrays e Strings em Java",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-metodos-escopo"
+          ],
+          "searchQuery": "java arrays e strings métodos da classe string aula",
+          "docs": [
+            {
+              "title": "Criando arrays",
+              "url": "https://dev.java/learn/language/constructs/basics/arrays/"
+            },
+            {
+              "title": "Strings",
+              "url": "https://dev.java/learn/language/constructs/numbers-strings/strings/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-arrays-strings-1",
+              "question": "Qual é o valor do índice do primeiro elemento de um array em Java?",
+              "options": [
+                "1",
+                "-1",
+                "O tamanho do array",
+                "0"
+              ],
+              "answerIndex": 3,
+              "explanation": "Em Java, assim como na maioria das linguagens, os arrays são indexados a partir de zero. O primeiro elemento fica sempre na posição zero."
+            },
+            {
+              "id": "java-arrays-strings-2",
+              "question": "Como descobrimos o número total de elementos armazenados em um array chamado `numeros`?",
+              "options": [
+                "Usando o método `numeros.size()`",
+                "Usando a propriedade `numeros.length`",
+                "Usando a função `length(numeros)`",
+                "Usando o método `numeros.length()`"
+              ],
+              "answerIndex": 1,
+              "explanation": "Arrays em Java possuem a propriedade pública `length` para indicar sua capacidade fixa. Lembre-se que `length` não usa parênteses pois não é um método."
+            },
+            {
+              "id": "java-arrays-strings-3",
+              "question": "Por que duas Strings em Java não devem ser comparadas usando o operador `==`?",
+              "options": [
+                "Porque o `==` compara a referência de memória e não o conteúdo",
+                "Porque o operador `==` só funciona com tipos primitivos numéricos",
+                "Porque gera um erro de compilação imediato",
+                "Porque as Strings são convertidas em números antes da comparação"
+              ],
+              "answerIndex": 0,
+              "explanation": "O operador `==` verifica se duas variáveis apontam para o mesmo objeto na memória. Para comparar o texto de duas Strings, devemos usar o método `equals`."
+            },
+            {
+              "id": "java-arrays-strings-4",
+              "question": "O que significa dizer que uma String em Java é imutável?",
+              "options": [
+                "Elas não podem ser usadas dentro de loops ou condicionais",
+                "Seu tamanho máximo é definido estritamente na compilação",
+                "Seu valor não pode ser alterado após a criação do objeto",
+                "Elas só podem conter letras minúsculas e sem acentos"
+              ],
+              "answerIndex": 2,
+              "explanation": "Depois de criada, uma String não muda: métodos como `concat`, `replace` e `toUpperCase` devolvem uma String nova e deixam a original como estava."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Java 19: Vetores (Arrays)",
+              "url": "https://www.youtube.com/watch?v=HxRb5KLofcI",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "32 - Arrays pt 01",
+              "url": "https://www.youtube.com/watch?v=fvw4bmihZHA",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Curso de Java #78: String: equalsIgnoreCase, regionMatches, startsWith, endsWith, compareTo",
+              "url": "https://www.youtube.com/watch?v=cDxwlYCTHic",
+              "channel": "Loiane Groner"
+            }
+          ]
+        },
+        {
+          "slug": "java-depuracao-na-ide",
+          "title": "Depurando código Java na IDE: breakpoints e execução passo a passo",
+          "level": "iniciante",
+          "required": false,
+          "estimatedHours": 3,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-metodos-escopo"
+          ],
+          "searchQuery": "debug java intellij breakpoint passo a passo",
+          "docs": [
+            {
+              "title": "Depuração em Java (dev.java)",
+              "url": "https://dev.java/learn/validate/debugging/"
+            },
+            {
+              "title": "Depurando sua primeira aplicação Java no IntelliJ IDEA",
+              "url": "https://www.jetbrains.com/help/idea/debugging-your-first-java-application.html"
+            },
+            {
+              "title": "Depurando Java no Visual Studio Code",
+              "url": "https://code.visualstudio.com/docs/java/java-debugging"
+            }
+          ],
+          "videos": [
+            {
+              "title": "AULA 9 COMO FAZER DEBUG NO INTELLIJ",
+              "url": "https://www.youtube.com/watch?v=hd3QJvu8Q18",
+              "channel": "Curso De Tecnologia"
+            },
+            {
+              "title": "Curso de Java 22: Como debugar no Eclipse",
+              "url": "https://www.youtube.com/watch?v=kbzzlKfjR8k",
+              "channel": "Loiane Groner"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-depuracao-na-ide-1",
+              "question": "O que acontece quando o programa, rodando em modo debug, chega a uma linha com breakpoint?",
+              "options": [
+                "A execução pausa antes daquela linha e dá para ver o valor das variáveis.",
+                "A IDE pula a linha marcada e segue para a próxima instrução do método.",
+                "O programa termina e a IDE mostra a pilha de chamadas até aquela linha.",
+                "A linha roda mais devagar, para dar tempo de acompanhar tudo o que acontece nela."
+              ],
+              "answerIndex": 0,
+              "explanation": "O breakpoint pausa a execução antes da linha marcada. Com o programa parado, a IDE mostra as variáveis e deixa avançar uma linha de cada vez."
+            },
+            {
+              "id": "java-depuracao-na-ide-2",
+              "question": "A linha atual chama um método. Qual é a diferença entre Step Over e Step Into nesse ponto?",
+              "options": [
+                "Step Over volta para a linha anterior, e Step Into avança para a seguinte.",
+                "Step Into entra no método; Step Over roda a chamada e para na linha seguinte.",
+                "Step Over entra no método chamado, e Step Into pula a chamada inteira.",
+                "Os dois fazem o mesmo, mas o Step Into também mostra as variáveis do método chamado."
+              ],
+              "answerIndex": 1,
+              "explanation": "Step Into entra no método chamado para você seguir o que acontece lá dentro. Step Over executa a chamada inteira e para na próxima linha do método atual."
+            },
+            {
+              "id": "java-depuracao-na-ide-3",
+              "question": "Um laço roda 1.000 vezes e o erro só aparece quando `i` vale 742. Qual é o jeito mais rápido de parar exatamente ali?",
+              "options": [
+                "Colocar um breakpoint comum e apertar Resume até chegar à volta certa.",
+                "Mudar o laço para começar em 742 enquanto investiga o problema.",
+                "Usar um breakpoint condicional com a condição `i == 742`.",
+                "Imprimir `i` com println a cada volta e procurar o valor no console."
+              ],
+              "answerIndex": 2,
+              "explanation": "O breakpoint condicional só pausa quando a condição é verdadeira, então a execução para direto na volta que interessa, sem mudar o código."
+            },
+            {
+              "id": "java-depuracao-na-ide-4",
+              "question": "Para que serve o painel Variables (ou Watch) durante uma sessão de depuração?",
+              "options": [
+                "Para alterar o código-fonte do método sem precisar recompilar o projeto.",
+                "Para listar as variáveis declaradas que nunca foram usadas no programa.",
+                "Para mostrar quanto de memória cada variável ocupa dentro da JVM.",
+                "Para ver o valor de cada variável no ponto em que a execução parou."
+              ],
+              "answerIndex": 3,
+              "explanation": "Com a execução pausada, o painel mostra o valor atual das variáveis do método. No Watch você ainda acompanha expressões escolhidas, como `total / quantidade`."
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Controle de gastos no terminal",
+        "description": "Escreva um programa em Java que cadastra gastos pelo terminal e mostra o total por categoria, o maior gasto e a média, organizado em métodos. Exercita variáveis, condicionais, laços, métodos, arrays e Strings.",
+        "estimatedHours": 6,
+        "deliverables": [
+          "Um repositório com o programa em Java e um README explicando como rodar",
+          "Um menu no terminal para cadastrar gasto, listar gastos, ver o resumo e sair",
+          "Um resumo com o total geral, o total por categoria, o maior gasto e a média"
+        ],
+        "steps": [
+          "Crie o arquivo Gastos.java com o método main e um laço que mostra o menu até a pessoa escolher sair.",
+          "Leia as opções e os dados com a classe Scanner e trate a escolha do menu com switch.",
+          "Guarde descrição, categoria e valor em três arrays do mesmo tamanho, com um contador de quantos gastos já existem.",
+          "Recuse o cadastro quando o array estiver cheio ou quando o valor não for maior que zero.",
+          "Escreva um método para cada cálculo (total, total de uma categoria, maior gasto e média), recebendo os arrays e o contador como parâmetros.",
+          "Compare as categorias com equalsIgnoreCase, para que \"Mercado\" e \"mercado\" contem juntas.",
+          "Mostre os valores em reais com duas casas decimais usando String.format.",
+          "Cadastre uns cinco gastos de teste, confira as contas à mão e use o depurador para seguir um cálculo linha a linha."
+        ],
+        "doneWhen": [
+          "O programa roda com java Gastos.java e só termina quando a pessoa escolhe sair",
+          "Um valor zero ou negativo é recusado com uma mensagem, sem encerrar o programa",
+          "O total por categoria bate com a conta feita à mão nos gastos de teste",
+          "Com nenhum gasto cadastrado, o resumo avisa que não há gastos em vez de dividir por zero",
+          "O main só chama métodos: nenhum cálculo fica escrito dentro dele"
+        ]
+      }
+    },
+    {
+      "slug": "orientacao-a-objetos-java",
+      "title": "Orientação a Objetos e Java Moderno",
+      "description": "Como organizar programas maiores com classes, herança e interfaces, e os recursos do Java moderno que todo projeto Spring usa: coleções, exceções, records, enums, Optional, lambdas e streams.",
+      "topics": [
+        {
+          "slug": "java-classes-objetos-encapsulamento",
+          "title": "Classes, objetos, construtores e encapsulamento em Java",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-arrays-strings"
+          ],
+          "searchQuery": "java orientação a objetos classes objetos construtores encapsulamento",
+          "docs": [
+            {
+              "title": "Criando classes",
+              "url": "https://dev.java/learn/language/oop/classes-objects/creating-classes/"
+            },
+            {
+              "title": "Construtores",
+              "url": "https://dev.java/learn/language/oop/classes-objects/defining-constructors/"
+            },
+            {
+              "title": "Controle de acesso aos membros de uma classe (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/java/javaOO/accesscontrol.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-classes-objetos-encapsulamento-1",
+              "question": "O que caracteriza principalmente uma classe em Java?",
+              "options": [
+                "Um bloco de código que roda sozinho sem precisar de objetos.",
+                "Uma variável especial que armazena múltiplos valores numéricos.",
+                "Um molde para criar objetos com atributos e comportamentos.",
+                "Uma função global usada para organizar arquivos no projeto."
+              ],
+              "answerIndex": 2,
+              "explanation": "A classe atua como um gabarito ou planta baixa que define o estado (atributos) e o comportamento (métodos) dos futuros objetos."
+            },
+            {
+              "id": "java-classes-objetos-encapsulamento-2",
+              "question": "Qual é a principal função de um construtor em uma classe Java?",
+              "options": [
+                "Inicializar o estado inicial do objeto recém-criado.",
+                "Destruir o objeto da memória quando ele não for mais usado.",
+                "Converter o tipo de dado de uma variável interna.",
+                "Imprimir na tela os valores padrão dos atributos."
+              ],
+              "answerIndex": 0,
+              "explanation": "O construtor é chamado automaticamente com o operador new para preparar o objeto, atribuindo valores iniciais aos seus campos."
+            },
+            {
+              "id": "java-classes-objetos-encapsulamento-3",
+              "question": "O que acontece se você não declarar nenhum construtor em sua classe?",
+              "options": [
+                "O compilador gera um erro impedindo a criação de objetos.",
+                "O Java fornece um construtor padrão vazio automaticamente.",
+                "Os atributos da classe assumem valores nulos para sempre.",
+                "A classe torna-se abstrata e perde a capacidade de ser instanciada."
+              ],
+              "answerIndex": 1,
+              "explanation": "Se nenhum construtor for escrito pelo programador, o compilador insere um construtor padrão sem argumentos por baixo dos panos."
+            },
+            {
+              "id": "java-classes-objetos-encapsulamento-4",
+              "question": "Por que usamos o modificador `private` nos atributos de uma classe?",
+              "options": [
+                "Para impedir que a classe seja herdada por outras.",
+                "Para garantir que o atributo ocupe menos memória RAM.",
+                "Para tornar o atributo visível apenas dentro do mesmo pacote.",
+                "Para proteger os dados e controlar o acesso externo."
+              ],
+              "answerIndex": 3,
+              "explanation": "O modificador private oculta o dado diretamente, exigindo o uso de métodos públicos (getters e setters) para interagir com ele de forma segura."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso POO Java #02b - Criando Classes e Objetos em Java",
+              "url": "https://www.youtube.com/watch?v=wNaoX6VOj54",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Curso POO Java #06b - Encapsulamento",
+              "url": "https://www.youtube.com/watch?v=x4JfzV0Wb5w",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Curso de Java 29 - Orientação a Objetos: Construtores",
+              "url": "https://www.youtube.com/watch?v=uJKcKzro9pU",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "54 - Orientação Objetos - Modificador de acesso private, get e set pt 01",
+              "url": "https://www.youtube.com/watch?v=QDzjgS0r39c",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "java-heranca-interfaces-polimorfismo",
+          "title": "Herança, classes abstratas, interfaces e polimorfismo em Java",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-classes-objetos-encapsulamento"
+          ],
+          "searchQuery": "java herança interface classe abstrata polimorfismo aula",
+          "docs": [
+            {
+              "title": "Herança",
+              "url": "https://dev.java/learn/language/oop/inheritance/"
+            },
+            {
+              "title": "Interfaces",
+              "url": "https://dev.java/learn/language/oop/interfaces/defining-interfaces/"
+            },
+            {
+              "title": "Polimorfismo",
+              "url": "https://dev.java/learn/language/oop/inheritance/polymorphism/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-heranca-interfaces-polimorfismo-1",
+              "question": "Qual é a principal limitação da herança em classes do Java que as interfaces ajudam a contornar?",
+              "options": [
+                "O Java não suporta herança múltipla de classes.",
+                "Classes abstratas não podem ter construtores.",
+                "Subclasses não podem acessar métodos privados.",
+                "Interfaces não permitem o uso de polimorfismo."
+              ],
+              "answerIndex": 0,
+              "explanation": "Java permite herdar de apenas uma classe, mas uma classe pode implementar várias interfaces. O erro comum é achar que interfaces substituem totalmente a herança."
+            },
+            {
+              "id": "java-heranca-interfaces-polimorfismo-2",
+              "question": "Por que usamos a palavra-chave `abstract` em uma classe em Java?",
+              "options": [
+                "Para tornar todos os seus métodos visíveis apenas no pacote.",
+                "Para garantir que a classe seja executada mais rapidamente.",
+                "Para impedir que a classe seja instanciada diretamente.",
+                "Para obrigar a classe a ser herdada por exatamente uma subclasse."
+              ],
+              "answerIndex": 2,
+              "explanation": "Classes abstratas servem de modelo e não podem ser instanciadas com `new`. O erro comum é pensar que elas não podem ter atributos próprios."
+            },
+            {
+              "id": "java-heranca-interfaces-polimorfismo-3",
+              "question": "O que acontece quando uma classe implementa uma interface, mas não sobrescreve um de seus métodos abstratos?",
+              "options": [
+                "O código gera um erro apenas em tempo de execução.",
+                "O método recebe uma implementação padrão vazia.",
+                "O compilador ignora a interface silenciosamente.",
+                "A classe precisa ser declarada como abstrata."
+              ],
+              "answerIndex": 3,
+              "explanation": "Se a classe não implementar todos os métodos abstratos da interface, o código só compila se ela for declarada `abstract`. Aí são as subclasses concretas que completam a implementação."
+            },
+            {
+              "id": "java-heranca-interfaces-polimorfismo-4",
+              "question": "Como o polimorfismo em tempo de execução se comporta ao chamarmos um método sobrescrito?",
+              "options": [
+                "O método executado é sempre o da referência declarada.",
+                "O método executado é o da classe do objeto real instanciado.",
+                "O Java executa os métodos da superclasse e da subclasse em sequência.",
+                "O compilador decide qual método chamar com base na posição do código."
+              ],
+              "answerIndex": 1,
+              "explanation": "O polimorfismo usa o tipo do objeto real na memória para decidir qual método rodar. O erro comum é confundir com o tipo da variável de referência."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso POO Java #10b - Herança (Parte 1)",
+              "url": "https://www.youtube.com/watch?v=19IGAeoFKlU",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Curso de Java 44: Orientação a Objetos: Interfaces",
+              "url": "https://www.youtube.com/watch?v=6uLLfRNgRA4",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "90 - Orientação Objetos - Polimorfismo pt 01 - Introdução",
+              "url": "https://www.youtube.com/watch?v=UmReA29kOVw",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Curso de Java 41: Orientação a Objetos: Herança: classes abstratas",
+              "url": "https://www.youtube.com/watch?v=Oibb-17nD14",
+              "channel": "Loiane Groner"
+            }
+          ]
+        },
+        {
+          "slug": "java-colecoes-generics",
+          "title": "Coleções e generics em Java: List, Set e Map",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-classes-objetos-encapsulamento"
+          ],
+          "searchQuery": "java collections list set map generics aula",
+          "docs": [
+            {
+              "title": "O Collections Framework",
+              "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/"
+            },
+            {
+              "title": "Generics",
+              "url": "https://dev.java/learn/language/fp/generics/"
+            },
+            {
+              "title": "As interfaces das coleções (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/collections/interfaces/index.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-colecoes-generics-1",
+              "question": "Qual é a principal diferença estrutural entre um objeto `List` e um objeto `Set` em Java?",
+              "options": [
+                "O `Set` mantém a ordem de inserção dos elementos, enquanto a `List` ordena tudo automaticamente.",
+                "A `List` aceita apenas dados primitivos, ao passo que o `Set` aceita somente tipos referenciais.",
+                "O `Set` não permite elementos duplicados, enquanto a `List` permite a repetição de valores.",
+                "O `Set` permite acesso direto por índice numérico, funcionalidade ausente na interface `List`."
+              ],
+              "answerIndex": 2,
+              "explanation": "A principal característica distintiva do `Set` é garantir a unicidade dos elementos, rejeitando duplicatas conforme a lógica de `equals` e `hashCode`."
+            },
+            {
+              "id": "java-colecoes-generics-2",
+              "question": "Ao utilizar a interface `Map`, como são armazenados e recuperados os seus elementos?",
+              "options": [
+                "Por meio de uma lista indexada sequencialmente de números inteiros.",
+                "Através de pares formados por uma chave única e um valor associado.",
+                "Em uma estrutura de pilha onde o último inserido é o primeiro recuperado.",
+                "Através de um conjunto ordenado alfabeticamente pelos valores armazenados."
+              ],
+              "answerIndex": 1,
+              "explanation": "O `Map` mapeia chaves a valores. Cada chave deve ser única, servindo de identificador para buscar o valor correspondente de forma eficiente."
+            },
+            {
+              "id": "java-colecoes-generics-3",
+              "question": "O que ocorre ao tentar adicionar um tipo incorreto a uma coleção que utiliza Generics, como `List<String> lista = new ArrayList<>();`?",
+              "options": [
+                "O código gera um erro de compilação, impedindo a geração do bytecode.",
+                "O Java converte automaticamente o dado adicionado para o tipo `String` via cast implícito.",
+                "A coleção aceita o dado, mas lança uma exceção do tipo `ClassCastException` durante a inserção.",
+                "O compilador emite apenas um aviso amarelo (warning), permitindo a execução normal do programa."
+              ],
+              "answerIndex": 0,
+              "explanation": "Os Generics garantem a segurança de tipo em tempo de compilação. Inserir um tipo diferente do declarado resulta em erro de compilação imediato."
+            },
+            {
+              "id": "java-colecoes-generics-4",
+              "question": "Qual é o comportamento padrão da classe `HashSet` em relação à ordem dos elementos armazenados?",
+              "options": [
+                "Ordena os elementos de forma decrescente com base no valor hash gerado.",
+                "Mantém os elementos sempre ordenados de forma alfabética ou numérica natural.",
+                "Garante que o primeiro elemento inserido será sempre o primeiro recuperado.",
+                "Não garante nenhuma ordem específica de percurso, podendo variar ao longo do tempo."
+              ],
+              "answerIndex": 3,
+              "explanation": "O `HashSet` utiliza uma tabela hash internamente e não assegura qualquer ordem para os elementos, que podem reorganizar-se conforme redimensionamentos."
+            }
+          ],
+          "videos": [
+            {
+              "title": "POO com Java no VS Code :: Aula 17 :: Coleções ArrayList, LinkedList, HashSet e HashMap",
+              "url": "https://www.youtube.com/watch?v=JMH86nY2lxI",
+              "channel": "Ricardo Maroquio"
+            },
+            {
+              "title": "Generics em Java: Entenda de uma vez por todas",
+              "url": "https://www.youtube.com/watch?v=_7MnPLTslw4",
+              "channel": "Prof. Gabriel Gadelha"
+            },
+            {
+              "title": "Java    Como utilizar list, set e maps",
+              "url": "https://www.youtube.com/watch?v=AmwPvsoicA8",
+              "channel": "Feltex"
+            }
+          ]
+        },
+        {
+          "slug": "java-excecoes",
+          "title": "Exceções em Java: try/catch, checked e unchecked e exceções próprias",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-classes-objetos-encapsulamento"
+          ],
+          "searchQuery": "java exceções try catch checked unchecked exceção personalizada",
+          "docs": [
+            {
+              "title": "Capturando e tratando exceções",
+              "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/catching-handling/"
+            },
+            {
+              "title": "Lançando exceções",
+              "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/throwing/"
+            },
+            {
+              "title": "Exceções unchecked: a controvérsia",
+              "url": "https://dev.java/learn/language/annotations-exceptions/exceptions/unchecked-exception-controversy/"
+            },
+            {
+              "title": "Criando suas próprias exceções (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/essential/exceptions/creating.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-excecoes-1",
+              "question": "Qual é a principal diferença prática entre exceções Checked e Unchecked em Java?",
+              "options": [
+                "Checked exigem tratamento obrigatório pelo compilador, enquanto Unchecked não exigem.",
+                "Unchecked causam falhas graves de hardware, enquanto Checked são erros de software.",
+                "Checked não podem ser capturadas por blocos catch, ao contrário das Unchecked.",
+                "Unchecked precisam ser declaradas na assinatura do método com a cláusula throws."
+              ],
+              "answerIndex": 0,
+              "explanation": "Exceções Checked são verificadas em tempo de compilação, forçando o uso de try-catch ou throws. As Unchecked herdam de RuntimeException e o compilador não obriga o tratamento."
+            },
+            {
+              "id": "java-excecoes-2",
+              "question": "Ao criar uma exceção personalizada que deve ser verificada pelo compilador, qual classe a nova classe deve estender?",
+              "options": [
+                "Error",
+                "Throwable",
+                "Exception",
+                "RuntimeException"
+              ],
+              "answerIndex": 2,
+              "explanation": "Para criar uma exceção checked personalizada, a classe deve estender diretamente a classe Exception. Estender RuntimeException resultaria em uma exceção não verificada."
+            },
+            {
+              "id": "java-excecoes-3",
+              "question": "Por que herdar de RuntimeException ao criar uma validação de negócio simples geralmente é preferido por muitos desenvolvedores?",
+              "options": [
+                "Garante que o erro será capturado obrigatoriamente pelo sistema operacional.",
+                "Evita poluir a assinatura de múltiplos métodos com a cláusula throws desnecessária.",
+                "Melhora drasticamente a performance de execução do código em comparação às checked.",
+                "Permite que o Java recupere a memória automaticamente quando o erro ocorre."
+              ],
+              "answerIndex": 1,
+              "explanation": "Exceções unchecked evitam a obrigação de propagar throws por toda a árvore de chamadas, sendo úteis para erros de lógica ou validações onde o chamador não pode se recuperar."
+            },
+            {
+              "id": "java-excecoes-4",
+              "question": "Qual é a melhor prática ao capturar exceções usando múltiplos blocos catch?",
+              "options": [
+                "Colocar sempre a classe Exception genérica no primeiro bloco catch.",
+                "Usar apenas um bloco catch para todas as exceções possíveis do sistema.",
+                "Ordem dos blocos não importa se o bloco finally estiver presente.",
+                "Colocar as exceções mais específicas antes das exceções mais genéricas."
+              ],
+              "answerIndex": 3,
+              "explanation": "O Java testa os blocos catch na ordem em que aparecem. Com `Exception` primeiro, os blocos mais específicos ficariam inalcançáveis, e o compilador recusa esse código."
+            }
+          ],
+          "videos": [
+            {
+              "title": "97 - Exceções pt 03 - Exception",
+              "url": "https://www.youtube.com/watch?v=iNlGgh0s_F8",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "98 - Exceções pt 04 - Lançando exceção unchecked",
+              "url": "https://www.youtube.com/watch?v=M7CU5TOOmTc",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Curso de Java 52: Exceptions: criando sua própria exceção",
+              "url": "https://www.youtube.com/watch?v=Xt0CpwJT5yY",
+              "channel": "Loiane Groner"
+            }
+          ]
+        },
+        {
+          "slug": "java-records-enums-optional",
+          "title": "Records, enums e Optional no Java moderno",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-colecoes-generics"
+          ],
+          "searchQuery": "java records enum optional aula",
+          "docs": [
+            {
+              "title": "Records para modelar dados imutáveis",
+              "url": "https://dev.java/learn/language/oop/records/"
+            },
+            {
+              "title": "Enums",
+              "url": "https://dev.java/learn/language/oop/classes-objects/enums/"
+            },
+            {
+              "title": "Usando Optional",
+              "url": "https://dev.java/learn/api/collections-and-streams/streams/optionals/"
+            },
+            {
+              "title": "A classe Optional na API do Java 25",
+              "url": "https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-records-enums-optional-1",
+              "question": "Qual é a principal característica imutável de uma classe `record` em Java após sua declaração?",
+              "options": [
+                "Seus campos possuem modificador `final` implícito e não possuem métodos setter.",
+                "Os valores dos atributos podem ser alterados apenas dentro de métodos da própria classe.",
+                "A classe gera automaticamente métodos getters e setters para todos os componentes.",
+                "Ela permite herança múltipla de estado entre diferentes records."
+              ],
+              "answerIndex": 0,
+              "explanation": "Records são portadores de dados imutáveis, gerando campos `final` e apenas métodos getters sem o prefixo 'get'. Setters não são gerados para manter a imutabilidade."
+            },
+            {
+              "id": "java-records-enums-optional-2",
+              "question": "Como um `enum` em Java difere de uma classe comum em termos de instanciação?",
+              "options": [
+                "Eles podem ser instanciados livremente usando o operador `new` em qualquer lugar do código.",
+                "Os valores dos enums são armazenados como strings simples no banco de dados.",
+                "Suas instâncias são fixas, criadas em tempo de carregamento e o construtor é privado por padrão.",
+                "Permitem criar novas constantes dinamicamente em tempo de execução."
+              ],
+              "answerIndex": 2,
+              "explanation": "Enums definem um conjunto fixo de constantes conhecidas em tempo de compilação. Seus construtores são implicitamente privados para impedir novas criações."
+            },
+            {
+              "id": "java-records-enums-optional-3",
+              "question": "Qual é a forma mais idiomática e segura de extrair um valor de um `Optional<String>` fornecendo um valor padrão caso ele esteja vazio?",
+              "options": [
+                "Chamar diretamente `get()` após verificar se a string não é nula.",
+                "Utilizar o método `isPresent()` seguido de uma atribuição comum.",
+                "Aplicar um cast explícito para garantir que o tipo retornado é compatível.",
+                "Usar `orElse(\"valor\")` ou `orElseGet(() -> \"valor\")`."
+              ],
+              "answerIndex": 3,
+              "explanation": "O método `orElse` evita verificações manuais de nulidade e código verboso, retornando o valor padrão de forma limpa quando o Optional está vazio."
+            },
+            {
+              "id": "java-records-enums-optional-4",
+              "question": "É possível adicionar métodos personalizados e implementar interfaces em um `record`?",
+              "options": [
+                "Não, records servem apenas para armazenar dados e não permitem nenhum tipo de lógica.",
+                "Sim, records podem declarar métodos estáticos, de instância e implementar interfaces.",
+                "Apenas se a interface implementada contiver apenas métodos default.",
+                "Sim, mas é obrigatório sobrescrever o método toString."
+              ],
+              "answerIndex": 1,
+              "explanation": "Apesar de focados em dados, records são classes completas e permitem adicionar comportamento personalizado e assinar contratos de interfaces."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Pare de retornar NULL, use OPTIONAL do JAVA 8!",
+              "url": "https://www.youtube.com/watch?v=hmU2QEEc4sU",
+              "channel": "RinaldoDev"
+            },
+            {
+              "title": "80 - Orientação Objetos - Enumeração pt 01 - Introdução",
+              "url": "https://www.youtube.com/watch?v=3xzrprPwS2Q",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Curso de Java 53: Enumeradores (Enum)",
+              "url": "https://www.youtube.com/watch?v=EdEKx24xHGc",
+              "channel": "Loiane Groner"
+            }
+          ]
+        },
+        {
+          "slug": "java-lambdas-streams",
+          "title": "Lambdas, method references e a API de Streams",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-colecoes-generics"
+          ],
+          "searchQuery": "java lambda stream api map filter collect aula",
+          "docs": [
+            {
+              "title": "Sua primeira expressão lambda",
+              "url": "https://dev.java/learn/language/fp/lambdas/first-lambdas/"
+            },
+            {
+              "title": "Lambdas como method references",
+              "url": "https://dev.java/learn/language/fp/lambdas/method-references/"
+            },
+            {
+              "title": "A API de Streams",
+              "url": "https://dev.java/learn/api/collections-and-streams/streams/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-lambdas-streams-1",
+              "question": "Qual é a principal característica de uma expressão lambda em Java?",
+              "options": [
+                "Cria uma nova classe anônima compilada em um arquivo separado.",
+                "Substitui completamente o uso de laços tradicionais no código.",
+                "Implementa uma interface funcional de forma concisa.",
+                "Permite alterar a visibilidade de métodos privados durante a execução."
+              ],
+              "answerIndex": 2,
+              "explanation": "Uma lambda é uma forma curta de implementar uma interface funcional, ou seja, uma interface com um único método abstrato, como `Comparator` ou `Predicate`."
+            },
+            {
+              "id": "java-lambdas-streams-2",
+              "question": "Quando vale a pena trocar uma lambda por uma method reference (`Classe::metodo`)?",
+              "options": [
+                "Quando a lambda só chama um método que já existe, repassando os argumentos.",
+                "Quando precisamos executar várias instruções dentro da mesma linha.",
+                "Sempre que formos percorrer os elementos de uma lista encadeada.",
+                "Para substituir qualquer bloco de código que lance exceções checked."
+              ],
+              "answerIndex": 0,
+              "explanation": "Method references são atalhos para lambdas que apenas repassam os argumentos para um método existente, como `nomes.forEach(System.out::println)`."
+            },
+            {
+              "id": "java-lambdas-streams-3",
+              "question": "Qual é a diferença entre operações intermediárias e terminais em um Stream?",
+              "options": [
+                "As intermediárias alteram a coleção original, e as terminais criam cópias.",
+                "As intermediárias devolvem outro Stream, e as terminais produzem um resultado.",
+                "Só as operações terminais podem ser encadeadas em sequência.",
+                "As intermediárias são executadas em paralelo por padrão."
+              ],
+              "answerIndex": 1,
+              "explanation": "Streams são preguiçosos: operações como `filter` e `map` só montam o caminho e devolvem um Stream, e nada roda até uma operação terminal, como `collect` ou `count`."
+            },
+            {
+              "id": "java-lambdas-streams-4",
+              "question": "O que acontece ao chamar uma operação terminal em um Stream que já foi consumido?",
+              "options": [
+                "Os dados da coleção de origem são apagados.",
+                "O Stream recomeça automaticamente do primeiro elemento.",
+                "O programa compila, mas falha em silêncio devolvendo null.",
+                "O Java lança uma IllegalStateException."
+              ],
+              "answerIndex": 3,
+              "explanation": "Um Stream só pode ser percorrido uma vez. Para processar os dados de novo, crie outro Stream a partir da coleção."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Entenda FACILMENTE funções LAMBDA do JAVA 8, a principal novidade!",
+              "url": "https://www.youtube.com/watch?v=lbCYLgoVpfQ",
+              "channel": "RinaldoDev"
+            },
+            {
+              "title": "REDUZA uso de ‘for’, use STREAMS e simplifique seu código! - Parte 1",
+              "url": "https://www.youtube.com/watch?v=bTlS_BdS41w",
+              "channel": "RinaldoDev"
+            },
+            {
+              "title": "Como Simplificar o Processamento de Dados no Java com Streams!",
+              "url": "https://www.youtube.com/watch?v=iovHVVwgfYo",
+              "channel": "Giuliana Bezerra"
+            }
+          ]
+        },
+        {
+          "slug": "java-threads-concorrencia",
+          "title": "Threads, concorrência e virtual threads em Java",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": "java",
+          "prerequisites": [
+            "java-lambdas-streams"
+          ],
+          "searchQuery": "java threads concorrência executor virtual threads",
+          "docs": [
+            {
+              "title": "Concorrência (The Java Tutorials)",
+              "url": "https://docs.oracle.com/javase/tutorial/essential/concurrency/"
+            },
+            {
+              "title": "Virtual threads (dev.java)",
+              "url": "https://dev.java/learn/api/virtual-threads/"
+            },
+            {
+              "title": "Virtual threads no guia do Java 25",
+              "url": "https://docs.oracle.com/en/java/javase/25/core/virtual-threads.html"
+            }
+          ],
+          "videos": [
+            {
+              "title": "ACELERANDO seu CÓDIGO! Introdução a MULTITHREAD com JAVA!",
+              "url": "https://www.youtube.com/watch?v=HNSRrbktJ9o",
+              "channel": "RinaldoDev"
+            },
+            {
+              "title": "NÃO use THREAD em JAVA, conheça os EXECUTORES!",
+              "url": "https://www.youtube.com/watch?v=C_1wB3-SYVA",
+              "channel": "RinaldoDev"
+            },
+            {
+              "title": "Conheça o poder das Virtual Threads com Java e Spring Boot!",
+              "url": "https://www.youtube.com/watch?v=a8gMokxIt4Q",
+              "channel": "Giuliana Bezerra"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "java-threads-concorrencia-1",
+              "question": "Como as virtual threads do Project Loom (JEP 444) diferem fundamentalmente das platform threads tradicionais?",
+              "options": [
+                "Elas são gerenciadas pela JVM e desacopladas dos threads do sistema operacional.",
+                "Elas possuem prioridade de execução fixa superior aos threads do sistema operacional.",
+                "Elas rodam diretamente na CPU sem necessitar de qualquer alocação de memória heap.",
+                "Elas bloqueiam o núcleo do SO subjacente sempre que uma operação I/O ocorre."
+              ],
+              "answerIndex": 0,
+              "explanation": "Virtual threads são mapeadas para um número menor de platform threads (carrier threads) pelo fork-join pool da JVM, permitindo milhões delas sem esgotar recursos do SO."
+            },
+            {
+              "id": "java-threads-concorrencia-2",
+              "question": "Ao utilizar o método `Executors.newVirtualThreadPerTaskExecutor()`, qual é o comportamento esperado para o gerenciamento do ciclo de vida das threads?",
+              "options": [
+                "Um pool fixo de threads é reutilizado para executar todas as tarefas enfileiradas.",
+                "Uma nova virtual thread é criada e iniciada imediatamente para cada tarefa submetida.",
+                "As tarefas são executadas de forma estritamente síncrona na thread principal chamadora.",
+                "Um pool elástico é criado, reutilizando threads apenas se o limite máximo for atingido."
+              ],
+              "answerIndex": 1,
+              "explanation": "Esse executor não reutiliza threads. Ele cria uma nova virtual thread leve para cada tarefa recebida, otimizando tarefas concorrentes de curta duração."
+            },
+            {
+              "id": "java-threads-concorrencia-3",
+              "question": "Qual é a recomendação oficial do Java moderno quanto ao uso de pools de threads (como ThreadPoolExecutor) tradicionais ao adotar virtual threads?",
+              "options": [
+                "Aumentar o tamanho máximo do pool para pelo menos dez mil threads ativas.",
+                "Utilizar pools exclusivos para gerenciar o encerramento manual de carrier threads.",
+                "Configurar pools dinâmicos baseados no número exato de núcleos lógicos da CPU.",
+                "Evitar o pooling, pois virtual threads são baratas e criadas sob demanda por tarefa."
+              ],
+              "answerIndex": 3,
+              "explanation": "Pools de threads foram criados para reutilizar recursos caros (platform threads). Como virtual threads são extremamente baratas, o padrão correto é criar uma nova por tarefa."
+            },
+            {
+              "id": "java-threads-concorrencia-4",
+              "question": "Duas threads fazem `contador++` na mesma variável `int`, 1.000 vezes cada. Por que o total pode sair menor que 2.000?",
+              "options": [
+                "Porque cada thread recebe a própria cópia de `contador` ao começar.",
+                "Porque o Java descarta incrementos quando duas threads rodam juntas.",
+                "Porque `contador++` lê, soma e grava em passos que podem se intercalar.",
+                "Porque o `int` estoura antes de chegar a 2.000 com duas threads."
+              ],
+              "answerIndex": 2,
+              "explanation": "`contador++` não é atômico: as duas threads podem ler o mesmo valor e gravar o mesmo resultado, e um incremento se perde. `synchronized` ou `AtomicInteger` resolvem."
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Sistema de locadora no terminal",
+        "description": "Construa o sistema de uma locadora de filmes e jogos que roda no terminal, com cadastro de itens e clientes, aluguel, devolução e relatórios. Exercita classes, herança, interfaces, coleções, exceções, records, enums, Optional e streams.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com o código separado em classes, um arquivo por classe, e um README explicando como rodar",
+          "Um menu no terminal para cadastrar itens e clientes, alugar, devolver e ver relatórios",
+          "Uma exceção própria para as regras do negócio, como alugar um item que já está alugado",
+          "Um relatório com os itens alugados agora e o faturamento por tipo de item"
+        ],
+        "steps": [
+          "Crie uma classe abstrata Item com código, título e um método abstrato que calcula o preço de uma diária, e as subclasses Filme e Jogo com preços diferentes.",
+          "Represente o cliente com um record (nome e CPF) e o estado do item com um enum (DISPONIVEL, ALUGADO).",
+          "Guarde os itens num Map<String, Item>, indexado pelo código, e os aluguéis numa List.",
+          "Escreva um método de busca por código que devolve Optional<Item> e use-o em vez de devolver null.",
+          "Crie a exceção ItemIndisponivelException e lance-a ao alugar um item já alugado ou devolver um item que não está alugado.",
+          "No menu, capture as exceções e mostre a mensagem, sem encerrar o programa; trate também a entrada que não é número.",
+          "Monte os relatórios com streams: filter para os itens alugados e Collectors.groupingBy para o faturamento por tipo.",
+          "Ordene a listagem de itens por título com Comparator.comparing."
+        ],
+        "doneWhen": [
+          "O programa compila e roda pelo terminal com os arquivos separados por classe",
+          "Alugar duas vezes o mesmo item mostra a mensagem da exceção própria e o programa continua",
+          "Nenhum método devolve null: a busca por código usa Optional",
+          "O preço do aluguel muda conforme o tipo do item sem nenhum if que teste o tipo",
+          "O faturamento por tipo bate com a soma feita à mão dos aluguéis de teste",
+          "Os campos das classes são private e só mudam por métodos que validam o valor"
+        ]
+      }
+    }
+  ]
+}

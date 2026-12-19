@@ -44,7 +44,10 @@ describe('área com mais de uma tecnologia', () => {
     hint: null,
     published: true,
   };
-  const catalog = [...TRACK_CATALOG, java];
+  // O catálogo real já tem a trilha Java, ainda não publicada: aqui ela entra
+  // publicada, no lugar da real.
+  const others = TRACK_CATALOG.filter((track) => track.slug !== java.slug);
+  const catalog = [...others, java];
   const slugFor = (
     answers: Partial<Parameters<typeof chooseTrack>[0]>,
     from: readonly TrackCatalogEntry[] = catalog,
@@ -70,7 +73,7 @@ describe('área com mais de uma tecnologia', () => {
   });
 
   it('trilha ainda não publicada não é entregue a ninguém', () => {
-    const draft = [...TRACK_CATALOG, { ...java, published: false }];
+    const draft = [...others, { ...java, published: false }];
 
     expect(slugFor({ technology: 'java' }, draft)).toBe('backend');
   });
