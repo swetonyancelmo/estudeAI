@@ -40,6 +40,7 @@ export interface TrackCatalogEntry {
 export const TRACK_CATALOG = [
   { slug: "frontend", area: "frontend", technology: "react", label: "Frontend", hint: "A biblioteca mais usada para criar interfaces na web.", published: true },
   { slug: "backend", area: "backend", technology: "nodejs", label: "Backend", hint: "JavaScript também no servidor, a mesma linguagem do navegador.", published: true },
+  { slug: "backend-java", area: "backend", technology: "java", label: "Backend Java", hint: "A linguagem de bancos, governos e grandes empresas, com Spring Boot.", published: false },
   { slug: "fullstack", area: "fullstack", technology: null, label: "Fullstack", hint: null, published: true },
   { slug: "devops", area: "devops", technology: null, label: "DevOps", hint: null, published: true },
 ] as const satisfies readonly TrackCatalogEntry[];

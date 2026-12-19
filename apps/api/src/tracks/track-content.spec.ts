@@ -88,6 +88,7 @@ describe('conteúdo real das trilhas (src/tracks/content)', () => {
   it.each([
     ['frontend', 11],
     ['backend', 0],
+    ['backend-java', 0],
     ['fullstack', 0],
     ['devops', 0],
   ] as const)('%s tem %i desafios de código', (slug, expected) => {

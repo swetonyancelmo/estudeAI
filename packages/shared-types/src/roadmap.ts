@@ -58,6 +58,7 @@ export const KNOWN_SKILLS = [
   "http-apis",
   "react",
   "nodejs",
+  "java",
   "docker",
   "cloud",
 ] as const;
