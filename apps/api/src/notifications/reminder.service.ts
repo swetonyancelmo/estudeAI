@@ -3,6 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import { DataSource } from 'typeorm';
 import {
   WEEKLY_HOURS,
+  trackLabel,
   type TargetArea,
   type WeeklyTime,
 } from '@estudeai/shared-types';
@@ -18,13 +19,6 @@ import { planReminders, shiftDay, type PlannedReminder } from './reminder-plan';
 import { NotificationSettingsService } from './notification-settings.service';
 
 const LOCK_KEY = 'estudeai:reminders';
-
-const AREA_LABELS: Record<TargetArea, string> = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  fullstack: 'Fullstack',
-  devops: 'DevOps',
-};
 
 /** Quem tem algum lembrete ligado, com o último dia ativo no fuso da pessoa. */
 const CANDIDATES_SQL = `
@@ -84,6 +78,7 @@ export interface ReminderRunResult {
 interface RoadmapContextRow {
   id: string;
   targetArea: TargetArea;
+  trackSlug: string | null;
   weeklyTime: WeeklyTime | null;
   topicId: string | null;
   topicTitle: string | null;
@@ -270,7 +265,8 @@ export class ReminderService {
       this.config.get<string>('WEB_ORIGIN') ?? 'http://localhost:3000'
     ).replace(/\/$/, '');
     const [roadmap] = await this.dataSource.query<RoadmapContextRow[]>(
-      `SELECT r.id, r.target_area AS "targetArea", r.answers->>'weeklyTime' AS "weeklyTime",
+      `SELECT r.id, r.target_area AS "targetArea", r.track_slug AS "trackSlug",
+              r.answers->>'weeklyTime' AS "weeklyTime",
               nt.id AS "topicId", nt.title AS "topicTitle"
          FROM roadmaps r
          LEFT JOIN LATERAL (
@@ -290,7 +286,7 @@ export class ReminderService {
       next: roadmap?.topicTitle
         ? {
             title: roadmap.topicTitle,
-            trackLabel: AREA_LABELS[roadmap.targetArea],
+            trackLabel: trackLabel(roadmap.trackSlug, roadmap.targetArea),
           }
         : null,
       goalMinutes: hours ? hours * 60 : null,

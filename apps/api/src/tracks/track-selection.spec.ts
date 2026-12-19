@@ -1,7 +1,12 @@
-import type {
-  Affinity,
-  LearningGoal,
-  TargetArea,
+import {
+  TARGET_AREAS,
+  TRACK_CATALOG,
+  publishedTracks,
+  trackLabel,
+  type Affinity,
+  type LearningGoal,
+  type TargetArea,
+  type TrackCatalogEntry,
 } from '@estudeai/shared-types';
 import { chooseTrack } from './track-selection';
 
@@ -9,9 +14,8 @@ describe('chooseTrack', () => {
   it.each<[TargetArea]>([['frontend'], ['backend'], ['fullstack'], ['devops']])(
     'quem escolheu %s fica com ela, seja qual for o resto',
     (area) => {
-      expect(chooseTrack({ area, goal: 'startup', affinity: 'infra' })).toBe(
-        area,
-      );
+      const track = chooseTrack({ area, goal: 'startup', affinity: 'infra' });
+      expect([track.area, track.slug]).toEqual([area, area]);
     },
   );
 
@@ -24,6 +28,64 @@ describe('chooseTrack', () => {
     ['infra', 'mercado', 'devops'],
     ['infra', 'startup', 'devops'],
   ])('"não sei" + %s + %s → %s', (affinity, goal, expected) => {
-    expect(chooseTrack({ area: 'nao-sei', affinity, goal })).toBe(expected);
+    expect(chooseTrack({ area: 'nao-sei', affinity, goal }).slug).toBe(
+      expected,
+    );
+  });
+});
+
+describe('área com mais de uma tecnologia', () => {
+  const java: TrackCatalogEntry = {
+    slug: 'backend-java',
+    area: 'backend',
+    technology: 'java',
+    label: 'Backend com Java',
+    published: true,
+  };
+  const catalog = [...TRACK_CATALOG, java];
+  const slugFor = (
+    answers: Partial<Parameters<typeof chooseTrack>[0]>,
+    from: readonly TrackCatalogEntry[] = catalog,
+  ) => chooseTrack({ goal: 'mercado', area: 'backend', ...answers }, from).slug;
+
+  it('segue a tecnologia escolhida e mantém a área', () => {
+    expect(slugFor({ technology: 'java' })).toBe('backend-java');
+    expect(slugFor({ technology: 'nodejs' })).toBe('backend');
+    expect(
+      chooseTrack(
+        { goal: 'mercado', area: 'backend', technology: 'java' },
+        catalog,
+      ).area,
+    ).toBe('backend');
+  });
+
+  it('sem escolha, ou sem área definida, recebe a trilha padrão', () => {
+    expect(slugFor({})).toBe('backend');
+    expect(
+      slugFor({ area: 'nao-sei', affinity: 'logica', technology: 'java' }),
+    ).toBe('backend');
+  });
+
+  it('trilha ainda não publicada não é entregue a ninguém', () => {
+    const draft = [...TRACK_CATALOG, { ...java, published: false }];
+
+    expect(slugFor({ technology: 'java' }, draft)).toBe('backend');
+  });
+
+  it('nomeia a trilha pelo slug e, sem trilha de origem, pela área', () => {
+    expect(trackLabel('backend-java', 'backend', catalog)).toBe(
+      'Backend com Java',
+    );
+    expect(trackLabel(null, 'devops', catalog)).toBe('DevOps');
+  });
+});
+
+describe('TRACK_CATALOG', () => {
+  it('toda área tem uma trilha publicada, e os slugs não se repetem', () => {
+    for (const area of TARGET_AREAS) {
+      expect(publishedTracks(area).length).toBeGreaterThan(0);
+    }
+    const slugs = TRACK_CATALOG.map((track) => track.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
   });
 });

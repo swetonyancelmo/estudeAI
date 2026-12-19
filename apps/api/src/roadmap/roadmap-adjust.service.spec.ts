@@ -28,6 +28,8 @@ const ROADMAP_ID = 'roadmap-1';
 function currentRoadmap(): RoadmapDetailDto {
   return {
     weeklyHours: null,
+    trackLabel: 'Frontend',
+    technology: 'react',
     id: ROADMAP_ID,
     targetArea: 'frontend',
     justification: 'justificativa original',

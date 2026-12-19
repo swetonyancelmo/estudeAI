@@ -45,6 +45,29 @@ describe('WizardAnswersDto', () => {
     ]);
   });
 
+  it.each([
+    ['ausente', {}, true],
+    ['da área', { technology: 'react' }, true],
+    ['de outra área', { technology: 'nodejs' }, false],
+    ['ainda não publicada', { area: 'backend', technology: 'java' }, false],
+    ['desconhecida', { technology: 'cobol' }, false],
+    ['nula', { technology: null }, false],
+    [
+      'ignorada sem área',
+      { area: 'nao-sei', affinity: 'visual', technology: 'nodejs' },
+      true,
+    ],
+    [
+      'desconhecida sem área',
+      { area: 'nao-sei', affinity: 'visual', technology: 'cobol' },
+      false,
+    ],
+  ])('tecnologia %s', async (_label, extra, valid) => {
+    expect(await invalidFields({ ...base, ...extra })).toEqual(
+      valid ? [] : ['technology'],
+    );
+  });
+
   it('recusa área que não existe', async () => {
     expect(await invalidFields({ ...base, area: 'mobile' })).toEqual(['area']);
   });

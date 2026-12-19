@@ -15,6 +15,8 @@ import {
 function currentRoadmap(): RoadmapDetailDto {
   return {
     weeklyHours: null,
+    trackLabel: 'Frontend',
+    technology: 'react',
     id: 'roadmap-1',
     targetArea: 'frontend',
     justification: 'justificativa original',

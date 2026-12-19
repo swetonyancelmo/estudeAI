@@ -6,6 +6,7 @@ export interface HealthStatusDto {
 
 export * from "./auth";
 export * from "./roadmap";
+export * from "./tracks";
 
 export * from "./steps";
 export * from "./admin";

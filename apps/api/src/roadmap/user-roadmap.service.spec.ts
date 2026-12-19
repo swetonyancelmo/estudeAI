@@ -761,6 +761,7 @@ describe('UserRoadmapService (FR-03.2 / FR-03.3 — Etapa 6)', () => {
           {
             id: 'roadmap-1',
             targetArea: 'frontend',
+            trackSlug: 'frontend',
             status: 'active',
             createdAt: new Date('2026-01-01T12:00:00.000Z'),
             // O driver do pg devolve COUNT (bigint) como string.
@@ -788,6 +789,7 @@ describe('UserRoadmapService (FR-03.2 / FR-03.3 — Etapa 6)', () => {
         {
           id: 'roadmap-1',
           targetArea: 'frontend',
+          trackLabel: 'Frontend',
           status: 'active',
           createdAt: '2026-01-01T12:00:00.000Z',
           progress: { completedTopics: 2, totalTopics: 8, percent: 25 },

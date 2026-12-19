@@ -275,7 +275,8 @@ describe('RoadmapService (geração por trilha curada)', () => {
     expect(justification.write).toHaveBeenCalledWith(
       expect.objectContaining({ area: 'frontend' }),
       {
-        area: 'frontend',
+        trackLabel: 'Frontend',
+        technology: 'react',
         areaChosenByUser: true,
         moduleCount: 2,
         // Projetos não entram na conta de tópicos da justificativa.
@@ -305,6 +306,22 @@ describe('RoadmapService (geração por trilha curada)', () => {
     await service.generate(userId, { ...answers, affinity: 'logica' });
 
     expect(draft().answers).toEqual(answers);
+  });
+
+  it('guarda a tecnologia escolhida, e a descarta sem área definida', async () => {
+    await service.generate(userId, { ...answers, technology: 'react' });
+    await service.generate(userId, {
+      ...answers,
+      area: 'nao-sei',
+      affinity: 'visual',
+      technology: 'react',
+    });
+
+    const saved = (
+      userRoadmaps.createFrom.mock.calls as [string, RoadmapDraft][]
+    ).map(([, created]) => created.answers);
+    expect(saved[0]?.technology).toBe('react');
+    expect(saved[1]).not.toHaveProperty('technology');
   });
 
   it('responde 503 e não cria nada se a trilha não está no banco', async () => {

@@ -66,6 +66,7 @@ pnpm workspaces (`pnpm-workspace.yaml`).
 Regras de arquitetura:
 - Toda chamada ao Gemini passa por um serviço isolado na API, nunca direto do controller, para facilitar trocar de provedor.
 - A API tenta uma lista de modelos em ordem (`GEMINI_MODELS`), com retry e backoff, e responde 502, 503 ou 504 com orçamento total de tempo.
+- O catálogo em `packages/shared-types/src/tracks.ts` diz quais trilhas existem, a área e a tecnologia de cada uma e se está publicada. Uma área pode ter várias trilhas: `targetArea` guarda a área e `trackSlug`, a trilha.
 - O conteúdo das trilhas fica em `apps/api/src/tracks/content/*.json`. No boot, a API compara o hash de cada trilha com o banco e, se mudou, atualiza a trilha em uma transação, casando por slug. Tópicos iguais em várias trilhas ficam em `shared-topics.json` e entram na trilha por referência (`{ "use": "<slug>" }`), resolvida na leitura. Roadmaps de usuários não são afetados.
 
 ---

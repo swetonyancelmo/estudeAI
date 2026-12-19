@@ -1,7 +1,11 @@
 import { NotFoundException } from '@nestjs/common';
 import type { Repository } from 'typeorm';
+import { TRACK_CATALOG } from '@estudeai/shared-types';
 import type { Track } from './entities/track.entity';
-import { PublicTracksService } from './public-tracks.service';
+import {
+  PublicTracksService,
+  projectTrackCandidates,
+} from './public-tracks.service';
 
 /** Entidade como viria do banco, COM tudo que não pode sair na resposta. */
 function trackRow(slug: string) {
@@ -71,6 +75,7 @@ describe('PublicTracksService', () => {
     expect(list.map((t) => t.slug)).toEqual(['frontend', 'devops']);
     expect(list[0]).toEqual({
       slug: 'frontend',
+      area: 'frontend',
       title: 'Trilha frontend',
       description: 'Sobre.',
       moduleCount: 2,
@@ -157,6 +162,7 @@ describe('PublicTracksService — projetos', () => {
     expect(projects[1]).toEqual({
       slug: 'frontend-m1',
       trackSlug: 'frontend',
+      area: 'frontend',
       moduleSlug: 'm1',
       moduleTitle: 'Módulo 1',
       stationNumber: 2,
@@ -176,6 +182,26 @@ describe('PublicTracksService — projetos', () => {
     await expect(service.findProject('frontend-m1')).resolves.toMatchObject({
       guide: null,
     });
+  });
+
+  it('acha a trilha do projeto mesmo quando o slug dela tem hífen', () => {
+    const java = {
+      slug: 'backend-java',
+      area: 'backend',
+      technology: 'java',
+      label: 'Backend com Java',
+      published: true,
+    } as const;
+
+    expect(
+      projectTrackCandidates('backend-java-apis', [...TRACK_CATALOG, java]),
+    ).toEqual(['backend-java', 'backend']);
+    expect(
+      projectTrackCandidates('backend-java-apis', [
+        ...TRACK_CATALOG,
+        { ...java, published: false },
+      ]),
+    ).toEqual(['backend']);
   });
 
   it.each(['frontend', 'frontend-nada', 'cobol-m0', ''])(
