@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { TARGET_AREAS } from "@estudeai/shared-types";
+import { TRACK_CATALOG } from "@estudeai/shared-types";
 import { fetchPublicProjects, fetchPublicSitemap } from "@/lib/public/api";
 import { SITE_URL, projectPath, publicRoadmapPath, trackPath } from "@/lib/site";
 
@@ -13,8 +13,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     { url: `${SITE_URL}/`, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/trilhas`, changeFrequency: "monthly", priority: 0.9 },
-    ...TARGET_AREAS.map((area) => ({
-      url: `${SITE_URL}${trackPath(area)}`,
+    ...TRACK_CATALOG.filter((track) => track.published).map((track) => ({
+      url: `${SITE_URL}${trackPath(track.slug)}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

@@ -48,7 +48,6 @@ import {
   useUpdateResourceProgress,
 } from "@/lib/roadmaps/api";
 import { docSiteName, isMdnDocUrl } from "@/lib/docs/sites";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import {
   locateTopic,
   readerHref,
@@ -432,7 +431,7 @@ function StudyLayout({
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
         <StudyBreadcrumb
           trackHref={`/roadmaps/${roadmap.id}`}
-          trackLabel={`Trilha ${AREA_LABELS[roadmap.targetArea]}`}
+          trackLabel={`Trilha ${roadmap.trackLabel}`}
           station={`Estação ${moduleIndex + 1}: ${module.title}`}
           items={[{ label: topic.title }]}
           actions={

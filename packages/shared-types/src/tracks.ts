@@ -9,6 +9,10 @@ import type { TargetArea } from "./roadmap";
 export const TECHNOLOGIES = ["react", "nodejs", "java"] as const;
 export type Technology = (typeof TECHNOLOGIES)[number];
 
+/** Resposta "não sei, escolham por mim" da pergunta de tecnologia. */
+export const UNDECIDED_TECHNOLOGY = "nao-sei";
+export type WizardTechnology = Technology | typeof UNDECIDED_TECHNOLOGY;
+
 export const TECHNOLOGY_NAMES: Record<Technology, string> = {
   react: "React",
   nodejs: "Node.js",
@@ -23,6 +27,8 @@ export interface TrackCatalogEntry {
   technology: Technology | null;
   /** Como a trilha aparece para a pessoa, depois da palavra "Trilha". */
   label: string;
+  /** Onde a tecnologia é usada, em uma linha. Aparece na opção do wizard. */
+  hint: string | null;
   /** `false`: o conteúdo está sendo escrito; ninguém a vê nem a recebe. */
   published: boolean;
 }
@@ -32,10 +38,10 @@ export interface TrackCatalogEntry {
  * é ela que recebe quem não escolheu tecnologia.
  */
 export const TRACK_CATALOG = [
-  { slug: "frontend", area: "frontend", technology: "react", label: "Frontend", published: true },
-  { slug: "backend", area: "backend", technology: "nodejs", label: "Backend", published: true },
-  { slug: "fullstack", area: "fullstack", technology: null, label: "Fullstack", published: true },
-  { slug: "devops", area: "devops", technology: null, label: "DevOps", published: true },
+  { slug: "frontend", area: "frontend", technology: "react", label: "Frontend", hint: "A biblioteca mais usada para criar interfaces na web.", published: true },
+  { slug: "backend", area: "backend", technology: "nodejs", label: "Backend", hint: "JavaScript também no servidor, a mesma linguagem do navegador.", published: true },
+  { slug: "fullstack", area: "fullstack", technology: null, label: "Fullstack", hint: null, published: true },
+  { slug: "devops", area: "devops", technology: null, label: "DevOps", hint: null, published: true },
 ] as const satisfies readonly TrackCatalogEntry[];
 
 export type TrackSlug = (typeof TRACK_CATALOG)[number]["slug"];
@@ -57,6 +63,14 @@ export function publishedTracks(
   catalog: Catalog = TRACK_CATALOG,
 ): TrackCatalogEntry[] {
   return catalog.filter((track) => track.area === area && track.published);
+}
+
+/** A área tem o que escolher: a pergunta de tecnologia só aparece nesse caso. */
+export function hasTechnologyChoice(
+  area: TargetArea,
+  catalog: Catalog = TRACK_CATALOG,
+): boolean {
+  return publishedTracks(area, catalog).length > 1;
 }
 
 /**

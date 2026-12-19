@@ -93,6 +93,7 @@ describe('dados pessoais', () => {
       minutes_studied: 130,
       completed_at: new Date('2026-12-09T12:00:00Z'),
       public_name: null,
+      track_slug: 'backend',
       // Campos que NUNCA podem sair:
       email: 'ana@teste.dev',
       user_id: 'u1',
@@ -112,9 +113,15 @@ describe('dados pessoais', () => {
         'stationsTotal',
         'targetArea',
         'trackTitle',
+        'trackLabel',
       ].sort(),
     );
     expect(JSON.stringify(dto)).not.toMatch(/ana@teste|u1|r1/);
     expect(dto.percent).toBe(22);
+    expect(dto.trackLabel).toBe('Backend');
+    // Roadmap apagado: sobra o nome da área.
+    expect(toPublicAchievement({ ...row, track_slug: null }).trackLabel).toBe(
+      'Backend',
+    );
   });
 });

@@ -2,7 +2,6 @@ import { ImageResponse } from "next/og";
 import { countSteps, stepsLabel } from "@estudeai/shared-types";
 import { OG_SIZE, ProgressCard } from "@/components/og/progress-card";
 import { TRACK_COLORS, fetchPublicRoadmap } from "@/lib/public/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 
 export const alt = "Roadmap de estudos no estudeAI, com a trilha e o percentual concluído";
 export const size = OG_SIZE;
@@ -21,7 +20,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const steps = countSteps(roadmap.modules.flatMap((m) => m.topics));
   return new ImageResponse(
     <ProgressCard
-      eyebrow={`Roadmap · Trilha ${AREA_LABELS[roadmap.targetArea]}`}
+      eyebrow={`Roadmap · Trilha ${roadmap.trackLabel}`}
       title={roadmap.trackTitle}
       percent={roadmap.progress?.percent ?? null}
       caption={`${roadmap.modules.length} estações · ${stepsLabel(steps.total)} · ~${roadmap.totalHours}h`}

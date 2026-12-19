@@ -6,7 +6,7 @@ import type { PublicTrackDto, TrackTopicLevel } from "@estudeai/shared-types";
 import { PublicHeader } from "@/components/public/public-header";
 import { TrackCta } from "@/components/public/track-cta";
 import { fetchPublicTrack } from "@/lib/public/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
+import { publicTrackLabel } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { SITE_URL, projectPath, trackPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -20,7 +20,7 @@ const LEVEL_LABELS: Record<TrackTopicLevel, string> = {
 };
 
 function describe(track: PublicTrackDto): string {
-  return `Trilha ${AREA_LABELS[track.slug]} com ${track.moduleCount} módulos, ${track.topicCount} tópicos e ${track.projectCount} projetos práticos, cerca de ${track.totalHours}h de estudo.`;
+  return `Trilha ${publicTrackLabel(track.slug)} com ${track.moduleCount} módulos, ${track.topicCount} tópicos e ${track.projectCount} projetos práticos, cerca de ${track.totalHours}h de estudo.`;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const track = await fetchPublicTrack(slug);
   if (!track) return { title: "Trilha não encontrada", robots: { index: false, follow: false } };
 
-  const title = `Trilha ${AREA_LABELS[track.slug]}: o que estudar, em ordem | estudeAI`;
+  const title = `Trilha ${publicTrackLabel(track.slug)}: o que estudar, em ordem | estudeAI`;
   const description = describe(track);
   const url = `${SITE_URL}${trackPath(track.slug)}`;
   return {
@@ -47,7 +47,7 @@ export default async function TrackPage({ params }: Props) {
   if (!track) notFound();
 
   return (
-    <div className={cn(TRACK_CLASS[track.slug], "flex min-h-full flex-col")}>
+    <div className={cn(TRACK_CLASS[track.area], "flex min-h-full flex-col")}>
       <PublicHeader />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:px-10">
         <Link

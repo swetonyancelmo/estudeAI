@@ -12,7 +12,6 @@ import { PublicHeader } from "@/components/public/public-header";
 import { SignupInvite } from "@/components/public/signup-invite";
 import { RouteProgress } from "@/components/roadmap/progress-bar";
 import { fetchPublicRoadmap } from "@/lib/public/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { SITE_URL, publicRoadmapPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -34,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!roadmap) return { title: "Roadmap não encontrado", robots: { index: false, follow: false } };
 
   const title = roadmap.progress
-    ? `Roadmap ${AREA_LABELS[roadmap.targetArea]}: ${roadmap.progress.percent}% concluído | estudeAI`
+    ? `Roadmap ${roadmap.trackLabel}: ${roadmap.progress.percent}% concluído | estudeAI`
     : `Roadmap de ${roadmap.trackTitle} | estudeAI`;
   const description = describe(roadmap);
   const url = `${SITE_URL}${publicRoadmapPath(slug)}`;
@@ -64,7 +63,7 @@ export default async function PublicRoadmapPage({ params }: Props) {
   if (!roadmap) notFound();
 
   const steps = countSteps(roadmap.modules.flatMap((m) => m.topics));
-  const area = AREA_LABELS[roadmap.targetArea];
+  const area = roadmap.trackLabel;
   const url = `${SITE_URL}${publicRoadmapPath(slug)}`;
   const jsonLd = {
     "@context": "https://schema.org",

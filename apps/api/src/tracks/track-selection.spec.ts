@@ -2,6 +2,7 @@ import {
   TARGET_AREAS,
   TRACK_CATALOG,
   publishedTracks,
+  hasTechnologyChoice,
   trackLabel,
   type Affinity,
   type LearningGoal,
@@ -40,6 +41,7 @@ describe('área com mais de uma tecnologia', () => {
     area: 'backend',
     technology: 'java',
     label: 'Backend com Java',
+    hint: null,
     published: true,
   };
   const catalog = [...TRACK_CATALOG, java];
@@ -61,6 +63,7 @@ describe('área com mais de uma tecnologia', () => {
 
   it('sem escolha, ou sem área definida, recebe a trilha padrão', () => {
     expect(slugFor({})).toBe('backend');
+    expect(slugFor({ technology: 'nao-sei' })).toBe('backend');
     expect(
       slugFor({ area: 'nao-sei', affinity: 'logica', technology: 'java' }),
     ).toBe('backend');
@@ -77,6 +80,12 @@ describe('área com mais de uma tecnologia', () => {
       'Backend com Java',
     );
     expect(trackLabel(null, 'devops', catalog)).toBe('DevOps');
+  });
+
+  it('só pergunta a tecnologia quando há mais de uma publicada', () => {
+    expect(hasTechnologyChoice('backend', catalog)).toBe(true);
+    expect(hasTechnologyChoice('backend')).toBe(false);
+    expect(hasTechnologyChoice('frontend', catalog)).toBe(false);
   });
 });
 

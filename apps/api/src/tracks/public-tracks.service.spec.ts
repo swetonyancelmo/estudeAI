@@ -190,6 +190,7 @@ describe('PublicTracksService — projetos', () => {
       area: 'backend',
       technology: 'java',
       label: 'Backend com Java',
+      hint: null,
       published: true,
     } as const;
 

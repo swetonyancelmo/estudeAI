@@ -10,7 +10,7 @@ import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { trackPath } from "@/lib/site";
 import { trackFactsLine } from "@/lib/tracks/facts";
-import { STEP_SHORT_LABELS, WIZARD_STEPS } from "@/lib/wizard/steps";
+import { LANDING_STEPS, STEP_SHORT_LABELS } from "@/lib/wizard/steps";
 
 /**
  * Landing desenhada como uma LINHA de mapa (docs/REDESIGN.md §4.1): um trilho
@@ -189,7 +189,7 @@ export default function Home() {
             </div>
 
             <ol className="mt-10 grid gap-x-0 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-              {WIZARD_STEPS.map((step, index) => (
+              {LANDING_STEPS.map((step, index) => (
                 <li key={step.field} className="flex flex-col gap-4 pr-6">
                   <div className="flex items-center" aria-hidden="true">
                     <span className="bg-foreground text-background data-label flex size-7 shrink-0 items-center justify-center rounded-full">
@@ -198,7 +198,7 @@ export default function Home() {
                     <span
                       className={cn(
                         "border-foreground -mr-6 flex-1 border-t-[3px]",
-                        index === WIZARD_STEPS.length - 1 && "border-input border-dashed",
+                        index === LANDING_STEPS.length - 1 && "border-input border-dashed",
                       )}
                     />
                   </div>

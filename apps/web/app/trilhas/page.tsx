@@ -51,7 +51,7 @@ export default async function TracksPage() {
               <Link
                 href={trackPath(track.slug)}
                 className={cn(
-                  TRACK_CLASS[track.slug],
+                  TRACK_CLASS[track.area],
                   "group border-border bg-card flex overflow-hidden rounded-lg border transition-shadow hover:shadow-[0_3px_0_var(--border)]",
                 )}
               >

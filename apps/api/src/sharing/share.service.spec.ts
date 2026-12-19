@@ -216,6 +216,7 @@ describe('ShareService — página pública', () => {
     expect(page).toMatchObject({
       slug: SLUG,
       trackTitle: 'Desenvolvimento Frontend',
+      trackLabel: 'Frontend',
       totalHours: 8,
       progress: { completedTopics: 1, totalTopics: 2, percent: 50 },
     });
@@ -286,6 +287,7 @@ describe('newShareSlug', () => {
         ],
       },
       'Trilha',
+      'Frontend',
     );
     expect(JSON.stringify(dto)).not.toContain('x@y.z');
   });

@@ -1,5 +1,11 @@
 import {
+  TARGET_AREAS,
+  TECHNOLOGY_NAMES,
   UNDECIDED_AREA,
+  UNDECIDED_TECHNOLOGY,
+  hasTechnologyChoice,
+  publishedTracks,
+  type TargetArea,
   type Affinity,
   type KnownSkill,
   type LearningGoal,
@@ -7,6 +13,7 @@ import {
   type WeeklyTime,
   type WizardAnswers,
   type WizardArea,
+  type WizardTechnology,
 } from "@estudeai/shared-types";
 
 /**
@@ -53,7 +60,12 @@ export interface SingleStepConfig<K extends SingleField = SingleField>
   kind: "single";
   /** Chave do campo em WizardAnswers — também usada como key de animação. */
   field: K;
+  /** Todas as opções possíveis (landing e rótulos). */
   options: ReadonlyArray<StepOption<NonNullable<WizardAnswers[K]>>>;
+  /** As opções que ESTA pessoa vê, quando dependem de respostas anteriores. */
+  optionsFor?: (
+    answers: Partial<WizardAnswers>,
+  ) => ReadonlyArray<StepOption<NonNullable<WizardAnswers[K]>>>;
 }
 
 export interface MultiStepConfig extends StepBase {
@@ -71,6 +83,28 @@ function single<K extends SingleField>(
   config: Omit<SingleStepConfig<K>, "kind">,
 ): SingleStepConfig<K> {
   return { kind: "single", ...config };
+}
+
+const UNDECIDED_TECHNOLOGY_OPTION: StepOption<WizardTechnology> = {
+  value: UNDECIDED_TECHNOLOGY,
+  label: "Não sei, escolham por mim",
+  hint: "Você recebe a trilha mais indicada para começar nesta área.",
+};
+
+/** Opções de tecnologia vindas do catálogo: a pergunta acompanha o que é publicado. */
+function technologyOptions(
+  areas: ReadonlyArray<TargetArea>,
+): ReadonlyArray<StepOption<WizardTechnology>> {
+  return [
+    UNDECIDED_TECHNOLOGY_OPTION,
+    ...areas.flatMap((area) =>
+      publishedTracks(area).flatMap((track) =>
+        track.technology
+          ? [{ value: track.technology, label: TECHNOLOGY_NAMES[track.technology], hint: track.hint ?? "" }]
+          : [],
+      ),
+    ),
+  ];
 }
 
 export const WIZARD_STEPS = [
@@ -122,6 +156,19 @@ export const WIZARD_STEPS = [
         hint: "Uma pergunta a mais e a gente indica a trilha.",
       },
     ],
+  }),
+  single<"technology">({
+    field: "technology",
+    title: "Qual tecnologia você quer aprender?",
+    subtitle: "Todas levam à mesma área. Se ainda não sabe, a gente escolhe por você.",
+    note: "Só aparece quando a área tem mais de uma opção.",
+    when: (answers) =>
+      answers.area !== undefined &&
+      answers.area !== UNDECIDED_AREA &&
+      hasTechnologyChoice(answers.area),
+    options: technologyOptions(TARGET_AREAS.filter((area) => hasTechnologyChoice(area))),
+    optionsFor: (answers) =>
+      answers.area && answers.area !== UNDECIDED_AREA ? technologyOptions([answers.area]) : [],
   }),
   single<"affinity">({
     field: "affinity",
@@ -205,6 +252,23 @@ export const WIZARD_STEPS = [
     ],
   }),
 ] as const satisfies ReadonlyArray<WizardStepConfig>;
+
+/** As opções de uma pergunta para ESTA pessoa. */
+export function stepOptions(
+  step: WizardStepConfig,
+  answers: Partial<WizardAnswers>,
+): WizardStepConfig["options"] {
+  return step.kind === "single" && step.optionsFor ? step.optionsFor(answers) : step.options;
+}
+
+/**
+ * Perguntas que a landing mostra: as que alguém pode receber hoje. A de
+ * tecnologia some enquanto nenhuma área tiver mais de uma trilha publicada.
+ */
+export const LANDING_STEPS: ReadonlyArray<WizardStepConfig> = WIZARD_STEPS.filter(
+  (step: WizardStepConfig) =>
+    step.field !== "technology" || TARGET_AREAS.some((area) => hasTechnologyChoice(area)),
+);
 
 /** As perguntas que ESTA pessoa vai responder, dadas as respostas até aqui. */
 export function visibleSteps(

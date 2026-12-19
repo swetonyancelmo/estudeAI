@@ -51,6 +51,7 @@ export const AREA_TITLES = {
 export function toPublicRoadmap(
   source: PublicSource,
   trackTitle: string,
+  trackLabel: string,
   brokenUrls: Set<string> = new Set(),
 ): PublicRoadmapDto {
   const modules = [...source.modules].sort((a, b) => a.order - b.order);
@@ -60,6 +61,7 @@ export function toPublicRoadmap(
     slug: source.shareSlug,
     targetArea: source.targetArea,
     trackTitle,
+    trackLabel,
     publishedAt: source.publishedAt.toISOString(),
     totalHours: topics.reduce(
       (sum, topic) => sum + (topic.estimatedHours ?? 0),

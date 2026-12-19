@@ -5,7 +5,7 @@ import { ArrowLeft } from "lucide-react";
 import { PublicHeader } from "@/components/public/public-header";
 import { TrackCta } from "@/components/public/track-cta";
 import { fetchPublicProject } from "@/lib/public/api";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
+import { publicTrackLabel } from "@/lib/roadmaps/labels";
 import { TRACK_CLASS } from "@/lib/roadmaps/track";
 import { SITE_URL, projectPath, trackPath } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await fetchPublicProject(slug);
   if (!project) return { title: "Projeto não encontrado", robots: { index: false, follow: false } };
 
-  const title = `${project.title}: projeto de ${AREA_LABELS[project.trackSlug]} | estudeAI`;
+  const title = `${project.title}: projeto de ${publicTrackLabel(project.trackSlug)} | estudeAI`;
   const url = `${SITE_URL}${projectPath(project.slug)}`;
   return {
     title,
@@ -38,15 +38,15 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = await fetchPublicProject(slug);
   if (!project) notFound();
-  const area = AREA_LABELS[project.trackSlug];
+  const area = publicTrackLabel(project.trackSlug);
   const { guide } = project;
 
   return (
-    <div className={cn(TRACK_CLASS[project.trackSlug], "flex min-h-full flex-col")}>
+    <div className={cn(TRACK_CLASS[project.area], "flex min-h-full flex-col")}>
       <PublicHeader />
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-5 py-10 sm:px-10">
         <Link
-          href={`/projetos?trilha=${project.trackSlug}`}
+          href={`/projetos?trilha=${project.area}`}
           className="text-muted-foreground hover:text-foreground -mb-4 flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium"
         >
           <ArrowLeft className="size-4" aria-hidden="true" />
