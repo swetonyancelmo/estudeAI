@@ -162,7 +162,7 @@ export function WizardFlow() {
           direction={direction}
           title={step.title}
           subtitle={step.subtitle}
-          options={step.options}
+          options={options}
           none={step.none}
           selected={answers.knownSkills}
           onToggle={(value) => toggleSkill(value as KnownSkill)}

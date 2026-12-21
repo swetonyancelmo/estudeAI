@@ -3,34 +3,37 @@
 import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
-import { TARGET_AREAS, type TargetArea } from "@estudeai/shared-types";
+import { TRACK_CATALOG, type TrackCatalogEntry, type TrackSlug } from "@estudeai/shared-types";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { README_TEMPLATES } from "@/lib/portfolio/readme-templates";
-import { AREA_LABELS } from "@/lib/roadmaps/labels";
+
+/** Um modelo por trilha publicada, na ordem do catálogo. */
+const TRACKS = TRACK_CATALOG.filter((track) => track.published);
 
 export function ReadmeTemplates() {
   return (
-    <Tabs defaultValue={TARGET_AREAS[0]} className="gap-4">
-      <TabsList>
-        {TARGET_AREAS.map((area) => (
-          <TabsTrigger key={area} value={area} className="max-sm:flex-1 max-sm:px-1">
-            {AREA_LABELS[area]}
+    <Tabs defaultValue={TRACKS[0].slug} className="gap-4">
+      {/* Cinco abas não cabem lado a lado no celular: a lista rola na horizontal, e a aba cortada mostra que há mais. */}
+      <TabsList className="max-w-full justify-start overflow-x-auto [scrollbar-width:none]">
+        {TRACKS.map((track) => (
+          <TabsTrigger key={track.slug} value={track.slug} className="flex-none">
+            {track.label}
           </TabsTrigger>
         ))}
       </TabsList>
-      {TARGET_AREAS.map((area) => (
-        <TabsContent key={area} value={area}>
-          <Template area={area} />
+      {TRACKS.map((track) => (
+        <TabsContent key={track.slug} value={track.slug}>
+          <Template track={track} />
         </TabsContent>
       ))}
     </Tabs>
   );
 }
 
-function Template({ area }: { area: TargetArea }) {
+function Template({ track }: { track: TrackCatalogEntry }) {
   const [copied, setCopied] = useState(false);
-  const text = README_TEMPLATES[area];
+  const text = README_TEMPLATES[track.slug as TrackSlug];
 
   useEffect(() => {
     if (!copied) return;
@@ -50,7 +53,7 @@ function Template({ area }: { area: TargetArea }) {
   return (
     <div className="border-border bg-card overflow-hidden rounded-lg border">
       <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
-        <span className="data-label text-ink-faint">README.md · {AREA_LABELS[area]}</span>
+        <span className="data-label text-ink-faint">README.md · {track.label}</span>
         <Button variant="outline" onClick={() => void copy()}>
           {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
           <span aria-live="polite">{copied ? "Copiado" : "Copiar modelo"}</span>
@@ -59,7 +62,7 @@ function Template({ area }: { area: TargetArea }) {
       {/* Quebra as linhas longas: no celular, nada de rolar para o lado. */}
       <pre
         tabIndex={0}
-        aria-label={`Modelo de README de ${AREA_LABELS[area]}`}
+        aria-label={`Modelo de README de ${track.label}`}
         className="max-h-96 overflow-y-auto p-4 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap"
       >
         {text}

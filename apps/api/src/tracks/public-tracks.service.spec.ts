@@ -192,14 +192,16 @@ describe('PublicTracksService — projetos', () => {
       label: 'Backend com Java',
       hint: null,
       published: true,
+      skills: ['java'],
     } as const;
+    const others = TRACK_CATALOG.filter((track) => track.slug !== java.slug);
 
     expect(
-      projectTrackCandidates('backend-java-apis', [...TRACK_CATALOG, java]),
+      projectTrackCandidates('backend-java-apis', [...others, java]),
     ).toEqual(['backend-java', 'backend']);
     expect(
       projectTrackCandidates('backend-java-apis', [
-        ...TRACK_CATALOG,
+        ...others,
         { ...java, published: false },
       ]),
     ).toEqual(['backend']);

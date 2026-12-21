@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 /**
  * O que a pessoa faz DEPOIS de receber o roadmap. Cada afirmação aqui
  * corresponde a algo que o produto já tem: sala de estudo (`TopicStudy`),
- * docs oficiais e quiz nas quatro trilhas, desafios de código só onde
+ * docs oficiais e quiz em todas as trilhas, desafios de código só onde
  * `TRACK_FACTS` diz que há, revisão espaçada (`ReviewService`) e o painel de
  * evolução (`RoadmapProgress`).
  */

@@ -49,7 +49,7 @@ describe('WizardAnswersDto', () => {
     ['ausente', {}, true],
     ['da área', { technology: 'react' }, true],
     ['de outra área', { technology: 'nodejs' }, false],
-    ['ainda não publicada', { area: 'backend', technology: 'java' }, false],
+    ['publicada no backend', { area: 'backend', technology: 'java' }, true],
     ['desconhecida', { technology: 'cobol' }, false],
     ['nula', { technology: null }, false],
     ['"não sei"', { technology: 'nao-sei' }, true],

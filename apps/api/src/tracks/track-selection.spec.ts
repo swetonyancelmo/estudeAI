@@ -43,6 +43,7 @@ describe('área com mais de uma tecnologia', () => {
     label: 'Backend com Java',
     hint: null,
     published: true,
+    skills: ['java'],
   };
   // O catálogo real já tem a trilha Java, ainda não publicada: aqui ela entra
   // publicada, no lugar da real.
@@ -87,7 +88,13 @@ describe('área com mais de uma tecnologia', () => {
 
   it('só pergunta a tecnologia quando há mais de uma publicada', () => {
     expect(hasTechnologyChoice('backend', catalog)).toBe(true);
-    expect(hasTechnologyChoice('backend')).toBe(false);
+    expect(hasTechnologyChoice('backend')).toBe(true);
+    expect(
+      hasTechnologyChoice('backend', [
+        ...others,
+        { ...java, published: false },
+      ]),
+    ).toBe(false);
     expect(hasTechnologyChoice('frontend', catalog)).toBe(false);
   });
 });

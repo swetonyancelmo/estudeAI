@@ -1,4 +1,4 @@
-import type { TargetArea } from "./roadmap";
+import type { KnownSkill, TargetArea } from "./roadmap";
 
 // Catálogo das trilhas: a fonte única de quais existem, em que área ficam e
 // qual tecnologia ensinam. `targetArea` é a ÁREA do roadmap (decide cor e
@@ -31,6 +31,11 @@ export interface TrackCatalogEntry {
   hint: string | null;
   /** `false`: o conteúdo está sendo escrito; ninguém a vê nem a recebe. */
   published: boolean;
+  /**
+   * Habilidades que marcam algum tópico da trilha como concluído: o wizard só
+   * pergunta por elas. Um teste da API confere a lista contra o conteúdo.
+   */
+  skills: readonly KnownSkill[];
 }
 
 /**
@@ -38,11 +43,11 @@ export interface TrackCatalogEntry {
  * é ela que recebe quem não escolheu tecnologia.
  */
 export const TRACK_CATALOG = [
-  { slug: "frontend", area: "frontend", technology: "react", label: "Frontend", hint: "A biblioteca mais usada para criar interfaces na web.", published: true },
-  { slug: "backend", area: "backend", technology: "nodejs", label: "Backend", hint: "JavaScript também no servidor, a mesma linguagem do navegador.", published: true },
-  { slug: "backend-java", area: "backend", technology: "java", label: "Backend Java", hint: "A linguagem de bancos, governos e grandes empresas, com Spring Boot.", published: false },
-  { slug: "fullstack", area: "fullstack", technology: null, label: "Fullstack", hint: null, published: true },
-  { slug: "devops", area: "devops", technology: null, label: "DevOps", hint: null, published: true },
+  { slug: "frontend", area: "frontend", technology: "react", label: "Frontend", hint: "A biblioteca mais usada para criar interfaces na web.", published: true, skills: ["logica-programacao", "html-css", "javascript", "typescript", "git", "terminal-linux", "http-apis", "react", "nodejs", "cloud"] },
+  { slug: "backend", area: "backend", technology: "nodejs", label: "Backend", hint: "JavaScript também no servidor, a mesma linguagem do navegador.", published: true, skills: ["logica-programacao", "javascript", "typescript", "git", "terminal-linux", "sql", "http-apis", "nodejs", "docker", "cloud"] },
+  { slug: "backend-java", area: "backend", technology: "java", label: "Backend Java", hint: "A linguagem de bancos, governos e grandes empresas, com Spring Boot.", published: true, skills: ["git", "terminal-linux", "sql", "http-apis", "java", "docker", "cloud"] },
+  { slug: "fullstack", area: "fullstack", technology: null, label: "Fullstack", hint: null, published: true, skills: ["logica-programacao", "html-css", "javascript", "typescript", "git", "terminal-linux", "sql", "http-apis", "react", "nodejs", "docker", "cloud"] },
+  { slug: "devops", area: "devops", technology: null, label: "DevOps", hint: null, published: true, skills: ["git", "terminal-linux", "http-apis", "docker", "cloud"] },
 ] as const satisfies readonly TrackCatalogEntry[];
 
 export type TrackSlug = (typeof TRACK_CATALOG)[number]["slug"];

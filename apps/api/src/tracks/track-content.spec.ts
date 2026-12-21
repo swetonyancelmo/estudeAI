@@ -1,3 +1,4 @@
+import { findTrack } from '@estudeai/shared-types';
 import {
   InvalidTrackContentError,
   MAX_QUIZ_QUESTIONS,
@@ -98,6 +99,24 @@ describe('conteúdo real das trilhas (src/tracks/content)', () => {
 
     expect(total).toBe(expected);
   });
+
+  // O wizard só pergunta pelas habilidades que o catálogo lista para a trilha:
+  // uma que falte esconderia a pergunta, uma a mais não faria nada.
+  it.each(TRACK_SLUGS)(
+    '%s: as habilidades do catálogo são as dos tópicos',
+    (slug) => {
+      const used = new Set(
+        loadTrack(slug)
+          .content.modules.flatMap((module) => module.topics)
+          .map((item) => item.knownSkill)
+          .filter((skill) => skill !== null && skill !== undefined),
+      );
+
+      expect([...used].sort()).toEqual(
+        [...(findTrack(slug)?.skills ?? [])].sort(),
+      );
+    },
+  );
 
   // "Quiz em cada tópico" e "cada tópico aponta para a documentação".
   it.each(TRACK_SLUGS)('%s: todo tópico tem quiz e docs', (slug) => {
