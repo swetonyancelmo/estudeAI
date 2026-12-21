@@ -1164,7 +1164,7 @@
               "question": "Quando vale a pena trocar uma lambda por uma method reference (`Classe::metodo`)?",
               "options": [
                 "Quando a lambda só chama um método que já existe, repassando os argumentos.",
-                "Quando precisamos executar várias instruções dentro da mesma linha.",
+                "Quando precisamos executar várias instruções diferentes dentro da mesma linha de código.",
                 "Sempre que formos percorrer os elementos de uma lista encadeada.",
                 "Para substituir qualquer bloco de código que lance exceções checked."
               ],
@@ -1175,7 +1175,7 @@
               "id": "java-lambdas-streams-3",
               "question": "Qual é a diferença entre operações intermediárias e terminais em um Stream?",
               "options": [
-                "As intermediárias alteram a coleção original, e as terminais criam cópias.",
+                "As intermediárias alteram a coleção original, e as terminais criam cópias dela na memória.",
                 "As intermediárias devolvem outro Stream, e as terminais produzem um resultado.",
                 "Só as operações terminais podem ser encadeadas em sequência.",
                 "As intermediárias são executadas em paralelo por padrão."
@@ -1287,7 +1287,7 @@
               "options": [
                 "Aumentar o tamanho máximo do pool para pelo menos dez mil threads ativas.",
                 "Utilizar pools exclusivos para gerenciar o encerramento manual de carrier threads.",
-                "Configurar pools dinâmicos baseados no número exato de núcleos lógicos da CPU.",
+                "Configurar pools dinâmicos baseados no número exato de núcleos lógicos disponíveis na CPU.",
                 "Evitar o pooling, pois virtual threads são baratas e criadas sob demanda por tarefa."
               ],
               "answerIndex": 3,
@@ -1298,7 +1298,7 @@
               "question": "Duas threads fazem `contador++` na mesma variável `int`, 1.000 vezes cada. Por que o total pode sair menor que 2.000?",
               "options": [
                 "Porque cada thread recebe a própria cópia de `contador` ao começar.",
-                "Porque o Java descarta incrementos quando duas threads rodam juntas.",
+                "Porque o Java descarta alguns incrementos quando duas threads rodam ao mesmo tempo.",
                 "Porque `contador++` lê, soma e grava em passos que podem se intercalar.",
                 "Porque o `int` estoura antes de chegar a 2.000 com duas threads."
               ],
@@ -1335,6 +1335,1061 @@
           "O preço do aluguel muda conforme o tipo do item sem nenhum if que teste o tipo",
           "O faturamento por tipo bate com a soma feita à mão dos aluguéis de teste",
           "Os campos das classes são private e só mudam por métodos que validam o valor"
+        ]
+      }
+    },
+    {
+      "slug": "http-e-apis-rest",
+      "title": "HTTP e APIs REST com Spring Boot",
+      "description": "O protocolo HTTP em detalhe, boas práticas de design REST e as primeiras APIs com Spring Boot: Maven, injeção de dependências, controllers, validação e tratamento de erros.",
+      "topics": [
+        { "use": "http-metodos-status-headers" },
+        { "use": "rest-boas-praticas" },
+        {
+          "slug": "maven-projeto-dependencias",
+          "title": "Maven: estrutura do projeto, dependências e build",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "ambiente-java"
+          ],
+          "searchQuery": "maven tutorial java pom.xml dependências",
+          "docs": [
+            {
+              "title": "Visão geral do Apache Maven",
+              "url": "https://maven.apache.org/what-is-maven.html"
+            },
+            {
+              "title": "Introdução ao POM do Maven",
+              "url": "https://maven.apache.org/guides/introduction/introduction-to-the-pom.html"
+            },
+            {
+              "title": "Gerenciamento de dependências no Maven",
+              "url": "https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "maven-projeto-dependencias-1",
+              "question": "Onde o Maven busca e armazena as dependências do projeto para disponibilizá-las no classpath?",
+              "options": [
+                "No repositório local, localizado por padrão na pasta .m2 do usuário.",
+                "Diretamente no servidor de produção da aplicação.",
+                "Na pasta target de cada projeto criado na máquina.",
+                "Em uma pasta oculta dentro do diretório do sistema operacional chamada bin."
+              ],
+              "answerIndex": 0,
+              "explanation": "O Maven baixa as dependências da internet e as guarda em um repositório local (geralmente em ~/.m2/repository) para reutilizá-las offline."
+            },
+            {
+              "id": "maven-projeto-dependencias-2",
+              "question": "Qual é a principal função do arquivo pom.xml em um projeto gerenciado pelo Maven?",
+              "options": [
+                "Executar o servidor web embutido para testar rotas HTTP.",
+                "Conectar a aplicação Java diretamente ao banco de dados relacional.",
+                "Armazenar as credenciais e senhas de acesso ao repositório Git.",
+                "Descrever a configuração, as dependências e o ciclo de build do projeto."
+              ],
+              "answerIndex": 3,
+              "explanation": "O arquivo pom.xml é o descritor central de projetos Maven, contendo metadados, dependências, plugins e regras de empacotamento."
+            },
+            {
+              "id": "maven-projeto-dependencias-3",
+              "question": "Qual comando do Maven compila, roda os testes e gera o JAR na pasta target, sem copiá-lo para o repositório local?",
+              "options": [
+                "mvn compile",
+                "mvn install",
+                "mvn package",
+                "mvn build"
+              ],
+              "answerIndex": 2,
+              "explanation": "O `mvn package` passa pelas fases anteriores (compile, test) e empacota o resultado em target. O `mvn install` vai além e copia o pacote para o repositório local (~/.m2)."
+            },
+            {
+              "id": "maven-projeto-dependencias-4",
+              "question": "Qual pasta padrão do Maven armazena os códigos-fonte que contêm as regras de negócio da aplicação?",
+              "options": [
+                "src/test/java",
+                "src/main/java",
+                "src/main/resources",
+                "target/classes"
+              ],
+              "answerIndex": 1,
+              "explanation": "O diretório src/main/java abriga o código fonte principal da aplicação, enquanto src/test/java armazena os testes."
+            }
+          ],
+          "videos": [
+            {
+              "title": "02 Aprenda como Funciona o Maven e o pom.xml",
+              "url": "https://www.youtube.com/watch?v=b6ZcrQTFU3Q",
+              "channel": "Erudio"
+            },
+            {
+              "title": "#Java: Gerenciamento de dependências e automação de build com Maven",
+              "url": "https://www.youtube.com/watch?v=Ef1R9UZYZ4s",
+              "channel": "Prof. Jesiel Viana"
+            },
+            {
+              "title": "02 - Gerando Projeto com Spring Initializr",
+              "url": "https://www.youtube.com/watch?v=VvDdm9uzr6E",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "spring-boot-injecao-dependencias",
+          "title": "Spring Boot: primeiro projeto, beans e injeção de dependências",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "maven-projeto-dependencias",
+            "java-heranca-interfaces-polimorfismo"
+          ],
+          "searchQuery": "spring boot injeção de dependências beans aula",
+          "docs": [
+            {
+              "title": "Primeiro projeto com o Spring Boot (quickstart)",
+              "url": "https://spring.io/quickstart/"
+            },
+            {
+              "title": "Beans e injeção de dependências no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/using/spring-beans-and-dependency-injection.html"
+            },
+            {
+              "title": "O contêiner de IoC e os beans do Spring",
+              "url": "https://docs.spring.io/spring-framework/reference/core/beans.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-boot-injecao-dependencias-1",
+              "question": "Qual é a principal responsabilidade do contêiner IoC do Spring?",
+              "options": [
+                "Executar as requisições HTTP recebidas do cliente.",
+                "Gerenciar o ciclo de vida e a criação dos beans.",
+                "Conectar automaticamente o banco de dados relacional.",
+                "Validar o código Java em busca de erros de sintaxe."
+              ],
+              "answerIndex": 1,
+              "explanation": "O contêiner IoC do Spring controla a instanciação, configuração e destruição dos objetos gerenciados (beans). Ele não processa rotas HTTP diretamente."
+            },
+            {
+              "id": "spring-boot-injecao-dependencias-2",
+              "question": "Como o Spring Boot descobre automaticamente os componentes da sua aplicação no pacote principal?",
+              "options": [
+                "Por meio do arquivo de configuração `web.xml`.",
+                "Lendo todas as dependências declaradas no `pom.xml`.",
+                "Executando uma varredura manual iniciada pelo desenvolvedor.",
+                "Através da anotação `@SpringBootApplication`."
+              ],
+              "answerIndex": 3,
+              "explanation": "A anotação `@SpringBootApplication` combina `@Configuration`, `@EnableAutoConfiguration` e `@ComponentScan`, ativando a varredura automática de beans."
+            },
+            {
+              "id": "spring-boot-injecao-dependencias-3",
+              "question": "Qual é a forma recomendada pelo Spring para injetar dependências em uma classe?",
+              "options": [
+                "Injeção direta usando campos privados.",
+                "Instanciação manual com o operador `new`.",
+                "Injeção via construtor.",
+                "Uso exclusivo de métodos estáticos."
+              ],
+              "answerIndex": 2,
+              "explanation": "A injeção via construtor é a recomendada pois facilita testes unitários e permite tornar os campos `final`, garantindo imutabilidade."
+            },
+            {
+              "id": "spring-boot-injecao-dependencias-4",
+              "question": "O que acontece se houver duas implementações de uma interface e fizermos `@Autowired` sem especificar qual injetar?",
+              "options": [
+                "O Spring lança uma exceção de conflito por ambiguidade.",
+                "A primeira classe criada no projeto é injetada automaticamente.",
+                "O Spring escolhe a implementação com o nome em ordem alfabética.",
+                "Ambas as implementações são injetadas em formato de lista."
+              ],
+              "answerIndex": 0,
+              "explanation": "Com dois beans do mesmo tipo e sem `@Qualifier` ou `@Primary`, o Spring não sabe qual escolher e falha ao subir (a não ser que o nome do campo ou parâmetro coincida com o nome de um dos beans)."
+            }
+          ],
+          "videos": [
+            {
+              "title": "30 - Injeção de dependência e Spring Beans",
+              "url": "https://www.youtube.com/watch?v=iEFROsM3mjg",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "CURSO DE SPRING para INICIANTES | Tutorial Completo de Java Spring",
+              "url": "https://www.youtube.com/watch?v=YY_hf0FOIcU",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "32 - @Configuration, @Bean",
+              "url": "https://www.youtube.com/watch?v=HjUF1s6C-DA",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "spring-controllers-crud",
+          "title": "Controllers REST no Spring: rotas, parâmetros e CRUD",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-boot-injecao-dependencias",
+            "rest-boas-praticas"
+          ],
+          "searchQuery": "spring boot api rest crud controller",
+          "docs": [
+            {
+              "title": "Construindo um serviço REST com Spring (guia)",
+              "url": "https://spring.io/guides/gs/rest-service/"
+            },
+            {
+              "title": "Mapeando requisições com @RequestMapping e afins",
+              "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-requestmapping.html"
+            },
+            {
+              "title": "ResponseEntity: status, cabeçalhos e corpo da resposta",
+              "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-controllers-crud-1",
+              "question": "Ao criar uma rota de busca por ID usando `@GetMapping(\"/usuarios/{id}\")`, qual anotação deve ser usada no parâmetro do método para capturar o valor da URL?",
+              "options": [
+                "@RequestParam",
+                "@RequestBody",
+                "@ModelAttribute",
+                "@PathVariable"
+              ],
+              "answerIndex": 3,
+              "explanation": "O @PathVariable extrai valores diretamente de variáveis inseridas na URI da rota, enquanto o @RequestParam é usado para parâmetros de consulta na URL."
+            },
+            {
+              "id": "spring-controllers-crud-2",
+              "question": "Para receber dados enviados no corpo de uma requisição POST de criação de recurso, qual anotação deve preceder o objeto DTO no parâmetro do método?",
+              "options": [
+                "@RequestParam",
+                "@PathVariable",
+                "@RequestBody",
+                "@ResponseBody"
+              ],
+              "answerIndex": 2,
+              "explanation": "O @RequestBody mapeia o corpo JSON da requisição HTTP diretamente para um objeto Java correspondente. Erros comuns envolvem tentar usar @RequestParam para dados complexos enviados no corpo."
+            },
+            {
+              "id": "spring-controllers-crud-3",
+              "question": "Qual código de status HTTP é o mais adequado para retornar após a criação bem-sucedida de um novo recurso via requisição POST?",
+              "options": [
+                "200 OK",
+                "201 Created",
+                "204 No Content",
+                "202 Accepted"
+              ],
+              "answerIndex": 1,
+              "explanation": "O status 201 Created indica que a requisição foi bem-sucedida e resultou na criação de um novo recurso. O status 200 é genérico e o 204 indica sucesso sem retorno de corpo."
+            },
+            {
+              "id": "spring-controllers-crud-4",
+              "question": "Como configurar um método em um `@RestController` para responder especificamente a requisições HTTP DELETE na rota `/produtos/{id}`?",
+              "options": [
+                "@DeleteMapping(\"/produtos/{id}\")",
+                "@RequestMapping(method = RequestMethod.GET)",
+                "@PostMapping(\"/produtos/{id}\")",
+                "@PutQuery(\"/produtos/{id}\")"
+              ],
+              "answerIndex": 0,
+              "explanation": "A anotação @DeleteMapping é um atalho para mapear solicitações HTTP DELETE para métodos específicos de manipulação. Ela garante que apenas requisições com esse verbo alcancem o método."
+            }
+          ],
+          "videos": [
+            {
+              "title": "06 - GetMapping e RestController",
+              "url": "https://www.youtube.com/watch?v=VqbcZNNRaOw",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "14 - PostMapping",
+              "url": "https://www.youtube.com/watch?v=sB2jxVrXp30",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "17 - ResponseEntity",
+              "url": "https://www.youtube.com/watch?v=kdm0Rr8lBVc",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Boas Práticas para Criar uma API - Spring Boot, Arquitetura em Camadas e Padrão MVC",
+              "url": "https://www.youtube.com/watch?v=JxRlqtAyZUA",
+              "channel": "Do Back ao Front - Programação FullStack"
+            }
+          ]
+        },
+        {
+          "slug": "spring-validacao-tratamento-erros",
+          "title": "Validação com Bean Validation e tratamento de erros com @RestControllerAdvice",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-controllers-crud",
+            "java-excecoes"
+          ],
+          "searchQuery": "spring boot validation tratamento de exceções controller advice",
+          "docs": [
+            {
+              "title": "Bean Validation no Spring",
+              "url": "https://docs.spring.io/spring-framework/reference/core/validation/beanvalidation.html"
+            },
+            {
+              "title": "Controller Advice: tratamento de erros centralizado",
+              "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-advice.html"
+            },
+            {
+              "title": "Respostas de erro com ProblemDetail",
+              "url": "https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-validacao-tratamento-erros-1",
+              "question": "Qual anotação do Bean Validation garante que uma String não seja nula, vazia nem formada só por espaços?",
+              "options": [
+                "@NotNull",
+                "@NotEmpty",
+                "@NotBlank",
+                "@NotBlankString"
+              ],
+              "answerIndex": 2,
+              "explanation": "`@NotBlank` exige ao menos um caractere que não seja espaço. `@NotEmpty` aceita \"   \", e `@NotNull` aceita até a String vazia."
+            },
+            {
+              "id": "spring-validacao-tratamento-erros-2",
+              "question": "Como acionar a validação automática de um objeto DTO recebido no corpo de uma requisição em um método de `@RestController`?",
+              "options": [
+                "Usando a anotação @Checked na classe do DTO.",
+                "Adicionando a anotação @Valid no parâmetro do método.",
+                "Configurando o método com a anotação @ValidatedDTO.",
+                "Retornando um ResponseEntity com o status de validação."
+              ],
+              "answerIndex": 1,
+              "explanation": "A anotação @Valid instrui o Spring a executar as validações definidas no DTO antes de entrar no corpo do método."
+            },
+            {
+              "id": "spring-validacao-tratamento-erros-3",
+              "question": "Qual exceção é lançada pelo Spring Boot quando um objeto anotado com `@Valid` falha na validação em um payload JSON?",
+              "options": [
+                "ConstraintViolationException",
+                "HttpMediaTypeNotSupportedException",
+                "MethodArgumentTypeMismatchException",
+                "MethodArgumentNotValidException"
+              ],
+              "answerIndex": 3,
+              "explanation": "MethodArgumentNotValidException ocorre especificamente em falhas de validação de argumentos de métodos mapeados via @RequestBody."
+            },
+            {
+              "id": "spring-validacao-tratamento-erros-4",
+              "question": "Qual anotação do Bean Validation é ideal para validar se um número inteiro enviado no DTO é estritamente maior que zero?",
+              "options": [
+                "@Positive",
+                "@Min(0)",
+                "@NotZero",
+                "@GreaterThanZero"
+              ],
+              "answerIndex": 0,
+              "explanation": "@Positive garante que o valor numérico seja maior que zero. Já @Min(0) permitiria o valor zero."
+            }
+          ],
+          "videos": [
+            {
+              "title": "COMO TRATAR EXCEÇÕES NO JAVA SPRING",
+              "url": "https://www.youtube.com/watch?v=GmbK-O3v3Gg",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "61 - Bean Validation pt 01",
+              "url": "https://www.youtube.com/watch?v=2XZvmcRZwGQ",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "67 - @ExceptionHandler e @RestControllerAdvice",
+              "url": "https://www.youtube.com/watch?v=UnZzCm9Nh5s",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        { "use": "documentacao-openapi-swagger" }
+      ],
+      "project": {
+        "title": "API de tarefas em memória",
+        "description": "Construa uma API REST de tarefas com Spring Boot, com CRUD completo, códigos de status corretos, validação dos dados de entrada e tratamento centralizado de erros, testada por um cliente HTTP. Exercita HTTP, design REST, controllers, injeção de dependências e validação.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com o projeto Spring Boot gerado pelo Spring Initializr, com Maven, e um README explicando como rodar",
+          "Rotas para criar, listar, buscar por id, atualizar e excluir tarefas",
+          "Respostas de erro no mesmo formato JSON para dados inválidos e tarefa não encontrada",
+          "Uma coleção de requisições (Bruno, Insomnia ou Postman, ou um arquivo .http) cobrindo todas as rotas"
+        ],
+        "steps": [
+          "Gere o projeto no Spring Initializr com Maven e as dependências Spring Web e Validation, e rode-o com ./mvnw spring-boot:run.",
+          "Crie um record Tarefa com id, título, descrição e concluída.",
+          "Escreva um TarefaService anotado com @Service que guarda as tarefas num Map em memória e gera os ids.",
+          "Crie o TarefaController com @RestController e injete o service pelo construtor, sem @Autowired em campo.",
+          "Implemente GET /tarefas, GET /tarefas/{id}, POST /tarefas, PUT /tarefas/{id} e DELETE /tarefas/{id}.",
+          "Devolva 201 com o cabeçalho Location ao criar, 204 ao excluir e 404 quando o id não existir.",
+          "Valide a entrada com um record de requisição anotado com @NotBlank e @Size, e use @Valid no controller.",
+          "Centralize os erros num @RestControllerAdvice que responde com ProblemDetail, e teste todas as rotas pela coleção."
+        ],
+        "doneWhen": [
+          "Criar uma tarefa responde 201 e o cabeçalho Location aponta para a tarefa nova",
+          "Buscar um id que não existe responde 404 com um JSON de erro, não uma página HTML",
+          "Enviar um título vazio responde 400 dizendo qual campo está errado",
+          "O controller não tem nenhum try/catch: os erros são tratados no @RestControllerAdvice",
+          "Reiniciar a aplicação apaga as tarefas, e isso está explicado no README"
+        ]
+      }
+    },
+    {
+      "slug": "bancos-de-dados-sql",
+      "title": "Bancos de Dados com PostgreSQL",
+      "description": "Modelagem relacional e SQL na prática com PostgreSQL rodando em container, das consultas básicas a índices e transações.",
+      "topics": [
+        { "use": "modelagem-relacional" },
+        { "use": "docker-postgres-local" },
+        { "use": "sql-crud-consultas" },
+        { "use": "sql-joins-agregacoes" },
+        { "use": "postgres-indices-transacoes" },
+        { "use": "sql-views-funcoes-janela" }
+      ],
+      "project": {
+        "title": "Banco de dados de uma biblioteca",
+        "description": "Modele e crie no PostgreSQL o banco de uma biblioteca com livros, autores, leitores e empréstimos, populando dados de exemplo e escrevendo consultas de relatório. Exercita modelagem, Docker, CRUD em SQL, JOINs, agregações e índices.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com um docker-compose.yml que sobe o PostgreSQL",
+          "Um arquivo schema.sql que cria as tabelas, e um seed.sql com dados de exemplo",
+          "Um arquivo relatorios.sql com as consultas de relatório, cada uma com um comentário dizendo o que responde",
+          "Um diagrama das tabelas e dos relacionamentos no README"
+        ],
+        "steps": [
+          "Desenhe as entidades (livro, autor, leitor e empréstimo) e decida a cardinalidade de cada relacionamento.",
+          "Suba o PostgreSQL com Docker Compose, usando um volume para os dados não sumirem.",
+          "Escreva o schema.sql com chaves primárias, chaves estrangeiras, NOT NULL e UNIQUE onde fizer sentido.",
+          "Resolva o relacionamento muitos-para-muitos entre livro e autor com uma tabela de ligação.",
+          "Popule as tabelas com o seed.sql: pelo menos 10 livros, 5 leitores e 15 empréstimos.",
+          "Escreva as consultas: livros emprestados agora, leitores com empréstimo atrasado e os 5 livros mais emprestados.",
+          "Registre um empréstimo e a baixa no estoque numa transação e veja o ROLLBACK desfazer tudo quando algo falha.",
+          "Rode EXPLAIN na consulta de atrasados, crie um índice e compare o plano antes e depois."
+        ],
+        "doneWhen": [
+          "docker compose up seguido do schema.sql e do seed.sql monta o banco do zero sem erros",
+          "Tentar emprestar um livro com um id de leitor que não existe é recusado pelo banco",
+          "As consultas de relatório usam JOIN e GROUP BY e devolvem o que o comentário promete",
+          "O EXPLAIN da consulta de atrasados mostra o índice sendo usado",
+          "Apagar e recriar o container não perde os dados, por causa do volume"
+        ]
+      }
+    },
+    {
+      "slug": "persistencia-com-jpa",
+      "title": "Persistência com Spring Data JPA",
+      "description": "Como a API conversa com o banco: entidades e repositórios do Spring Data JPA, relacionamentos, migrations com Flyway, serviços com transações e DTOs, configuração por ambiente e o problema do N+1.",
+      "topics": [
+        {
+          "slug": "jpa-entidades-repositorios",
+          "title": "Spring Data JPA: entidades, repositórios e consultas derivadas",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-controllers-crud",
+            "sql-joins-agregacoes"
+          ],
+          "searchQuery": "spring data jpa entidade repository postgresql aula",
+          "docs": [
+            {
+              "title": "Acessando dados com JPA (guia)",
+              "url": "https://spring.io/guides/gs/accessing-data-jpa/"
+            },
+            {
+              "title": "Persistindo entidades com Spring Data JPA",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/entity-persistence.html"
+            },
+            {
+              "title": "Consultas derivadas do nome do método",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "jpa-entidades-repositorios-1",
+              "question": "O que define primariamente uma classe Java como uma entidade gerenciada pelo JPA?",
+              "options": [
+                "A herança da classe JpaRepository.",
+                "A presença obrigatória da anotação @Table.",
+                "A anotação @Entity na classe.",
+                "O uso exclusivo de atributos privados."
+              ],
+              "answerIndex": 2,
+              "explanation": "A anotação @Entity é obrigatória para que o JPA reconheça a classe como mapeada para uma tabela do banco de dados."
+            },
+            {
+              "id": "jpa-entidades-repositorios-2",
+              "question": "Como o Spring Data JPA implementa os métodos de uma interface que estende JpaRepository em tempo de execução?",
+              "options": [
+                "Requer a escrita manual de todas as queries em arquivos XML.",
+                "Gera dinamicamente um proxy em tempo de execução.",
+                "Compila a interface em classes concretas durante o build do Maven.",
+                "Delega todas as operações para uma stored procedure padrão."
+              ],
+              "answerIndex": 1,
+              "explanation": "O Spring Data JPA utiliza a geração de proxies dinâmicos para prover a implementação dos métodos automaticamente sem código boilerplate."
+            },
+            {
+              "id": "jpa-entidades-repositorios-3",
+              "question": "Qual é o comportamento esperado ao definir um método de consulta derivada chamado `findByNomeAndIdade` em um repositório?",
+              "options": [
+                "Lança uma exceção informando que a implementação está faltando.",
+                "Exige que a query seja complementada com a anotação @Query obrigatória.",
+                "Busca apenas pelo nome, ignorando o parâmetro de idade.",
+                "O Spring Data interpreta o nome e constrói a query SQL automaticamente."
+              ],
+              "answerIndex": 3,
+              "explanation": "Consultas derivadas analisam o nome do método para montar a query JPQL correspondente, unindo os campos com operadores lógicos."
+            },
+            {
+              "id": "jpa-entidades-repositorios-4",
+              "question": "Qual o tipo de retorno mais adequado para uma consulta derivada que pode ou não encontrar um único registro no banco?",
+              "options": [
+                "Optional<T>",
+                "List<T>",
+                "Stream<T>",
+                "ResponseEntity<T>"
+              ],
+              "answerIndex": 0,
+              "explanation": "O uso de Optional evita NullPointerExceptions quando o resultado da busca pode vir vazio, sendo ideal para consultas de registro único."
+            }
+          ],
+          "videos": [
+            {
+              "title": "74 - Adicionando Spring Boot Starter Data JPA",
+              "url": "https://www.youtube.com/watch?v=3N0xmLvX-kU",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "76 - Criando UserRepository",
+              "url": "https://www.youtube.com/watch?v=X9BI4lTUyHM",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Criando BACKEND COMPLETO do ZERO com JAVA SPRING + POSTGRES + AWS",
+              "url": "https://www.youtube.com/watch?v=d0KaNzAMVO4",
+              "channel": "Fernanda Kipper"
+            }
+          ]
+        },
+        {
+          "slug": "jpa-relacionamentos-consultas",
+          "title": "Relacionamentos JPA e consultas com @Query e paginação",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "jpa-entidades-repositorios"
+          ],
+          "searchQuery": "jpa relacionamentos onetomany manytoone spring boot",
+          "docs": [
+            {
+              "title": "Associações no guia do Hibernate ORM",
+              "url": "https://docs.hibernate.org/orm/7.1/userguide/html_single/#associations"
+            },
+            {
+              "title": "Consultas com @Query no Spring Data JPA",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html"
+            },
+            {
+              "title": "Paginação e ordenação nos métodos de repositório",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/repositories/query-methods-details.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "jpa-relacionamentos-consultas-1",
+              "question": "Por que o uso de `Pageable` em métodos de repositório Spring Data JPA melhora a performance de consultas?",
+              "options": [
+                "Porque converte automaticamente a entidade em DTO para economizar memória RAM.",
+                "Porque adiciona comandos de limite e deslocamento diretamente no SQL gerado.",
+                "Porque mantém o cache de primeiro nível sempre atualizado na sessão ativa.",
+                "Porque executa a busca de relacionamentos do tipo Lazy de forma antecipada."
+              ],
+              "answerIndex": 1,
+              "explanation": "O Spring Data traduz o objeto Pageable em cláusulas como LIMIT e OFFSET no banco, evitando carregar milhares de registros de uma vez só."
+            },
+            {
+              "id": "jpa-relacionamentos-consultas-2",
+              "question": "Quando devemos utilizar a anotação `@Query` com a opção `nativeQuery = true`?",
+              "options": [
+                "Para habilitar o mapeamento automático de entidades filhas do tipo Cascade.",
+                "Para permitir paginação em tempo de execução sem o uso da interface Pageable.",
+                "Para garantir que a consulta seja tratada como transacional por padrão.",
+                "Para executar comandos SQL específicos do banco de dados relacional escolhido."
+              ],
+              "answerIndex": 3,
+              "explanation": "A propriedade nativeQuery permite escrever SQL puro em vez de JPQL, útil para funções exclusivas do SGBD."
+            },
+            {
+              "id": "jpa-relacionamentos-consultas-3",
+              "question": "Qual é a forma explícita de ligar um parâmetro do método ao `:nome` de uma consulta JPQL escrita em `@Query`?",
+              "options": [
+                "Trocando `:nome` pelo valor do primeiro argumento do método, seja qual for o nome dele.",
+                "Exigindo que os argumentos tenham exatamente o mesmo nome da tabela no banco.",
+                "Utilizando a anotação `@Param` para associar o parâmetro do método à query.",
+                "Substituindo automaticamente por interrogações na ordem em que foram declarados."
+              ],
+              "answerIndex": 2,
+              "explanation": "`@Param(\"nome\")` liga o argumento ao `:nome` da consulta. Projetos compilados com `-parameters`, como os do Spring Boot, também casam pelo nome do argumento, mas a anotação deixa a ligação explícita."
+            },
+            {
+              "id": "jpa-relacionamentos-consultas-4",
+              "question": "O que acontece se uma operação de escrita for executada utilizando um método de `@Query` padrão sem a anotação `@Modifying`?",
+              "options": [
+                "O Spring lançará uma exceção indicando que a consulta é apenas de leitura.",
+                "Os dados serão salvos, mas o cache do Hibernate não será limpo.",
+                "A transação será revertida silenciosamente sem persistir nenhuma alteração.",
+                "O banco executará a instrução SQL apenas se o retorno for vazio."
+              ],
+              "answerIndex": 0,
+              "explanation": "Por padrão, o Spring Data assume que `@Query` executa apenas consultas de leitura (SELECT). Para INSERT, UPDATE ou DELETE, é obrigatório usar `@Modifying`."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Spring Data - Relacionamento One To Many",
+              "url": "https://www.youtube.com/watch?v=VZ8re3nNTTA",
+              "channel": "Renan Lessa | Panela Dev"
+            },
+            {
+              "title": "93 - Spring Data Jpa Many to Many 01",
+              "url": "https://www.youtube.com/watch?v=r0lgxym0lYs",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "89 - Paginação com Spring Data JPA",
+              "url": "https://www.youtube.com/watch?v=rEfWBUxxuco",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "flyway-migrations",
+          "title": "Migrations de banco com Flyway",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "jpa-entidades-repositorios"
+          ],
+          "searchQuery": "flyway migrations spring boot postgresql",
+          "docs": [
+            {
+              "title": "Migrations no Flyway",
+              "url": "https://documentation.red-gate.com/fd/migrations-271585107.html"
+            },
+            {
+              "title": "O comando migrate do Flyway",
+              "url": "https://documentation.red-gate.com/fd/migrate-277578887.html"
+            },
+            {
+              "title": "Flyway no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/how-to/data-initialization.html#howto.data-initialization.migration-tool.flyway"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "flyway-migrations-1",
+              "question": "Onde o Flyway busca por padrão os arquivos de migração SQL em um projeto Spring Boot?",
+              "options": [
+                "src/main/resources/migrations",
+                "src/main/resources/db/migration",
+                "src/main/java/db/migration",
+                "src/main/resources/db"
+              ],
+              "answerIndex": 1,
+              "explanation": "Por convenção, o Flyway procura os scripts na pasta classpath:db/migration. Alterar esse local exige configuração no application.properties."
+            },
+            {
+              "id": "flyway-migrations-2",
+              "question": "Qual é o padrão obrigatório de nomenclatura para um arquivo de migração versionada no Flyway?",
+              "options": [
+                "V1__descricao.sql",
+                "migration_1_descricao.sql",
+                "1_V_descricao.sql",
+                "V1-descricao.sql"
+              ],
+              "answerIndex": 0,
+              "explanation": "O padrão exige a letra V maiúscula, seguida pelo número da versão, dois underscores (__), a descrição e a extensão .sql."
+            },
+            {
+              "id": "flyway-migrations-3",
+              "question": "Qual a principal utilidade dos scripts de migração repetíveis (Repeatable Migrations) no Flyway?",
+              "options": [
+                "Inserir dados iniciais que mudam toda vez que o sistema sobe.",
+                "Executar scripts de rollback caso a migração principal falhe.",
+                "Atualizar views, stored procedures ou funções a cada mudança.",
+                "Substituir arquivos de migração versionada corrompidos."
+              ],
+              "answerIndex": 2,
+              "explanation": "Migrações repetíveis começam com a letra R e rodam sempre que seu checksum muda, sendo ideais para objetos de banco que podem ser redefinidos."
+            },
+            {
+              "id": "flyway-migrations-4",
+              "question": "Como o Flyway controla quais migrações já foram aplicadas no banco de dados?",
+              "options": [
+                "Lendo diretamente a data de modificação dos arquivos na pasta.",
+                "Através de metadados salvos no arquivo application.properties.",
+                "Consultando o histórico de commits do sistema de controle de versão.",
+                "Através de uma tabela de controle chamada flyway_schema_history."
+              ],
+              "answerIndex": 3,
+              "explanation": "O Flyway cria e gerencia uma tabela no próprio banco para registrar quais versões já rodaram, garantindo que não sejam executadas novamente."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Criando Migrations com Flyway no seu projeto Java Spring & PostgreSQL",
+              "url": "https://www.youtube.com/watch?v=LX5jaieOIAk",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "Como usar o Flyway Migrations com o Spring Boot",
+              "url": "https://www.youtube.com/watch?v=etzhWHsfCfw",
+              "channel": "José Barros"
+            }
+          ]
+        },
+        {
+          "slug": "spring-servicos-transacoes-dtos",
+          "title": "Camada de serviço, @Transactional e DTOs no Spring",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "jpa-entidades-repositorios",
+            "postgres-indices-transacoes"
+          ],
+          "searchQuery": "spring boot dto service transactional aula",
+          "docs": [
+            {
+              "title": "Gerenciamento de transações no Spring",
+              "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction.html"
+            },
+            {
+              "title": "A anotação @Transactional",
+              "url": "https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html"
+            },
+            {
+              "title": "Transações nos repositórios do Spring Data JPA",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/transactions.html"
+            }
+          ],
+          "videos": [
+            {
+              "title": "NA PRÁTICA: Camada de SERVIÇO e DTOs",
+              "url": "https://www.youtube.com/watch?v=r3v4lm1YgU8",
+              "channel": "Doutor Waka"
+            },
+            {
+              "title": "18 - Desacoplando domínio de requisiçoes e respostas",
+              "url": "https://www.youtube.com/watch?v=bioCl4dXKeY",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "CRUD REST Spring Boot: Criando a camada de DTO (Data Transfer Object)",
+              "url": "https://www.youtube.com/watch?v=g5ufVpBLOIQ",
+              "channel": "4CatsDev"
+            },
+            {
+              "title": "88 - @Transactional",
+              "url": "https://www.youtube.com/watch?v=4DPOkDpDlwM",
+              "channel": "DevDojo"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-servicos-transacoes-dtos-1",
+              "question": "Por padrão, quando ocorre uma exceção em um método anotado com `@Transactional`, em quais situações o Spring executa o rollback automático?",
+              "options": [
+                "Apenas em exceções do tipo `RuntimeException` ou subclasses de `Error`.",
+                "Em qualquer tipo de exceção, inclusive subclasses diretas de `java.lang.Exception`.",
+                "Apenas se a exceção for anotada explicitamente com `@ResponseStatus` de erro 500.",
+                "Somente se o rollback for configurado manualmente dentro do bloco `catch` do método."
+              ],
+              "answerIndex": 0,
+              "explanation": "Por padrão, o Spring executa rollback apenas para exceções não verificadas (unchecked), ou seja, subclasses de RuntimeException e Error. Exceções verificadas (checked) exigem a configuração do atributo rollbackFor."
+            },
+            {
+              "id": "spring-servicos-transacoes-dtos-2",
+              "question": "Um método não transacional chama diretamente outro método com `@Transactional` dentro da mesma classe de serviço. O que acontece com a transação?",
+              "options": [
+                "Uma nova transação é criada normalmente pelo interceptador de chamadas da classe.",
+                "O segundo método não executa em uma transação porque o proxy do Spring é ignorado.",
+                "Uma exceção do tipo `IllegalTransactionStateException` é lançada imediatamente.",
+                "O Spring migra automaticamente a anotação para o método chamador da mesma instância."
+              ],
+              "answerIndex": 1,
+              "explanation": "O Spring gerencia transações através de proxies dinâmicos (AOP). Quando a chamada é interna (`this.metodo()`), o proxy não intercepta a execução e a anotação é ignorada."
+            },
+            {
+              "id": "spring-servicos-transacoes-dtos-3",
+              "question": "Ao alterar os atributos de uma entidade gerenciada dentro de um método `@Transactional`, o que é necessário para persistir essas mudanças no banco?",
+              "options": [
+                "Chamar explicitamente `repository.save(entidade)` antes do término da transação.",
+                "Invocar o método `entityManager.merge(entidade)` logo após cada alteração de campo.",
+                "Disparar manualmente um evento de ciclo de vida com `repository.flush()` no serviço.",
+                "Apenas finalizar o método com sucesso, pois o flush é automático no commit."
+              ],
+              "answerIndex": 3,
+              "explanation": "O Hibernate implementa dirty checking em entidades no estado 'managed'. Ao término da transação bem-sucedida, o EntityManager sincroniza automaticamente as alterações com o banco de dados."
+            },
+            {
+              "id": "spring-servicos-transacoes-dtos-4",
+              "question": "Qual é o principal benefício prático ao utilizar `@Transactional(readOnly = true)` em métodos de consulta na camada de serviço?",
+              "options": [
+                "Impedir que comandos do tipo `SELECT` bloqueiem registros em consultas concorrentes.",
+                "Evitar completamente a abertura de conexões com o banco de dados durante a leitura.",
+                "Otimizar o Hibernate desativando a detecção de alterações (dirty checking).",
+                "Garantir que nenhuma exceção seja disparada caso ocorram falhas durante a consulta."
+              ],
+              "answerIndex": 2,
+              "explanation": "Definir readOnly como true instrui o provedor de persistência (Hibernate) a desativar snapshots e dirty checking, economizando memória e processamento nas consultas."
+            }
+          ]
+        },
+        {
+          "slug": "spring-configuracao-perfis",
+          "title": "Configuração com application.yml, variáveis de ambiente e perfis",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-boot-injecao-dependencias"
+          ],
+          "searchQuery": "spring boot application properties profiles variáveis de ambiente",
+          "docs": [
+            {
+              "title": "Configuração externa: properties, YAML e variáveis de ambiente",
+              "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+            },
+            {
+              "title": "Perfis no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/features/profiles.html"
+            },
+            {
+              "title": "Configurando o banco de dados no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/data/sql.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-configuracao-perfis-1",
+              "question": "Qual é a principal vantagem de usar application.yml em vez de application.properties no Spring Boot?",
+              "options": [
+                "Permite injeção de dependências direto no arquivo.",
+                "Estrutura hierárquica que evita repetição de prefixos.",
+                "Carrega variáveis de ambiente de forma síncrona.",
+                "Melhora a performance de inicialização da aplicação."
+              ],
+              "answerIndex": 1,
+              "explanation": "O formato YAML suporta indentação, o que agrupa configurações relacionadas, evitando repetir propriedades longas. A performance e a injeção não mudam."
+            },
+            {
+              "id": "spring-configuracao-perfis-2",
+              "question": "Como o Spring Boot identifica qual perfil está ativo ao iniciar a aplicação por linha de comando?",
+              "options": [
+                "Definindo a flag -Dprofile=nome na JVM.",
+                "Criando um arquivo chamado active.profile.",
+                "Passando o argumento --spring.profiles.active=nome.",
+                "Usando a anotação @ActiveProfile na classe principal."
+              ],
+              "answerIndex": 2,
+              "explanation": "Na linha de comando, o perfil vem da propriedade `spring.profiles.active`. A anotação parecida, `@ActiveProfiles` (no plural), serve para escolher o perfil nos testes."
+            },
+            {
+              "id": "spring-configuracao-perfis-3",
+              "question": "Dada a propriedade `app.datasource.url`, como ela deve ser representada no arquivo application.yml?",
+              "options": [
+                "Com cada parte num nível, indentado sob a anterior.",
+                "Com pontos substituídos por barras invertidas.",
+                "Utilizando colchetes para cada nível hierárquico.",
+                "Separando cada termo do nome com um underline duplo."
+              ],
+              "answerIndex": 0,
+              "explanation": "No YAML, cada trecho do nome vira um nível: `app:`, dentro dele `datasource:` e dentro dele `url:`. A hierarquia vem da indentação com espaços, que precisa ser a mesma em cada nível."
+            },
+            {
+              "id": "spring-configuracao-perfis-4",
+              "question": "Para que serve a sintaxe `${VAR_NAME:valor_padrao}` ao configurar propriedades no Spring?",
+              "options": [
+                "Para declarar que a variável é obrigatória e deve falhar se ausente.",
+                "Para converter a variável de ambiente em um número inteiro.",
+                "Para criptografar o dado sensível dentro do application.yml.",
+                "Para definir um valor padrão caso a variável de ambiente não exista."
+              ],
+              "answerIndex": 3,
+              "explanation": "Essa sintaxe do Spring avalia a variável de ambiente e, se ela não estiver definida no sistema, aplica o valor padrão informado após os dois pontos."
+            }
+          ],
+          "videos": [
+            {
+              "title": "49 - Spring Profiles pt 01 - Introdução",
+              "url": "https://www.youtube.com/watch?v=_8RFapoBF0Q",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "52 - Variáveis de Ambiente no application.yml",
+              "url": "https://www.youtube.com/watch?v=TjEeBhDprDk",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "53 - @ConfigurationProperties",
+              "url": "https://www.youtube.com/watch?v=eMru28omb70",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "jpa-desempenho-consultas-n-mais-1",
+          "title": "Desempenho no JPA: o problema do N+1, fetch joins e projeções",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "jpa-relacionamentos-consultas"
+          ],
+          "searchQuery": "jpa problema n+1 fetch join entity graph",
+          "docs": [
+            {
+              "title": "Estratégias de carregamento (fetching) no Hibernate ORM",
+              "url": "https://docs.hibernate.org/orm/7.1/userguide/html_single/#fetching"
+            },
+            {
+              "title": "Projeções no Spring Data JPA",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/repositories/projections.html"
+            },
+            {
+              "title": "Entity graphs e consultas no Spring Data JPA",
+              "url": "https://docs.spring.io/spring-data/jpa/reference/jpa/query-methods.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "jpa-desempenho-consultas-n-mais-1-1",
+              "question": "Qual é a principal vantagem de utilizar uma projeção baseada em interfaces no Spring Data JPA?",
+              "options": [
+                "Garantir que a entidade seja atualizada no banco de dados automaticamente após o commit.",
+                "Evitar o uso de JPQL permitindo escrever consultas puramente em SQL nativo.",
+                "Desativar completamente o cache de segundo nível para economizar memória RAM.",
+                "Recuperar apenas as colunas necessárias do banco, reduzindo o tráfego de rede."
+              ],
+              "answerIndex": 3,
+              "explanation": "Projeções via interface permitem que o framework selecione apenas os atributos desejados diretamente na query, otimizando a performance."
+            },
+            {
+              "id": "jpa-desempenho-consultas-n-mais-1-2",
+              "question": "Uma consulta com JOIN FETCH de uma coleção é usada com `Pageable`. Que problema isso pode causar?",
+              "options": [
+                "O JOIN FETCH é ignorado e a coleção volta a ser carregada em modo LAZY.",
+                "O banco recusa a consulta, porque LIMIT não pode ser usado junto com JOIN.",
+                "O Hibernate traz todas as linhas do banco e faz a paginação em memória.",
+                "Cada página devolvida repete os mesmos itens da página anterior."
+              ],
+              "answerIndex": 2,
+              "explanation": "Com JOIN FETCH de coleção, o LIMIT cortaria filhos no meio de um pai, então o Hibernate busca tudo e pagina na memória (e avisa no log). Para paginar, busque os ids da página primeiro e os filhos depois."
+            },
+            {
+              "id": "jpa-desempenho-consultas-n-mais-1-3",
+              "question": "Como as Projeções DTO (baseadas em classes) diferem das projeções baseadas em interfaces no Spring Data JPA?",
+              "options": [
+                "Permitem o uso de construtores na query JPQL, instanciando objetos arbitrários diretamente.",
+                "Exigem que a classe DTO seja anotada com @Entity para ser reconhecida pelo EntityManager.",
+                "Funcionam exclusivamente com consultas nativas em SQL e dialetos específicos.",
+                "Carregam todas as colunas da entidade original antes de filtrar os campos do DTO."
+              ],
+              "answerIndex": 0,
+              "explanation": "DTOs em projeções usam a cláusula new no JPQL para popular diretamente a classe desejada com apenas os campos necessários."
+            },
+            {
+              "id": "jpa-desempenho-consultas-n-mais-1-4",
+              "question": "O que acontece quando tentamos acessar uma associação LAZY fora do escopo de uma transação ativa?",
+              "options": [
+                "O Hibernate executa a consulta automaticamente abrindo uma nova transação implícita.",
+                "Uma exceção do tipo LazyInitializationException é lançada pelo provedor JPA.",
+                "Os dados são retornados como nulos ou coleções vazias sem nenhum aviso.",
+                "A aplicação trava em um loop infinito aguardando a conexão ser liberada."
+              ],
+              "answerIndex": 1,
+              "explanation": "Fora de uma transação, a sessão do Hibernate é fechada e não é possível buscar dados LAZY do banco."
+            }
+          ],
+          "videos": [
+            {
+              "title": "O problema do n mais 1",
+              "url": "https://www.youtube.com/watch?v=JFmyDZT_czs",
+              "channel": "AlgaWorks"
+            },
+            {
+              "title": "98 - FetchType.LAZY vs FetchType.EAGER",
+              "url": "https://www.youtube.com/watch?v=6ON3VtU0mos",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "99 - JPA EntityGraphs",
+              "url": "https://www.youtube.com/watch?v=2GLdEdKNsyk",
+              "channel": "DevDojo"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce com pedidos e estoque",
+        "description": "Construa a API de uma loja com produtos, clientes e pedidos, persistida no PostgreSQL com Spring Data JPA e migrations do Flyway. Um pedido baixa o estoque dentro de uma transação. Exercita entidades, relacionamentos, migrations, DTOs, transações e configuração por ambiente.",
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com a API Spring Boot, um docker-compose.yml com o PostgreSQL e um README explicando como rodar",
+          "Migrations do Flyway que criam todas as tabelas, sem ddl-auto",
+          "Rotas de produtos e clientes com CRUD, e rotas para criar e consultar pedidos",
+          "Uma listagem de produtos paginada e filtrável por nome"
+        ],
+        "steps": [
+          "Gere o projeto com Spring Web, Validation, Spring Data JPA, Flyway Migration e PostgreSQL Driver.",
+          "Configure a conexão no application.yml lendo usuário e senha de variáveis de ambiente, com um perfil dev para rodar na sua máquina.",
+          "Escreva a primeira migration (V1__criar_tabelas.sql) com produtos, clientes, pedidos e itens do pedido, e deixe spring.jpa.hibernate.ddl-auto=validate.",
+          "Mapeie as entidades com @Entity e os relacionamentos: um pedido tem muitos itens, e cada item aponta para um produto.",
+          "Crie os repositórios com JpaRepository e uma consulta derivada para buscar produtos pelo nome, com Pageable.",
+          "Use records como DTOs de entrada e de saída, para que a API nunca devolva uma entidade diretamente.",
+          "No PedidoService, anote a criação do pedido com @Transactional: confira o estoque, baixe a quantidade e salve o pedido, e lance uma exceção se faltar produto.",
+          "Ligue o log de SQL, abra a listagem de pedidos com os itens e conte quantas consultas aparecem; corrija o N+1 com um fetch join."
+        ],
+        "doneWhen": [
+          "Subir a API num banco vazio cria todas as tabelas pelo Flyway",
+          "Um pedido com mais itens do que há em estoque é recusado e nenhum estoque muda",
+          "A listagem de produtos aceita page, size e um filtro por nome",
+          "Nenhuma resposta da API expõe uma entidade JPA: todas usam DTOs",
+          "Usuário e senha do banco não estão escritos no repositório",
+          "Listar pedidos com seus itens faz um número fixo de consultas, não uma por pedido"
         ]
       }
     }
