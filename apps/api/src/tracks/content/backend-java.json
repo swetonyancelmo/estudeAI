@@ -2392,6 +2392,1783 @@
           "Listar pedidos com seus itens faz um número fixo de consultas, não uma por pedido"
         ]
       }
+    },
+    {
+      "slug": "autenticacao-e-seguranca",
+      "title": "Autenticação, Autorização e Segurança com Spring Security",
+      "description": "Cadastro e login seguros com Spring Security: senhas em hash, a cadeia de filtros, tokens JWT, controle de acesso por papéis e proteção da API contra ataques comuns.",
+      "topics": [
+        {
+          "slug": "hash-senhas-spring",
+          "title": "Armazenando senhas com segurança: PasswordEncoder e BCrypt",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "jpa-entidades-repositorios"
+          ],
+          "searchQuery": "spring security passwordencoder bcrypt senha",
+          "docs": [
+            {
+              "title": "Armazenamento de senhas no Spring Security",
+              "url": "https://docs.spring.io/spring-security/reference/features/authentication/password-storage.html"
+            },
+            {
+              "title": "Guia de armazenamento de senhas (OWASP)",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "hash-senhas-spring-1",
+              "question": "Por que o BCrypt é preferível a um hash rápido como SHA-256 para guardar senhas?",
+              "options": [
+                "Ele é lento de propósito e usa salt, o que encarece ataques de força bruta.",
+                "Ele criptografa a senha de forma reversível, para o sistema poder lê-la depois.",
+                "Ele gera sempre o mesmo resultado, o que facilita comparar as senhas no banco.",
+                "Ele comprime a senha, ocupando menos espaço na tabela de usuários do banco."
+              ],
+              "answerIndex": 0,
+              "explanation": "O BCrypt tem custo ajustável e um salt aleatório por senha. Hash não é criptografia: não dá para voltar à senha original."
+            },
+            {
+              "id": "hash-senhas-spring-2",
+              "question": "Você chama `passwordEncoder.encode(\"senha123\")` duas vezes com o BCrypt. O que acontece?",
+              "options": [
+                "Sai o mesmo hash, porque a entrada é a mesma nas duas chamadas do método.",
+                "A segunda chamada lança exceção, porque a senha já tinha sido codificada.",
+                "Saem dois hashes diferentes, porque cada chamada usa um salt novo.",
+                "Sai o mesmo hash, mas com o prefixo {bcrypt} só na segunda chamada."
+              ],
+              "answerIndex": 2,
+              "explanation": "O salt fica guardado dentro do próprio hash. Por isso o resultado muda a cada chamada, e o `matches` ainda consegue conferir a senha."
+            },
+            {
+              "id": "hash-senhas-spring-3",
+              "question": "Como conferir no login se a senha digitada bate com o hash salvo no banco?",
+              "options": [
+                "Codificando a senha digitada com `encode` e comparando com `equals`.",
+                "Decodificando o hash salvo e comparando com a senha que foi digitada.",
+                "Comparando os 20 primeiros caracteres da senha com os do hash salvo.",
+                "Chamando `passwordEncoder.matches(senhaDigitada, hashSalvo)`."
+              ],
+              "answerIndex": 3,
+              "explanation": "Como o salt muda a cada `encode`, comparar dois hashes com `equals` falha. O `matches` tira o salt do hash salvo e refaz o cálculo."
+            },
+            {
+              "id": "hash-senhas-spring-4",
+              "question": "O que acontece ao aumentar a força (strength) do `BCryptPasswordEncoder` de 10 para 12?",
+              "options": [
+                "As senhas antigas deixam de funcionar e todos os usuários precisam trocar de senha.",
+                "Cada hash fica cerca de 4 vezes mais lento de calcular, no cadastro e no login.",
+                "O hash fica com o dobro de caracteres e deixa de caber na coluna da tabela.",
+                "A senha passa a aceitar no máximo 12 caracteres na tela de cadastro."
+              ],
+              "answerIndex": 1,
+              "explanation": "A força é o expoente do custo (2 elevado à força, em rodadas). Os hashes antigos continuam válidos, porque o custo fica gravado em cada hash."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Hash de Senhas no Spring Boot com Bcrypt",
+              "url": "https://www.youtube.com/watch?v=InU--fySmi4",
+              "channel": "Will Dias Tech"
+            },
+            {
+              "title": "Spring Boot - Aula 16: Gravando o usuário com a senha criptografada (Spring Security)",
+              "url": "https://www.youtube.com/watch?v=JuorfSlDRqY",
+              "channel": "4CatsDev"
+            },
+            {
+              "title": "Aula 27 Springboot (Concluindo a configuração do spring security, BCRYPT)",
+              "url": "https://www.youtube.com/watch?v=UAMMwdKKKp4",
+              "channel": "Mateus, O Programador"
+            }
+          ]
+        },
+        {
+          "slug": "spring-security-fundamentos",
+          "title": "Spring Security: cadeia de filtros, SecurityFilterChain e UserDetailsService",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-controllers-crud"
+          ],
+          "searchQuery": "spring security 6 securityfilterchain aula",
+          "docs": [
+            {
+              "title": "Arquitetura do Spring Security para servlets",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/architecture.html"
+            },
+            {
+              "title": "Primeiros passos com Spring Security",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/getting-started.html"
+            },
+            {
+              "title": "UserDetailsService",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/user-details-service.html"
+            },
+            {
+              "title": "Spring Security no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/web/spring-security.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-security-fundamentos-1",
+              "question": "Onde o Spring Security age numa aplicação web Spring Boot?",
+              "options": [
+                "Numa cadeia de filtros que roda antes de a requisição chegar ao controller.",
+                "Dentro de cada método do controller, que precisa chamar a checagem à mão.",
+                "No banco de dados, por meio das permissões de usuário do PostgreSQL.",
+                "No navegador, por um script que o Spring injeta nas respostas da API."
+              ],
+              "answerIndex": 0,
+              "explanation": "O Spring Security registra filtros de servlet (pelo `FilterChainProxy`) que autenticam e autorizam antes de a requisição chegar ao `DispatcherServlet`."
+            },
+            {
+              "id": "spring-security-fundamentos-2",
+              "question": "Você adiciona `spring-boot-starter-security` e não configura mais nada. O que acontece com as rotas da API?",
+              "options": [
+                "Nenhuma muda, porque a segurança só é ligada depois que você cria uma configuração.",
+                "Só as rotas POST, PUT e DELETE passam a exigir login com usuário e senha.",
+                "A aplicação não sobe até você declarar um bean de `SecurityFilterChain`.",
+                "Todas passam a exigir login, com um usuário padrão e uma senha gerada no log."
+              ],
+              "answerIndex": 3,
+              "explanation": "O Spring Boot aplica uma configuração padrão que protege tudo e cria o usuário `user`, com uma senha aleatória impressa no console."
+            },
+            {
+              "id": "spring-security-fundamentos-3",
+              "question": "Qual é o papel da interface `UserDetailsService`?",
+              "options": [
+                "Gerar o token JWT depois que a senha do usuário for conferida com sucesso.",
+                "Salvar novos usuários no banco com a senha já codificada pelo BCrypt.",
+                "Buscar os dados de um usuário pelo login, para o Spring poder autenticá-lo.",
+                "Definir quais rotas da API cada usuário autenticado tem permissão de acessar."
+              ],
+              "answerIndex": 2,
+              "explanation": "Ela tem um único método, `loadUserByUsername`. O provedor de autenticação usa o resultado para conferir a senha e carregar as permissões."
+            },
+            {
+              "id": "spring-security-fundamentos-4",
+              "question": "Como se configura hoje quais rotas exigem login no Spring Security?",
+              "options": [
+                "Estendendo a classe `WebSecurityConfigurerAdapter` e sobrescrevendo o `configure`.",
+                "Declarando um bean `SecurityFilterChain` que recebe e configura o `HttpSecurity`.",
+                "Anotando cada controller com `@EnableWebSecurity` e a lista de rotas públicas.",
+                "Listando as rotas protegidas no `application.properties` com `security.paths`."
+              ],
+              "answerIndex": 1,
+              "explanation": "O `WebSecurityConfigurerAdapter` foi removido no Spring Security 6. A configuração passou a ser um bean `SecurityFilterChain`."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Aulão: Proteja o acesso aos seus serviços web com o Spring Security 6!",
+              "url": "https://www.youtube.com/watch?v=EQ5EwIYsgIE",
+              "channel": "Giuliana Bezerra"
+            },
+            {
+              "title": "ENTENDENDO O SPRING SECURITY DE UMA VEZ POR TODAS",
+              "url": "https://www.youtube.com/watch?v=4HTn-RGjVPc",
+              "channel": "Matheus Leandro Ferreira"
+            },
+            {
+              "title": "Java 21 + Spring Boot + Spring Security Aula 1 — Introdução: Autenticação e Autorização do Zero",
+              "url": "https://www.youtube.com/watch?v=0ifABRWDFp8",
+              "channel": "Pixel Aventura"
+            }
+          ]
+        },
+        {
+          "slug": "jwt-spring-security",
+          "title": "Autenticação com JWT no Spring Security: login e rotas protegidas",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-security-fundamentos",
+            "hash-senhas-spring"
+          ],
+          "searchQuery": "spring security jwt autenticação spring boot 3",
+          "docs": [
+            {
+              "title": "JWT no OAuth 2.0 Resource Server",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html"
+            },
+            {
+              "title": "Autenticação com usuário e senha",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/authentication/passwords/index.html"
+            },
+            {
+              "title": "Introdução ao JWT",
+              "url": "https://www.jwt.io/introduction"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "jwt-spring-security-1",
+              "question": "O que garante que um JWT recebido pela API não foi alterado por quem o enviou?",
+              "options": [
+                "A criptografia do payload, que impede qualquer pessoa de ler as claims.",
+                "O campo `exp`, que muda sempre que alguém tenta editar o conteúdo do token.",
+                "O cabeçalho Authorization, que o navegador protege contra alterações.",
+                "A assinatura, que a API confere com a chave usada para gerar o token."
+              ],
+              "answerIndex": 3,
+              "explanation": "Um JWT assinado pode ser lido por qualquer um, porque o payload é só Base64. O que impede a alteração é a assinatura."
+            },
+            {
+              "id": "jwt-spring-security-2",
+              "question": "Numa API stateless com JWT, como o cliente envia o token nas chamadas seguintes ao login?",
+              "options": [
+                "Só no login; depois o servidor guarda o token na sessão HTTP do usuário.",
+                "Como parâmetro `?token=` na URL, para o servidor registrar no log de acesso.",
+                "No cabeçalho `Authorization: Bearer <token>` de cada requisição.",
+                "No corpo de cada requisição, dentro de um campo `token` do JSON enviado."
+              ],
+              "answerIndex": 2,
+              "explanation": "Sem sessão no servidor, cada requisição carrega o token. O filtro do resource server lê o cabeçalho Bearer e valida a assinatura."
+            },
+            {
+              "id": "jwt-spring-security-3",
+              "question": "Por que configurar `SessionCreationPolicy.STATELESS` numa API que usa JWT?",
+              "options": [
+                "Para o Spring não criar sessão HTTP: cada requisição se autentica pelo token.",
+                "Para o token JWT passar a ser guardado no banco a cada login do usuário.",
+                "Para desligar a validação da assinatura e acelerar as requisições da API.",
+                "Para o Spring renovar o token automaticamente a cada requisição recebida."
+              ],
+              "answerIndex": 0,
+              "explanation": "Com JWT, o estado da autenticação está no token. Manter uma sessão no servidor seria redundante."
+            },
+            {
+              "id": "jwt-spring-security-4",
+              "question": "Que informação NÃO deve ir no payload de um JWT?",
+              "options": [
+                "O identificador do usuário, na claim `sub` do token.",
+                "A senha do usuário, mesmo que em hash.",
+                "A data de expiração do token, na claim `exp` do payload.",
+                "O papel do usuário, numa claim como `scope` ou `roles`."
+              ],
+              "answerIndex": 1,
+              "explanation": "O payload é só codificado em Base64, e qualquer um consegue lê-lo. Guarde nele apenas o necessário para autorizar, nunca segredos."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Aulão: Spring Security 6 + JWT!",
+              "url": "https://www.youtube.com/watch?v=kEJ8a1w4a2Q",
+              "channel": "Giuliana Bezerra"
+            },
+            {
+              "title": "Guia Definitivo: Spring Security 6 + JWT + OAUTH 2 | AUTENTICAÇÃO NA PRÁTICA",
+              "url": "https://www.youtube.com/watch?v=nDst-CRKt_k",
+              "channel": "Build & Run"
+            },
+            {
+              "title": "Autenticação e Autorização com Spring Security, JWT Tokens e Roles",
+              "url": "https://www.youtube.com/watch?v=5w-YCcOjPD0",
+              "channel": "Fernanda Kipper"
+            }
+          ]
+        },
+        {
+          "slug": "autorizacao-papeis-spring",
+          "title": "Autorização por papéis: authorizeHttpRequests e @PreAuthorize",
+          "level": "avancado",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-spring-security"
+          ],
+          "searchQuery": "spring security roles autorização preauthorize",
+          "docs": [
+            {
+              "title": "Autorizando requisições HTTP",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/authorize-http-requests.html"
+            },
+            {
+              "title": "Segurança por método (@PreAuthorize)",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/authorization/method-security.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "autorizacao-papeis-spring-1",
+              "question": "Uma requisição chega com um token válido, mas o usuário não tem o papel exigido pela rota. Qual status a API deve devolver?",
+              "options": [
+                "401 Unauthorized.",
+                "404 Not Found.",
+                "400 Bad Request.",
+                "403 Forbidden."
+              ],
+              "answerIndex": 3,
+              "explanation": "401 é para quem não se autenticou ou mandou um token inválido. 403 é para quem está autenticado, mas não tem permissão."
+            },
+            {
+              "id": "autorizacao-papeis-spring-2",
+              "question": "No Spring Security, qual é a relação entre `hasRole(\"ADMIN\")` e `hasAuthority(\"ROLE_ADMIN\")`?",
+              "options": [
+                "Verificam a mesma coisa: o `hasRole` acrescenta o prefixo `ROLE_` sozinho.",
+                "O `hasRole` consulta o banco, e o `hasAuthority` consulta só o token JWT.",
+                "O `hasRole` vale para rotas, e o `hasAuthority` só vale em métodos de serviço.",
+                "O `hasAuthority` exige todos os papéis, e o `hasRole` exige ao menos um."
+              ],
+              "answerIndex": 0,
+              "explanation": "Papel, no Spring, é uma authority com o prefixo `ROLE_`. Com JWT, o conversor padrão cria authorities `SCOPE_...`, então ajuste o conversor ou use `hasAuthority`."
+            },
+            {
+              "id": "autorizacao-papeis-spring-3",
+              "question": "Em `authorizeHttpRequests`, por que a ordem das regras importa?",
+              "options": [
+                "O Spring aplica todas as regras e exige que a requisição passe em cada uma.",
+                "O Spring usa a primeira regra que casa com a requisição e ignora as seguintes.",
+                "O Spring ordena as regras sozinho, da mais específica para a mais genérica.",
+                "As regras de cima valem para GET, e as de baixo, para POST, PUT e DELETE."
+              ],
+              "answerIndex": 1,
+              "explanation": "Por isso as regras específicas vêm antes, e o `anyRequest()` fica por último."
+            },
+            {
+              "id": "autorizacao-papeis-spring-4",
+              "question": "Para que serve o `@PreAuthorize` num método de serviço?",
+              "options": [
+                "Validar os campos do DTO recebido antes de o método salvar no banco de dados.",
+                "Gerar um token novo para o usuário antes de o método ser executado.",
+                "Checar uma regra de acesso antes de o método rodar, como `hasRole('ADMIN')`.",
+                "Abrir uma transação no banco antes de o método começar a ser executado."
+              ],
+              "answerIndex": 2,
+              "explanation": "Exige `@EnableMethodSecurity`. A expressão é avaliada antes da chamada e, se falhar, gera um `AccessDeniedException`, que vira 403."
+            }
+          ],
+          "videos": [
+            {
+              "title": "MÉTODO RBAC COM SPRING SECURITY - PARTE 1",
+              "url": "https://www.youtube.com/watch?v=zRHoCjU0d98",
+              "channel": "Matheus Leandro Ferreira"
+            },
+            {
+              "title": "Java 21 + Spring Security Aula 2 — Roles, Postgres e Docker: Proteja Sua API com USER e ADMIN",
+              "url": "https://www.youtube.com/watch?v=0ooVWT3p4yU",
+              "channel": "Pixel Aventura"
+            },
+            {
+              "title": "Aula 29 | Curso Spring Boot e Security - Autorização para os Perfils de usuários",
+              "url": "https://www.youtube.com/watch?v=lrIOi4bu1cM",
+              "channel": "Jamerson Souza"
+            }
+          ]
+        },
+        {
+          "slug": "seguranca-owasp-api-spring",
+          "title": "Segurança de APIs no Spring: OWASP, CORS, CSRF e cabeçalhos",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-security-fundamentos"
+          ],
+          "searchQuery": "owasp api security spring boot cors csrf",
+          "docs": [
+            {
+              "title": "OWASP API Security Top 10 (2023)",
+              "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+            },
+            {
+              "title": "CORS no Spring Security",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/integrations/cors.html"
+            },
+            {
+              "title": "Proteção contra CSRF",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html"
+            },
+            {
+              "title": "Cabeçalhos de segurança",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/exploits/headers.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "seguranca-owasp-api-spring-1",
+              "question": "Um cliente troca o id na URL `/pedidos/42` por `/pedidos/43` e vê o pedido de outra pessoa. Que falha do OWASP API Top 10 é essa?",
+              "options": [
+                "Injeção de SQL, porque o id foi alterado direto na URL da requisição.",
+                "Cross-Site Scripting, porque a resposta foi exibida no navegador.",
+                "Configuração errada de CORS, porque a origem não foi conferida.",
+                "Broken Object Level Authorization (BOLA), a primeira da lista."
+              ],
+              "answerIndex": 3,
+              "explanation": "A API checou que havia login, mas não que o pedido pertence a quem o pediu. A correção é filtrar pelo usuário autenticado."
+            },
+            {
+              "id": "seguranca-owasp-api-spring-2",
+              "question": "Por que muitas APIs REST que recebem o JWT no cabeçalho desligam a proteção CSRF do Spring Security?",
+              "options": [
+                "Porque o navegador não envia esse cabeçalho sozinho, e o ataque depende disso.",
+                "Porque o CSRF só protege formulários HTML e deixa de funcionar com requisições JSON.",
+                "Porque o JWT vem criptografado e impede que outro site leia as respostas da API.",
+                "Porque o CORS liberado com `*` já bloqueia as requisições vindas de outro site."
+              ],
+              "answerIndex": 0,
+              "explanation": "O CSRF explora credenciais que o navegador manda sozinho, como cookies. Se a API usa cookie de sessão, a proteção deve continuar ligada."
+            },
+            {
+              "id": "seguranca-owasp-api-spring-3",
+              "question": "O que a configuração de CORS controla numa API Spring?",
+              "options": [
+                "Quais endereços IP podem se conectar ao servidor onde a API está rodando.",
+                "Quais usuários autenticados podem chamar cada rota protegida da API.",
+                "Quais origens o navegador deixa ler as respostas da API via JavaScript.",
+                "Quais servidores podem chamar a API diretamente, como outro backend."
+              ],
+              "answerIndex": 2,
+              "explanation": "CORS é uma regra do navegador. Não protege contra chamadas de outro servidor ou do curl, então não substitui a autenticação."
+            },
+            {
+              "id": "seguranca-owasp-api-spring-4",
+              "question": "Qual é o efeito de limitar o número de requisições por cliente (rate limiting) numa rota de login?",
+              "options": [
+                "Impede que senhas fracas sejam cadastradas no momento do registro.",
+                "Dificulta ataques de força bruta que testam muitas senhas em sequência.",
+                "Garante que o token JWT expire mais cedo para quem faz muitas chamadas.",
+                "Criptografa as senhas enviadas, mesmo quando a API não usa HTTPS."
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem limite, um atacante testa senhas sem parar. O consumo sem restrição de recursos também está no OWASP API Top 10."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Arquitetura Stateless com JWT no Spring Boot: O guia definitivo contra IDOR.",
+              "url": "https://www.youtube.com/watch?v=xPYZtgYSruA",
+              "channel": "Prof. Gabriel Gadelha"
+            },
+            {
+              "title": "Configurando Cross-Origin Resource Sharing (CORS) no Spring Boot",
+              "url": "https://www.youtube.com/watch?v=imBO6vGaCN4",
+              "channel": "Garbo Tech"
+            },
+            {
+              "title": "Dê Adeus aos Erros de CORS no Spring Boot!",
+              "url": "https://www.youtube.com/watch?v=AlIxmv6smWk",
+              "channel": "Essencial Dev"
+            }
+          ]
+        },
+        {
+          "slug": "oauth-login-social-spring",
+          "title": "Login social com OAuth 2.0 no Spring (Google e GitHub)",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-spring-security"
+          ],
+          "searchQuery": "spring security oauth2 login google github",
+          "docs": [
+            {
+              "title": "Login social com Spring Boot e OAuth 2.0 (tutorial)",
+              "url": "https://spring.io/guides/tutorials/spring-boot-oauth2/"
+            },
+            {
+              "title": "OAuth 2.0 Login no Spring Security",
+              "url": "https://docs.spring.io/spring-security/reference/servlet/oauth2/login/core.html"
+            },
+            {
+              "title": "OAuth 2.0",
+              "url": "https://oauth.net/2/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "oauth-login-social-spring-1",
+              "question": "No login com o Google via OAuth 2.0, o que a sua aplicação recebe sobre a senha do usuário?",
+              "options": [
+                "Nada: a senha fica no Google, e a aplicação recebe um código e depois tokens.",
+                "A senha criptografada, que a aplicação guarda para os próximos logins do usuário.",
+                "A senha em texto puro, que o Google envia uma única vez por HTTPS.",
+                "Um hash da senha, para a aplicação comparar no próximo login."
+              ],
+              "answerIndex": 0,
+              "explanation": "No fluxo authorization code, a pessoa se autentica no provedor. A aplicação troca o código por tokens numa chamada direta ao provedor."
+            },
+            {
+              "id": "oauth-login-social-spring-2",
+              "question": "Para que serve o parâmetro `state` no fluxo de autorização do OAuth 2.0?",
+              "options": [
+                "Guardar o estado do carrinho de compras do usuário durante o redirecionamento ao Google.",
+                "Ligar a resposta do provedor ao pedido que a aplicação fez, evitando CSRF no login.",
+                "Informar ao provedor se o usuário já está logado na sua aplicação ou não.",
+                "Indicar ao provedor o país do usuário, para escolher o idioma da tela de login."
+              ],
+              "answerIndex": 1,
+              "explanation": "O Spring Security gera e confere o `state` sozinho no `oauth2Login`."
+            },
+            {
+              "id": "oauth-login-social-spring-3",
+              "question": "O que é preciso configurar no Spring Boot para habilitar o login com o GitHub usando `oauth2Login`?",
+              "options": [
+                "A URL de cada endpoint do GitHub e a chave pública dele, escritas à mão numa classe de configuração Java.",
+                "O usuário e a senha de uma conta do GitHub com permissão de administrador na organização.",
+                "O client-id e o client-secret do app OAuth, em `spring.security.oauth2.client.registration.github`.",
+                "Um token pessoal do GitHub, colado no código do controller que trata o retorno do login."
+              ],
+              "answerIndex": 2,
+              "explanation": "Para Google, GitHub, Facebook e Okta, o Spring já conhece os endpoints (`CommonOAuth2Provider`). Basta registrar as credenciais, de preferência lidas do ambiente."
+            },
+            {
+              "id": "oauth-login-social-spring-4",
+              "question": "O que são os escopos (scopes) pedidos no login social?",
+              "options": [
+                "As rotas da sua API que ficam liberadas para quem fez o login com o provedor.",
+                "Os papéis, como ADMIN ou CLIENTE, que o provedor atribui ao usuário na sua aplicação.",
+                "Os domínios de onde o navegador pode chamar a sua API depois do login social.",
+                "As permissões que a aplicação pede ao provedor, como ler o e-mail do usuário."
+              ],
+              "answerIndex": 3,
+              "explanation": "A pessoa vê e consente os escopos. Peça só o necessário, como `openid`, `email` e `profile`."
+            }
+          ],
+          "videos": [
+            {
+              "title": "AUTENTICAÇÃO NO SPRING BOOT USANDO O GOOGLE",
+              "url": "https://www.youtube.com/watch?v=o-3LlhkjQzs",
+              "channel": "Matheus Leandro Ferreira"
+            },
+            {
+              "title": "Spring 3 Oauth2Login com Linkedin e Google",
+              "url": "https://www.youtube.com/watch?v=ukK7UMfQKas",
+              "channel": "Marcelo Araujo Dev"
+            },
+            {
+              "title": "OAuth2 e OIDC profissional com Java e Spring: primeiros passos",
+              "url": "https://www.youtube.com/watch?v=u-YK9Azcd0o",
+              "channel": "DevSuperior"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Login e papéis na API de e-commerce",
+        "description": "Adicione à API da loja cadastro e login com senhas em hash, tokens JWT e dois papéis, cliente e administrador, de forma que só administradores gerenciem produtos e cada cliente veja apenas os próprios pedidos. Exercita PasswordEncoder, SecurityFilterChain, JWT e autorização por papéis.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "A API de e-commerce do módulo anterior com as rotas de cadastro e login",
+          "Uma migration do Flyway que cria a tabela de usuários com o papel de cada um",
+          "A configuração do Spring Security numa classe própria, com as regras de acesso de cada rota",
+          "Um README com o passo a passo para conseguir um token e chamar uma rota protegida"
+        ],
+        "steps": [
+          "Adicione as dependências spring-boot-starter-security e spring-boot-starter-oauth2-resource-server.",
+          "Crie a migration e a entidade de usuário, com e-mail único, senha em hash e papel (CLIENTE ou ADMIN).",
+          "Declare um bean PasswordEncoder com BCrypt e use-o no cadastro; a senha pura nunca é salva nem devolvida.",
+          "Implemente um UserDetailsService que busca o usuário pelo e-mail no repositório.",
+          "Crie a rota de login: autentique com o AuthenticationManager e gere um JWT assinado com JwtEncoder, com o e-mail no subject, o papel numa claim e expiração curta.",
+          "Configure a SecurityFilterChain sem sessão (STATELESS), com CSRF desligado para a API, as rotas de cadastro e login liberadas e o resto exigindo token.",
+          "Restrinja a criação, edição e remoção de produtos ao papel ADMIN com authorizeHttpRequests ou @PreAuthorize.",
+          "Na listagem de pedidos, use o usuário autenticado para devolver só os pedidos dele, e responda 404 a um pedido de outra pessoa.",
+          "Leia a chave de assinatura do JWT de uma variável de ambiente, fora do código."
+        ],
+        "doneWhen": [
+          "Uma chamada sem token a uma rota protegida devolve 401",
+          "Um cliente que tenta criar um produto recebe 403",
+          "Um cliente não consegue ver o pedido de outro cliente",
+          "No banco, as senhas aparecem só como hash do BCrypt",
+          "Um token expirado ou com a assinatura alterada é recusado",
+          "A chave do JWT não está escrita no repositório"
+        ]
+      }
+    },
+    {
+      "slug": "testes-e-qualidade",
+      "title": "Testes e Qualidade de Código",
+      "description": "Testes automatizados em vários níveis com JUnit, Mockito e o suporte de testes do Spring Boot, padronização do código e integração contínua para entregar código confiável.",
+      "topics": [
+        {
+          "slug": "junit-testes-unitarios",
+          "title": "Testes unitários com JUnit",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "java-classes-objetos-encapsulamento"
+          ],
+          "searchQuery": "junit 5 testes unitários java aula",
+          "docs": [
+            {
+              "title": "Visão geral do JUnit",
+              "url": "https://docs.junit.org/6.1.3/overview.html"
+            },
+            {
+              "title": "Anotações do JUnit",
+              "url": "https://docs.junit.org/6.1.3/writing-tests/annotations.html"
+            },
+            {
+              "title": "Testes no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/testing/index.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "junit-testes-unitarios-1",
+              "question": "Um teste chama `assertEquals(10, total)`, e `total` vale 12. O que acontece?",
+              "options": [
+                "O teste passa, porque o `assertEquals` só registra um aviso no log da execução.",
+                "O teste é ignorado, e o JUnit passa para o próximo método da mesma classe.",
+                "O teste falha, e o relatório mostra o valor esperado (10) e o obtido (12).",
+                "O JUnit para a suíte inteira e não executa os testes das outras classes."
+              ],
+              "answerIndex": 2,
+              "explanation": "Uma asserção que falha lança `AssertionFailedError`, que marca só aquele teste como falho; os outros continuam. O valor esperado vem primeiro."
+            },
+            {
+              "id": "junit-testes-unitarios-2",
+              "question": "Para que serve um método anotado com `@BeforeEach`?",
+              "options": [
+                "Preparar o estado antes de cada teste, para um teste não depender de outro.",
+                "Rodar uma vez só, antes de todos os testes da classe, para abrir recursos caros.",
+                "Definir a ordem em que os testes da classe vão ser executados pelo JUnit.",
+                "Marcar o teste que deve rodar primeiro, antes dos outros métodos da classe."
+              ],
+              "answerIndex": 0,
+              "explanation": "O `@BeforeEach` roda antes de cada método de teste. Para rodar uma vez por classe existe o `@BeforeAll`."
+            },
+            {
+              "id": "junit-testes-unitarios-3",
+              "question": "Como testar que `dividir(10, 0)` lança `ArithmeticException`?",
+              "options": [
+                "Com `assertEquals(ArithmeticException.class, dividir(10, 0))`.",
+                "Com um `try/catch` vazio ao redor da chamada, sem nenhuma asserção.",
+                "Com `assertNull(dividir(10, 0))`, já que a exceção faz o método devolver nulo.",
+                "Com `assertThrows(ArithmeticException.class, () -> dividir(10, 0))`."
+              ],
+              "answerIndex": 3,
+              "explanation": "O `assertThrows` executa a lambda, falha se nada for lançado e devolve a exceção para outras verificações. Um try/catch sem asserção passa mesmo sem exceção."
+            },
+            {
+              "id": "junit-testes-unitarios-4",
+              "question": "Que vantagem um teste com `@ParameterizedTest` traz?",
+              "options": [
+                "Roda os testes da classe em paralelo, dividindo o trabalho entre várias threads.",
+                "Roda o mesmo teste com várias entradas, cada uma aparecendo como um caso separado.",
+                "Recebe os parâmetros do `application.properties` para configurar cada teste.",
+                "Gera entradas aleatórias a cada execução, para achar casos que ninguém previu."
+              ],
+              "answerIndex": 1,
+              "explanation": "Com fontes como `@ValueSource` ou `@CsvSource`, cada entrada vira uma execução, e o relatório mostra qual delas falhou."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Aulão: Introdução aos testes automatizados com Spring Boot",
+              "url": "https://www.youtube.com/watch?v=N1UkkK4jIHM",
+              "channel": "Giuliana Bezerra"
+            },
+            {
+              "title": "Como Fazer Testes Unitários em Java com JUnit 5 e Mockito: Passo a Passo 2023",
+              "url": "https://www.youtube.com/watch?v=rVSwDX9KUt8",
+              "channel": "Javanauta"
+            },
+            {
+              "title": "63 - Spring Boot 3.3.3 + Parameterized Tests",
+              "url": "https://www.youtube.com/watch?v=Jp7LbnJmb4U",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "mockito-dubles-de-teste",
+          "title": "Dublês de teste com Mockito",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "junit-testes-unitarios",
+            "spring-servicos-transacoes-dtos"
+          ],
+          "searchQuery": "mockito junit mock tutorial java",
+          "docs": [
+            {
+              "title": "Site oficial do Mockito",
+              "url": "https://site.mockito.org/"
+            },
+            {
+              "title": "Testando aplicações Spring Boot (mocks de beans)",
+              "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "mockito-dubles-de-teste-1",
+              "question": "Por que substituir o repositório por um mock ao testar o `PedidoService` numa unidade?",
+              "options": [
+                "Para o teste gravar os dados num banco em memória em vez do PostgreSQL.",
+                "Para o Mockito gerar sozinho as consultas SQL que o repositório executaria.",
+                "Para o teste conferir se as tabelas do banco foram criadas pelo Flyway.",
+                "Para testar só a regra do serviço, sem banco, de forma rápida e previsível."
+              ],
+              "answerIndex": 3,
+              "explanation": "O mock devolve o que você programar. Assim o teste isola o serviço e controla cenários como produto sem estoque."
+            },
+            {
+              "id": "mockito-dubles-de-teste-2",
+              "question": "O que faz `when(repo.findById(1L)).thenReturn(Optional.of(produto))`?",
+              "options": [
+                "Programa o mock para devolver aquele produto quando `findById(1L)` for chamado.",
+                "Busca o produto de id 1 no banco e guarda o resultado para usar no teste.",
+                "Verifica se `findById(1L)` foi chamado exatamente uma vez durante o teste.",
+                "Salva o produto no repositório para que ele possa ser encontrado depois no teste."
+              ],
+              "answerIndex": 0,
+              "explanation": "Isso é o stubbing. Para conferir se uma chamada aconteceu, o Mockito usa o `verify`."
+            },
+            {
+              "id": "mockito-dubles-de-teste-3",
+              "question": "Como conferir que o serviço salvou o pedido uma única vez?",
+              "options": [
+                "Com `when(repo.save(any())).thenReturn(1)` no fim do teste.",
+                "Com `verify(repo, times(1)).save(any(Pedido.class))`.",
+                "Com `assertEquals(1, repo.save(pedido))` depois da chamada.",
+                "Com `assertTrue(repo.exists())` ao final do método de teste."
+              ],
+              "answerIndex": 1,
+              "explanation": "O `verify` checa a interação com o mock. O `times(1)` é o padrão e pode ser omitido."
+            },
+            {
+              "id": "mockito-dubles-de-teste-4",
+              "question": "Num teste com `@SpringBootTest` ou `@WebMvcTest`, como trocar um bean real por um mock do Mockito?",
+              "options": [
+                "Anotando o campo com `@Autowired`, que cria um mock sempre que está num teste.",
+                "Anotando o campo com `@InjectMocks`, que registra o mock no contexto do Spring.",
+                "Anotando o campo com `@MockitoBean`, que substitui o bean no contexto do Spring.",
+                "Criando o mock com `new` dentro do teste, que o Spring detecta e usa sozinho."
+              ],
+              "answerIndex": 2,
+              "explanation": "Desde o Spring Framework 6.2, o `@MockitoBean` substitui o antigo `@MockBean` do Spring Boot, que saiu no Spring Boot 4."
+            }
+          ],
+          "videos": [
+            {
+              "title": "COMEÇANDO com TESTES UNITÁRIOS no JAVA SPRING | Junit + Mockito",
+              "url": "https://www.youtube.com/watch?v=T6ChO8LQxRE",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "Testes de Unidade com Spring Boot e Mockito - Ep. 05",
+              "url": "https://www.youtube.com/watch?v=e6NeKpATWAU",
+              "channel": "Giuliana Bezerra"
+            },
+            {
+              "title": "37 - Testes Unitários - Service pt 01",
+              "url": "https://www.youtube.com/watch?v=jM1hs_pqHGU",
+              "channel": "DevDojo"
+            }
+          ]
+        },
+        {
+          "slug": "spring-testes-web-mockmvc",
+          "title": "Testes da camada web com MockMvc e @WebMvcTest",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "mockito-dubles-de-teste"
+          ],
+          "searchQuery": "spring boot mockmvc webmvctest teste controller",
+          "docs": [
+            {
+              "title": "MockMvc",
+              "url": "https://docs.spring.io/spring-framework/reference/testing/mockmvc.html"
+            },
+            {
+              "title": "Testando a camada web (guia)",
+              "url": "https://spring.io/guides/gs/testing-web/"
+            },
+            {
+              "title": "Testando aplicações Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "spring-testes-web-mockmvc-1",
+              "question": "O que o `@WebMvcTest(ProdutoController.class)` carrega no contexto do teste?",
+              "options": [
+                "Só a camada web: o controller, os conversores JSON e a configuração do MVC.",
+                "A aplicação inteira, com banco, serviços e um servidor HTTP numa porta real.",
+                "Só o controller, sem conversão JSON, que precisa ser configurada no teste.",
+                "Os repositórios JPA e um banco em memória para o controller consultar."
+              ],
+              "answerIndex": 0,
+              "explanation": "É um teste fatiado. Serviços e repositórios não entram no contexto, então viram `@MockitoBean`."
+            },
+            {
+              "id": "spring-testes-web-mockmvc-2",
+              "question": "Com o MockMvc, como verificar que um POST com nome vazio devolve 400?",
+              "options": [
+                "`mockMvc.perform(post(\"/produtos\")...).andExpect(status().isOk())`",
+                "`assertEquals(400, controller.criar(produto).getStatusCode())`",
+                "`mockMvc.perform(get(\"/produtos\")...).andExpect(status().is4xxClientError())`",
+                "`mockMvc.perform(post(\"/produtos\")...).andExpect(status().isBadRequest())`"
+              ],
+              "answerIndex": 3,
+              "explanation": "O MockMvc passa pela validação e pelo `@RestControllerAdvice`, então testa o status e o JSON de erro de verdade."
+            },
+            {
+              "id": "spring-testes-web-mockmvc-3",
+              "question": "Qual é a diferença entre testar com MockMvc e chamar o método do controller direto num teste unitário?",
+              "options": [
+                "O MockMvc sobe um servidor Tomcat real e faz chamadas HTTP pela rede local.",
+                "O MockMvc só funciona com controllers que não recebem nenhum parâmetro.",
+                "O MockMvc passa pelo mapeamento de rotas, pela validação e pela conversão JSON.",
+                "Chamar o método direto também valida o `@Valid` e converte o corpo em JSON."
+              ],
+              "answerIndex": 2,
+              "explanation": "Chamar o método direto pula todo o Spring MVC: anotações como `@Valid` e `@RequestBody` não fazem efeito."
+            },
+            {
+              "id": "spring-testes-web-mockmvc-4",
+              "question": "Num `@WebMvcTest` com Spring Security, como simular um usuário com papel ADMIN numa requisição?",
+              "options": [
+                "Desligando a segurança com `@AutoConfigureMockMvc(addFilters = false)`.",
+                "Anotando o teste com `@WithMockUser(roles = \"ADMIN\")`.",
+                "Enviando o cabeçalho `X-Role: ADMIN` na requisição do MockMvc.",
+                "Criando um usuário ADMIN no banco antes de rodar o teste web."
+              ],
+              "answerIndex": 1,
+              "explanation": "Vem do `spring-security-test`; para JWT há também `.with(jwt())`. Desligar os filtros esconde justamente as regras de acesso que você quer testar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "40 - Testes Unitários - Controller pt 01",
+              "url": "https://www.youtube.com/watch?v=8voDI3b99lk",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "62 - Bean Validation pt 02 - Testing with @WebMvcTest",
+              "url": "https://www.youtube.com/watch?v=N4AwKnBtfpk",
+              "channel": "DevDojo"
+            },
+            {
+              "title": "Teste de Controllers no Spring Boot | Eduardo Branquinho | Papo Reto | T6E5",
+              "url": "https://www.youtube.com/watch?v=EGWrXT84-lo",
+              "channel": "Bluesoft Labs"
+            }
+          ]
+        },
+        {
+          "slug": "testcontainers-integracao-banco",
+          "title": "Testes de integração com banco real usando Testcontainers",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-testes-web-mockmvc",
+            "docker-postgres-local"
+          ],
+          "searchQuery": "testcontainers spring boot postgresql teste integração",
+          "docs": [
+            {
+              "title": "Testcontainers no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/testing/testcontainers.html"
+            },
+            {
+              "title": "Módulo PostgreSQL do Testcontainers",
+              "url": "https://java.testcontainers.org/modules/databases/postgres/"
+            },
+            {
+              "title": "Testcontainers com JUnit 5",
+              "url": "https://java.testcontainers.org/quickstart/junit_5_quickstart/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "testcontainers-integracao-banco-1",
+              "question": "Que vantagem um PostgreSQL do Testcontainers tem sobre o H2 em memória nos testes?",
+              "options": [
+                "O teste roda mais rápido, porque o container fica na memória do processo Java.",
+                "O teste dispensa o Docker, porque o Testcontainers emula o PostgreSQL em Java.",
+                "O teste não precisa de migrations, porque o container já vem com as tabelas.",
+                "O teste roda contra o mesmo banco de produção, com o mesmo SQL e os mesmos tipos."
+              ],
+              "answerIndex": 3,
+              "explanation": "O H2 aceita um SQL diferente: algo que passa no H2 pode quebrar no PostgreSQL. O custo é precisar do Docker."
+            },
+            {
+              "id": "testcontainers-integracao-banco-2",
+              "question": "Para que serve o `@ServiceConnection` num container do Testcontainers no Spring Boot?",
+              "options": [
+                "Expor o container na porta 5432 da máquina, para o pgAdmin conseguir acessá-lo.",
+                "Manter o container ligado depois dos testes, para reaproveitá-lo na próxima execução.",
+                "Fazer o Spring Boot configurar a conexão com o container, sem propriedades à mão.",
+                "Criar as tabelas do banco a partir das entidades JPA, no lugar do Flyway."
+              ],
+              "answerIndex": 2,
+              "explanation": "Desde o Spring Boot 3.1, o `@ServiceConnection` lê host, porta e credenciais do container, no lugar do `@DynamicPropertySource`."
+            },
+            {
+              "id": "testcontainers-integracao-banco-3",
+              "question": "Um colega roda os seus testes com Testcontainers, e todos falham ao iniciar. O que ele provavelmente não tem?",
+              "options": [
+                "O PostgreSQL instalado localmente na porta 5432.",
+                "Um Docker instalado e em execução na máquina.",
+                "O banco H2 adicionado como dependência no `pom.xml`.",
+                "Um usuário com permissão de administrador no PostgreSQL."
+              ],
+              "answerIndex": 1,
+              "explanation": "O Testcontainers sobe containers de verdade e precisa de um Docker compatível. O PostgreSQL local não é necessário."
+            },
+            {
+              "id": "testcontainers-integracao-banco-4",
+              "question": "Por que testes de integração que gravam no mesmo banco podem falhar de forma intermitente?",
+              "options": [
+                "Um teste pode deixar dados que mudam o resultado de outro, conforme a ordem.",
+                "O PostgreSQL apaga os dados sozinho de tempos em tempos durante os testes.",
+                "O JUnit roda cada teste num banco diferente e escolhe um deles ao acaso.",
+                "O Flyway refaz as migrations no meio dos testes e apaga as tabelas que já foram criadas."
+              ],
+              "answerIndex": 0,
+              "explanation": "Limpe os dados entre os testes, ou use `@Transactional` no teste para desfazer tudo ao fim, para eles não dependerem da ordem."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Spring Boot + Testcontainers: Testes de integração fáceis e completos",
+              "url": "https://www.youtube.com/watch?v=lZbFm8FiWiw",
+              "channel": "O Igor Rudel"
+            },
+            {
+              "title": "Testcontainers: Testes de Integração com Fidelidade Real | Aguinaldo Fryder | Papo Reto | T12E05",
+              "url": "https://www.youtube.com/watch?v=36ZBJjYXSAc",
+              "channel": "Bluesoft Labs"
+            },
+            {
+              "title": "API StockTracker - Testes de Integração com Testcontainers | Spring + Mongo + Redis - Parte 11",
+              "url": "https://www.youtube.com/watch?v=f8pWMfE6X2A",
+              "channel": "Renan Lessa | Panela Dev"
+            }
+          ]
+        },
+        {
+          "slug": "formatacao-analise-estatica-java",
+          "title": "Padronização de código Java: formatação e análise estática",
+          "level": "iniciante",
+          "required": false,
+          "estimatedHours": 2,
+          "knownSkill": null,
+          "prerequisites": [
+            "maven-projeto-dependencias"
+          ],
+          "searchQuery": "checkstyle maven java padronização código",
+          "docs": [
+            {
+              "title": "Formatar o código no IntelliJ IDEA",
+              "url": "https://www.jetbrains.com/help/idea/reformat-and-rearrange-code.html"
+            },
+            {
+              "title": "Inspeções de código no IntelliJ IDEA",
+              "url": "https://www.jetbrains.com/help/idea/code-inspection.html"
+            },
+            {
+              "title": "Plugin Checkstyle do Maven",
+              "url": "https://maven.apache.org/plugins/maven-checkstyle-plugin/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "formatacao-analise-estatica-java-1",
+              "question": "Por que um time combina um formato de código único e o aplica com uma ferramenta?",
+              "options": [
+                "Para o compilador Java gerar um programa mais rápido e menor a partir do código-fonte.",
+                "Para os diffs mostrarem só mudanças reais, sem discussão sobre espaços e quebras.",
+                "Para o código rodar em versões mais antigas da JVM sem nenhum erro.",
+                "Para o Maven baixar as dependências do projeto com mais rapidez no build."
+              ],
+              "answerIndex": 1,
+              "explanation": "A formatação não muda o comportamento do programa. Ela reduz ruído nas revisões e acaba com as discussões de estilo."
+            },
+            {
+              "id": "formatacao-analise-estatica-java-2",
+              "question": "O que uma ferramenta de análise estática, como o Checkstyle ou as inspeções do IntelliJ, faz?",
+              "options": [
+                "Executa todos os testes do projeto e mede quanto do código eles cobrem.",
+                "Roda a aplicação em produção e registra os erros que os usuários encontram.",
+                "Compila o projeto e otimiza o bytecode gerado para gastar menos memória.",
+                "Lê o código sem executá-lo e aponta problemas de estilo e possíveis erros."
+              ],
+              "answerIndex": 3,
+              "explanation": "Estática quer dizer sem rodar o programa. Por isso ela pega problemas cedo, ainda no editor ou no build."
+            },
+            {
+              "id": "formatacao-analise-estatica-java-3",
+              "question": "Você liga o plugin do Checkstyle na fase `validate` do Maven, com `failOnViolation`. O que acontece se alguém subir código fora do padrão?",
+              "options": [
+                "O build falha antes de compilar, mostrando as linhas que violam as regras.",
+                "O Maven corrige o código sozinho e segue com o build normalmente.",
+                "O build passa, e as violações só aparecem no relatório do site do projeto.",
+                "O Maven ignora as regras, porque o Checkstyle só roda dentro do IntelliJ."
+              ],
+              "answerIndex": 0,
+              "explanation": "O goal `check` falha o build. O Checkstyle aponta, mas não corrige: para isso existem formatadores, como o do IntelliJ."
+            },
+            {
+              "id": "formatacao-analise-estatica-java-4",
+              "question": "No IntelliJ IDEA, o que o comando Reformat Code faz?",
+              "options": [
+                "Renomeia variáveis e métodos para seguirem as convenções de nome da linguagem Java.",
+                "Remove o código que nunca é chamado e as classes que não têm nenhum uso.",
+                "Ajusta indentação, espaços e quebras de linha conforme o estilo configurado.",
+                "Corrige os erros de compilação apontados em vermelho no editor de código."
+              ],
+              "answerIndex": 2,
+              "explanation": "O Reformat mexe só na aparência. Renomear é uma refatoração (Rename), e o código sem uso aparece nas inspeções."
+            }
+          ],
+          "videos": [
+            {
+              "title": "IntelliJ IDEA - Como usar? Principais atalhos",
+              "url": "https://www.youtube.com/watch?v=K4UNP1ZjftQ",
+              "channel": "Denis Ricci"
+            },
+            {
+              "title": "Curso Express - Aprenda a utilizar o SonarLint na IDE IntelliJ IDEA",
+              "url": "https://www.youtube.com/watch?v=msCP-1a1p8A",
+              "channel": "Tadeu"
+            }
+          ]
+        },
+        {
+          "slug": "github-actions-ci-java",
+          "title": "Integração contínua com GitHub Actions e Maven",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "junit-testes-unitarios",
+            "github-repositorios-remotos"
+          ],
+          "searchQuery": "github actions java maven ci",
+          "docs": [
+            {
+              "title": "Compilar e testar Java com Maven",
+              "url": "https://docs.github.com/pt/actions/tutorials/build-and-test-code/java-with-maven"
+            },
+            {
+              "title": "Entendendo o GitHub Actions",
+              "url": "https://docs.github.com/pt/actions/get-started/understand-github-actions"
+            },
+            {
+              "title": "Sintaxe de fluxo de trabalho",
+              "url": "https://docs.github.com/pt/actions/reference/workflows-and-actions/workflow-syntax"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "github-actions-ci-java-1",
+              "question": "Para que serve a action `actions/setup-java` num workflow?",
+              "options": [
+                "Baixar o código do repositório para dentro do runner antes de compilar.",
+                "Instalar o JDK da versão e da distribuição escolhidas no runner antes do build.",
+                "Publicar o jar gerado no Maven Central depois que os testes passarem.",
+                "Rodar os testes JUnit do projeto e anexar o relatório ao pull request aberto."
+              ],
+              "answerIndex": 1,
+              "explanation": "Ela recebe `java-version` e `distribution` (como `temurin`) e pode guardar o cache do Maven com `cache: maven`. Baixar o código é papel do `actions/checkout`."
+            },
+            {
+              "id": "github-actions-ci-java-2",
+              "question": "Qual comando costuma rodar no workflow para compilar, testar e empacotar um projeto Maven?",
+              "options": [
+                "`mvn -B compile`, que roda os testes junto com a compilação.",
+                "`mvn -B clean`, que gera o jar e roda os testes do projeto.",
+                "`mvn -B install -DskipTests`, que garante que tudo foi testado.",
+                "`mvn -B verify`, que roda as fases até os testes de integração."
+              ],
+              "answerIndex": 3,
+              "explanation": "O `verify` inclui compile, test, package e integration-test. O `-B` (batch) deixa o log limpo, sem perguntas nem barras de progresso."
+            },
+            {
+              "id": "github-actions-ci-java-3",
+              "question": "Como fazer o workflow rodar a cada push e a cada pull request para a `main`?",
+              "options": [
+                "Criando um webhook manual no repositório que chama o arquivo do workflow.",
+                "Colocando o arquivo YAML na pasta `src/test`, junto com os testes do projeto.",
+                "Declarando os eventos `push` e `pull_request` na chave `on` do workflow.",
+                "Marcando a opção de rodar sempre nas configurações do pull request no GitHub."
+              ],
+              "answerIndex": 2,
+              "explanation": "O arquivo fica em `.github/workflows/`, e a chave `on` define os gatilhos, com filtros como `branches: [main]`."
+            },
+            {
+              "id": "github-actions-ci-java-4",
+              "question": "Um teste quebrado é enviado num pull request com o CI configurado. O que acontece?",
+              "options": [
+                "O job falha, e o pull request mostra a verificação vermelha com o log do erro.",
+                "O GitHub desfaz o push sozinho e devolve o código para a versão anterior.",
+                "O workflow pula os testes quebrados e marca o job como concluído com sucesso no GitHub.",
+                "O pull request é fechado automaticamente e precisa ser aberto de novo."
+              ],
+              "answerIndex": 0,
+              "explanation": "Com a proteção de branch, dá para exigir que a verificação passe antes de mesclar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Criando um Workflow AUTOMATIZADO de CI com o Github Actions",
+              "url": "https://www.youtube.com/watch?v=F51HlrEeedw",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "Spring Boot - Deploy na AWS EC2 com Github Actions e Docker",
+              "url": "https://www.youtube.com/watch?v=mIuFF_ZP_60",
+              "channel": "Daniele Leão"
+            },
+            {
+              "title": "TUTORIAL PIPELINE DE CI/CD com GITHUB ACTIONS | Automatize seus deploys",
+              "url": "https://www.youtube.com/watch?v=df_WMXk7JxE",
+              "channel": "Fernanda Kipper"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce testada com CI",
+        "description": "Cubra a API da loja com testes unitários dos serviços, testes da camada web e testes de integração dos fluxos de login e pedidos, rodando a cada push no GitHub Actions. Exercita JUnit, Mockito, MockMvc, Testcontainers e integração contínua.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Testes unitários do serviço de pedidos, com o repositório substituído por mocks",
+          "Testes dos controllers com MockMvc, incluindo respostas de erro",
+          "Um workflow do GitHub Actions em .github/workflows que roda mvn verify",
+          "Um selo do workflow no README mostrando se os testes passam"
+        ],
+        "steps": [
+          "Confira que o projeto já tem spring-boot-starter-test e que mvn test roda sem erros.",
+          "Escreva testes unitários do PedidoService com JUnit e Mockito: pedido criado, estoque insuficiente e produto inexistente.",
+          "Dê nomes que descrevem o comportamento e siga o padrão preparar, executar e verificar em cada teste.",
+          "Teste o controller de produtos com @WebMvcTest e MockMvc, conferindo o status e o JSON de sucesso, de validação (400) e de recurso inexistente (404).",
+          "Teste as regras de acesso: sem token a resposta é 401, e um cliente que tenta criar produto recebe 403.",
+          "Se quiser ir além, escreva um teste de integração com @SpringBootTest e um PostgreSQL do Testcontainers, criando um pedido de ponta a ponta.",
+          "Crie o workflow do GitHub Actions com actions/setup-java, cache do Maven e o comando mvn -B verify, disparado em push e pull request.",
+          "Quebre um teste de propósito, envie e veja o workflow falhar; depois corrija."
+        ],
+        "doneWhen": [
+          "mvn verify passa na sua máquina e no GitHub Actions",
+          "O serviço de pedidos tem testes para o caminho feliz e para estoque insuficiente",
+          "Os testes dos controllers cobrem ao menos uma resposta 400 e uma 404",
+          "Há testes provando que as rotas de administrador recusam um cliente",
+          "Um push com um teste quebrado deixa o workflow vermelho"
+        ]
+      }
+    },
+    {
+      "slug": "producao-e-arquitetura",
+      "title": "Deploy, Escalabilidade e Arquitetura",
+      "description": "Empacotar a aplicação Spring Boot em imagem Docker, publicar na nuvem e conhecer as técnicas que tornam um backend observável, rápido e sustentável: Actuator, cache, mensageria e arquitetura em camadas.",
+      "topics": [
+        {
+          "slug": "dockerfile-compose-spring",
+          "title": "Dockerfile e Docker Compose para aplicações Spring Boot",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "docker",
+          "prerequisites": [
+            "docker-postgres-local",
+            "spring-configuracao-perfis"
+          ],
+          "searchQuery": "dockerfile spring boot docker compose postgres",
+          "docs": [
+            {
+              "title": "Dockerfiles para Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/packaging/container-images/dockerfiles.html"
+            },
+            {
+              "title": "Imagens de container eficientes",
+              "url": "https://docs.spring.io/spring-boot/reference/packaging/container-images/efficient-images.html"
+            },
+            {
+              "title": "Docker Compose",
+              "url": "https://docs.docker.com/compose/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "dockerfile-compose-spring-1",
+              "question": "Qual é a vantagem de um Dockerfile em dois estágios para uma API Spring Boot?",
+              "options": [
+                "O build fica mais rápido, porque os dois estágios rodam ao mesmo tempo.",
+                "A aplicação passa a rodar duas instâncias, uma em cada estágio da imagem.",
+                "A imagem final leva só o JRE e o jar, sem o JDK, o Maven e o código-fonte.",
+                "A imagem final leva o JDK e o Maven, para recompilar a API quando ela inicia."
+              ],
+              "answerIndex": 2,
+              "explanation": "O primeiro estágio compila, e o segundo copia só o jar. A imagem fica menor e oferece menos ferramentas a um invasor."
+            },
+            {
+              "id": "dockerfile-compose-spring-2",
+              "question": "No docker-compose.yml, a API precisa se conectar ao serviço `db`. Qual host vai na URL do banco?",
+              "options": [
+                "`localhost`, porque os dois containers rodam na mesma máquina.",
+                "`db`, o nome do serviço, que o Compose resolve na rede interna.",
+                "`127.0.0.1`, que aponta para o banco dentro do container da API.",
+                "O IP público da máquina, conferido a cada `docker compose up`."
+              ],
+              "answerIndex": 1,
+              "explanation": "Dentro de um container, `localhost` é o próprio container. O Compose cria uma rede em que cada serviço é achado pelo nome."
+            },
+            {
+              "id": "dockerfile-compose-spring-3",
+              "question": "Por que passar a URL, o usuário e a senha do banco como variáveis de ambiente no Compose, em vez de deixá-los no `application.yml`?",
+              "options": [
+                "Porque o Spring Boot não consegue ler o `application.yml` dentro de um container.",
+                "Porque variáveis de ambiente deixam a conexão com o banco mais rápida e estável.",
+                "Porque o Docker apaga o `application.yml` da imagem durante o build da API.",
+                "Para a mesma imagem rodar em qualquer ambiente, sem segredo gravado no código."
+              ],
+              "answerIndex": 3,
+              "explanation": "O Spring Boot lê variáveis como `SPRING_DATASOURCE_URL` e as usa no lugar das propriedades do arquivo."
+            },
+            {
+              "id": "dockerfile-compose-spring-4",
+              "question": "A API sobe antes de o PostgreSQL aceitar conexões e falha ao iniciar. Como resolver no Compose?",
+              "options": [
+                "Com um `healthcheck` no banco e `depends_on` com `condition: service_healthy`.",
+                "Com `depends_on: [db]`, que espera o banco aceitar conexões antes de subir a API.",
+                "Com `restart: never` na API, para ela não tentar subir enquanto o banco inicia.",
+                "Com `links: [db]`, que faz a API esperar o banco ficar pronto para conexões."
+              ],
+              "answerIndex": 0,
+              "explanation": "O `depends_on` simples só espera o container iniciar, não o banco ficar pronto. A condição `service_healthy` espera o healthcheck passar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Dockerfile completo: Spring Boot + Java 21 Alpine em menos de 10 minutos",
+              "url": "https://www.youtube.com/watch?v=vDWHoDlcUsM",
+              "channel": "TECH DEV BRAZIL"
+            },
+            {
+              "title": "Entenda de vez: Docker Compose | Postgres no Docker + Spring Boot",
+              "url": "https://www.youtube.com/watch?v=7K2oYKjTmmo",
+              "channel": "Gabriel Braga"
+            },
+            {
+              "title": "Como usar .env no Spring Boot e Docker Compose (passo a passo)",
+              "url": "https://www.youtube.com/watch?v=oKRvkra73SY",
+              "channel": "Gabriel Braga"
+            }
+          ]
+        },
+        {
+          "slug": "deploy-api-spring",
+          "title": "Deploy de uma API Spring Boot e PostgreSQL em uma plataforma de nuvem",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "cloud",
+          "prerequisites": [
+            "dockerfile-compose-spring"
+          ],
+          "searchQuery": "deploy spring boot nuvem postgresql",
+          "docs": [
+            {
+              "title": "Deploy na nuvem",
+              "url": "https://docs.spring.io/spring-boot/how-to/deployment/cloud.html"
+            },
+            {
+              "title": "Configuração externa",
+              "url": "https://docs.spring.io/spring-boot/reference/features/external-config.html"
+            },
+            {
+              "title": "PostgreSQL gerenciado (Amazon RDS)",
+              "url": "https://aws.amazon.com/pt/rds/postgresql/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "deploy-api-spring-1",
+              "question": "A plataforma de nuvem define a porta numa variável `PORT`. Como fazer o Spring Boot usá-la?",
+              "options": [
+                "Escrevendo `server.port=PORT`, que o Spring troca pelo valor da variável.",
+                "Nada, porque o Spring Boot sempre procura a variável `PORT` antes da 8080.",
+                "Configurando `server.port=${PORT:8080}`, que lê a variável e usa 8080 se faltar.",
+                "Mudando a porta no `pom.xml`, que o Maven grava dentro do jar gerado."
+              ],
+              "answerIndex": 2,
+              "explanation": "A sintaxe `${VAR:padrão}` lê uma variável com um valor padrão. Outra saída é a plataforma definir `SERVER_PORT`."
+            },
+            {
+              "id": "deploy-api-spring-2",
+              "question": "Por que usar um PostgreSQL gerenciado em vez de rodar o banco num container junto da API em produção?",
+              "options": [
+                "Porque o PostgreSQL não consegue rodar dentro de um container Docker num servidor de produção.",
+                "O provedor cuida de backup, atualizações e disco, e os dados não somem com o container.",
+                "Porque o banco gerenciado dispensa usuário e senha na conexão feita pela API.",
+                "Porque só o banco gerenciado aceita conexões vindas de uma API feita em Spring."
+              ],
+              "answerIndex": 1,
+              "explanation": "Um container sem volume perde os dados ao ser recriado. O serviço gerenciado também oferece backup e restauração."
+            },
+            {
+              "id": "deploy-api-spring-3",
+              "question": "A API funciona na sua máquina, mas no deploy falha com erro de conexão em `localhost:5432`. Qual é a causa provável?",
+              "options": [
+                "O PostgreSQL da nuvem só aceita conexões feitas pela porta 80 do servidor.",
+                "O jar foi gerado no Windows e por isso não funciona num servidor Linux.",
+                "O Flyway bloqueia conexões ao banco na primeira vez que a API é publicada.",
+                "O perfil de produção não recebeu a URL do banco gerenciado pelo ambiente."
+              ],
+              "answerIndex": 3,
+              "explanation": "Sem a variável de ambiente, o Spring usou o valor de desenvolvimento. Configure `SPRING_DATASOURCE_URL` e as credenciais no painel da plataforma."
+            },
+            {
+              "id": "deploy-api-spring-4",
+              "question": "Onde devem ficar a chave do JWT e a senha do banco numa API publicada?",
+              "options": [
+                "Em variáveis de ambiente ou num cofre de segredos da plataforma.",
+                "No `application-prod.yml`, já que esse arquivo só é usado em produção.",
+                "Num arquivo `.env` enviado junto com o código para o repositório.",
+                "Dentro da imagem Docker, copiadas durante o build pelo Dockerfile."
+              ],
+              "answerIndex": 0,
+              "explanation": "O que está no repositório ou na imagem vaza para quem tem acesso a eles. Segredos entram só no ambiente de execução."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Spring Boot em produção: O que muda da máquina local para a nuvem grátis (Render + Docker)?",
+              "url": "https://www.youtube.com/watch?v=7skxHfKAX0M",
+              "channel": "Prof. Gabriel Gadelha"
+            },
+            {
+              "title": "Render - Deploy de aplicação Java + Postgres!",
+              "url": "https://www.youtube.com/watch?v=wd3O-QYRFIE",
+              "channel": "Renan Lessa | Panela Dev"
+            },
+            {
+              "title": "Deploy de Aplicações Spring usando o Render e Docker",
+              "url": "https://www.youtube.com/watch?v=wlpK8JtyeRg",
+              "channel": "Jamerson Souza"
+            }
+          ]
+        },
+        {
+          "slug": "logs-metricas-actuator",
+          "title": "Logs estruturados, health checks e métricas com Actuator",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-configuracao-perfis"
+          ],
+          "searchQuery": "spring boot actuator health metrics micrometer",
+          "docs": [
+            {
+              "title": "Endpoints do Actuator",
+              "url": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+            },
+            {
+              "title": "Logs e logs estruturados",
+              "url": "https://docs.spring.io/spring-boot/reference/features/logging.html"
+            },
+            {
+              "title": "Métricas com Micrometer",
+              "url": "https://docs.spring.io/spring-boot/reference/actuator/metrics.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "logs-metricas-actuator-1",
+              "question": "Para que serve o endpoint `/actuator/health`?",
+              "options": [
+                "Mostrar o tempo de resposta de cada rota da API desde que ela foi iniciada.",
+                "Informar se a aplicação e suas dependências, como o banco, estão funcionando.",
+                "Listar os erros que os usuários receberam nas últimas 24 horas de uso.",
+                "Reiniciar a aplicação quando ela fica lenta ou sem memória disponível."
+              ],
+              "answerIndex": 1,
+              "explanation": "Plataformas e orquestradores usam o health check para decidir se mandam tráfego para a instância ou se a reiniciam."
+            },
+            {
+              "id": "logs-metricas-actuator-2",
+              "question": "Por que o Actuator expõe pela web só o endpoint de health por padrão?",
+              "options": [
+                "Porque endpoints como `env` e `heapdump` podem revelar dados sensíveis.",
+                "Porque os outros endpoints só funcionam quando a API roda dentro do Docker.",
+                "Porque os outros endpoints deixam a aplicação lenta sempre que estão ligados.",
+                "Porque os outros endpoints exigem que o Prometheus esteja instalado antes."
+              ],
+              "answerIndex": 0,
+              "explanation": "Exponha só o necessário com `management.endpoints.web.exposure.include` e proteja esses endpoints com o Spring Security."
+            },
+            {
+              "id": "logs-metricas-actuator-3",
+              "question": "Que vantagem um log estruturado em JSON tem sobre um log em texto livre?",
+              "options": [
+                "Ocupa menos espaço em disco, porque o JSON é compactado antes de ser gravado.",
+                "Pode ser lido no navegador sem nenhuma ferramenta, direto da pasta de logs.",
+                "Esconde dados sensíveis sozinho, porque os campos do JSON vão criptografados.",
+                "Ferramentas filtram e agregam os campos, como nível, mensagem e id do pedido."
+              ],
+              "answerIndex": 3,
+              "explanation": "Desde o Spring Boot 3.4, a propriedade `logging.structured.format.console` gera JSON nos formatos ECS, GELF ou Logstash."
+            },
+            {
+              "id": "logs-metricas-actuator-4",
+              "question": "O que o Micrometer faz numa aplicação Spring Boot com Actuator?",
+              "options": [
+                "Grava os logs da aplicação em arquivos separados por dia e por nível de log.",
+                "Mede o tamanho do jar gerado pelo Maven e avisa quando ele cresce além do esperado.",
+                "Coleta métricas, como tempo de resposta, e as exporta para o Prometheus e afins.",
+                "Testa a API a cada minuto e envia um e-mail quando alguma rota falha."
+              ],
+              "answerIndex": 2,
+              "explanation": "O Micrometer é uma fachada de métricas. Com o `micrometer-registry-prometheus`, o Actuator expõe `/actuator/prometheus`."
+            }
+          ],
+          "videos": [
+            {
+              "title": "API Caiu? Monitorando sua API Spring Boot com Actuator",
+              "url": "https://www.youtube.com/watch?v=9lSVMR3EjnE",
+              "channel": "TECH DEV BRAZIL"
+            },
+            {
+              "title": "Extraindo métricas de uma REST API com Spring Boot Actuator (tutorial passo a passo)",
+              "url": "https://www.youtube.com/watch?v=9dXxm3ff4oI",
+              "channel": "AlgaWorks"
+            },
+            {
+              "title": "Dashboard de métricas com Spring Boot Actuator, Prometheus e Grafana",
+              "url": "https://www.youtube.com/watch?v=K_EI1SxVQ5Q",
+              "channel": "AlgaWorks"
+            }
+          ]
+        },
+        {
+          "slug": "cache-redis-spring",
+          "title": "Cache com Redis no Spring: @Cacheable e expiração",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-servicos-transacoes-dtos"
+          ],
+          "searchQuery": "spring boot cache redis cacheable",
+          "docs": [
+            {
+              "title": "Cache no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/io/caching.html"
+            },
+            {
+              "title": "Anotações de cache do Spring",
+              "url": "https://docs.spring.io/spring-framework/reference/integration/cache/annotations.html"
+            },
+            {
+              "title": "Redis como cache no Spring Data Redis",
+              "url": "https://docs.spring.io/spring-data/redis/reference/redis/redis-cache.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cache-redis-spring-1",
+              "question": "O que o `@Cacheable(\"produtos\")` faz num método de serviço?",
+              "options": [
+                "Salva o produto no Redis e no banco ao mesmo tempo a cada chamada do método.",
+                "Apaga o cache de produtos sempre que o método termina de ser executado.",
+                "Faz o método rodar em segundo plano e devolver o resultado só depois.",
+                "Guarda o resultado e, nas chamadas com os mesmos argumentos, pula o método."
+              ],
+              "answerIndex": 3,
+              "explanation": "A chave padrão vem dos argumentos. O método só roda de novo quando não há entrada no cache para eles."
+            },
+            {
+              "id": "cache-redis-spring-2",
+              "question": "Um produto tem o preço alterado, mas a listagem em cache continua mostrando o preço antigo. O que faltou?",
+              "options": [
+                "Limpar a entrada ao alterar, com `@CacheEvict` no método de atualização.",
+                "Aumentar o tempo de vida do cache para ele se atualizar com mais frequência.",
+                "Trocar o Redis por um cache em memória, que percebe as mudanças no banco sozinho.",
+                "Anotar o método de listagem com `@Transactional`, para ele reler o banco."
+              ],
+              "answerIndex": 0,
+              "explanation": "O cache não sabe que o banco mudou. Invalide com `@CacheEvict`, ou atualize com `@CachePut`, e defina também um tempo de vida."
+            },
+            {
+              "id": "cache-redis-spring-3",
+              "question": "Por que é preciso o `@EnableCaching` numa aplicação Spring?",
+              "options": [
+                "Para o Spring criar o servidor Redis sozinho quando a aplicação inicia.",
+                "Para ativar o suporte que intercepta os métodos anotados com `@Cacheable`.",
+                "Para guardar em cache todas as respostas HTTP da API automaticamente.",
+                "Para o Hibernate passar a guardar as entidades num cache de segundo nível."
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem o `@EnableCaching`, as anotações de cache são ignoradas. Com o Redis no classpath, o Spring Boot configura um `RedisCacheManager`."
+            },
+            {
+              "id": "cache-redis-spring-4",
+              "question": "Por que um método com `@Cacheable`, chamado de dentro da mesma classe, não usa o cache?",
+              "options": [
+                "Porque o Redis bloqueia leituras feitas pela mesma thread que gravou o valor.",
+                "Porque métodos privados e públicos usam caches diferentes no Spring.",
+                "Porque o cache funciona por proxy, e a chamada interna não passa por ele.",
+                "Porque o Spring limpa o cache sempre que dois métodos da classe rodam juntos."
+              ],
+              "answerIndex": 2,
+              "explanation": "É a mesma limitação do `@Transactional`: só as chamadas vindas de outro bean passam pelo proxy do Spring."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Aprenda a usar cache nos seus projetos Spring Boot!",
+              "url": "https://www.youtube.com/watch?v=YcI9b-lgi7w",
+              "channel": "Giuliana Bezerra"
+            },
+            {
+              "title": "Aula #1 - Minicurso Spring Cache + Redis",
+              "url": "https://www.youtube.com/watch?v=eGRW5E4KENM",
+              "channel": "Matheus do Java"
+            },
+            {
+              "title": "Como conectar no Redis utilizando Java e Spring Boot",
+              "url": "https://www.youtube.com/watch?v=-KzkiwjsMlE",
+              "channel": "Lucas Albertoni Dev"
+            }
+          ]
+        },
+        {
+          "slug": "mensageria-rabbitmq-spring",
+          "title": "Mensageria e processamento em segundo plano com RabbitMQ",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-servicos-transacoes-dtos"
+          ],
+          "searchQuery": "rabbitmq spring boot mensageria fila",
+          "docs": [
+            {
+              "title": "Mensagens com RabbitMQ (guia)",
+              "url": "https://spring.io/guides/gs/messaging-rabbitmq/"
+            },
+            {
+              "title": "AMQP no Spring Boot",
+              "url": "https://docs.spring.io/spring-boot/reference/messaging/amqp.html"
+            },
+            {
+              "title": "Filas de trabalho com Spring AMQP",
+              "url": "https://www.rabbitmq.com/tutorials/tutorial-two-spring-amqp"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "mensageria-rabbitmq-spring-1",
+              "question": "Por que enviar o e-mail de confirmação do pedido por uma fila, em vez de enviá-lo dentro da requisição?",
+              "options": [
+                "Porque o protocolo SMTP não funciona dentro de uma requisição HTTP do Spring.",
+                "Porque a fila criptografa o e-mail, e o envio direto o manda em texto puro.",
+                "A resposta não espera o e-mail, e uma falha no envio pode ser repetida depois.",
+                "Porque o RabbitMQ envia o e-mail sozinho, sem precisar de servidor de e-mail."
+              ],
+              "answerIndex": 2,
+              "explanation": "A fila separa quem produz da tarefa lenta. O consumidor processa no seu ritmo e pode reprocessar o que falhou."
+            },
+            {
+              "id": "mensageria-rabbitmq-spring-2",
+              "question": "No Spring AMQP, qual é o papel de um método anotado com `@RabbitListener(queues = \"pedidos\")`?",
+              "options": [
+                "Publicar uma mensagem na fila `pedidos` sempre que o método é chamado.",
+                "Criar a fila `pedidos` no RabbitMQ e apagá-la quando a aplicação parar.",
+                "Bloquear a fila `pedidos` para que nenhum outro serviço consiga lê-la.",
+                "Consumir as mensagens que chegam na fila `pedidos`, uma por chamada."
+              ],
+              "answerIndex": 3,
+              "explanation": "Para publicar, usa-se o `RabbitTemplate`, por exemplo com `convertAndSend`."
+            },
+            {
+              "id": "mensageria-rabbitmq-spring-3",
+              "question": "Dois consumidores escutam a mesma fila. Como o RabbitMQ entrega as mensagens?",
+              "options": [
+                "Distribui entre eles: cada mensagem vai para um só consumidor.",
+                "Entrega uma cópia de cada mensagem para cada um dos consumidores.",
+                "Entrega todas para o primeiro consumidor e ignora o segundo.",
+                "Entrega só quando os dois confirmam juntos que estão disponíveis."
+              ],
+              "answerIndex": 0,
+              "explanation": "É o padrão de filas de trabalho. Para cada consumidor receber uma cópia, cada um precisa da própria fila, ligada a um exchange do tipo fanout."
+            },
+            {
+              "id": "mensageria-rabbitmq-spring-4",
+              "question": "O listener lança uma exceção ao processar uma mensagem. O que acontece por padrão no Spring AMQP?",
+              "options": [
+                "A mensagem é apagada da fila, e o erro fica registrado só no log.",
+                "A mensagem é rejeitada e volta para a fila, podendo ser entregue de novo.",
+                "A aplicação inteira para até alguém reprocessar a mensagem à mão.",
+                "A mensagem é enviada para o e-mail do administrador configurado no RabbitMQ."
+              ],
+              "answerIndex": 1,
+              "explanation": "Por isso convém limitar as tentativas e configurar uma dead letter queue; senão a mensagem com problema volta sem parar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Aprenda a usar RabbitMQ com Java e Spring Boot na prática",
+              "url": "https://www.youtube.com/watch?v=JWRK54Y-a9M",
+              "channel": "ArthurNetoDev"
+            },
+            {
+              "title": "Tutorial: Spring Boot 3 + RabbitMQ + Docker",
+              "url": "https://www.youtube.com/watch?v=weAruTI623k",
+              "channel": "Master Dev"
+            },
+            {
+              "title": "Implementando RabbitMQ e Mensageria em Java (Spring Boot)",
+              "url": "https://www.youtube.com/watch?v=eZ1ovVyO-Ds",
+              "channel": "Lucas Bonadio"
+            }
+          ]
+        },
+        {
+          "slug": "solid-arquitetura-camadas-java",
+          "title": "SOLID e arquitetura em camadas em aplicações Java",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "spring-servicos-transacoes-dtos"
+          ],
+          "searchQuery": "solid java spring boot arquitetura camadas",
+          "docs": [
+            {
+              "title": "Princípios de arquitetura",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+            },
+            {
+              "title": "Interfaces em Java",
+              "url": "https://dev.java/learn/language/oop/interfaces/"
+            },
+            {
+              "title": "Componentes e estereótipos do Spring",
+              "url": "https://docs.spring.io/spring-framework/reference/core/beans/classpath-scanning.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "solid-arquitetura-camadas-java-1",
+              "question": "Um `PedidoController` valida o estoque, calcula o frete e grava no banco direto pelo `EntityManager`. Que princípio ele viola de forma mais clara?",
+              "options": [
+                "Substituição de Liskov: o controller não pode ser trocado por uma subclasse.",
+                "Responsabilidade única: o controller acumula regras de negócio e persistência.",
+                "Segregação de interfaces: o controller implementa interfaces demais.",
+                "Aberto/fechado: o controller pode receber novas rotas no futuro."
+              ],
+              "answerIndex": 1,
+              "explanation": "Numa arquitetura em camadas, o controller trata o HTTP, o serviço guarda as regras e o repositório cuida da persistência."
+            },
+            {
+              "id": "solid-arquitetura-camadas-java-2",
+              "question": "Como a inversão de dependência aparece num serviço Spring?",
+              "options": [
+                "O serviço cria as suas dependências com `new` dentro do próprio construtor.",
+                "O serviço herda da classe do repositório para reaproveitar os métodos dela.",
+                "O serviço depende de uma abstração, como uma interface, recebida pelo construtor.",
+                "O repositório passa a chamar o serviço, invertendo a ordem das camadas do sistema."
+              ],
+              "answerIndex": 2,
+              "explanation": "O código de alto nível não conhece a implementação. O Spring injeta a classe concreta, que pode ser trocada nos testes."
+            },
+            {
+              "id": "solid-arquitetura-camadas-java-3",
+              "question": "Você precisa adicionar um novo meio de pagamento sem editar o código dos que já existem. Que abordagem segue o princípio aberto/fechado?",
+              "options": [
+                "Acrescentar mais um `if` no método que já trata todos os meios de pagamento.",
+                "Copiar a classe de pagamento existente e mudar o nome dos métodos dela.",
+                "Guardar o tipo de pagamento numa string e tratar cada caso num `switch`.",
+                "Criar uma interface `MeioDePagamento` e uma nova classe que a implementa."
+              ],
+              "answerIndex": 3,
+              "explanation": "Aberto para extensão, fechado para modificação: comportamentos novos entram como novas implementações, e o Spring pode injetar todas numa `List`."
+            },
+            {
+              "id": "solid-arquitetura-camadas-java-4",
+              "question": "Por que o serviço não deve devolver a entidade JPA direto para o controller expor como JSON?",
+              "options": [
+                "Isso prende a API ao formato do banco e pode expor campos internos ou sensíveis.",
+                "Porque entidades JPA não podem ser convertidas em JSON pelo Jackson em nenhum caso.",
+                "Porque o Spring proíbe que um controller acesse classes do pacote de entidades.",
+                "Porque a entidade perde os dados do banco assim que sai da camada de serviço."
+              ],
+              "answerIndex": 0,
+              "explanation": "Os DTOs separam o contrato da API do modelo de dados: mudar uma coluna não quebra os clientes, e a senha não vaza por acidente."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Dominando os Princípios SOLID: Exemplos práticos com Java",
+              "url": "https://www.youtube.com/watch?v=ZYCABdRwRNk",
+              "channel": "Sandro Ramos"
+            },
+            {
+              "title": "SOLID fica FÁCIL com Essas Ilustrações",
+              "url": "https://www.youtube.com/watch?v=6SfrO3D4dHM",
+              "channel": "Filipe Deschamps"
+            },
+            {
+              "title": "SOLID (O básico para você programar melhor) // Dicionário do Programador",
+              "url": "https://www.youtube.com/watch?v=mkx0CdWiPRA",
+              "channel": "Código Fonte TV"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce em produção",
+        "description": "Empacote a API da loja numa imagem Docker, suba tudo localmente com Docker Compose e publique API e banco na nuvem com variáveis de ambiente seguras, documentando o processo no README. Para quem fez os opcionais, adicione health check, cache do catálogo no Redis e e-mail de confirmação de pedido por uma fila.",
+        "estimatedHours": 10,
+        "deliverables": [
+          "Um Dockerfile em múltiplos estágios que gera a imagem da API",
+          "Um docker-compose.yml que sobe a API e o PostgreSQL juntos",
+          "A API publicada numa URL pública, ligada a um PostgreSQL gerenciado",
+          "Um README com a arquitetura, as variáveis de ambiente e o passo a passo do deploy"
+        ],
+        "steps": [
+          "Escreva um Dockerfile em dois estágios: um com JDK e Maven para gerar o jar, outro só com o JRE para rodá-lo, sem rodar como root.",
+          "Monte o docker-compose.yml com a API e o PostgreSQL, passando a URL, o usuário e a senha do banco por variáveis de ambiente.",
+          "Crie um perfil prod que lê tudo do ambiente e não tem nenhum segredo escrito.",
+          "Suba com docker compose up --build e confira que o Flyway cria as tabelas no banco vazio.",
+          "Crie um PostgreSQL gerenciado numa plataforma de nuvem e publique a API apontando para ele, com a chave do JWT e as credenciais configuradas no painel.",
+          "Exponha o health check do Actuator e configure-o na plataforma, se ela oferecer.",
+          "Opcional: guarde em cache no Redis a listagem de produtos com @Cacheable e limpe o cache quando um produto mudar.",
+          "Opcional: ao confirmar um pedido, publique uma mensagem no RabbitMQ e envie o e-mail de confirmação num listener, fora da requisição."
+        ],
+        "doneWhen": [
+          "docker compose up --build sobe API e banco do zero, sem passos manuais",
+          "A imagem final não contém o JDK nem o código-fonte, só o jar e o JRE",
+          "A API responde numa URL pública e grava os dados no banco gerenciado",
+          "Nenhuma senha ou chave está escrita no repositório ou na imagem",
+          "O README permite a outra pessoa rodar o projeto e repetir o deploy"
+        ]
+      }
     }
   ]
 }

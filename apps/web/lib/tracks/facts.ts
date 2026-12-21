@@ -19,8 +19,8 @@ export const TRACK_FACTS: Record<
 > = {
   frontend: { stations: 9, stops: 52, projects: 9, challenges: 11 },
   backend: { stations: 9, stops: 53, projects: 9, challenges: 0 },
-  // Ainda não publicada: o conteúdo entra aos poucos (módulos 1 a 6 por ora).
-  "backend-java": { stations: 6, stops: 37, projects: 6, challenges: 0 },
+  // Ainda não publicada: conteúdo completo, publicação no próximo PR.
+  "backend-java": { stations: 9, stops: 55, projects: 9, challenges: 0 },
   fullstack: { stations: 9, stops: 53, projects: 9, challenges: 0 },
   devops: { stations: 9, stops: 52, projects: 9, challenges: 0 },
 };
