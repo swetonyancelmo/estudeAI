@@ -40,7 +40,7 @@ export const PORTFOLIO_CHECKLIST = [
   {
     id: "gitignore",
     title: "Só o que precisa está versionado",
-    hint: "node_modules, pastas de build e arquivos .env ficam no .gitignore.",
+    hint: "Dependências (node_modules), pastas de build (dist, target) e arquivos .env ficam no .gitignore.",
   },
   {
     id: "repo-about",

@@ -1,10 +1,10 @@
-import type { TargetArea } from "@estudeai/shared-types";
+import type { TrackSlug } from "@estudeai/shared-types";
 
 /**
- * Modelos de README, um por área. O texto entre [colchetes] é para a pessoa
+ * Modelos de README, um por trilha. O texto entre [colchetes] é para a pessoa
  * substituir. As seções acompanham o checklist de portfólio.
  */
-export const README_TEMPLATES: Record<TargetArea, string> = {
+export const README_TEMPLATES: Record<TrackSlug, string> = {
   frontend: `# [Nome do projeto]
 
 [Uma ou duas frases: o que é, para quem e o que dá para fazer.]
@@ -95,6 +95,59 @@ npm test
 | Nome | Para que serve |
 |---|---|
 | \`DATABASE_URL\` | conexão com o banco |
+
+## Decisões
+
+- [Uma escolha que você fez e por quê]
+`,
+  "backend-java": `# [Nome da API]
+
+[Uma ou duas frases: que problema a API resolve e quem a usaria.]
+
+**No ar:** [link da API ou da documentação do Swagger]
+
+## Rotas principais
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | \`/[recurso]\` | [descrição] |
+| POST | \`/[recurso]\` | [descrição] |
+
+Exemplo:
+
+\`\`\`bash
+curl -X POST [url]/[recurso] \\
+  -H "Content-Type: application/json" \\
+  -d '{ "[campo]": "[valor]" }'
+\`\`\`
+
+## Tecnologias
+
+- [Ex.: Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Flyway]
+
+## Como rodar
+
+Pré-requisitos: JDK [versão] e Docker. O Maven Wrapper (\`./mvnw\`) já vem no projeto.
+
+\`\`\`bash
+git clone [url-do-repositorio]
+cd [pasta]
+docker compose up -d   # sobe o banco
+./mvnw spring-boot:run   # as migrations do Flyway rodam ao iniciar
+\`\`\`
+
+## Testes
+
+\`\`\`bash
+./mvnw test
+\`\`\`
+
+## Variáveis de ambiente
+
+| Nome | Para que serve |
+|---|---|
+| \`SPRING_DATASOURCE_URL\` | conexão com o banco |
+| \`SPRING_DATASOURCE_USERNAME\` e \`SPRING_DATASOURCE_PASSWORD\` | credenciais do banco |
 
 ## Decisões
 

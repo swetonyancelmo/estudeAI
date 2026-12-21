@@ -6,6 +6,7 @@ import {
   hasTechnologyChoice,
   publishedTracks,
   type TargetArea,
+  type TrackCatalogEntry,
   type Affinity,
   type KnownSkill,
   type LearningGoal,
@@ -72,6 +73,8 @@ export interface MultiStepConfig extends StepBase {
   kind: "multi";
   field: "knownSkills";
   options: ReadonlyArray<StepOption<KnownSkill>>;
+  /** As opções que ESTA pessoa vê, quando dependem de respostas anteriores. */
+  optionsFor?: (answers: Partial<WizardAnswers>) => ReadonlyArray<StepOption<KnownSkill>>;
   /** A resposta "nenhuma": limpa a seleção e ainda conta como respondida. */
   none: { label: string; hint: string };
 }
@@ -105,6 +108,51 @@ function technologyOptions(
       ),
     ),
   ];
+}
+
+const WIZARD_SKILL_OPTIONS: ReadonlyArray<StepOption<KnownSkill>> = [
+  { value: "logica-programacao", label: "Lógica de programação", hint: "Resolve exercícios com variáveis, condições, laços e funções." },
+  { value: "html-css", label: "HTML e CSS", hint: "Monta uma página com HTML semântico e layout responsivo em CSS." },
+  { value: "javascript", label: "JavaScript", hint: "Escreve funções, manipula arrays e objetos e usa async/await." },
+  { value: "typescript", label: "TypeScript", hint: "Tipa props, funções e objetos sem recorrer a any." },
+  { value: "git", label: "Git", hint: "Faz commit, branch e pull request sem consultar." },
+  { value: "terminal-linux", label: "Terminal Linux", hint: "Navega em pastas, edita arquivos e roda comandos sem interface gráfica." },
+  { value: "sql", label: "SQL", hint: "Escreve SELECT com JOIN, filtros e agrupamentos." },
+  { value: "http-apis", label: "HTTP e APIs", hint: "Entende métodos, status e consome uma API REST com JSON." },
+  { value: "react", label: "React", hint: "Cria componentes com estado, props e efeitos." },
+  { value: "nodejs", label: "Node.js", hint: "Sobe um servidor HTTP com rotas e lê variáveis de ambiente." },
+  { value: "java", label: "Java", hint: "Escreve classes, usa coleções e trata exceções sem consultar." },
+  { value: "docker", label: "Docker", hint: "Escreve um Dockerfile e sobe serviços com docker compose." },
+  { value: "cloud", label: "Nuvem", hint: "Já publicou uma aplicação num provedor de nuvem." },
+];
+
+/**
+ * A trilha que a pessoa vai receber, quando já dá para saber: a da tecnologia
+ * escolhida ou, sem escolha, a padrão da área. Nula para quem não sabe a área.
+ */
+function trackFor(answers: Partial<WizardAnswers>): TrackCatalogEntry | null {
+  if (!answers.area || answers.area === UNDECIDED_AREA) return null;
+  const tracks = publishedTracks(answers.area);
+  return tracks.find((track) => track.technology === answers.technology) ?? tracks[0] ?? null;
+}
+
+/**
+ * Só as habilidades que marcam algum tópico da trilha: quem escolheu Java não
+ * vê React nem Node.js. Sem área, valem as das trilhas padrão de cada área.
+ */
+function skillsFor(
+  options: ReadonlyArray<StepOption<KnownSkill>>,
+  answers: Partial<WizardAnswers>,
+): ReadonlyArray<StepOption<KnownSkill>> {
+  const track = trackFor(answers);
+  const tracks = track ? [track] : TARGET_AREAS.map((area) => publishedTracks(area)[0]);
+  const skills = new Set<KnownSkill>(tracks.flatMap((entry) => entry?.skills ?? []));
+  return options.filter((option) => skills.has(option.value));
+}
+
+/** As habilidades que a pergunta mostra para ESTA pessoa. */
+export function visibleSkills(answers: Partial<WizardAnswers>): ReadonlyArray<KnownSkill> {
+  return skillsFor(WIZARD_SKILL_OPTIONS, answers).map((option) => option.value);
 }
 
 export const WIZARD_STEPS = [
@@ -204,20 +252,8 @@ export const WIZARD_STEPS = [
       label: "Estou começando do zero",
       hint: "Sem problema: a trilha parte do básico.",
     },
-    options: [
-      { value: "logica-programacao", label: "Lógica de programação", hint: "Resolve exercícios com variáveis, condições, laços e funções." },
-      { value: "html-css", label: "HTML e CSS", hint: "Monta uma página com HTML semântico e layout responsivo em CSS." },
-      { value: "javascript", label: "JavaScript", hint: "Escreve funções, manipula arrays e objetos e usa async/await." },
-      { value: "typescript", label: "TypeScript", hint: "Tipa props, funções e objetos sem recorrer a any." },
-      { value: "git", label: "Git", hint: "Faz commit, branch e pull request sem consultar." },
-      { value: "terminal-linux", label: "Terminal Linux", hint: "Navega em pastas, edita arquivos e roda comandos sem interface gráfica." },
-      { value: "sql", label: "SQL", hint: "Escreve SELECT com JOIN, filtros e agrupamentos." },
-      { value: "http-apis", label: "HTTP e APIs", hint: "Entende métodos, status e consome uma API REST com JSON." },
-      { value: "react", label: "React", hint: "Cria componentes com estado, props e efeitos." },
-      { value: "nodejs", label: "Node.js", hint: "Sobe um servidor HTTP com rotas e lê variáveis de ambiente." },
-      { value: "docker", label: "Docker", hint: "Escreve um Dockerfile e sobe serviços com docker compose." },
-      { value: "cloud", label: "Nuvem", hint: "Já publicou uma aplicação num provedor de nuvem." },
-    ],
+    options: WIZARD_SKILL_OPTIONS,
+    optionsFor: (answers) => skillsFor(WIZARD_SKILL_OPTIONS, answers),
   } satisfies MultiStepConfig,
   single<"weeklyTime">({
     field: "weeklyTime",
@@ -258,7 +294,7 @@ export function stepOptions(
   step: WizardStepConfig,
   answers: Partial<WizardAnswers>,
 ): WizardStepConfig["options"] {
-  return step.kind === "single" && step.optionsFor ? step.optionsFor(answers) : step.options;
+  return step.optionsFor ? step.optionsFor(answers) : step.options;
 }
 
 /**

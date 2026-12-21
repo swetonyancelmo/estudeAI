@@ -6,7 +6,7 @@ import {
   type KnownSkill,
   type WizardAnswers,
 } from "@estudeai/shared-types";
-import { visibleSteps, type SingleField } from "./steps";
+import { visibleSkills, visibleSteps, type SingleField } from "./steps";
 
 /** Direção da última transição, para animar o slide no sentido certo. */
 export type StepDirection = "forward" | "back";
@@ -80,13 +80,14 @@ export const useWizardStore = create<WizardState>((set) => ({
  * falta alguma. A afinidade só vai junto quando decidiu a trilha: quem
  * respondeu "não sei", escolheu a afinidade e depois voltou para escolher uma
  * área não envia a resposta que ficou para trás. A tecnologia, só quando a
- * área tem o que escolher.
+ * área tem o que escolher. Uma habilidade marcada que deixou de aparecer
+ * (Java, depois de trocar a tecnologia) também fica de fora.
  */
 export function toWizardAnswers(
   answers: Partial<WizardAnswers>,
 ): WizardAnswers | null {
-  const { goal, area, affinity, technology, knownSkills, weeklyTime, learningStyle } =
-    answers;
+  const { goal, area, affinity, technology, weeklyTime, learningStyle } = answers;
+  let { knownSkills } = answers;
   if (
     goal === undefined ||
     area === undefined ||
@@ -96,6 +97,9 @@ export function toWizardAnswers(
   ) {
     return null;
   }
+
+  const shown = visibleSkills(answers);
+  knownSkills = knownSkills.filter((skill) => shown.includes(skill));
 
   if (area !== UNDECIDED_AREA) {
     // Só vai se a pergunta apareceu: sem escolha na área, vale a trilha padrão.

@@ -28,6 +28,19 @@ const SITE_NAMES: [host: string, name: string][] = [
   ["prometheus.io", "Prometheus"],
   ["grafana.com", "Grafana"],
   ["owasp.org", "OWASP"],
+  ["redis.io", "Redis"],
+  ["dev.java", "Dev.java"],
+  ["docs.oracle.com", "Oracle"],
+  ["spring.io", "Spring"],
+  ["springdoc.org", "springdoc"],
+  ["hibernate.org", "Hibernate"],
+  ["maven.apache.org", "Maven"],
+  ["junit.org", "JUnit"],
+  ["mockito.org", "Mockito"],
+  ["testcontainers.org", "Testcontainers"],
+  ["red-gate.com", "Flyway"],
+  ["jetbrains.com", "IntelliJ IDEA"],
+  ["rabbitmq.com", "RabbitMQ"],
 ];
 
 function hostOf(url: string): string | null {
