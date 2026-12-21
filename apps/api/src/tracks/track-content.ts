@@ -218,6 +218,7 @@ export const OFFICIAL_DOC_HOSTS = [
   'oauth.net',
   'developers.google.com',
   'redis.io',
+  'rabbitmq.com',
   'docs.bullmq.io',
   'docker.com',
   'nginx.org',
