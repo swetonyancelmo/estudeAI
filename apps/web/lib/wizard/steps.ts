@@ -120,6 +120,7 @@ const WIZARD_SKILL_OPTIONS: ReadonlyArray<StepOption<KnownSkill>> = [
   { value: "sql", label: "SQL", hint: "Escreve SELECT com JOIN, filtros e agrupamentos." },
   { value: "http-apis", label: "HTTP e APIs", hint: "Entende métodos, status e consome uma API REST com JSON." },
   { value: "react", label: "React", hint: "Cria componentes com estado, props e efeitos." },
+  { value: "angular", label: "Angular", hint: "Cria componentes com sinais, input e output, e monta formulários com validação." },
   { value: "nodejs", label: "Node.js", hint: "Sobe um servidor HTTP com rotas e lê variáveis de ambiente." },
   { value: "java", label: "Java", hint: "Escreve classes, usa coleções e trata exceções sem consultar." },
   { value: "docker", label: "Docker", hint: "Escreve um Dockerfile e sobe serviços com docker compose." },

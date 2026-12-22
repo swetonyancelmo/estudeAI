@@ -243,6 +243,635 @@
           "Quem clonar o projeto consegue rodá-lo seguindo só o README"
         ]
       }
+    },
+    {
+      "slug": "angular-componentes-e-estado",
+      "title": "Angular: Componentes e Estado",
+      "description": "Construção de interfaces com componentes Angular: templates, sinais para o estado, controle de fluxo, comunicação entre componentes e formulários com validação.",
+      "topics": [
+        {
+          "slug": "angular-componentes-templates",
+          "title": "Angular: projeto com a CLI, componentes e templates",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "typescript-interfaces-generics",
+            "dom-selecao-manipulacao"
+          ],
+          "searchQuery": "angular componentes standalone templates curso",
+          "docs": [
+            {
+              "title": "Instalação e primeiro projeto",
+              "url": "https://angular.dev/installation"
+            },
+            {
+              "title": "Composição com componentes",
+              "url": "https://angular.dev/essentials/components"
+            },
+            {
+              "title": "Ligação de texto, propriedades e atributos",
+              "url": "https://angular.dev/guide/templates/binding"
+            },
+            {
+              "title": "Tratando eventos no template",
+              "url": "https://angular.dev/guide/templates/event-listeners"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-componentes-templates-1",
+              "question": "O que o decorador @Component define em uma classe Angular?",
+              "options": [
+                "As rotas da aplicação e os guards de cada uma das páginas.",
+                "A conexão com a API e o formato dos dados que ela devolve.",
+                "O seletor, o template e os estilos que formam o componente.",
+                "O NgModule obrigatório em que a classe precisa ser registrada."
+              ],
+              "answerIndex": 2,
+              "explanation": "@Component recebe metadados como selector, template ou templateUrl, styles e imports. Desde o Angular 19 os componentes são standalone por padrão e não precisam de NgModule."
+            },
+            {
+              "id": "angular-componentes-templates-2",
+              "question": "Em um template, o que faz `[disabled]=\"estaSalvando\"`?",
+              "options": [
+                "Liga a propriedade disabled do elemento ao valor de estaSalvando.",
+                "Mostra o texto estaSalvando dentro do botão, como uma interpolação.",
+                "Executa o método estaSalvando toda vez que o botão recebe um clique.",
+                "Cria uma variável local estaSalvando que existe só dentro do template."
+              ],
+              "answerIndex": 0,
+              "explanation": "Colchetes fazem property binding: o Angular atualiza a propriedade do elemento sempre que a expressão muda. Interpolação usa {{ }} e eventos usam parênteses."
+            },
+            {
+              "id": "angular-componentes-templates-3",
+              "question": "Como reagir ao clique de um botão no template de um componente?",
+              "options": [
+                "Com `[click]=\"salvar()\"`, que liga o clique a uma propriedade da classe.",
+                "Com `{{ click: salvar() }}`, que avalia o método quando a página carrega.",
+                "Com `onclick=\"salvar()\"`, que o Angular procura entre os métodos da classe.",
+                "Com `(click)=\"salvar()\"`, que chama o método da classe a cada clique."
+              ],
+              "answerIndex": 3,
+              "explanation": "Parênteses fazem event binding. O atributo onclick é HTML puro e procuraria a função no escopo global, não na classe do componente."
+            },
+            {
+              "id": "angular-componentes-templates-4",
+              "question": "Qual comando da Angular CLI cria um componente novo no projeto?",
+              "options": [
+                "`ng new component nome`, que adiciona o componente ao projeto que já existe.",
+                "`ng generate component nome`, que cria a classe, o template e o teste.",
+                "`npm create component nome`, que baixa o componente pronto do registro npm.",
+                "`ng serve component nome`, que cria o componente e já o abre no navegador."
+              ],
+              "answerIndex": 1,
+              "explanation": "ng generate component (ou ng g c) cria os arquivos do componente. ng new cria um projeto inteiro, e ng serve sobe o servidor de desenvolvimento."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Angular | Saindo DO ZERO em 1 HORA",
+              "url": "https://www.youtube.com/watch?v=VumdXFJ4n7o",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "Angular 20: Criando componentes standalone | aula 03",
+              "url": "https://www.youtube.com/watch?v=BYOq9l3JC4U",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "Angular 20 - 04 Criar e executar projeto",
+              "url": "https://www.youtube.com/watch?v=7Yr9WTcHZBw",
+              "channel": "Ralf Lima"
+            },
+            {
+              "title": "Angular 20 - 07 Data bindings",
+              "url": "https://www.youtube.com/watch?v=ZNlRxEKKW9w",
+              "channel": "Ralf Lima"
+            }
+          ]
+        },
+        {
+          "slug": "angular-sinais-estado",
+          "title": "Sinais no Angular: signal, computed e effect",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-componentes-templates"
+          ],
+          "searchQuery": "angular signals signal computed effect curso",
+          "docs": [
+            {
+              "title": "Reatividade com sinais",
+              "url": "https://angular.dev/essentials/signals"
+            },
+            {
+              "title": "Sinais: visão geral",
+              "url": "https://angular.dev/guide/signals"
+            },
+            {
+              "title": "Efeitos colaterais com effect",
+              "url": "https://angular.dev/guide/signals/effect"
+            },
+            {
+              "title": "Estado dependente com linkedSignal",
+              "url": "https://angular.dev/guide/signals/linked-signal"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-sinais-estado-1",
+              "question": "Como ler e alterar um sinal criado com `const total = signal(0)`?",
+              "options": [
+                "Lê com `total.value` e altera atribuindo direto, como em `total.value = 5`.",
+                "Lê com `total.get()` e altera com `total.next(5)`, como se fosse um Subject.",
+                "Lê com `total()` e altera com `total.set(5)` ou `total.update(v => v + 1)`.",
+                "Lê com `total` e altera com `total = 5`, porque o sinal é uma variável comum."
+              ],
+              "answerIndex": 2,
+              "explanation": "Um sinal é uma função: chamá-la devolve o valor atual. set troca o valor, e update calcula o novo valor a partir do anterior."
+            },
+            {
+              "id": "angular-sinais-estado-2",
+              "question": "Para que serve `computed()`?",
+              "options": [
+                "Executar código com efeito colateral, como gravar no localStorage, a cada mudança.",
+                "Criar um sinal só de leitura derivado de outros, recalculado quando eles mudam.",
+                "Guardar um valor que o template pode alterar direto por meio de two-way binding.",
+                "Agendar um cálculo pesado para rodar fora da thread principal do navegador."
+              ],
+              "answerIndex": 1,
+              "explanation": "computed é derivado e preguiçoso: só recalcula quando um sinal que ele lê muda e alguém consulta o resultado. Não dá para chamar set nele."
+            },
+            {
+              "id": "angular-sinais-estado-3",
+              "question": "Quando faz sentido usar `effect()`?",
+              "options": [
+                "Para sincronizar com algo fora dos sinais, como o localStorage ou um log.",
+                "Para derivar um valor novo, como o total do carrinho, a partir de outros sinais.",
+                "Para trocar o valor de outros sinais em cadeia sempre que um deles mudar.",
+                "Para substituir o construtor e inicializar todos os campos do componente."
+              ],
+              "answerIndex": 0,
+              "explanation": "A doc indica effect para efeitos colaterais com APIs que não são reativas. Para derivar valores use computed; atualizar sinais dentro de effect costuma gerar ciclos e código difícil de seguir."
+            },
+            {
+              "id": "angular-sinais-estado-4",
+              "question": "Um componente tem `itens = signal<string[]>([])`. Qual forma de adicionar um item faz o Angular perceber a mudança?",
+              "options": [
+                "`itens().push(novo)`, que altera o array que o sinal já guarda.",
+                "`itens.set(itens())`, chamado logo depois de um push no array.",
+                "`itens = signal([...itens(), novo])`, que troca o sinal por outro.",
+                "`itens.update(lista => [...lista, novo])`, que cria um array novo."
+              ],
+              "answerIndex": 3,
+              "explanation": "O sinal compara o valor novo com o anterior. Alterar o mesmo array por dentro não muda a referência, então quem depende dele não é avisado. Trocar o sinal por outro quebra quem já lia o antigo."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Angular Signals: Introdução ao signal() | Aula 29",
+              "url": "https://www.youtube.com/watch?v=yQzowqPAxi0",
+              "channel": "AFG7 Group"
+            },
+            {
+              "title": "Angular Signals: Aprenda Signal e Computed",
+              "url": "https://www.youtube.com/watch?v=YZ-WOixpfOk",
+              "channel": "Vida FullStack"
+            },
+            {
+              "title": "linkedSignal vs computed no Angular: quando usar cada um e como evitar loops infinitos com Signals",
+              "url": "https://www.youtube.com/watch?v=r3iXXSNKqZw",
+              "channel": "console.log() | Marcelo Vismari"
+            },
+            {
+              "title": "Novidades Angular 22 - Signals, Services, InjectAsync e HttpResource",
+              "url": "https://www.youtube.com/watch?v=FbFxEx965Fw",
+              "channel": "Ralf Lima"
+            }
+          ]
+        },
+        {
+          "slug": "angular-controle-de-fluxo-listas",
+          "title": "Controle de fluxo nos templates: @if, @for e @switch",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-sinais-estado"
+          ],
+          "searchQuery": "angular controle de fluxo @if @for @switch",
+          "docs": [
+            {
+              "title": "Controle de fluxo",
+              "url": "https://angular.dev/guide/templates/control-flow"
+            },
+            {
+              "title": "Interfaces dinâmicas com templates",
+              "url": "https://angular.dev/essentials/templates"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-controle-de-fluxo-listas-1",
+              "question": "O que acontece com o conteúdo de um bloco `@if` quando a condição fica falsa?",
+              "options": [
+                "Ele sai do DOM, e o bloco @else aparece no lugar, se existir.",
+                "Ele fica escondido com display: none, mas continua no DOM.",
+                "Ele continua na tela até a pessoa recarregar a página inteira.",
+                "Ele fica desabilitado e para de responder a cliques e teclas."
+              ],
+              "answerIndex": 0,
+              "explanation": "@if adiciona e remove o conteúdo do DOM conforme a condição. Para só esconder, seria preciso uma classe ou um estilo."
+            },
+            {
+              "id": "angular-controle-de-fluxo-listas-2",
+              "question": "Por que o `@for` exige a expressão `track`?",
+              "options": [
+                "Para ordenar os itens pela propriedade indicada antes de mostrar a lista na tela.",
+                "Para registrar no console quantas vezes cada item foi desenhado na tela.",
+                "Para saber qual item é qual e reaproveitar os elementos ao atualizar a lista.",
+                "Para tirar os itens repetidos da lista antes de criar os seus elementos."
+              ],
+              "answerIndex": 2,
+              "explanation": "Com track item.id, o Angular reconhece cada item entre uma atualização e outra e mexe só no que mudou no DOM. Sem uma chave estável, ele recria mais elementos do que precisa."
+            },
+            {
+              "id": "angular-controle-de-fluxo-listas-3",
+              "question": "Em `@for (tarefa of tarefas(); track tarefa.id) { ... } @empty { ... }`, quando o bloco `@empty` aparece?",
+              "options": [
+                "Quando algum item da lista não tem a propriedade id.",
+                "Quando a lista devolvida por tarefas() não tem nenhum item.",
+                "Enquanto os dados da lista ainda estão sendo carregados.",
+                "Depois do último item, como um rodapé fixo da lista."
+              ],
+              "answerIndex": 1,
+              "explanation": "@empty é exibido quando a coleção está vazia. O carregamento precisa de um estado próprio, como um sinal carregando lido num @if."
+            },
+            {
+              "id": "angular-controle-de-fluxo-listas-4",
+              "question": "Qual bloco escolhe entre vários casos a partir de um único valor, como o status de um pedido?",
+              "options": [
+                "`@for` sobre uma lista de status, com um item para cada caso.",
+                "`@if (status())` seguido de blocos `@case` dentro dele mesmo.",
+                "`@defer (status())` com um bloco `@placeholder` para cada caso.",
+                "`@switch (status())` com um `@case` por valor e um `@default`."
+              ],
+              "answerIndex": 3,
+              "explanation": "@switch compara o valor com cada @case e mostra o primeiro que bate, ou o @default. @defer serve para adiar o carregamento de uma parte do template."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Angular Moderno: Control Flow (Controle de Fluxo)",
+              "url": "https://www.youtube.com/watch?v=JyTkF6_hmxM",
+              "channel": "Loiane Groner"
+            },
+            {
+              "title": "Angular 20 - 09 Controle de fluxo",
+              "url": "https://www.youtube.com/watch?v=bmpxONJutZA",
+              "channel": "Ralf Lima"
+            },
+            {
+              "title": "ngIf e @if no Angular: Renderização Condicional | Aula 06",
+              "url": "https://www.youtube.com/watch?v=BI4sd1C1zHs",
+              "channel": "AFG7 Group"
+            },
+            {
+              "title": "Testando a nova Control Flow Syntax do Angular 17!",
+              "url": "https://www.youtube.com/watch?v=bP_Aqc6HQtY",
+              "channel": "Code Dimension"
+            }
+          ]
+        },
+        {
+          "slug": "angular-entradas-saidas-composicao",
+          "title": "Comunicação entre componentes: input(), output() e ng-content",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-sinais-estado"
+          ],
+          "searchQuery": "angular input output comunicação entre componentes signals",
+          "docs": [
+            {
+              "title": "Recebendo dados com inputs",
+              "url": "https://angular.dev/guide/components/inputs"
+            },
+            {
+              "title": "Eventos próprios com outputs",
+              "url": "https://angular.dev/guide/components/outputs"
+            },
+            {
+              "title": "Projeção de conteúdo com ng-content",
+              "url": "https://angular.dev/guide/components/content-projection"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-entradas-saidas-composicao-1",
+              "question": "Como um componente filho recebe dados do pai com a API atual?",
+              "options": [
+                "Declarando `nome = input<string>()` e lendo o valor com `nome()`.",
+                "Declarando `nome = signal<string>()` e esperando o pai chamar `set`.",
+                "Lendo `this.parent.nome`, que o Angular injeta em todo componente.",
+                "Importando a classe do pai e lendo o campo nome direto da instância."
+              ],
+              "answerIndex": 0,
+              "explanation": "input() cria um sinal só de leitura que o pai preenche com [nome]=\"...\" no template. Com input.required(), o Angular exige que o pai passe o valor."
+            },
+            {
+              "id": "angular-entradas-saidas-composicao-2",
+              "question": "O filho declara `removido = output<number>()`. Como ele avisa o pai?",
+              "options": [
+                "Chamando `this.removido.set(id)`; o pai lê o valor novo com `removido()`.",
+                "Devolvendo o id no método; o Angular entrega esse retorno ao pai sozinho.",
+                "Alterando um input do pai, que muda assim que o filho escreve nele.",
+                "Chamando `this.removido.emit(id)`; o pai escuta com `(removido)=\"...\"`."
+              ],
+              "answerIndex": 3,
+              "explanation": "output() cria um evento próprio do componente. O pai o trata como qualquer evento, e o valor emitido chega em $event."
+            },
+            {
+              "id": "angular-entradas-saidas-composicao-3",
+              "question": "Para que serve `<ng-content />` no template de um componente?",
+              "options": [
+                "Carregar outro componente pelo nome, escolhido em tempo de execução.",
+                "Marcar onde entra o conteúdo que o pai escreve entre as tags do componente.",
+                "Inserir o HTML de uma string vinda da API, sem passar por nenhuma sanitização.",
+                "Repetir o template do componente uma vez para cada filho que ele tiver."
+              ],
+              "answerIndex": 1,
+              "explanation": "É a projeção de conteúdo: em <app-cartao><p>Texto</p></app-cartao>, o parágrafo aparece onde está o <ng-content />. Com select, dá para ter mais de um ponto de entrada."
+            },
+            {
+              "id": "angular-entradas-saidas-composicao-4",
+              "question": "Um filho recebe uma lista por input e precisa adicionar um item. O que segue o fluxo de dados recomendado?",
+              "options": [
+                "Fazer push direto no array recebido, já que é a mesma referência do pai.",
+                "Chamar set no input para trocar a lista dentro do próprio componente filho.",
+                "Emitir um output com o item novo e deixar o pai, dono da lista, atualizá-la.",
+                "Guardar uma cópia da lista no filho e deixar de usar o input a partir dali."
+              ],
+              "answerIndex": 2,
+              "explanation": "Dados descem por inputs e eventos sobem por outputs. Quem é dono do estado é quem o altera: assim só um lugar muda a lista e a tela fica previsível. Inputs não têm set."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Como utilizar a nova Signal Input do Angular 17.1 |  #angular  #typescript #signal  #frontend",
+              "url": "https://www.youtube.com/watch?v=8t6OGv0EsRM",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "ANGULAR SIGNALS INPUTS | EXEMPLOS PRÁTICOS",
+              "url": "https://www.youtube.com/watch?v=aKpd6TQz0RA",
+              "channel": "Cristian William Dev"
+            },
+            {
+              "title": "Como usar o Ng-Content do Angular | Aula 08",
+              "url": "https://www.youtube.com/watch?v=X2nnEXwYp8Q",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "ng-content no Angular: Projeção de Conteúdo | Aula 08",
+              "url": "https://www.youtube.com/watch?v=WWjBVbehPBw",
+              "channel": "AFG7 Group"
+            }
+          ]
+        },
+        {
+          "slug": "angular-formularios",
+          "title": "Formulários no Angular: Signal Forms e formulários reativos",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-entradas-saidas-composicao"
+          ],
+          "searchQuery": "angular signal forms formulários validação",
+          "docs": [
+            {
+              "title": "Formulários com sinais",
+              "url": "https://angular.dev/essentials/signal-forms"
+            },
+            {
+              "title": "Signal Forms: visão geral",
+              "url": "https://angular.dev/guide/forms/signals/overview"
+            },
+            {
+              "title": "Formulários reativos",
+              "url": "https://angular.dev/guide/forms/reactive-forms"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-formularios-1",
+              "question": "Como se cria um formulário com Signal Forms?",
+              "options": [
+                "Passando um sinal com o modelo para `form()`, que devolve a árvore de campos.",
+                "Criando um FormGroup com um FormControl por campo e passando-o para `form()`.",
+                "Marcando cada input com ngModel e deixando o Angular montar o modelo sozinho.",
+                "Escrevendo um JSON com os campos e passando-o ao componente por um input()."
+              ],
+              "answerIndex": 0,
+              "explanation": "Em Signal Forms o modelo é um signal, e form(modelo) cria um FieldTree com o mesmo formato. FormGroup e FormControl são dos formulários reativos."
+            },
+            {
+              "id": "angular-formularios-2",
+              "question": "Como ligar um input HTML a um campo de Signal Forms?",
+              "options": [
+                "Com `[(ngModel)]=\"cadastro.email\"` e o FormsModule importado.",
+                "Com `formControlName=\"email\"` dentro de um elemento com formGroup.",
+                "Com `(input)=\"cadastro.email = $event\"` em cada campo do formulário.",
+                "Com a diretiva `[formField]=\"cadastro.email\"` no próprio elemento."
+              ],
+              "answerIndex": 3,
+              "explanation": "[formField] faz o two-way binding com o campo e também sincroniza estados como required e disabled. É preciso importar FormField no componente."
+            },
+            {
+              "id": "angular-formularios-3",
+              "question": "Onde ficam regras como \"e-mail obrigatório\" em Signal Forms?",
+              "options": [
+                "No atributo pattern do input, que o Angular lê e transforma em uma regra.",
+                "Na função de schema, segundo argumento de form(), com required() e email().",
+                "Num método validar(), que o Angular chama sozinho antes de cada envio.",
+                "No construtor do componente, testando o valor com if a cada tecla digitada."
+              ],
+              "answerIndex": 1,
+              "explanation": "form(modelo, (campo) => { required(campo.email); email(campo.email); }) registra as regras. O estado de cada campo expõe valid(), invalid(), touched() e errors()."
+            },
+            {
+              "id": "angular-formularios-4",
+              "question": "Quando mostrar a mensagem de erro de um campo, sem incomodar quem ainda nem digitou?",
+              "options": [
+                "Assim que a página carrega, para a pessoa saber o que precisa preencher.",
+                "Só depois do envio, apagando o que foi digitado para ela tentar de novo.",
+                "Quando o campo está inválido e já foi tocado: `touched()` e `invalid()`.",
+                "Sempre que valid() mudar, mesmo que o campo ainda não tenha recebido foco."
+              ],
+              "answerIndex": 2,
+              "explanation": "touched fica verdadeiro depois que o campo recebe e perde o foco. Junto com invalid, mostra o erro na hora certa, como no exemplo da doc."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Signal Forms chegou! Adeus FormBuilder no Angular 22?",
+              "url": "https://www.youtube.com/watch?v=zjFrOM9l2-0",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "Angular 21.2: Signal Forms na Prática (O Que Realmente Mudou)",
+              "url": "https://www.youtube.com/watch?v=yfNdwKCR1Yw",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Signal Forms chegou no Angular! Conheça a forma mais simples de criar formulários que você já viu!",
+              "url": "https://www.youtube.com/watch?v=eEnzXKDL7eA",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Angular 20 - 14 Formulário Reativo",
+              "url": "https://www.youtube.com/watch?v=1XcOTyglPDw",
+              "channel": "Ralf Lima"
+            }
+          ]
+        },
+        {
+          "slug": "angular-diretivas-pipes",
+          "title": "Pipes e diretivas de atributo no Angular",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-componentes-templates"
+          ],
+          "searchQuery": "angular pipes diretivas personalizadas",
+          "docs": [
+            {
+              "title": "Pipes",
+              "url": "https://angular.dev/guide/templates/pipes"
+            },
+            {
+              "title": "Diretivas: visão geral",
+              "url": "https://angular.dev/guide/directives"
+            },
+            {
+              "title": "Diretivas de atributo",
+              "url": "https://angular.dev/guide/directives/attribute-directives"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-diretivas-pipes-1",
+              "question": "O que faz `{{ preco | currency:'BRL' }}` em um template?",
+              "options": [
+                "Converte preco para reais pela cotação do dia e guarda o resultado.",
+                "Arredonda preco e grava o valor novo no sinal que alimenta a tela.",
+                "Confere se preco é um número e mostra um erro no console se não for.",
+                "Formata o número como moeda, sem mudar o valor guardado em preco."
+              ],
+              "answerIndex": 3,
+              "explanation": "Pipes transformam o valor só na exibição. currency, date, number e uppercase já vêm prontos; para o formato brasileiro, a aplicação também precisa do locale pt-BR registrado."
+            },
+            {
+              "id": "angular-diretivas-pipes-2",
+              "question": "Qual método uma classe marcada com `@Pipe` precisa implementar?",
+              "options": [
+                "`transform`, que recebe o valor e os argumentos e devolve o resultado.",
+                "`render`, que recebe o elemento do DOM e escreve nele o texto formatado.",
+                "`ngOnInit`, que roda uma vez e formata todos os valores do template.",
+                "`pipe`, que recebe um Observable e devolve outro já com o valor formatado."
+              ],
+              "answerIndex": 0,
+              "explanation": "Um pipe implementa PipeTransform. Por padrão ele é puro: só roda de novo quando a entrada muda."
+            },
+            {
+              "id": "angular-diretivas-pipes-3",
+              "question": "Qual a diferença entre um componente e uma diretiva de atributo?",
+              "options": [
+                "A diretiva tem template próprio, e o componente só altera elementos que já existem.",
+                "A diretiva só funciona dentro de um NgModule, e o componente já é standalone.",
+                "A diretiva muda o comportamento ou a aparência de um elemento e não tem template.",
+                "A diretiva roda só no servidor, e o componente é executado apenas no navegador."
+              ],
+              "answerIndex": 2,
+              "explanation": "Um componente é uma diretiva com template. Uma diretiva de atributo, como appDestaque, se aplica a um elemento que já existe para mudar classes, estilos ou eventos."
+            },
+            {
+              "id": "angular-diretivas-pipes-4",
+              "question": "Numa diretiva, como reagir ao mouse passando sobre o elemento, do jeito que a doc atual mostra?",
+              "options": [
+                "Com `document.addEventListener` no construtor, ouvindo a página inteira.",
+                "Com a propriedade `host` do decorador: `host: { '(mouseenter)': 'destacar()' }`.",
+                "Com `(mouseenter)` no template da diretiva, no arquivo .html dela.",
+                "Com um `effect()` que confere a posição do mouse a cada mudança de sinal."
+              ],
+              "answerIndex": 1,
+              "explanation": "A propriedade host liga eventos e atributos ao elemento em que a diretiva está, e é o que a doc usa no lugar de @HostListener. Diretivas não têm template."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Angular 20 - 10 Diretivas",
+              "url": "https://www.youtube.com/watch?v=XbCEKwjzQO4",
+              "channel": "Ralf Lima"
+            },
+            {
+              "title": "Angular 20 - 13 Diretivas customizadas",
+              "url": "https://www.youtube.com/watch?v=A19X-0a85wY",
+              "channel": "Ralf Lima"
+            },
+            {
+              "title": "Angular - Pipe - Como criar um Pipe personalizado de filtro",
+              "url": "https://www.youtube.com/watch?v=EHlR0hdwmCY",
+              "channel": "AmorimDev"
+            },
+            {
+              "title": "Curso Angular 13: Pipe operators do Angular - #14",
+              "url": "https://www.youtube.com/watch?v=wpJoDRIPwTA",
+              "channel": "Matheus Battisti - Hora de Codar"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Painel de hábitos com componentes e sinais",
+        "description": "Construa um painel para acompanhar hábitos diários com Angular: cadastrar hábitos, marcar o dia como feito, ver a sequência de cada um e filtrar a lista. Exercita componentes, sinais, computed, controle de fluxo, input, output e Signal Forms.",
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com o app em Angular, criado pela Angular CLI",
+          "Cadastrar, editar, excluir e marcar hábitos como feitos no dia",
+          "Filtros e um resumo com quantos hábitos foram feitos hoje",
+          "Um README com os comandos e uma captura de tela"
+        ],
+        "steps": [
+          "Crie o projeto com `ng new` e apague o conteúdo de exemplo do componente principal.",
+          "Defina a interface Habito (id, nome, meta semanal e dias feitos) e desenhe no papel os componentes da tela: formulário, lista, item e resumo.",
+          "Guarde a lista num signal no componente principal e mostre os hábitos com @for, usando o id no track e um @empty para a lista vazia.",
+          "Crie o componente do item, que recebe o hábito por input.required() e avisa o pai por output() quando é marcado ou excluído.",
+          "Faça o formulário de cadastro com Signal Forms, com nome obrigatório e meta entre 1 e 7, mostrando o erro só depois que o campo for tocado.",
+          "Calcule com computed o resumo do dia e a sequência de cada hábito, sem guardar esses números em outro signal.",
+          "Crie os filtros todos, pendentes hoje e feitos hoje, também com computed, e mostre a mensagem certa com @if ou @switch.",
+          "Salve a lista no localStorage com um effect e leia de lá ao abrir o app."
+        ],
+        "doneWhen": [
+          "Dá para cadastrar, editar, marcar e excluir um hábito sem recarregar a página",
+          "O formulário não aceita nome vazio nem meta fora de 1 a 7, e o erro só aparece depois que o campo é tocado",
+          "O resumo e os filtros mudam na hora ao marcar um hábito, sem nenhum código que os atualize à mão",
+          "Nenhum componente filho altera a lista: ele só emite eventos para o pai",
+          "Os hábitos continuam lá depois de recarregar a página",
+          "`ng build` termina sem erros nem avisos de tipo"
+        ]
+      }
     }
   ]
 }
