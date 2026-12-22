@@ -1204,6 +1204,869 @@
           "Quem clonar o repositório roda o projeto só com uv sync e uv run"
         ]
       }
+    },
+    {
+      "slug": "http-e-apis-rest",
+      "title": "HTTP e APIs REST com FastAPI",
+      "description": "O protocolo HTTP em detalhe, boas práticas de design REST e as primeiras APIs com FastAPI: rotas, parâmetros, validação com Pydantic, injeção de dependências e tratamento de erros.",
+      "topics": [
+        {
+          "use": "http-metodos-status-headers"
+        },
+        {
+          "use": "rest-boas-praticas"
+        },
+        {
+          "slug": "fastapi-rotas-crud",
+          "title": "FastAPI: primeiras rotas, parâmetros e CRUD com Pydantic",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "rest-boas-praticas",
+            "py-pydantic-modelos"
+          ],
+          "searchQuery": "fastapi tutorial crud rotas pydantic",
+          "docs": [
+            {
+              "title": "Primeiros passos (FastAPI)",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/first-steps/"
+            },
+            {
+              "title": "Parâmetros de path",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/path-params/"
+            },
+            {
+              "title": "Parâmetros de consulta",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/query-params/"
+            },
+            {
+              "title": "Corpo da requisição",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/body/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "fastapi-rotas-crud-1",
+              "question": "Qual comando sobe a aplicação FastAPI em modo de desenvolvimento, recarregando a cada mudança no código?",
+              "options": [
+                "fastapi dev main.py",
+                "fastapi start main.py",
+                "python main.py --reload",
+                "uv serve main.py --dev"
+              ],
+              "answerIndex": 0,
+              "explanation": "fastapi dev roda o servidor com recarga automática. Em produção, o comando é fastapi run."
+            },
+            {
+              "id": "fastapi-rotas-crud-2",
+              "question": "Em @app.get(\"/tarefas/{tarefa_id}\") com def buscar(tarefa_id: int), o que acontece com GET /tarefas/abc?",
+              "options": [
+                "A função recebe o texto \"abc\" e decide o que fazer",
+                "O FastAPI responde 404, porque a rota não casa",
+                "A função recebe tarefa_id igual a zero",
+                "O FastAPI responde 422, porque abc não é um inteiro"
+              ],
+              "answerIndex": 3,
+              "explanation": "O FastAPI usa a anotação de tipo para converter e validar o parâmetro. Se não der para converter, responde 422 explicando o erro."
+            },
+            {
+              "id": "fastapi-rotas-crud-3",
+              "question": "Num def listar(concluida: bool = False) ligado a @app.get(\"/tarefas\"), de onde vem concluida?",
+              "options": [
+                "Do corpo JSON enviado junto com a requisição GET",
+                "Da query string, como em /tarefas?concluida=true",
+                "De um cabeçalho HTTP chamado concluida na requisição",
+                "De um cookie com esse nome enviado pelo navegador"
+              ],
+              "answerIndex": 1,
+              "explanation": "Parâmetros da função que não estão no caminho e são de tipos simples viram parâmetros de consulta (query)."
+            },
+            {
+              "id": "fastapi-rotas-crud-4",
+              "question": "Como fazer uma rota POST do FastAPI responder 201 em vez de 200 ao criar um recurso?",
+              "options": [
+                "@app.post(\"/tarefas\", response=201)",
+                "@app.post(\"/tarefas\").status(201)",
+                "@app.post(\"/tarefas\", status_code=201)",
+                "@app.post(\"/tarefas\", code=\"201 Created\")"
+              ],
+              "answerIndex": 2,
+              "explanation": "O parâmetro status_code do decorador define o status de sucesso, e ele também aparece na documentação gerada."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI - Criando Rotas CRUD 2025 | Aula 03",
+              "url": "https://www.youtube.com/watch?v=bi6kzV21ucs",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Curso de FastAPI - Rest API com Python (Backend Completo) - Aula 02: Requisições e Roteamento da API",
+              "url": "https://www.youtube.com/watch?v=Eih-eCCDHW0",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "FastAPI do ZERO: Criando uma API REST com CRUD Completo (Python para Iniciantes)",
+              "url": "https://www.youtube.com/watch?v=c4bCbxPQ23c",
+              "channel": "Desvendando o Código"
+            }
+          ]
+        },
+        {
+          "slug": "fastapi-dependencias-erros",
+          "title": "FastAPI: injeção de dependências, routers e tratamento de erros",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-rotas-crud"
+          ],
+          "searchQuery": "fastapi depends injeção de dependências tratamento de erros",
+          "docs": [
+            {
+              "title": "Dependências",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/dependencies/"
+            },
+            {
+              "title": "Manipulação de erros",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/handling-errors/"
+            },
+            {
+              "title": "Aplicações maiores: múltiplos arquivos",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/bigger-applications/"
+            },
+            {
+              "title": "Modelo de resposta",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/response-model/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "fastapi-dependencias-erros-1",
+              "question": "Qual é a forma recomendada de responder 404 numa rota FastAPI quando a tarefa não existe?",
+              "options": [
+                "return 404, \"Tarefa não encontrada\"",
+                "raise NotFound(\"Tarefa não encontrada\")",
+                "raise HTTPException(status_code=404)",
+                "response.status = 404"
+              ],
+              "answerIndex": 2,
+              "explanation": "Lançar HTTPException interrompe a rota e o FastAPI devolve o status com um JSON de erro. O detail pode trazer a mensagem."
+            },
+            {
+              "id": "fastapi-dependencias-erros-2",
+              "question": "O que Depends(get_session) faz num parâmetro de rota?",
+              "options": [
+                "A rota só é registrada depois que get_session terminar",
+                "O valor de get_session passa a ser lido da query string",
+                "A sessão é criada uma única vez quando a aplicação sobe",
+                "O FastAPI chama get_session e passa o resultado para a rota"
+              ],
+              "answerIndex": 3,
+              "explanation": "A cada requisição, o FastAPI resolve a dependência e injeta o valor. Assim a rota não precisa saber como a sessão é criada."
+            },
+            {
+              "id": "fastapi-dependencias-erros-3",
+              "question": "Para que serve o APIRouter do FastAPI?",
+              "options": [
+                "Agrupar rotas num módulo e incluí-las no app com include_router",
+                "Encaminhar as requisições para outro servidor, como um proxy reverso",
+                "Gerar sozinho as rotas CRUD de cada modelo do banco de dados",
+                "Trocar a biblioteca de servidor usada pelo FastAPI"
+              ],
+              "answerIndex": 0,
+              "explanation": "Com APIRouter cada recurso ganha o próprio arquivo, com prefixo e tags, e o main.py só junta os routers."
+            },
+            {
+              "id": "fastapi-dependencias-erros-4",
+              "question": "Para que serve response_model=TarefaPublica numa rota?",
+              "options": [
+                "Validar o corpo da requisição antes de chamar a função",
+                "Filtrar e documentar a resposta, deixando só os campos do modelo",
+                "Converter a resposta em HTML com base num template",
+                "Salvar no banco de dados, automaticamente, o objeto devolvido pela rota"
+              ],
+              "answerIndex": 1,
+              "explanation": "O modelo de resposta corta campos que não devem sair, como a senha, e descreve a resposta na documentação."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Refatorando a estrutura do projeto com Routers e Annotated | Aula 07",
+              "url": "https://www.youtube.com/watch?v=6ErWbtr8Cqk",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "12  - FastApi Tutorial - Refatorando o tratamento de erros",
+              "url": "https://www.youtube.com/watch?v=Ku7YykBkXmo",
+              "channel": "PSenna"
+            }
+          ]
+        },
+        {
+          "use": "documentacao-openapi-swagger"
+        }
+      ],
+      "project": {
+        "title": "API de tarefas em memória",
+        "description": "Construa uma API REST de tarefas com FastAPI, com CRUD completo, códigos de status corretos, validação com Pydantic e tratamento de erros, testada pela documentação automática. Exercita HTTP, design REST, rotas, dependências e validação.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com o projeto criado pelo uv e um README explicando como rodar",
+          "Rotas para criar, listar, buscar por id, atualizar e excluir tarefas",
+          "Respostas de erro em JSON para dados inválidos e para tarefa não encontrada",
+          "A documentação automática em /docs mostrando todas as rotas"
+        ],
+        "steps": [
+          "Crie o projeto com uv init, adicione o FastAPI com uv add \"fastapi[standard]\" e rode-o com fastapi dev main.py.",
+          "Crie os schemas Pydantic TarefaCriar (título e descrição) e Tarefa (com id e concluída).",
+          "Guarde as tarefas num dicionário em memória, dentro de uma classe TarefaRepositorio que também gera os ids.",
+          "Entregue o repositório às rotas com Depends, em vez de usar uma variável global direto nas funções.",
+          "Implemente GET /tarefas, GET /tarefas/{id}, POST /tarefas, PUT /tarefas/{id} e DELETE /tarefas/{id} num APIRouter.",
+          "Responda 201 ao criar, 204 ao excluir e 404 com HTTPException quando o id não existir.",
+          "Valide o título com Field(min_length=1, max_length=100) e aceite um filtro ?concluida=true na listagem.",
+          "Teste todas as rotas pela página /docs e registre exemplos de requisição no README."
+        ],
+        "doneWhen": [
+          "Criar uma tarefa responde 201 com a tarefa criada, já com id",
+          "Buscar um id que não existe responde 404 com um JSON de erro, não uma página HTML",
+          "Enviar um título vazio responde 422 dizendo qual campo está errado",
+          "As rotas ficam num APIRouter incluído no app, e não todas no main.py",
+          "Reiniciar a aplicação apaga as tarefas, e isso está explicado no README"
+        ]
+      }
+    },
+    {
+      "slug": "bancos-de-dados-sql",
+      "title": "Bancos de Dados com PostgreSQL",
+      "description": "Modelagem relacional e SQL na prática com PostgreSQL rodando em container, das consultas básicas a índices e transações.",
+      "topics": [
+        {
+          "use": "modelagem-relacional"
+        },
+        {
+          "use": "docker-postgres-local"
+        },
+        {
+          "use": "sql-crud-consultas"
+        },
+        {
+          "use": "sql-joins-agregacoes"
+        },
+        {
+          "use": "postgres-indices-transacoes"
+        },
+        {
+          "use": "sql-views-funcoes-janela"
+        }
+      ],
+      "project": {
+        "title": "Banco de dados de uma biblioteca",
+        "description": "Modele e crie no PostgreSQL o banco de uma biblioteca com livros, autores, leitores e empréstimos, populando dados de exemplo e escrevendo consultas de relatório. Exercita modelagem, Docker, CRUD em SQL, JOINs, agregações e índices.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com um docker-compose.yml que sobe o PostgreSQL",
+          "Um arquivo schema.sql que cria as tabelas, e um seed.sql com dados de exemplo",
+          "Um arquivo relatorios.sql com as consultas de relatório, cada uma com um comentário dizendo o que responde",
+          "Um diagrama das tabelas e dos relacionamentos no README"
+        ],
+        "steps": [
+          "Desenhe as entidades (livro, autor, leitor e empréstimo) e decida a cardinalidade de cada relacionamento.",
+          "Suba o PostgreSQL com Docker Compose, usando um volume para os dados não sumirem.",
+          "Escreva o schema.sql com chaves primárias, chaves estrangeiras, NOT NULL e UNIQUE onde fizer sentido.",
+          "Resolva o relacionamento muitos-para-muitos entre livro e autor com uma tabela de ligação.",
+          "Popule as tabelas com o seed.sql: pelo menos 10 livros, 5 leitores e 15 empréstimos.",
+          "Escreva as consultas: livros emprestados agora, leitores com empréstimo atrasado e os 5 livros mais emprestados.",
+          "Registre um empréstimo e a baixa no estoque numa transação e veja o ROLLBACK desfazer tudo quando algo falha.",
+          "Rode EXPLAIN na consulta de atrasados, crie um índice e compare o plano antes e depois."
+        ],
+        "doneWhen": [
+          "docker compose up seguido do schema.sql e do seed.sql monta o banco do zero sem erros",
+          "Tentar emprestar um livro com um id de leitor que não existe é recusado pelo banco",
+          "As consultas de relatório usam JOIN e GROUP BY e devolvem o que o comentário promete",
+          "O EXPLAIN da consulta de atrasados mostra o índice sendo usado",
+          "Apagar e recriar o container não perde os dados, por causa do volume"
+        ]
+      }
+    },
+    {
+      "slug": "persistencia-com-sqlalchemy",
+      "title": "Persistência com SQLAlchemy",
+      "description": "Como a API conversa com o banco: modelos e sessões do SQLAlchemy, relacionamentos e consultas, migrations com Alembic, camadas de rotas, serviços e repositórios, configuração por ambiente e acesso assíncrono.",
+      "topics": [
+        {
+          "slug": "sqlalchemy-modelos-sessoes",
+          "title": "SQLAlchemy 2: modelos, engine e sessões",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "sql-joins-agregacoes",
+            "py-type-hints"
+          ],
+          "searchQuery": "sqlalchemy 2.0 orm tutorial modelos sessão",
+          "docs": [
+            {
+              "title": "Início rápido do ORM (SQLAlchemy)",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/quickstart.html"
+            },
+            {
+              "title": "Fundamentos da Session",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/session_basics.html"
+            },
+            {
+              "title": "Tabelas com o estilo declarativo",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/declarative_tables.html"
+            },
+            {
+              "title": "Tutorial unificado do SQLAlchemy",
+              "url": "https://docs.sqlalchemy.org/en/21/tutorial/index.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "sqlalchemy-modelos-sessoes-1",
+              "question": "No SQLAlchemy 2, como se declara uma coluna inteira que é a chave primária de um modelo?",
+              "options": [
+                "id: Mapped[int] = mapped_column(Integer, unique=True)",
+                "id: Mapped[int] = Column(primary=True, type=int)",
+                "id: int = Field(primary_key=True, default=None)",
+                "id: Mapped[int] = mapped_column(primary_key=True)"
+              ],
+              "answerIndex": 3,
+              "explanation": "No estilo 2.0, Mapped[int] dá o tipo e mapped_column configura a coluna. Field é do Pydantic e do SQLModel, não do SQLAlchemy."
+            },
+            {
+              "id": "sqlalchemy-modelos-sessoes-2",
+              "question": "O que session.commit() faz?",
+              "options": [
+                "Fecha a conexão e descarta os objetos carregados",
+                "Só valida os objetos, sem enviar nada ao banco",
+                "Grava no banco as mudanças pendentes da transação",
+                "Cria as tabelas que ainda não existem no banco"
+              ],
+              "answerIndex": 2,
+              "explanation": "O commit envia as alterações pendentes (inserts, updates e deletes) e confirma a transação. Antes dele, nada fica gravado."
+            },
+            {
+              "id": "sqlalchemy-modelos-sessoes-3",
+              "question": "Com stmt = select(Produto).where(Produto.preco > 100), qual linha traz a lista de produtos?",
+              "options": [
+                "session.scalars(stmt).all()",
+                "stmt.all()",
+                "session.run(stmt).list()",
+                "Produto.objects.filter(stmt)"
+              ],
+              "answerIndex": 0,
+              "explanation": "select só monta a consulta. session.scalars executa e devolve os objetos Produto, e .all() junta tudo numa lista."
+            },
+            {
+              "id": "sqlalchemy-modelos-sessoes-4",
+              "question": "Por que usar with Session(engine) as session: em vez de criar a sessão solta?",
+              "options": [
+                "O with faz o commit sozinho de tudo o que foi alterado dentro do bloco",
+                "A sessão é fechada ao fim do bloco, devolvendo a conexão ao pool",
+                "Só dentro de um with o SQLAlchemy consegue gerar o SQL",
+                "O with cria uma conexão nova a cada consulta do bloco"
+              ],
+              "answerIndex": 1,
+              "explanation": "O with garante que a sessão seja fechada. O commit continua explícito: chame session.commit() quando quiser gravar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "SQLAlchemy: conceitos básicos, uma introdução a versão 2 | Live de Python #258",
+              "url": "https://www.youtube.com/watch?v=t4C1c62Z4Ag",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Como Criar Banco de Dados em Python [Melhor Jeito] SQLAlchemy",
+              "url": "https://www.youtube.com/watch?v=W-g6StRy1zY",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "SQLAlchemy do Zero: CRUD Completo em Python",
+              "url": "https://www.youtube.com/watch?v=V7-o3nbth_o",
+              "channel": "Leandro Hirt"
+            }
+          ]
+        },
+        {
+          "slug": "sqlalchemy-relacionamentos-consultas",
+          "title": "SQLAlchemy: relacionamentos, joins e carregamento de dados",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "sqlalchemy-modelos-sessoes"
+          ],
+          "searchQuery": "sqlalchemy relationship relacionamentos um para muitos",
+          "docs": [
+            {
+              "title": "Padrões básicos de relacionamento",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/basic_relationships.html"
+            },
+            {
+              "title": "Escrevendo SELECTs para classes mapeadas",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/queryguide/select.html"
+            },
+            {
+              "title": "Técnicas de carregamento de relacionamentos",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "sqlalchemy-relacionamentos-consultas-1",
+              "question": "Num relacionamento um-para-muitos entre Pedido e Item, onde fica a chave estrangeira?",
+              "options": [
+                "Na tabela de pedidos, com a lista de itens",
+                "Na tabela de itens, apontando para o pedido",
+                "Numa tabela de ligação entre as duas",
+                "Nas duas tabelas, uma apontando para a outra"
+              ],
+              "answerIndex": 1,
+              "explanation": "O lado \"muitos\" guarda a chave estrangeira: cada item sabe a qual pedido pertence. Tabela de ligação é para muitos-para-muitos."
+            },
+            {
+              "id": "sqlalchemy-relacionamentos-consultas-2",
+              "question": "Para que serve back_populates em relationship()?",
+              "options": [
+                "Ligar os dois lados, para que mudar um atualize o outro",
+                "Apagar os filhos quando o objeto pai é removido",
+                "Carregar os objetos relacionados na mesma consulta",
+                "Criar a chave estrangeira sem declarar ForeignKey"
+              ],
+              "answerIndex": 0,
+              "explanation": "Com back_populates, adicionar um item em pedido.itens também preenche item.pedido. Apagar filhos é papel do cascade."
+            },
+            {
+              "id": "sqlalchemy-relacionamentos-consultas-3",
+              "question": "Listar 50 pedidos e acessar pedido.itens em cada um dispara 51 consultas. Como resolver?",
+              "options": [
+                "Trocar a lista de itens por uma coluna de texto que guarda o JSON",
+                "Aumentar o tamanho do pool de conexões do engine",
+                "Chamar session.commit() depois de ler cada pedido",
+                "Carregar os itens junto com options(selectinload(Pedido.itens))"
+              ],
+              "answerIndex": 3,
+              "explanation": "É o problema N+1. selectinload busca os itens de todos os pedidos numa consulta só, logo depois da principal."
+            },
+            {
+              "id": "sqlalchemy-relacionamentos-consultas-4",
+              "question": "Como buscar um produto pela chave primária 7 de forma direta?",
+              "options": [
+                "session.find(Produto, 7)",
+                "Produto.get(7)",
+                "session.get(Produto, 7)",
+                "session.scalars(Produto, 7)"
+              ],
+              "answerIndex": 2,
+              "explanation": "session.get busca pela chave primária e devolve None se não achar. Se o objeto já estiver na sessão, nem consulta o banco."
+            }
+          ],
+          "videos": [
+            {
+              "title": "SQLAlchemy: Criando Relacionamentos",
+              "url": "https://www.youtube.com/watch?v=uu-_9JaUiL4",
+              "channel": "Square Cloud"
+            },
+            {
+              "title": "SQLALCHEMY - A Melhor Forma de Usar Bancos de Dados com Python",
+              "url": "https://www.youtube.com/watch?v=yP3X4gSUYHM",
+              "channel": "Lan Code"
+            },
+            {
+              "title": "Curso de FastAPI - Rest API com Python - Aula 08: Níveis de Acesso e Lazyloaded do Banco de Dados",
+              "url": "https://www.youtube.com/watch?v=SKOFexQqiNE",
+              "channel": "Hashtag Programação"
+            }
+          ]
+        },
+        {
+          "slug": "alembic-migrations",
+          "title": "Migrations com Alembic",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "sqlalchemy-modelos-sessoes"
+          ],
+          "searchQuery": "alembic migrations sqlalchemy tutorial",
+          "docs": [
+            {
+              "title": "Tutorial do Alembic",
+              "url": "https://alembic.sqlalchemy.org/en/latest/tutorial.html"
+            },
+            {
+              "title": "Gerando migrations automaticamente",
+              "url": "https://alembic.sqlalchemy.org/en/latest/autogenerate.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "alembic-migrations-1",
+              "question": "Qual comando aplica no banco todas as migrations que ainda não rodaram?",
+              "options": [
+                "alembic migrate --all",
+                "alembic upgrade head",
+                "alembic run latest",
+                "alembic apply --all"
+              ],
+              "answerIndex": 1,
+              "explanation": "head é a migration mais recente. alembic downgrade -1 desfaz a última."
+            },
+            {
+              "id": "alembic-migrations-2",
+              "question": "O que alembic revision --autogenerate -m \"cria produtos\" faz?",
+              "options": [
+                "Compara os modelos com o banco e escreve uma migration com a diferença",
+                "Aplica direto no banco as mudanças feitas nos modelos, sem gerar arquivo",
+                "Apaga as tabelas e recria tudo a partir dos modelos atuais",
+                "Gera os modelos SQLAlchemy a partir das tabelas do banco"
+              ],
+              "answerIndex": 0,
+              "explanation": "O autogenerate só escreve o arquivo da migration. Ele só vai para o banco quando você roda alembic upgrade."
+            },
+            {
+              "id": "alembic-migrations-3",
+              "question": "Por que revisar o arquivo gerado pelo autogenerate antes de aplicar?",
+              "options": [
+                "O arquivo sempre vem vazio e precisa ser escrito do zero",
+                "O Alembic só aplica migrations marcadas como revisadas",
+                "Sem revisão, o Alembic apaga os dados das tabelas",
+                "Ele não detecta tudo: renomear uma coluna vira apagar e criar"
+              ],
+              "answerIndex": 3,
+              "explanation": "Uma renomeação aparece como drop e add, o que perderia os dados da coluna. Ajuste à mão para alter_column."
+            },
+            {
+              "id": "alembic-migrations-4",
+              "question": "Para o autogenerate enxergar seus modelos, o que precisa estar configurado no env.py?",
+              "options": [
+                "target_models = Base.registry.models",
+                "sqlalchemy.url = Base.metadata.url",
+                "target_metadata = Base.metadata",
+                "autogenerate = True"
+              ],
+              "answerIndex": 2,
+              "explanation": "O Alembic compara o banco com o metadata informado em target_metadata, que reúne as tabelas de todos os modelos importados."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Banco de Dados com SQLAlchemy e Gerenciando Migrações com Alembic | Aula 04",
+              "url": "https://www.youtube.com/watch?v=I7IrmN7jMqE",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Migrações, bancos de dados evolutivos (Alembic e SQLAlchemy) | Live de Python #211",
+              "url": "https://www.youtube.com/watch?v=yQtqkq9UkDA",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "04 - Adicionando o Alembic para gerenciar as migrations",
+              "url": "https://www.youtube.com/watch?v=MhaXU8NXRBE",
+              "channel": "Anderson Rocha"
+            }
+          ]
+        },
+        {
+          "slug": "fastapi-banco-camadas",
+          "title": "FastAPI com banco: sessão por requisição, schemas e camadas",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "sqlalchemy-modelos-sessoes",
+            "fastapi-dependencias-erros"
+          ],
+          "searchQuery": "fastapi sqlalchemy postgres arquitetura em camadas",
+          "docs": [
+            {
+              "title": "Dependências com yield",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/dependencies/dependencies-with-yield/"
+            },
+            {
+              "title": "Bancos de dados SQL no FastAPI (com SQLModel, feito sobre o SQLAlchemy)",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/sql-databases/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "fastapi-banco-camadas-1",
+              "question": "Por que a dependência get_session usa yield em vez de return?",
+              "options": [
+                "Para criar uma sessão nova a cada consulta feita dentro da rota",
+                "Para fechar a sessão quando a requisição termina",
+                "Para a mesma sessão ser compartilhada por todas as requisições",
+                "Porque o FastAPI não aceita dependências que usam return"
+              ],
+              "answerIndex": 1,
+              "explanation": "O código depois do yield roda no fim da requisição, mesmo com erro. É ali que a sessão é fechada."
+            },
+            {
+              "id": "fastapi-banco-camadas-2",
+              "question": "Por que separar o modelo SQLAlchemy (Produto) dos schemas Pydantic (ProdutoCriar, ProdutoPublico)?",
+              "options": [
+                "Porque o SQLAlchemy não consegue salvar objetos que vieram do Pydantic",
+                "Porque o Pydantic não aceita campos do tipo int ou float",
+                "Para o banco criar uma tabela para cada schema da API",
+                "Para a API controlar o que entra e sai sem expor colunas internas"
+              ],
+              "answerIndex": 3,
+              "explanation": "O modelo descreve a tabela; os schemas descrevem o contrato da API. Assim um campo como a senha nunca sai na resposta."
+            },
+            {
+              "id": "fastapi-banco-camadas-3",
+              "question": "Qual configuração permite criar um schema Pydantic direto de um objeto do SQLAlchemy?",
+              "options": [
+                "model_config = ConfigDict(orm_mode_enabled=True)",
+                "class Config: sqlalchemy = True",
+                "model_config = ConfigDict(from_attributes=True)",
+                "model_config = ConfigDict(validate_assignment=True)"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com from_attributes, o Pydantic lê os atributos do objeto (produto.nome, produto.preco) em vez de exigir um dicionário."
+            },
+            {
+              "id": "fastapi-banco-camadas-4",
+              "question": "Numa API em camadas, onde fica a regra \"um pedido não pode exceder o estoque\"?",
+              "options": [
+                "No serviço, que a rota chama e que usa o repositório",
+                "Na rota, junto do código que lê a requisição",
+                "No repositório, junto das consultas ao banco",
+                "No schema Pydantic que valida o corpo da requisição"
+              ],
+              "answerIndex": 0,
+              "explanation": "A rota cuida do HTTP, o repositório do acesso ao banco e o serviço das regras de negócio. Assim a regra fica fácil de testar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Integrando Banco de Dados (SQLAlchemy) ao FastAPI | Aula 05",
+              "url": "https://www.youtube.com/watch?v=bm7_rA7NOB4",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Curso de FastAPI - Rest API com Python - Aula 03: Banco de Dados, Modelos e Migrações",
+              "url": "https://www.youtube.com/watch?v=5k0ko2e_pso",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "FastAPI: do zero à arquitetura profissional (sem caos)",
+              "url": "https://www.youtube.com/watch?v=HAz1eJsRB4M",
+              "channel": "Rocketseat"
+            }
+          ]
+        },
+        {
+          "slug": "pydantic-settings-configuracao",
+          "title": "Configuração por ambiente com pydantic-settings",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "py-pydantic-modelos"
+          ],
+          "searchQuery": "pydantic settings variáveis de ambiente .env fastapi",
+          "docs": [
+            {
+              "title": "Gerenciamento de configurações (pydantic-settings)",
+              "url": "https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/"
+            },
+            {
+              "title": "Configurações e variáveis de ambiente (FastAPI)",
+              "url": "https://fastapi.tiangolo.com/pt/advanced/settings/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "pydantic-settings-configuracao-1",
+              "question": "Com class Settings(BaseSettings): database_url: str, de onde vem o valor de database_url?",
+              "options": [
+                "Da variável de ambiente DATABASE_URL ou do .env",
+                "Só de um arquivo settings.py importado pelo projeto",
+                "De um argumento obrigatório passado ao criar o app",
+                "Do primeiro registro de uma tabela de configurações"
+              ],
+              "answerIndex": 0,
+              "explanation": "O BaseSettings lê variáveis de ambiente (sem diferenciar maiúsculas) e, se configurado, um arquivo .env."
+            },
+            {
+              "id": "pydantic-settings-configuracao-2",
+              "question": "O que acontece se uma variável obrigatória das Settings não estiver definida?",
+              "options": [
+                "O campo fica com None e o erro aparece depois",
+                "O Pydantic usa uma string vazia no lugar",
+                "A aplicação falha ao subir com ValidationError",
+                "A aplicação sobe e registra só um aviso no log"
+              ],
+              "answerIndex": 2,
+              "explanation": "Faltar configuração vira erro logo na inicialização, o que é melhor do que descobrir em produção no meio de uma requisição."
+            },
+            {
+              "id": "pydantic-settings-configuracao-3",
+              "question": "Por que o arquivo .env não deve ir para o repositório?",
+              "options": [
+                "Porque o Git não consegue versionar arquivos ocultos",
+                "Porque o pydantic-settings apaga o arquivo depois de ler",
+                "Porque o .env só funciona no Windows e quebra no Linux",
+                "Porque costuma guardar senhas e chaves de cada ambiente"
+              ],
+              "answerIndex": 3,
+              "explanation": "Coloque o .env no .gitignore e versione um .env.example só com os nomes das variáveis."
+            },
+            {
+              "id": "pydantic-settings-configuracao-4",
+              "question": "Qual pacote é preciso instalar para usar BaseSettings no Pydantic v2?",
+              "options": [
+                "pydantic[env]",
+                "pydantic-settings",
+                "python-dotenv-pydantic",
+                "fastapi-settings"
+              ],
+              "answerIndex": 1,
+              "explanation": "No Pydantic v2 o BaseSettings saiu do pacote principal e vive no pacote pydantic-settings."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Variáveis de ambiente, dotenv, constantes e configurações | Live de Python #207",
+              "url": "https://www.youtube.com/watch?v=DiiKff1z2Yw",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "O Que São Variáveis de Ambiente no Python e Como Usá-las?",
+              "url": "https://www.youtube.com/watch?v=yVP50NsY_FQ",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Python Dotenv - Variáveis de Ambiente Eficientes no Python",
+              "url": "https://www.youtube.com/watch?v=G27vGWfhpQA",
+              "channel": "Hashtag Programação"
+            }
+          ]
+        },
+        {
+          "slug": "sqlalchemy-async",
+          "title": "SQLAlchemy assíncrono com FastAPI",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-banco-camadas",
+            "py-asyncio"
+          ],
+          "searchQuery": "sqlalchemy async asyncpg fastapi",
+          "docs": [
+            {
+              "title": "Asyncio no SQLAlchemy",
+              "url": "https://docs.sqlalchemy.org/en/21/orm/extensions/asyncio.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "sqlalchemy-async-1",
+              "question": "Qual combinação cria um engine assíncrono para PostgreSQL no SQLAlchemy?",
+              "options": [
+                "create_engine(\"postgresql+async://...\")",
+                "AsyncEngine(\"postgres://...\", async=True)",
+                "create_engine(\"asyncpg://...\", future=True)",
+                "create_async_engine(\"postgresql+asyncpg://...\")"
+              ],
+              "answerIndex": 3,
+              "explanation": "O engine assíncrono vem de create_async_engine e precisa de um driver assíncrono, como o asyncpg."
+            },
+            {
+              "id": "sqlalchemy-async-2",
+              "question": "Com AsyncSession, como se executa uma consulta dentro de uma rota async def?",
+              "options": [
+                "resultado = session.execute(stmt).wait()",
+                "resultado = async session.execute(stmt)",
+                "resultado = await session.execute(stmt)",
+                "resultado = session.run_async(stmt)"
+              ],
+              "answerIndex": 2,
+              "explanation": "Os métodos que falam com o banco são corrotinas e precisam de await."
+            },
+            {
+              "id": "sqlalchemy-async-3",
+              "question": "Por que acessar pedido.itens sem carregar antes costuma dar erro com AsyncSession?",
+              "options": [
+                "Relacionamentos não são suportados em sessões assíncronas",
+                "O carregamento preguiçoso faria uma consulta escondida, sem await",
+                "O AsyncSession apaga os relacionamentos depois do commit",
+                "A lista de itens só existe depois de chamar session.refresh_all()"
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem await não há como esperar a consulta. Carregue antes com selectinload ou use os atributos aguardáveis (awaitable_attrs)."
+            },
+            {
+              "id": "sqlalchemy-async-4",
+              "question": "Quando vale trocar para o SQLAlchemy assíncrono numa API FastAPI?",
+              "options": [
+                "Quando a API passa muito tempo esperando o banco e outras E/S",
+                "Sempre, porque o código assíncrono deixa cada consulta mais rápida",
+                "Quando o banco não aceita mais de uma conexão ao mesmo tempo",
+                "Só quando a API roda em um servidor com vários processadores"
+              ],
+              "answerIndex": 0,
+              "explanation": "O ganho vem de atender outras requisições enquanto uma espera. Cada consulta, sozinha, não fica mais rápida."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Tornando o projeto assíncrono (asyncIO) | Aula 08",
+              "url": "https://www.youtube.com/watch?v=VtUspH9n6-o",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Assincronismo em Python (E FastAPI) - Aula 6 - FastAPI Assincrono e Banco de Dados",
+              "url": "https://www.youtube.com/watch?v=-fS45L8aOw4",
+              "channel": "Programador Lhama"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce com pedidos e estoque",
+        "description": "Construa a API de uma loja com produtos, clientes e pedidos, persistida no PostgreSQL com SQLAlchemy e migrations do Alembic. Um pedido baixa o estoque dentro de uma transação. Exercita modelos, relacionamentos, migrations, schemas, camadas e configuração por ambiente.",
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com a API FastAPI, um docker-compose.yml com o PostgreSQL e um README explicando como rodar",
+          "Migrations do Alembic que criam todas as tabelas, sem Base.metadata.create_all",
+          "Rotas de produtos e clientes com CRUD, e rotas para criar e consultar pedidos",
+          "Uma listagem de produtos paginada e filtrável por nome"
+        ],
+        "steps": [
+          "Adicione as dependências com uv add sqlalchemy alembic \"psycopg[binary]\" pydantic-settings.",
+          "Leia a URL do banco de uma classe Settings com pydantic-settings, e deixe no repositório um .env.example sem valores reais.",
+          "Declare os modelos com DeclarativeBase e Mapped: produtos, clientes, pedidos e itens do pedido, com os relacionamentos.",
+          "Rode alembic init migrations, aponte target_metadata para Base.metadata, gere a primeira migration com --autogenerate e revise o arquivo.",
+          "Crie uma dependência get_session com yield e repositórios que recebem a sessão.",
+          "Use schemas Pydantic de entrada e de saída, para que a API nunca devolva um modelo do SQLAlchemy diretamente.",
+          "No serviço de pedidos, confira o estoque, baixe a quantidade e salve o pedido numa única transação, e responda 409 se faltar produto.",
+          "Ligue echo=True no engine, liste os pedidos com seus itens e conte as consultas; corrija o N+1 com selectinload."
+        ],
+        "doneWhen": [
+          "alembic upgrade head num banco vazio cria todas as tabelas",
+          "Um pedido com mais itens do que há em estoque é recusado e nenhum estoque muda",
+          "A listagem de produtos aceita página, tamanho e um filtro por nome",
+          "Nenhuma resposta expõe um modelo do SQLAlchemy: todas usam schemas Pydantic",
+          "Usuário e senha do banco não estão escritos no repositório",
+          "Listar pedidos com seus itens faz um número fixo de consultas, não uma por pedido"
+        ]
+      }
     }
   ]
 }
