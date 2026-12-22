@@ -45,8 +45,8 @@ describe('área com mais de uma tecnologia', () => {
     published: true,
     skills: ['java'],
   };
-  // O catálogo real já tem a trilha Java, ainda não publicada: aqui ela entra
-  // publicada, no lugar da real.
+  // Uma cópia da trilha Java, com outro rótulo, no lugar da real: o teste não
+  // depende do texto do catálogo.
   const others = TRACK_CATALOG.filter((track) => track.slug !== java.slug);
   const catalog = [...others, java];
   const slugFor = (
@@ -95,7 +95,18 @@ describe('área com mais de uma tecnologia', () => {
         { ...java, published: false },
       ]),
     ).toBe(false);
-    expect(hasTechnologyChoice('frontend', catalog)).toBe(false);
+    expect(hasTechnologyChoice('frontend')).toBe(true);
+    expect(
+      hasTechnologyChoice(
+        'frontend',
+        TRACK_CATALOG.map((track) =>
+          track.slug === 'frontend-angular'
+            ? { ...track, published: false }
+            : track,
+        ),
+      ),
+    ).toBe(false);
+    expect(hasTechnologyChoice('devops')).toBe(false);
   });
 });
 

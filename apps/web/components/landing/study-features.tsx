@@ -58,10 +58,11 @@ export function StudyFeatures() {
         ))}
         <Feature title="Desafios de código" className="track-frontend sm:col-span-2">
           {challenges} exercícios de JavaScript, DOM e React que você resolve no
-          navegador, com testes que dizem se passou.{" "}
+          navegador, com testes que dizem se passou. Na trilha de Angular, os de
+          JavaScript e DOM também estão lá.{" "}
           <span className="text-foreground inline-flex items-center gap-1.5 font-medium">
             <span className="bg-line size-2.5 rounded-full" aria-hidden="true" />
-            Por enquanto, só na trilha Frontend.
+            Por enquanto, só nas trilhas de Frontend.
           </span>
         </Feature>
       </dl>
