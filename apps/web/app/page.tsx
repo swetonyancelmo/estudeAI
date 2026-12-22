@@ -298,11 +298,11 @@ export default function Home() {
                     </Link>
                   </div>
 
-                  <ol className="border-line ml-2 border-l-[3px] sm:mt-2.5 sm:ml-0 sm:grid sm:grid-cols-5 sm:border-l-0">
+                  <ol className="track-draw relative ml-2 pl-[3px] sm:mt-2.5 sm:ml-0 sm:grid sm:grid-cols-5 sm:pt-[3px] sm:pl-0">
                     {track.stops.map((stop) => (
                       <li
                         key={stop}
-                        className="sm:border-line relative py-1.5 pl-5 text-sm font-medium sm:border-t-[3px] sm:py-0 sm:pt-4 sm:pr-3 sm:pl-0"
+                        className="relative py-1.5 pl-5 text-sm font-medium sm:py-0 sm:pt-4 sm:pr-3 sm:pl-0"
                       >
                         <span
                           className="border-line bg-background absolute top-1/2 -left-[9px] size-[15px] -translate-y-1/2 rounded-full border-[3px] sm:-top-[9px] sm:left-0 sm:translate-y-0"

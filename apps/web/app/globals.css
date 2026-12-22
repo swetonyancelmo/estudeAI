@@ -334,6 +334,21 @@
     transform: none;
     animation: rail-grow 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
   }
+  /* Linha de uma trilha na landing: vertical no celular, horizontal do `sm` em
+     diante. É um pseudo-elemento, e não borda, para poder se desenhar. */
+  .track-draw::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--line);
+    transform-origin: top left;
+    @variant sm {
+      inset: 0 0 auto;
+      width: auto;
+      height: 3px;
+    }
+  }
   /* Estação que "acende" ao ser alcançada. */
   .station-pop {
     animation: station-pop 0.3s ease-out;
@@ -438,6 +453,14 @@
     transform: scaleY(1);
   }
 }
+@keyframes track-draw {
+  from {
+    transform: var(--track-draw-from);
+  }
+  to {
+    transform: none;
+  }
+}
 @keyframes rail-station-reach {
   from {
     background-color: var(--background);
@@ -469,6 +492,20 @@
     }
     .rail-station {
       animation-name: rail-station-reach;
+    }
+    /* O fim é em pixels, não em % da tela, para a última linha terminar de se
+       desenhar mesmo em telas altas, onde ela não sobe muito. */
+    .track-draw {
+      --track-draw-from: scaleY(0);
+      view-timeline: --track-draw block;
+      @variant sm {
+        --track-draw-from: scaleX(0);
+      }
+    }
+    .track-draw::before {
+      animation: track-draw 1ms linear both;
+      animation-timeline: --track-draw;
+      animation-range: entry 50% entry calc(100% + 200px);
     }
   }
 }
