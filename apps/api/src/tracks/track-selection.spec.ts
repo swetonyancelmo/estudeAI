@@ -57,6 +57,7 @@ describe('área com mais de uma tecnologia', () => {
   it('segue a tecnologia escolhida e mantém a área', () => {
     expect(slugFor({ technology: 'java' })).toBe('backend-java');
     expect(slugFor({ technology: 'nodejs' })).toBe('backend');
+    expect(slugFor({ technology: 'python' })).toBe('backend-python');
     expect(
       chooseTrack(
         { goal: 'mercado', area: 'backend', technology: 'java' },
@@ -89,9 +90,14 @@ describe('área com mais de uma tecnologia', () => {
   it('só pergunta a tecnologia quando há mais de uma publicada', () => {
     expect(hasTechnologyChoice('backend', catalog)).toBe(true);
     expect(hasTechnologyChoice('backend')).toBe(true);
+    // Só o Node.js publicado no Backend: não há o que perguntar.
     expect(
       hasTechnologyChoice('backend', [
-        ...others,
+        ...others.map((track) =>
+          track.slug === 'backend-python'
+            ? { ...track, published: false }
+            : track,
+        ),
         { ...java, published: false },
       ]),
     ).toBe(false);

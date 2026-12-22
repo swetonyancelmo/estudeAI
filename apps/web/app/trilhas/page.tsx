@@ -41,8 +41,8 @@ export default async function TracksPage() {
           <h1>Trilhas de estudo</h1>
           <p className="text-muted-foreground max-w-2xl text-lg">
             São quatro áreas no mapa. O Frontend tem React e Angular, e o
-            Backend tem Node.js e Java. Abra uma trilha para ver todos os
-            módulos, tópicos e projetos antes de criar a sua conta.
+            Backend tem Node.js, Java e Python. Abra uma trilha para ver todos
+            os módulos, tópicos e projetos antes de criar a sua conta.
           </p>
         </div>
 
