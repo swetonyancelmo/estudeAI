@@ -28,7 +28,7 @@ const TRACKS = [
     className: "track-frontend",
     name: "Frontend",
     description: "A parte que as pessoas veem e usam: páginas, interação e interface.",
-    stops: ["HTML semântico", "CSS e layout", "JavaScript", "React", "Projeto no ar"],
+    stops: ["HTML semântico", "CSS e layout", "JavaScript", "React ou Angular", "Projeto no ar"],
   },
   {
     area: "backend",

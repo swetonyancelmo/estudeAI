@@ -14,7 +14,7 @@ Plataforma que monta um **roadmap de estudos personalizado** de Frontend, Backen
 ## O que faz
 
 - **Diagnóstico em etapas** (wizard) que define a área, o ritmo, o formato preferido de estudo e o que a pessoa já domina
-- **Trilhas curadas no banco:** o conteúdo de cada área é revisado e versionado no repositório (`apps/api/src/tracks/content`), e não gerado a cada pedido. O Backend tem duas linguagens, Node.js e Java (Spring Boot), escolhidas no wizard; os tópicos comuns às duas ficam num arquivo compartilhado
+- **Trilhas curadas no banco:** o conteúdo de cada área é revisado e versionado no repositório (`apps/api/src/tracks/content`), e não gerado a cada pedido. O Frontend tem React e Angular, e o Backend tem Node.js e Java (Spring Boot), escolhidos no wizard; os tópicos comuns a cada par ficam num arquivo compartilhado
 - **Recorte por pessoa, sem IA:** menos tempo por semana dá um roadmap mais enxuto, e os tópicos do que a pessoa já sabe entram concluídos
 - **Projeto prático em cada módulo** e duração estimada em semanas, no ritmo que a pessoa informou
 - **Justificativa escrita por IA** (Gemini), com um texto por regra de reserva: a geração nunca falha por erro de IA
@@ -85,7 +85,7 @@ Os testes da API cobrem escolha e recorte da trilha, validação do conteúdo da
 
 ## Próximos passos
 
-- **Ampliar as trilhas existentes:** o Backend já tem Node.js e Java. Os próximos, nesta ordem: Angular no Frontend, Python e C# no Backend
+- **Ampliar as trilhas existentes:** o Frontend já tem React e Angular, e o Backend, Node.js e Java. Os próximos, nesta ordem: Python e C# no Backend
 - **Mais roadmaps** além de Frontend, Backend, Fullstack e DevOps
 - Testes E2E do fluxo do wizard no front
 - Domínio próprio e saída do ambiente de testes

@@ -40,9 +40,9 @@ export default async function TracksPage() {
         <div className="flex flex-col gap-3">
           <h1>Trilhas de estudo</h1>
           <p className="text-muted-foreground max-w-2xl text-lg">
-            São quatro áreas no mapa, e o Backend tem duas linguagens: Node.js e
-            Java. Abra uma trilha para ver todos os módulos, tópicos e projetos
-            antes de criar a sua conta.
+            São quatro áreas no mapa. O Frontend tem React e Angular, e o
+            Backend tem Node.js e Java. Abra uma trilha para ver todos os
+            módulos, tópicos e projetos antes de criar a sua conta.
           </p>
         </div>
 
