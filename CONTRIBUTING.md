@@ -41,7 +41,7 @@ Cada trilha tem `modules`, cada módulo tem `topics` e um `project`. Um tópico 
 
 Trilha nova entra em `TRACK_CATALOG` (`packages/shared-types/src/tracks.ts`) com `published: false` até o conteúdo estar completo e revisado.
 
-Tópicos que não dependem de linguagem (Git, HTTP, SQL...) podem ser escritos uma vez só, em `shared-topics.json`. A trilha os usa com `{ "use": "<slug>" }` no lugar do tópico, e pode trocar apenas `prerequisites` e `required`. Corrigir um tópico ali corrige todas as trilhas que o usam.
+Tópicos que não dependem da tecnologia da trilha (Git, HTTP e SQL no Backend; HTML, CSS, JavaScript e TypeScript no Frontend) podem ser escritos uma vez só, em `shared-topics.json`. Cada slug aparece uma vez no arquivo: se duas trilhas têm versões próprias do mesmo tópico (o Frontend tem as suas de Git e terminal, por exemplo), só uma delas pode ir para lá. A trilha os usa com `{ "use": "<slug>" }` no lugar do tópico, e pode trocar apenas `prerequisites` e `required`. Corrigir um tópico ali corrige todas as trilhas que o usam.
 
 Regras que a validação cobra (veja `apps/api/src/tracks/track-content.spec.ts`): slugs únicos, pré-requisitos existentes e anteriores, nenhum tópico obrigatório dependendo de opcional, campos e valores dentro do combinado.
 

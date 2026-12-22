@@ -45,6 +45,43 @@ npm run dev
 
 - [Um problema que apareceu e como você resolveu]
 `,
+  "frontend-angular": `# [Nome do projeto]
+
+[Uma ou duas frases: o que é, para quem e o que dá para fazer.]
+
+**No ar:** [link]
+
+![Tela principal](docs/tela.png)
+
+## O que dá para fazer
+
+- [Funcionalidade 1]
+- [Funcionalidade 2]
+- [Funcionalidade 3]
+
+## Tecnologias
+
+- [Ex.: Angular, TypeScript, Angular Material]
+
+## Como rodar
+
+Pré-requisito: Node.js [versão].
+
+\`\`\`bash
+git clone [url-do-repositorio]
+cd [pasta]
+npm install
+npm start   # abre em http://localhost:4200
+\`\`\`
+
+## Configuração
+
+O endereço da API fica em \`src/environments/environment.ts\`: [o que trocar para apontar para outra API].
+
+## O que aprendi
+
+- [Um problema que apareceu e como você resolveu]
+`,
   backend: `# [Nome da API]
 
 [Uma ou duas frases: que problema a API resolve e quem a usaria.]

@@ -6,7 +6,7 @@ import type { KnownSkill, TargetArea } from "./roadmap";
 // várias trilhas, uma por tecnologia.
 
 /** Tecnologia principal de uma trilha, quando a área permite escolher. */
-export const TECHNOLOGIES = ["react", "nodejs", "java"] as const;
+export const TECHNOLOGIES = ["react", "angular", "nodejs", "java"] as const;
 export type Technology = (typeof TECHNOLOGIES)[number];
 
 /** Resposta "não sei, escolham por mim" da pergunta de tecnologia. */
@@ -15,6 +15,7 @@ export type WizardTechnology = Technology | typeof UNDECIDED_TECHNOLOGY;
 
 export const TECHNOLOGY_NAMES: Record<Technology, string> = {
   react: "React",
+  angular: "Angular",
   nodejs: "Node.js",
   java: "Java",
 };
@@ -44,6 +45,7 @@ export interface TrackCatalogEntry {
  */
 export const TRACK_CATALOG = [
   { slug: "frontend", area: "frontend", technology: "react", label: "Frontend", hint: "A biblioteca mais usada para criar interfaces na web.", published: true, skills: ["logica-programacao", "html-css", "javascript", "typescript", "git", "terminal-linux", "http-apis", "react", "nodejs", "cloud"] },
+  { slug: "frontend-angular", area: "frontend", technology: "angular", label: "Frontend Angular", hint: "O framework completo do Google, comum em empresas grandes.", published: false, skills: ["logica-programacao", "html-css", "javascript", "typescript", "git", "terminal-linux", "http-apis", "nodejs"] },
   { slug: "backend", area: "backend", technology: "nodejs", label: "Backend", hint: "JavaScript também no servidor, a mesma linguagem do navegador.", published: true, skills: ["logica-programacao", "javascript", "typescript", "git", "terminal-linux", "sql", "http-apis", "nodejs", "docker", "cloud"] },
   { slug: "backend-java", area: "backend", technology: "java", label: "Backend Java", hint: "A linguagem de bancos, governos e grandes empresas, com Spring Boot.", published: true, skills: ["git", "terminal-linux", "sql", "http-apis", "java", "docker", "cloud"] },
   { slug: "fullstack", area: "fullstack", technology: null, label: "Fullstack", hint: null, published: true, skills: ["logica-programacao", "html-css", "javascript", "typescript", "git", "terminal-linux", "sql", "http-apis", "react", "nodejs", "docker", "cloud"] },

@@ -88,6 +88,7 @@ describe('conteúdo real das trilhas (src/tracks/content)', () => {
   // "Como estudar"). Se este teste quebrar, atualize o texto de lá junto.
   it.each([
     ['frontend', 11],
+    ['frontend-angular', 9],
     ['backend', 0],
     ['backend-java', 0],
     ['fullstack', 0],
