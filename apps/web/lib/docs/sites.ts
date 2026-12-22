@@ -44,6 +44,13 @@ const SITE_NAMES: [host: string, name: string][] = [
   ["red-gate.com", "Flyway"],
   ["jetbrains.com", "IntelliJ IDEA"],
   ["rabbitmq.com", "RabbitMQ"],
+  ["python.org", "Python"],
+  ["docs.astral.sh", "uv"],
+  ["pydantic.dev", "Pydantic"],
+  ["fastapi.tiangolo.com", "FastAPI"],
+  ["sqlalchemy.org", "SQLAlchemy"],
+  ["pytest.org", "pytest"],
+  ["docs.celeryq.dev", "Celery"],
 ];
 
 function hostOf(url: string): string | null {

@@ -1,0 +1,1209 @@
+{
+  "slug": "backend-python",
+  "title": "Desenvolvimento Backend com Python",
+  "description": "Trilha completa do zero absoluto até o nível de vaga júnior em backend, usando Python 3.14, FastAPI e PostgreSQL. Ao final, você será capaz de projetar e construir APIs REST seguras e testadas, modelar bancos de dados relacionais e colocar sua aplicação no ar em containers na nuvem.",
+  "modules": [
+    {
+      "slug": "fundamentos-e-ferramentas",
+      "title": "Fundamentos da Web e Ferramentas",
+      "description": "Como a web funciona e as ferramentas básicas de todo desenvolvedor backend: Python, editor, terminal, Git e GitHub.",
+      "topics": [
+        {
+          "use": "como-a-web-funciona"
+        },
+        {
+          "slug": "ambiente-python",
+          "title": "Configurando o ambiente: Python 3.14, VS Code e o primeiro programa",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 2,
+          "knownSkill": null,
+          "prerequisites": [],
+          "searchQuery": "como instalar python e vs code para iniciantes",
+          "docs": [
+            {
+              "title": "Baixar o Python (python.org)",
+              "url": "https://www.python.org/downloads/"
+            },
+            {
+              "title": "Utilizando o interpretador Python",
+              "url": "https://docs.python.org/pt-br/3/tutorial/interpreter.html"
+            },
+            {
+              "title": "Python no Visual Studio Code",
+              "url": "https://code.visualstudio.com/docs/python/python-tutorial"
+            },
+            {
+              "title": "Instalando e gerenciando versões do Python com uv",
+              "url": "https://docs.astral.sh/uv/guides/install-python/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ambiente-python-1",
+              "question": "Depois de instalar o Python, qual comando no terminal confirma a versão instalada?",
+              "options": [
+                "python run version",
+                "python --version",
+                "pip show python",
+                "python -init"
+              ],
+              "answerIndex": 1,
+              "explanation": "O comando python --version mostra a versão do interpretador. Em alguns sistemas Linux e no macOS o comando se chama python3."
+            },
+            {
+              "id": "ambiente-python-2",
+              "question": "Como se executa pelo terminal um programa salvo no arquivo ola.py?",
+              "options": [
+                "run ola.py",
+                "python compile ola.py",
+                "python ola.py",
+                "exec ola"
+              ],
+              "answerIndex": 2,
+              "explanation": "Basta passar o nome do arquivo para o interpretador. O Python não exige uma etapa de compilação separada."
+            },
+            {
+              "id": "ambiente-python-3",
+              "question": "O que acontece quando você digita apenas python no terminal, sem nome de arquivo?",
+              "options": [
+                "O Python compila todos os arquivos .py da pasta atual",
+                "Aparece um erro dizendo que falta o nome do arquivo",
+                "O editor padrão do sistema abre um arquivo novo",
+                "Abre o modo interativo, que executa cada linha digitada"
+              ],
+              "answerIndex": 3,
+              "explanation": "Sem arquivo, o Python abre o modo interativo (o prompt >>>), ótimo para testar trechos curtos. Para sair, use exit()."
+            },
+            {
+              "id": "ambiente-python-4",
+              "question": "Por que a extensão Python do VS Code é recomendada para quem está começando?",
+              "options": [
+                "Ela traz destaque de sintaxe, sugestões, execução e depuração",
+                "Sem ela o VS Code não consegue abrir nem salvar arquivos .py",
+                "Ela converte o código Python em JavaScript para rodar no navegador",
+                "Ela instala o interpretador e dispensa baixar o Python"
+              ],
+              "answerIndex": 0,
+              "explanation": "A extensão adiciona destaque de sintaxe, autocompletar, execução e depurador. O interpretador continua sendo instalado à parte."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Como Instalar Python e VS Code em 2026 [RÁPIDO!]",
+              "url": "https://www.youtube.com/watch?v=ypVQzgocNTU",
+              "channel": "Dev Aprender | Jhonatan de Souza"
+            },
+            {
+              "title": "Curso de Python - Aula 0 - Por que Python? + Instalação e Configurações",
+              "url": "https://www.youtube.com/watch?v=NRFZFXT1JvM",
+              "channel": "Hashtag Programação"
+            }
+          ]
+        },
+        {
+          "use": "terminal-basico"
+        },
+        {
+          "use": "git-fundamentos"
+        },
+        {
+          "use": "github-repositorios-remotos"
+        },
+        {
+          "use": "linux-permissoes-processos"
+        }
+      ],
+      "project": {
+        "title": "Diário de estudos no GitHub",
+        "description": "Crie um repositório público com um README em Markdown que registre sua trilha de estudos, usando branches e pull requests para cada atualização. Exercita terminal, Git e GitHub, e vira o ponto de partida do seu portfólio.",
+        "estimatedHours": 4,
+        "deliverables": [
+          "Um repositório público no GitHub com um README.md",
+          "No README, o seu objetivo, o que está estudando agora e uma lista de tópicos concluídos",
+          "Uma pasta com o primeiro programa em Python, que roda com o comando python",
+          "Pelo menos três pull requests mesclados, um para cada atualização do diário"
+        ],
+        "steps": [
+          "Crie uma pasta para o projeto pelo terminal, entre nela e rode git init.",
+          "Escreva o README.md com um título, o seu objetivo de estudo e uma seção \"Diário\" com a data de hoje.",
+          "Faça o primeiro commit com uma mensagem que diga o que mudou, crie o repositório no GitHub e envie com git push.",
+          "Crie uma branch, adicione a pasta primeiro-programa com um arquivo ola.py que imprime uma mensagem e rode-o com python ola.py.",
+          "Envie a branch, abra um pull request no GitHub, revise as mudanças na aba Files changed e mescle.",
+          "Volte para a main, rode git pull e apague a branch antiga.",
+          "Repita o ciclo de branch, commit e pull request a cada novo tópico estudado.",
+          "Adicione um .gitignore que ignore as pastas __pycache__ e .venv e a pasta do editor (.vscode)."
+        ],
+        "doneWhen": [
+          "O README aparece formatado na página do repositório, com títulos e listas",
+          "Na aba Pull requests há pelo menos três pull requests mesclados",
+          "git log --oneline mostra commits com mensagens que explicam o que mudou",
+          "Quem clonar o repositório consegue rodar python ola.py na pasta do programa",
+          "Nenhuma pasta __pycache__ nem .venv aparece no repositório"
+        ]
+      }
+    },
+    {
+      "slug": "logica-com-python",
+      "title": "Lógica de Programação com Python",
+      "description": "Os fundamentos da programação usando Python: variáveis e tipos, decisões, repetições, funções, listas e dicionários, exceções e arquivos.",
+      "topics": [
+        {
+          "slug": "py-variaveis-tipos-operadores",
+          "title": "Python: variáveis, tipos e operadores",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "python",
+          "prerequisites": [
+            "ambiente-python"
+          ],
+          "searchQuery": "python para iniciantes variáveis tipos operadores",
+          "docs": [
+            {
+              "title": "Uma introdução informal ao Python",
+              "url": "https://docs.python.org/pt-br/3/tutorial/introduction.html"
+            },
+            {
+              "title": "Tipos embutidos",
+              "url": "https://docs.python.org/pt-br/3/library/stdtypes.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-variaveis-tipos-operadores-1",
+              "question": "Qual é o resultado de 7 // 2 em Python?",
+              "options": [
+                "3",
+                "3.5",
+                "4",
+                "3.0"
+              ],
+              "answerIndex": 0,
+              "explanation": "O operador // faz a divisão inteira e descarta a parte fracionária. Já 7 / 2 resulta em 3.5."
+            },
+            {
+              "id": "py-variaveis-tipos-operadores-2",
+              "question": "Qual é o tipo do valor devolvido por input(), mesmo quando a pessoa digita um número?",
+              "options": [
+                "int",
+                "float",
+                "bool",
+                "str"
+              ],
+              "answerIndex": 3,
+              "explanation": "input() sempre devolve texto (str). Para fazer contas, converta com int() ou float()."
+            },
+            {
+              "id": "py-variaveis-tipos-operadores-3",
+              "question": "Qual é o resultado de 2 ** 3 em Python?",
+              "options": [
+                "6",
+                "9",
+                "8",
+                "5"
+              ],
+              "answerIndex": 2,
+              "explanation": "O operador ** é a potência: 2 elevado a 3 dá 8."
+            },
+            {
+              "id": "py-variaveis-tipos-operadores-4",
+              "question": "Com nome = \"Ana\", qual linha exibe Olá, Ana! usando f-string?",
+              "options": [
+                "print(\"Olá, {nome}!\")",
+                "print(f\"Olá, {nome}!\")",
+                "print(f\"Olá, nome!\")",
+                "print(\"Olá, \" + {nome} + \"!\")"
+              ],
+              "answerIndex": 1,
+              "explanation": "A f-string começa com f antes das aspas, e o que fica entre chaves é substituído pelo valor da variável."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Python - Aula 1 - Variáveis e Operações",
+              "url": "https://www.youtube.com/watch?v=BXzKS1heLNU",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso Python #06 - Tipos Primitivos e Saída de Dados",
+              "url": "https://www.youtube.com/watch?v=hdDHg1p3YVc",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Curso de Python - Aula 2 - Textos, Strings e Exercícios",
+              "url": "https://www.youtube.com/watch?v=F6A5uGTZIhM",
+              "channel": "Hashtag Programação"
+            }
+          ]
+        },
+        {
+          "slug": "py-condicionais-lacos",
+          "title": "Python: condicionais e laços (if, for e while)",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-variaveis-tipos-operadores"
+          ],
+          "searchQuery": "python condicionais if elif else laços for while",
+          "docs": [
+            {
+              "title": "Comandos if",
+              "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html#if-statements"
+            },
+            {
+              "title": "Comandos for",
+              "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html#for-statements"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-condicionais-lacos-1",
+              "question": "Quais valores range(1, 5) produz em um laço for?",
+              "options": [
+                "1, 2, 3, 4 e 5",
+                "1, 2, 3 e 4",
+                "0, 1, 2, 3 e 4",
+                "2, 3, 4 e 5"
+              ],
+              "answerIndex": 1,
+              "explanation": "range(início, fim) começa no início e para antes do fim: o 5 não entra."
+            },
+            {
+              "id": "py-condicionais-lacos-2",
+              "question": "Em Python, o que define quais linhas pertencem ao bloco de um if?",
+              "options": [
+                "As chaves que abrem e fecham o bloco do if",
+                "A palavra end colocada no final do bloco",
+                "Os parênteses em volta da condição do if",
+                "A indentação das linhas abaixo dos dois-pontos"
+              ],
+              "answerIndex": 3,
+              "explanation": "Python usa a indentação para delimitar blocos. Todas as linhas do bloco precisam do mesmo recuo, em geral 4 espaços."
+            },
+            {
+              "id": "py-condicionais-lacos-3",
+              "question": "Qual palavra encerra um laço while na hora, mesmo com a condição ainda verdadeira?",
+              "options": [
+                "continue",
+                "pass",
+                "break",
+                "else"
+              ],
+              "answerIndex": 2,
+              "explanation": "break sai do laço imediatamente. continue apenas pula para a próxima volta, e pass não faz nada."
+            },
+            {
+              "id": "py-condicionais-lacos-4",
+              "question": "Qual palavra-chave testa uma segunda condição depois de um if que deu falso?",
+              "options": [
+                "elif",
+                "else if",
+                "elseif",
+                "case"
+              ],
+              "answerIndex": 0,
+              "explanation": "Em Python a forma é elif. Escrever else if na mesma linha é erro de sintaxe."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Python - Aula 4 - If, Condicionais e Comparações",
+              "url": "https://www.youtube.com/watch?v=t72JckahXfk",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso de Python - Aula 6 - For e estruturas de repetição",
+              "url": "https://www.youtube.com/watch?v=bdt5N8LaGBg",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso Python #014 - Estrutura de repetição while",
+              "url": "https://www.youtube.com/watch?v=LH6OIn2lBaI",
+              "channel": "Curso em Vídeo"
+            }
+          ]
+        },
+        {
+          "slug": "py-funcoes-escopo",
+          "title": "Python: funções, parâmetros e escopo",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-condicionais-lacos"
+          ],
+          "searchQuery": "python funções def parâmetros return escopo",
+          "docs": [
+            {
+              "title": "Definindo funções",
+              "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html#defining-functions"
+            },
+            {
+              "title": "Mais sobre definição de funções",
+              "url": "https://docs.python.org/pt-br/3/tutorial/controlflow.html#more-on-defining-functions"
+            },
+            {
+              "title": "Escopos e espaços de nomes do Python",
+              "url": "https://docs.python.org/pt-br/3/tutorial/classes.html#python-scopes-and-namespaces"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-funcoes-escopo-1",
+              "question": "O que uma função sem nenhum return devolve quando é chamada?",
+              "options": [
+                "0",
+                "None",
+                "False",
+                "Uma string vazia"
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem return, a função devolve None, o valor que representa ausência de resultado."
+            },
+            {
+              "id": "py-funcoes-escopo-2",
+              "question": "Com def saudar(nome, saudacao=\"Olá\"), qual chamada usa o valor padrão do segundo parâmetro?",
+              "options": [
+                "saudar()",
+                "saudar(saudacao=\"Ana\")",
+                "saudar(\"Ana\", None)",
+                "saudar(\"Ana\")"
+              ],
+              "answerIndex": 3,
+              "explanation": "Ao omitir saudacao, ele recebe o padrão \"Olá\". As outras chamadas deixam nome de fora ou passam None de propósito."
+            },
+            {
+              "id": "py-funcoes-escopo-3",
+              "question": "Uma variável criada dentro de uma função pode ser lida fora dela depois da chamada?",
+              "options": [
+                "Não: ela é local e deixa de existir quando a função termina",
+                "Sim: toda variável criada em Python é global por padrão",
+                "Sim, desde que a função tenha sido chamada pelo menos uma vez",
+                "Só se o nome da variável começar com letra maiúscula"
+              ],
+              "answerIndex": 0,
+              "explanation": "Variáveis criadas dentro da função são locais. Para levar um valor para fora, devolva-o com return."
+            },
+            {
+              "id": "py-funcoes-escopo-4",
+              "question": "Para que serve *args na definição de uma função?",
+              "options": [
+                "Receber argumentos nomeados num dicionário, como chave=valor",
+                "Multiplicar cada argumento recebido pelo valor do anterior",
+                "Receber qualquer quantidade de argumentos posicionais numa tupla",
+                "Criar uma cópia de cada argumento antes de executar a função"
+              ],
+              "answerIndex": 2,
+              "explanation": "*args junta os argumentos posicionais extras numa tupla. Para argumentos nomeados, o equivalente é **kwargs."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Python - Aula 7 - Funções e Parâmetros",
+              "url": "https://www.youtube.com/watch?v=9DVDs2wle5o",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso Python #20 - Funções (Parte 1)",
+              "url": "https://www.youtube.com/watch?v=ezfr9d7wd_k",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Curso Python #21 - Funções (Parte 2)",
+              "url": "https://www.youtube.com/watch?v=etjJ_4Eqrk8",
+              "channel": "Curso em Vídeo"
+            }
+          ]
+        },
+        {
+          "slug": "py-listas-dicionarios",
+          "title": "Python: listas, tuplas, dicionários e conjuntos",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-funcoes-escopo"
+          ],
+          "searchQuery": "python listas tuplas dicionários conjuntos",
+          "docs": [
+            {
+              "title": "Estruturas de dados",
+              "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html"
+            },
+            {
+              "title": "Dicionários",
+              "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html#dictionaries"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-listas-dicionarios-1",
+              "question": "Com frutas = [\"maçã\", \"uva\", \"pera\"], o que frutas[-1] devolve?",
+              "options": [
+                "\"maçã\"",
+                "\"uva\"",
+                "Um IndexError",
+                "\"pera\""
+              ],
+              "answerIndex": 3,
+              "explanation": "Índices negativos contam do fim: -1 é o último item da lista."
+            },
+            {
+              "id": "py-listas-dicionarios-2",
+              "question": "Qual método adiciona um item ao final de uma lista?",
+              "options": [
+                "append()",
+                "add()",
+                "push()",
+                "insert_end()"
+              ],
+              "answerIndex": 0,
+              "explanation": "lista.append(item) coloca o item no fim. add() existe em conjuntos, e push() é de outras linguagens."
+            },
+            {
+              "id": "py-listas-dicionarios-3",
+              "question": "Como ler o valor de uma chave que pode não existir num dicionário, sem gerar KeyError?",
+              "options": [
+                "precos[\"cafe\"] or 0",
+                "precos.get(\"cafe\", 0)",
+                "precos.find(\"cafe\")",
+                "precos.value(\"cafe\")"
+              ],
+              "answerIndex": 1,
+              "explanation": "get devolve o valor padrão quando a chave não existe. Já precos[\"cafe\"] lança KeyError antes de o or ser avaliado."
+            },
+            {
+              "id": "py-listas-dicionarios-4",
+              "question": "Qual a principal diferença entre uma tupla e uma lista?",
+              "options": [
+                "A tupla só guarda valores do mesmo tipo",
+                "A tupla não aceita ser percorrida com for",
+                "A tupla não muda depois de criada",
+                "A tupla guarda pares de chave e valor"
+              ],
+              "answerIndex": 2,
+              "explanation": "Tuplas são imutáveis: não dá para adicionar, remover ou trocar itens. Elas aceitam tipos misturados e podem ser percorridas com for."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de Python - Aula 3 - Inputs e Listas",
+              "url": "https://www.youtube.com/watch?v=CXwdRyCxM-g",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso de Python - Aula 5 - Dicionários",
+              "url": "https://www.youtube.com/watch?v=K8K5EBaxddU",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso Python #17 - Listas (Parte 1)",
+              "url": "https://www.youtube.com/watch?v=N1hTsbW50eM",
+              "channel": "Curso em Vídeo"
+            }
+          ]
+        },
+        {
+          "slug": "py-excecoes-arquivos",
+          "title": "Python: exceções e leitura e escrita de arquivos",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-listas-dicionarios"
+          ],
+          "searchQuery": "python try except tratamento de erros ler e escrever arquivos",
+          "docs": [
+            {
+              "title": "Erros e exceções",
+              "url": "https://docs.python.org/pt-br/3/tutorial/errors.html"
+            },
+            {
+              "title": "Lendo e escrevendo arquivos",
+              "url": "https://docs.python.org/pt-br/3/tutorial/inputoutput.html#reading-and-writing-files"
+            },
+            {
+              "title": "json: codificador e decodificador JSON",
+              "url": "https://docs.python.org/pt-br/3/library/json.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-excecoes-arquivos-1",
+              "question": "Qual exceção int(\"abc\") lança?",
+              "options": [
+                "TypeError",
+                "KeyError",
+                "ValueError",
+                "SyntaxError"
+              ],
+              "answerIndex": 2,
+              "explanation": "O tipo do argumento está certo (é texto), mas o valor não representa um número, por isso ValueError."
+            },
+            {
+              "id": "py-excecoes-arquivos-2",
+              "question": "Por que abrir arquivos com with open(...) as arquivo é a forma recomendada?",
+              "options": [
+                "O arquivo é fechado sozinho ao sair do bloco, mesmo se der erro",
+                "O arquivo é lido inteiro para a memória antes de o bloco começar",
+                "O Python cria uma cópia de segurança do arquivo antes de alterar",
+                "Só com with é possível abrir arquivos no modo de escrita"
+              ],
+              "answerIndex": 0,
+              "explanation": "O with garante que o arquivo seja fechado ao fim do bloco, inclusive quando uma exceção acontece no meio."
+            },
+            {
+              "id": "py-excecoes-arquivos-3",
+              "question": "O que o modo \"a\" faz em open(\"gastos.txt\", \"a\")?",
+              "options": [
+                "Apaga o conteúdo do arquivo antes de escrever",
+                "Escreve no fim do arquivo, mantendo o que já existia",
+                "Abre o arquivo só para leitura, sem permitir escrita",
+                "Lê o arquivo como binário em vez de texto"
+              ],
+              "answerIndex": 1,
+              "explanation": "\"a\" é de append: acrescenta ao final. O modo \"w\" é o que apaga o conteúdo antes de escrever."
+            },
+            {
+              "id": "py-excecoes-arquivos-4",
+              "question": "Num bloco try/except/finally, quando o código de finally roda?",
+              "options": [
+                "Só quando nenhuma exceção acontece no try",
+                "Só quando uma exceção é capturada no except",
+                "Apenas se o except relançar a exceção",
+                "Sempre, com ou sem exceção no try"
+              ],
+              "answerIndex": 3,
+              "explanation": "finally roda em todos os casos, por isso é o lugar de liberar recursos, como fechar conexões."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso Python #23 - Tratamento de Erros e Exceções",
+              "url": "https://www.youtube.com/watch?v=xz2B3bfNjEk",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "COMO LER E ESCREVER ARQUIVOS COM PYTHON!! - Função Open",
+              "url": "https://www.youtube.com/watch?v=ue5gTZNWn8Q",
+              "channel": "Lan Code"
+            },
+            {
+              "title": "Como Ler, Editar e Criar Arquivos de Texto com Python - [Trabalhando com Textos no Python]",
+              "url": "https://www.youtube.com/watch?v=AvUG8wZMh_E",
+              "channel": "Hashtag Programação"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Controle de gastos no terminal",
+        "description": "Escreva um programa em Python que cadastra gastos pelo terminal, guarda tudo num arquivo e mostra o total por categoria, o maior gasto e a média. Exercita variáveis, condicionais, laços, funções, listas, dicionários, exceções e arquivos.",
+        "estimatedHours": 6,
+        "deliverables": [
+          "Um repositório com o programa em Python e um README explicando como rodar",
+          "Um menu no terminal para cadastrar gasto, listar gastos, ver o resumo e sair",
+          "Um arquivo gastos.json que guarda os gastos de uma execução para a outra",
+          "Um resumo com o total geral, o total por categoria, o maior gasto e a média"
+        ],
+        "steps": [
+          "Crie o arquivo gastos.py com uma função main e um laço while que mostra o menu até a pessoa escolher sair.",
+          "Leia as opções com input() e trate cada escolha com if e elif.",
+          "Guarde cada gasto como um dicionário com descrição, categoria e valor, dentro de uma lista.",
+          "Converta o valor com float() dentro de um try/except ValueError e recuse valores que não sejam maiores que zero.",
+          "Escreva uma função para cada cálculo (total, total por categoria, maior gasto e média), recebendo a lista como parâmetro.",
+          "Compare as categorias com .lower(), para que \"Mercado\" e \"mercado\" contem juntas.",
+          "Ao sair, salve a lista em gastos.json com json.dump; ao iniciar, carregue com json.load, tratando o caso de o arquivo ainda não existir.",
+          "Mostre os valores em reais com duas casas decimais usando f-string, como f\"R$ {valor:.2f}\"."
+        ],
+        "doneWhen": [
+          "O programa roda com python gastos.py e só termina quando a pessoa escolhe sair",
+          "Um valor inválido, como um texto ou zero, é recusado com uma mensagem, sem encerrar o programa",
+          "Ao abrir o programa de novo, os gastos cadastrados antes continuam lá",
+          "Com nenhum gasto cadastrado, o resumo avisa que não há gastos em vez de dividir por zero",
+          "A função main só chama outras funções: nenhum cálculo fica escrito dentro dela"
+        ]
+      }
+    },
+    {
+      "slug": "python-para-aplicacoes",
+      "title": "Python para Aplicações",
+      "description": "Como organizar programas maiores e prepará-los para virar uma API: módulos e dependências com uv, classes, comprehensions, geradores e decorators, type hints, validação com Pydantic e código assíncrono.",
+      "topics": [
+        {
+          "slug": "py-modulos-dependencias-uv",
+          "title": "Módulos, ambientes virtuais e dependências com uv",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-funcoes-escopo"
+          ],
+          "searchQuery": "python uv ambiente virtual módulos pacotes",
+          "docs": [
+            {
+              "title": "Módulos",
+              "url": "https://docs.python.org/pt-br/3/tutorial/modules.html"
+            },
+            {
+              "title": "Ambientes virtuais e pacotes",
+              "url": "https://docs.python.org/pt-br/3/tutorial/venv.html"
+            },
+            {
+              "title": "Trabalhando com projetos no uv",
+              "url": "https://docs.astral.sh/uv/guides/projects/"
+            },
+            {
+              "title": "Gerenciando dependências no uv",
+              "url": "https://docs.astral.sh/uv/concepts/projects/dependencies/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-modulos-dependencias-uv-1",
+              "question": "Qual comando do uv adiciona a biblioteca httpx ao projeto e a registra no pyproject.toml?",
+              "options": [
+                "uv install httpx",
+                "uv add httpx",
+                "uv get httpx",
+                "uv require httpx"
+              ],
+              "answerIndex": 1,
+              "explanation": "uv add instala a biblioteca no ambiente do projeto e a registra no pyproject.toml e no uv.lock."
+            },
+            {
+              "id": "py-modulos-dependencias-uv-2",
+              "question": "Para que serve o bloco if __name__ == \"__main__\": num arquivo Python?",
+              "options": [
+                "Definir qual função o Python chama primeiro em qualquer importação",
+                "Impedir que outros arquivos importem as funções deste módulo",
+                "Rodar o código só quando o arquivo é executado direto, não importado",
+                "Marcar o arquivo como o principal do pacote no pyproject.toml"
+              ],
+              "answerIndex": 2,
+              "explanation": "Quando o arquivo é importado, __name__ é o nome do módulo; quando é executado direto, vale \"__main__\"."
+            },
+            {
+              "id": "py-modulos-dependencias-uv-3",
+              "question": "Por que cada projeto Python costuma ter o próprio ambiente virtual?",
+              "options": [
+                "Para isolar as versões das bibliotecas de cada projeto",
+                "Para o código rodar mais rápido que no Python do sistema",
+                "Porque o Python só executa arquivos dentro de um ambiente",
+                "Para poder usar mais de um editor no mesmo projeto"
+              ],
+              "answerIndex": 0,
+              "explanation": "Com um ambiente por projeto, dois projetos podem usar versões diferentes da mesma biblioteca sem conflito."
+            },
+            {
+              "id": "py-modulos-dependencias-uv-4",
+              "question": "Qual arquivo o uv cria para fixar as versões exatas de todas as dependências?",
+              "options": [
+                "requirements.txt",
+                "pyproject.toml",
+                "setup.py",
+                "uv.lock"
+              ],
+              "answerIndex": 3,
+              "explanation": "O pyproject.toml lista o que o projeto precisa; o uv.lock fixa as versões exatas, para todos instalarem o mesmo."
+            }
+          ],
+          "videos": [
+            {
+              "title": "UV: A ferramenta do Python que todo mundo está adotando",
+              "url": "https://www.youtube.com/watch?v=zjN-6Z0ltkg",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Curso Python #22 - Módulos e Pacotes",
+              "url": "https://www.youtube.com/watch?v=s3r8_Aug4y8",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Ambiente Python Moderno 2025: UV, Ruff, Pyright, pyproject.toml e VS Code",
+              "url": "https://www.youtube.com/watch?v=HuAc85cLRx0",
+              "channel": "Otávio Miranda"
+            }
+          ]
+        },
+        {
+          "slug": "py-classes-objetos",
+          "title": "Classes e objetos em Python: __init__, métodos, herança e dataclasses",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-listas-dicionarios"
+          ],
+          "searchQuery": "python orientação a objetos classes objetos herança dataclass",
+          "docs": [
+            {
+              "title": "Classes",
+              "url": "https://docs.python.org/pt-br/3/tutorial/classes.html"
+            },
+            {
+              "title": "dataclasses: classes de dados",
+              "url": "https://docs.python.org/pt-br/3/library/dataclasses.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-classes-objetos-1",
+              "question": "O que é self em um método de uma classe Python?",
+              "options": [
+                "A referência ao objeto em que o método foi chamado",
+                "Uma palavra reservada que cria um novo objeto da classe",
+                "O nome da classe, usado para chamar métodos estáticos",
+                "Uma variável global compartilhada por todos os objetos"
+              ],
+              "answerIndex": 0,
+              "explanation": "self é o primeiro parâmetro dos métodos e aponta para o objeto atual. Não é palavra reservada: é só uma convenção de nome."
+            },
+            {
+              "id": "py-classes-objetos-2",
+              "question": "Quando o método __init__ de uma classe é executado?",
+              "options": [
+                "Ao importar o módulo que define a classe",
+                "Quando o objeto é apagado da memória",
+                "Ao criar um objeto, como em Conta(\"Ana\")",
+                "Sempre que qualquer método da classe roda"
+              ],
+              "answerIndex": 2,
+              "explanation": "__init__ inicializa o objeto logo depois de ele ser criado, recebendo os argumentos passados para a classe."
+            },
+            {
+              "id": "py-classes-objetos-3",
+              "question": "Em class Gerente(Funcionario):, o que super().__init__(nome) faz dentro do __init__ de Gerente?",
+              "options": [
+                "Cria um segundo objeto do tipo Funcionario",
+                "Chama o __init__ da classe Funcionario",
+                "Apaga os atributos herdados de Funcionario",
+                "Transforma Gerente em uma classe abstrata"
+              ],
+              "answerIndex": 1,
+              "explanation": "super() dá acesso à classe mãe. Assim Gerente reaproveita a inicialização de Funcionario e só acrescenta o que é dele."
+            },
+            {
+              "id": "py-classes-objetos-4",
+              "question": "O que o decorador @dataclass gera automaticamente numa classe?",
+              "options": [
+                "Uma tabela no banco de dados para cada campo",
+                "Validação dos tipos dos campos ao criar o objeto",
+                "Getters e setters privados para cada atributo",
+                "__init__, __repr__ e __eq__ a partir dos campos"
+              ],
+              "answerIndex": 3,
+              "explanation": "@dataclass escreve esses métodos a partir dos campos anotados. Ele não valida tipos: para isso existe o Pydantic."
+            }
+          ],
+          "videos": [
+            {
+              "title": "POO para Iniciantes: Guia Definitivo - Classes, Objetos, Atributos, etc - Curso Python POO: Aula 03",
+              "url": "https://www.youtube.com/watch?v=BQsv_BkoBCU",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Python Orientado a Objetos: Criando Classes e Objetos na Prática - Curso Python POO: Aula 04",
+              "url": "https://www.youtube.com/watch?v=dJyZmwLpxnE",
+              "channel": "Curso em Vídeo"
+            },
+            {
+              "title": "Python Dataclasses - pare de criar classes desnecessárias",
+              "url": "https://www.youtube.com/watch?v=zUwZNb5Vc1U",
+              "channel": "Otávio Miranda"
+            }
+          ]
+        },
+        {
+          "slug": "py-comprehensions-geradores-decorators",
+          "title": "Comprehensions, geradores e decorators",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-listas-dicionarios"
+          ],
+          "searchQuery": "python list comprehension geradores yield decorators",
+          "docs": [
+            {
+              "title": "Compreensões de lista",
+              "url": "https://docs.python.org/pt-br/3/tutorial/datastructures.html#list-comprehensions"
+            },
+            {
+              "title": "Geradores",
+              "url": "https://docs.python.org/pt-br/3/tutorial/classes.html#generators"
+            },
+            {
+              "title": "Glossário: decorador",
+              "url": "https://docs.python.org/pt-br/3/glossary.html#term-decorator"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-comprehensions-geradores-decorators-1",
+              "question": "Qual lista [n * 2 for n in range(4) if n % 2 == 0] produz?",
+              "options": [
+                "[0, 2, 4, 6]",
+                "[2, 6]",
+                "[0, 2]",
+                "[0, 4]"
+              ],
+              "answerIndex": 3,
+              "explanation": "O filtro deixa só 0 e 2 (os pares de range(4)), e cada um é dobrado: 0 e 4."
+            },
+            {
+              "id": "py-comprehensions-geradores-decorators-2",
+              "question": "O que muda quando uma função usa yield em vez de return?",
+              "options": [
+                "Ela vira um gerador, que entrega um valor por vez sob demanda",
+                "Ela passa a devolver uma lista com todos os valores de uma vez",
+                "Ela roda em segundo plano, numa thread separada do programa",
+                "Ela só pode ser chamada uma única vez durante o programa"
+              ],
+              "answerIndex": 0,
+              "explanation": "Uma função com yield devolve um gerador. Cada valor é produzido só quando pedido, o que economiza memória."
+            },
+            {
+              "id": "py-comprehensions-geradores-decorators-3",
+              "question": "O que é um decorator como @medir_tempo colocado acima de def?",
+              "options": [
+                "Um comentário especial que o Python mostra na documentação",
+                "Uma anotação de tipo que o Python verifica ao rodar a função",
+                "Uma função que recebe a função de baixo e devolve outra no lugar",
+                "Um atalho para importar a função de outro módulo"
+              ],
+              "answerIndex": 2,
+              "explanation": "@medir_tempo equivale a escrever funcao = medir_tempo(funcao) logo depois da definição."
+            },
+            {
+              "id": "py-comprehensions-geradores-decorators-4",
+              "question": "Qual expressão cria um dicionário que liga cada nome ao seu tamanho?",
+              "options": [
+                "[nome: len(nome) for nome in nomes]",
+                "{nome: len(nome) for nome in nomes}",
+                "{len(nome) for nome in nomes}",
+                "dict(nome for len in nomes)"
+              ],
+              "answerIndex": 1,
+              "explanation": "A dict comprehension usa chaves e o par chave: valor. Sem os dois-pontos, as chaves criam um conjunto."
+            }
+          ],
+          "videos": [
+            {
+              "title": "O que é, Como Usar e para Que Serve o List Comprehension no Python?",
+              "url": "https://www.youtube.com/watch?v=M2zL6LnQwkw",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Yield em Python - Como Funciona, Generators e Problemas de Memória",
+              "url": "https://www.youtube.com/watch?v=2wUuWcfK--8",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Decorators em Python - Para que Serve o @ no Python",
+              "url": "https://www.youtube.com/watch?v=P0aW1czXHio",
+              "channel": "Hashtag Programação"
+            }
+          ]
+        },
+        {
+          "slug": "py-type-hints",
+          "title": "Type hints: anotando tipos em Python",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-classes-objetos"
+          ],
+          "searchQuery": "python type hints tipagem anotações de tipo",
+          "docs": [
+            {
+              "title": "typing: suporte para dicas de tipo",
+              "url": "https://docs.python.org/pt-br/3/library/typing.html"
+            },
+            {
+              "title": "Tipagem estática com Python",
+              "url": "https://typing.python.org/en/latest/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-type-hints-1",
+              "question": "O Python impede a execução de uma chamada que não bate com as type hints?",
+              "options": [
+                "Não: as anotações são ignoradas ao rodar e servem a ferramentas",
+                "Sim: a chamada lança TypeError antes de entrar na função",
+                "Sim, mas só quando o arquivo é executado com python -O",
+                "Não, porque o Python converte os valores para o tipo anotado"
+              ],
+              "answerIndex": 0,
+              "explanation": "As anotações não mudam a execução. Quem as usa são o editor e os verificadores de tipo, como mypy e Pyright."
+            },
+            {
+              "id": "py-type-hints-2",
+              "question": "Como anotar um parâmetro que aceita um texto ou None no Python moderno?",
+              "options": [
+                "nome: str or None",
+                "nome: Optional",
+                "nome: str | None",
+                "nome: str & None"
+              ],
+              "answerIndex": 2,
+              "explanation": "Desde o Python 3.10, a barra | une tipos. A forma antiga equivalente é Optional[str]."
+            },
+            {
+              "id": "py-type-hints-3",
+              "question": "Qual anotação descreve uma lista de números inteiros?",
+              "options": [
+                "list(int)",
+                "list[int]",
+                "[int]",
+                "int[]"
+              ],
+              "answerIndex": 1,
+              "explanation": "Os tipos genéricos usam colchetes: list[int], dict[str, float] e assim por diante."
+            },
+            {
+              "id": "py-type-hints-4",
+              "question": "Que tipo de ferramenta usa as type hints para achar erros antes de rodar o código?",
+              "options": [
+                "O próprio interpretador, ao importar o módulo",
+                "Um formatador de código, como o Black",
+                "O gerenciador de pacotes, ao instalar as libs",
+                "Um verificador de tipos, como mypy ou Pyright"
+              ],
+              "answerIndex": 3,
+              "explanation": "Verificadores de tipo analisam o código sem executá-lo e apontam, por exemplo, um texto passado onde se espera int."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Type Hints no Python: Aprenda do Jeito CERTO (Aula 1)",
+              "url": "https://www.youtube.com/watch?v=7id535KPHK8",
+              "channel": "Otávio Miranda"
+            },
+            {
+              "title": "Type Hints em Classes no Python: Aprenda de Verdade (Aula 3)",
+              "url": "https://www.youtube.com/watch?v=8OP-yni4kvE",
+              "channel": "Otávio Miranda"
+            }
+          ]
+        },
+        {
+          "slug": "py-pydantic-modelos",
+          "title": "Pydantic: modelos e validação de dados",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "python",
+          "prerequisites": [
+            "py-type-hints",
+            "py-modulos-dependencias-uv"
+          ],
+          "searchQuery": "pydantic python validação de dados basemodel",
+          "docs": [
+            {
+              "title": "Modelos (Pydantic)",
+              "url": "https://pydantic.dev/docs/validation/latest/concepts/models/"
+            },
+            {
+              "title": "Validadores (Pydantic)",
+              "url": "https://pydantic.dev/docs/validation/latest/concepts/validators/"
+            },
+            {
+              "title": "Serialização (Pydantic)",
+              "url": "https://pydantic.dev/docs/validation/latest/concepts/serialization/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-pydantic-modelos-1",
+              "question": "Com class Produto(BaseModel): preco: float, o que Produto(preco=\"abc\") faz?",
+              "options": [
+                "Cria o produto com preco igual a zero",
+                "Lança ValidationError",
+                "Cria o produto guardando o texto \"abc\"",
+                "Lança KeyError, pois falta o campo nome"
+              ],
+              "answerIndex": 1,
+              "explanation": "O Pydantic valida os dados ao criar o modelo. Como \"abc\" não vira número, ele lança ValidationError explicando o campo."
+            },
+            {
+              "id": "py-pydantic-modelos-2",
+              "question": "Por padrão, o que o Pydantic faz com Produto(preco=\"9.90\") quando preco é float?",
+              "options": [
+                "Recusa o valor porque ele veio como texto",
+                "Guarda o texto \"9.90\" sem alterar nada",
+                "Arredonda o preço para o inteiro 10",
+                "Converte o texto para o número 9.9"
+              ],
+              "answerIndex": 3,
+              "explanation": "No modo padrão, o Pydantic converte valores compatíveis, como um texto numérico para float. O modo estrito recusaria."
+            },
+            {
+              "id": "py-pydantic-modelos-3",
+              "question": "Qual método do Pydantic v2 transforma um modelo em dicionário?",
+              "options": [
+                "model_dump()",
+                "to_dict()",
+                "dict_dump()",
+                "serialize()"
+              ],
+              "answerIndex": 0,
+              "explanation": "model_dump() devolve um dicionário, e model_dump_json() devolve o texto JSON."
+            },
+            {
+              "id": "py-pydantic-modelos-4",
+              "question": "Para que serve @field_validator(\"email\") num modelo Pydantic?",
+              "options": [
+                "Tornar o campo email opcional quando vier vazio",
+                "Gerar automaticamente um email falso nos testes",
+                "Rodar uma checagem própria sobre o campo email",
+                "Criptografar o campo email antes de salvar"
+              ],
+              "answerIndex": 2,
+              "explanation": "field_validator registra uma função que confere ou ajusta o valor do campo, e pode lançar erro se ele for inválido."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Pydantic - Resolvendo um problemão do Python - Validação de Tipo de Dados",
+              "url": "https://www.youtube.com/watch?v=xcUugzK3nT8",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Pydantic no Python: valide dados sem dor",
+              "url": "https://www.youtube.com/watch?v=gqK4x79HU04",
+              "channel": "Leandro Hirt"
+            }
+          ]
+        },
+        {
+          "slug": "py-asyncio",
+          "title": "Programação assíncrona com asyncio",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "py-comprehensions-geradores-decorators"
+          ],
+          "searchQuery": "python asyncio async await programação assíncrona",
+          "docs": [
+            {
+              "title": "Corrotinas e tarefas",
+              "url": "https://docs.python.org/pt-br/3/library/asyncio-task.html"
+            },
+            {
+              "title": "asyncio: E/S assíncrona",
+              "url": "https://docs.python.org/pt-br/3/library/asyncio.html"
+            },
+            {
+              "title": "Executores (asyncio.run)",
+              "url": "https://docs.python.org/pt-br/3/library/asyncio-runner.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "py-asyncio-1",
+              "question": "O que acontece ao chamar buscar() quando a função é declarada com async def?",
+              "options": [
+                "Ela roda inteira numa thread nova e devolve o resultado",
+                "Ela devolve uma corrotina, que só roda quando aguardada",
+                "Ela executa na hora e devolve o valor do return",
+                "Ela lança erro se não estiver dentro de um try"
+              ],
+              "answerIndex": 1,
+              "explanation": "Chamar uma função async def só cria a corrotina. Ela roda quando é aguardada com await ou agendada no loop."
+            },
+            {
+              "id": "py-asyncio-2",
+              "question": "Qual função inicia o loop de eventos e roda a corrotina principal de um programa?",
+              "options": [
+                "asyncio.start(main)",
+                "await main()",
+                "asyncio.loop(main())",
+                "asyncio.run(main())"
+              ],
+              "answerIndex": 3,
+              "explanation": "asyncio.run cria o loop, roda a corrotina até o fim e fecha o loop. await só funciona dentro de outra corrotina."
+            },
+            {
+              "id": "py-asyncio-3",
+              "question": "Qual a vantagem de asyncio.gather(a(), b(), c()) sobre aguardar as três em sequência?",
+              "options": [
+                "As esperas por rede ou disco acontecem ao mesmo tempo",
+                "Cada corrotina roda num núcleo diferente do processador",
+                "As três corrotinas passam a usar menos memória",
+                "O código fica protegido contra qualquer exceção"
+              ],
+              "answerIndex": 0,
+              "explanation": "gather roda as corrotinas de forma concorrente: enquanto uma espera a rede, outra avança. Tudo continua numa thread só."
+            },
+            {
+              "id": "py-asyncio-4",
+              "question": "Por que chamar time.sleep(5) dentro de uma corrotina é um problema?",
+              "options": [
+                "Ele lança erro, pois não pode ser usado em async def",
+                "Ele faz a corrotina terminar antes de dormir",
+                "Ele trava o loop de eventos e para todas as tarefas",
+                "Ele dorme 5 milissegundos em vez de 5 segundos"
+              ],
+              "answerIndex": 2,
+              "explanation": "time.sleep bloqueia a thread inteira. Dentro de corrotinas, use await asyncio.sleep(5), que libera o loop para outras tarefas."
+            }
+          ],
+          "videos": [
+            {
+              "title": "AsyncIO e Await - Programação Assíncrona em Python",
+              "url": "https://www.youtube.com/watch?v=Pov1kt21nr8",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Entendendo async/await em Python com análise de performance",
+              "url": "https://www.youtube.com/watch?v=-eIWgi35Q8s",
+              "channel": "Di Dev"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "CLI de cotações de moedas",
+        "description": "Construa uma ferramenta de linha de comando que consulta uma API pública de cotações e mostra o valor de moedas em reais. Exercita projeto com uv, módulos, classes, type hints, Pydantic e tratamento de erros de rede.",
+        "estimatedHours": 6,
+        "deliverables": [
+          "Um projeto criado com uv init, com pyproject.toml e uv.lock no repositório",
+          "Um comando que recebe códigos de moeda, como USD EUR, e mostra a cotação de cada uma em reais",
+          "Um README com a instalação, um exemplo de uso e a API usada"
+        ],
+        "steps": [
+          "Crie o projeto com uv init cotacoes e adicione a biblioteca httpx com uv add httpx.",
+          "Separe o código em módulos: um para falar com a API, um para os modelos e o main.py, que junta tudo.",
+          "Leia os códigos de moeda da linha de comando com o módulo argparse.",
+          "Consulte a AwesomeAPI (economia.awesomeapi.com.br/json/last/USD-BRL), que é pública e não pede chave.",
+          "Descreva cada cotação com um modelo Pydantic, com campos tipados como código, nome, valor de compra e data.",
+          "Escreva uma função com type hints que busca as cotações e devolve uma lista de modelos.",
+          "Trate erros de rede, tempo esgotado e moeda desconhecida (a API responde 404) com mensagens claras em vez de um traceback.",
+          "Opcional: busque várias moedas ao mesmo tempo com httpx.AsyncClient e asyncio.gather."
+        ],
+        "doneWhen": [
+          "uv run main.py USD EUR mostra as duas cotações em reais, com duas casas decimais",
+          "Um código inexistente, como XYZ, gera uma mensagem de erro sem derrubar o programa com traceback",
+          "Sem internet, o programa avisa que não conseguiu falar com a API",
+          "Todas as funções têm type hints nos parâmetros e no retorno",
+          "Quem clonar o repositório roda o projeto só com uv sync e uv run"
+        ]
+      }
+    }
+  ]
+}
