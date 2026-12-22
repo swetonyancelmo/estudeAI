@@ -2067,6 +2067,1653 @@
           "Listar pedidos com seus itens faz um número fixo de consultas, não uma por pedido"
         ]
       }
+    },
+    {
+      "slug": "autenticacao-e-seguranca",
+      "title": "Autenticação, Autorização e Segurança com FastAPI",
+      "description": "Cadastro e login seguros na API: senhas em hash, tokens JWT com OAuth2, controle de acesso por papéis, renovação de sessão e proteção da API contra ataques comuns.",
+      "topics": [
+        {
+          "slug": "hash-senhas-python",
+          "title": "Armazenando senhas com segurança: hash com Argon2 e pwdlib",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-banco-camadas"
+          ],
+          "searchQuery": "hash de senha python argon2 bcrypt fastapi",
+          "docs": [
+            {
+              "title": "Guia de armazenamento de senhas (OWASP)",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+            },
+            {
+              "title": "OAuth2 com senha (e hashing), Bearer com tokens JWT",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/security/oauth2-jwt/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "hash-senhas-python-1",
+              "question": "Por que a senha do usuário deve ser salva como hash, e não como texto?",
+              "options": [
+                "Para que o banco ocupe menos espaço com a tabela de usuários",
+                "Para que o login fique mais rápido em bancos com muitos dados",
+                "Para que o próprio usuário possa recuperar a senha esquecida",
+                "Para que um vazamento do banco não revele as senhas originais"
+              ],
+              "answerIndex": 3,
+              "explanation": "O hash não volta para a senha original. Se o banco vazar, quem o obtém não tem as senhas em texto."
+            },
+            {
+              "id": "hash-senhas-python-2",
+              "question": "Qual destes algoritmos é próprio para hash de senhas?",
+              "options": [
+                "Argon2",
+                "MD5",
+                "SHA-1",
+                "Base64"
+              ],
+              "answerIndex": 0,
+              "explanation": "Argon2 e bcrypt foram feitos para senhas. MD5 e SHA-1 são rápidos demais, e Base64 nem é hash: é só uma codificação reversível."
+            },
+            {
+              "id": "hash-senhas-python-3",
+              "question": "Como o login confere a senha digitada se o banco só guarda o hash?",
+              "options": [
+                "Descriptografa o hash salvo e compara com o texto digitado",
+                "Calcula o hash da senha digitada e compara com o salvo",
+                "Envia a senha ao provedor do algoritmo para validação",
+                "Compara os primeiros caracteres da senha com os do hash"
+              ],
+              "answerIndex": 1,
+              "explanation": "A função verify da biblioteca refaz o hash com o mesmo sal e parâmetros guardados no hash e compara os resultados."
+            },
+            {
+              "id": "hash-senhas-python-4",
+              "question": "Por que o Argon2 e o bcrypt são propositalmente lentos?",
+              "options": [
+                "Porque geram hashes maiores, que precisam de mais disco",
+                "Porque precisam consultar o banco a cada tentativa",
+                "Para encarecer ataques que testam milhões de senhas",
+                "Porque usam a internet para buscar um valor aleatório"
+              ],
+              "answerIndex": 2,
+              "explanation": "Um login legítimo calcula um hash só. Quem tenta adivinhar precisa calcular bilhões, e a lentidão torna isso caro."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI - Rest API com Python - Aula 04: Criar conta de usuário, Schemas e Criptografia",
+              "url": "https://www.youtube.com/watch?v=GmigfELFbn4",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "#43 - FastAPI Python - Hash BCrypt Senha",
+              "url": "https://www.youtube.com/watch?v=9lfOSj5s9GU",
+              "channel": "Rogerio Silva"
+            }
+          ]
+        },
+        {
+          "slug": "jwt-oauth2-fastapi",
+          "title": "Autenticação com JWT no FastAPI: OAuth2PasswordBearer e PyJWT",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "hash-senhas-python"
+          ],
+          "searchQuery": "fastapi jwt autenticação oauth2 login",
+          "docs": [
+            {
+              "title": "Segurança: primeiros passos",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/security/first-steps/"
+            },
+            {
+              "title": "Obter o usuário atual",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/security/get-current-user/"
+            },
+            {
+              "title": "OAuth2 com senha (e hashing), Bearer com tokens JWT",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/security/oauth2-jwt/"
+            },
+            {
+              "title": "Introdução ao JWT",
+              "url": "https://www.jwt.io/introduction"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "jwt-oauth2-fastapi-1",
+              "question": "O que OAuth2PasswordBearer(tokenUrl=\"token\") faz numa rota FastAPI?",
+              "options": [
+                "Gera um token novo a cada requisição recebida pela rota",
+                "Lê o token do cabeçalho Authorization: Bearer da requisição",
+                "Criptografa o corpo da resposta com a senha do usuário",
+                "Cria sozinho a rota /token que faz o login da pessoa"
+              ],
+              "answerIndex": 1,
+              "explanation": "Ele extrai o token do cabeçalho e responde 401 se não houver um. A rota /token, que faz o login, você mesmo escreve."
+            },
+            {
+              "id": "jwt-oauth2-fastapi-2",
+              "question": "Por que não se deve guardar a senha ou dados sensíveis dentro de um JWT?",
+              "options": [
+                "O token fica grande demais e o navegador recusa o cabeçalho",
+                "O PyJWT apaga do token os campos que parecem senhas",
+                "Um token com senha expira no mesmo instante em que é criado",
+                "O conteúdo do token é só codificado e qualquer um pode ler"
+              ],
+              "answerIndex": 3,
+              "explanation": "A assinatura impede alterações, mas não esconde nada: o payload é Base64URL e qualquer um decodifica."
+            },
+            {
+              "id": "jwt-oauth2-fastapi-3",
+              "question": "O que o PyJWT faz ao decodificar um token cuja claim exp já passou?",
+              "options": [
+                "Lança ExpiredSignatureError e o token é recusado",
+                "Devolve o conteúdo e deixa a checagem para a rota",
+                "Renova o token sozinho por mais trinta minutos",
+                "Ignora a claim exp se a assinatura estiver certa"
+              ],
+              "answerIndex": 0,
+              "explanation": "jwt.decode confere a expiração e lança ExpiredSignatureError, que é um InvalidTokenError. A API então responde 401."
+            },
+            {
+              "id": "jwt-oauth2-fastapi-4",
+              "question": "Qual resposta a API deve dar quando a rota exige login e o token não foi enviado?",
+              "options": [
+                "403 Forbidden",
+                "400 Bad Request",
+                "401 Unauthorized",
+                "422 Unprocessable Entity"
+              ],
+              "answerIndex": 2,
+              "explanation": "401 significa que falta autenticação válida. 403 é para quem está autenticado, mas não tem permissão."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Autenticação e Autorização com tokens JWT | Aula 06",
+              "url": "https://www.youtube.com/watch?v=wGZzEoO7e9s",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Curso de FastAPI - Rest API com Python - Aula 06: Autenticação, OAuth2 e JWT Tokens",
+              "url": "https://www.youtube.com/watch?v=qqGkshRzw_g",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "JWT (JSON Web Token - Autenticação e Segurança) // Dicionário do Programador",
+              "url": "https://www.youtube.com/watch?v=Gyq-yeot8qM",
+              "channel": "Código Fonte TV"
+            }
+          ]
+        },
+        {
+          "slug": "autorizacao-papeis-fastapi",
+          "title": "Autorização por papéis: dependências que checam o usuário",
+          "level": "avancado",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-oauth2-fastapi"
+          ],
+          "searchQuery": "fastapi controle de acesso papéis admin",
+          "docs": [
+            {
+              "title": "Obter o usuário atual",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/security/get-current-user/"
+            },
+            {
+              "title": "Escopos OAuth2",
+              "url": "https://fastapi.tiangolo.com/pt/advanced/security/oauth2-scopes/"
+            },
+            {
+              "title": "OWASP API Security Top 10 (2023)",
+              "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "autorizacao-papeis-fastapi-1",
+              "question": "Qual status a API deve devolver quando um cliente logado tenta criar um produto, ação só de administrador?",
+              "options": [
+                "401 Unauthorized",
+                "400 Bad Request",
+                "405 Method Not Allowed",
+                "403 Forbidden"
+              ],
+              "answerIndex": 3,
+              "explanation": "A pessoa está autenticada, mas não tem permissão para a ação: isso é 403."
+            },
+            {
+              "id": "autorizacao-papeis-fastapi-2",
+              "question": "Qual a forma idiomática de exigir papel de administrador em várias rotas no FastAPI?",
+              "options": [
+                "Uma dependência que pega o usuário atual e lança 403 se não for admin",
+                "Um if no começo de cada rota que lê o token e confere o papel à mão",
+                "Um campo admin=True no decorador de cada rota que precisa da regra",
+                "Uma tabela no banco que lista as rotas que cada usuário pode chamar"
+              ],
+              "answerIndex": 0,
+              "explanation": "A dependência exigir_admin depende de get_usuario_atual e é reaproveitada em cada rota, sem repetir código."
+            },
+            {
+              "id": "autorizacao-papeis-fastapi-3",
+              "question": "Um cliente pede GET /pedidos/42, mas o pedido 42 é de outra pessoa. O que fazer?",
+              "options": [
+                "Devolver o pedido, pois o cliente está autenticado com token",
+                "Buscar o pedido filtrando pelo id do usuário e responder 404",
+                "Responder 500, porque houve um erro de permissão na consulta",
+                "Devolver o pedido sem os itens, só com os dados do cabeçalho"
+              ],
+              "answerIndex": 1,
+              "explanation": "Estar logado não dá acesso a qualquer objeto. Filtrar pelo dono evita a falha BOLA, e o 404 nem confirma que o pedido existe."
+            },
+            {
+              "id": "autorizacao-papeis-fastapi-4",
+              "question": "Onde o papel do usuário (cliente ou admin) deve ser conferido?",
+              "options": [
+                "No frontend, escondendo os botões de quem não é administrador do site",
+                "Só no cadastro, gravando o papel num cookie do navegador",
+                "No servidor, a cada requisição, a partir do usuário autenticado",
+                "No banco, com uma trigger que bloqueia a rota proibida"
+              ],
+              "answerIndex": 2,
+              "explanation": "Esconder botões ajuda a interface, mas qualquer um pode chamar a API direto. A regra vale só se o servidor conferir."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI - Rest API com Python - Aula 07: Bloqueio de Endpoints para Usuários Autenticados",
+              "url": "https://www.youtube.com/watch?v=UdaHy0pxTl4",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "17  - FastApi Tutorial - Controle de acesso por papeis",
+              "url": "https://www.youtube.com/watch?v=FKCdg33KpTs",
+              "channel": "PSenna"
+            }
+          ]
+        },
+        {
+          "slug": "refresh-token-fastapi",
+          "title": "Renovação de sessão com refresh token",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-oauth2-fastapi"
+          ],
+          "searchQuery": "refresh token jwt explicado",
+          "docs": [
+            {
+              "title": "O que é um refresh token (OAuth 2.0)",
+              "url": "https://oauth.net/2/refresh-tokens/"
+            },
+            {
+              "title": "Gerenciamento de sessão (OWASP)",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "refresh-token-fastapi-1",
+              "question": "Por que usar um token de acesso curto junto com um refresh token?",
+              "options": [
+                "O token curto deixa as requisições da API mais rápidas",
+                "O refresh token dispensa a senha no primeiro login",
+                "Assim o servidor não precisa mais validar a assinatura",
+                "Um token roubado vale pouco tempo e a pessoa segue logada"
+              ],
+              "answerIndex": 3,
+              "explanation": "O token de acesso expira em minutos; o refresh token, guardado com mais cuidado, pede um novo sem obrigar outro login."
+            },
+            {
+              "id": "refresh-token-fastapi-2",
+              "question": "O que é rotação de refresh token?",
+              "options": [
+                "Gerar um novo token de acesso a cada requisição feita à API pelo cliente",
+                "Alternar entre duas chaves de assinatura a cada hora do dia",
+                "Trocar o refresh token por um novo a cada uso, anulando o antigo",
+                "Guardar o refresh token em vários cookies ao mesmo tempo"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com rotação, um refresh token roubado e usado depois do dono é detectado, porque o antigo já não vale."
+            },
+            {
+              "id": "refresh-token-fastapi-3",
+              "question": "Por que guardar o hash do refresh token no banco, e não o token em si?",
+              "options": [
+                "Para um vazamento do banco não entregar tokens válidos",
+                "Para o token caber numa coluna menor do banco de dados",
+                "Porque o JWT não pode ser salvo como texto no PostgreSQL",
+                "Para o servidor conseguir ler a data de validade do token"
+              ],
+              "answerIndex": 0,
+              "explanation": "É a mesma lógica das senhas: o servidor compara o hash do token recebido com o guardado."
+            },
+            {
+              "id": "refresh-token-fastapi-4",
+              "question": "O que o logout deve fazer num sistema com refresh tokens?",
+              "options": [
+                "Só apagar o token de acesso guardado no navegador",
+                "Revogar o refresh token no servidor, além de apagar no cliente",
+                "Trocar a chave de assinatura usada pelos tokens de todos os usuários",
+                "Esperar o token de acesso expirar sozinho no servidor"
+              ],
+              "answerIndex": 1,
+              "explanation": "Apagar só no cliente deixa o refresh token válido para quem o copiou. Revogar no servidor encerra a sessão de verdade."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Tornando o sistema de autenticação robusto | Aula 09",
+              "url": "https://www.youtube.com/watch?v=eynaelPPwI4",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Estratégias de autenticação entre front-end e back-end com JWT (cookies storage)",
+              "url": "https://www.youtube.com/watch?v=YcH2kxqK3nc",
+              "channel": "Rocketseat"
+            }
+          ]
+        },
+        {
+          "slug": "seguranca-owasp-api-python",
+          "title": "Segurança de APIs no FastAPI: OWASP, CORS e limites",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-rotas-crud"
+          ],
+          "searchQuery": "owasp api security top 10",
+          "docs": [
+            {
+              "title": "OWASP API Security Top 10 (2023)",
+              "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+            },
+            {
+              "title": "CORS (FastAPI)",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/cors/"
+            },
+            {
+              "title": "Segurança de APIs REST (OWASP)",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "seguranca-owasp-api-python-1",
+              "question": "Um usuário troca o id na URL e consegue ver o pedido de outro cliente. Qual risco do OWASP API Top 10 é esse?",
+              "options": [
+                "Falha de autorização por objeto (BOLA)",
+                "Injeção de SQL na consulta de pedidos",
+                "Falta de limite de requisições por usuário",
+                "Configuração de CORS aberta demais"
+              ],
+              "answerIndex": 0,
+              "explanation": "BOLA (Broken Object Level Authorization) é o primeiro da lista: a API não confere se o objeto pertence a quem pede."
+            },
+            {
+              "id": "seguranca-owasp-api-python-2",
+              "question": "Para que serve o CORSMiddleware do FastAPI?",
+              "options": [
+                "Bloquear qualquer requisição que não venha do navegador",
+                "Dizer ao navegador quais origens podem chamar a API",
+                "Criptografar o tráfego entre o frontend e a API",
+                "Limitar quantas requisições cada IP faz por minuto"
+              ],
+              "answerIndex": 1,
+              "explanation": "CORS é uma regra do navegador. O middleware responde quais origens, métodos e cabeçalhos são aceitos; não protege contra chamadas fora do navegador."
+            },
+            {
+              "id": "seguranca-owasp-api-python-3",
+              "question": "Por que limitar a quantidade de requisições por IP (rate limiting) no login?",
+              "options": [
+                "Para economizar espaço na tabela de usuários do banco",
+                "Para o token JWT expirar mais rápido depois do login",
+                "Para dificultar ataques que testam muitas senhas seguidas",
+                "Para o navegador guardar a senha com mais segurança"
+              ],
+              "answerIndex": 2,
+              "explanation": "Sem limite, um atacante tenta milhares de senhas por minuto. Com limite, o ataque fica lento e chama atenção nos logs."
+            },
+            {
+              "id": "seguranca-owasp-api-python-4",
+              "question": "Por que a API não deve devolver o stack trace do Python numa resposta de erro 500?",
+              "options": [
+                "Ele deixa a resposta grande demais para o navegador",
+                "Ele faz o cliente repetir a requisição sem parar",
+                "Ele impede que o erro apareça nos logs do servidor",
+                "Ele revela detalhes internos que ajudam um atacante"
+              ],
+              "answerIndex": 3,
+              "explanation": "Caminhos, versões e trechos de código ajudam a planejar um ataque. O detalhe vai para o log; o cliente recebe uma mensagem genérica."
+            }
+          ],
+          "videos": [
+            {
+              "title": "OWASP API Security Top 10: Um guia para a implementação de Back-Ends mais seguros!",
+              "url": "https://www.youtube.com/watch?v=4gu8wRzjJaE",
+              "channel": "Canal dotNET"
+            },
+            {
+              "title": "SEGURANÇA DE APIs na prática: COMO ENCONTRAR VULNERABILIDADES com OWASP",
+              "url": "https://www.youtube.com/watch?v=h-cl_VMWpmo",
+              "channel": "Alura"
+            },
+            {
+              "title": "OWASP API Security Top 10: recomendações importantes para tornar suas APIs mais seguras | Março 24",
+              "url": "https://www.youtube.com/watch?v=VdVAfHa2Di8",
+              "channel": "DevOps Heroes"
+            }
+          ]
+        },
+        {
+          "slug": "oauth-login-social-python",
+          "title": "Login social com OAuth 2.0 no FastAPI (Google e GitHub)",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-oauth2-fastapi"
+          ],
+          "searchQuery": "oauth 2.0 login social google explicado",
+          "docs": [
+            {
+              "title": "Integração do Authlib com FastAPI",
+              "url": "https://docs.authlib.org/en/latest/oauth2/client/web/fastapi.html"
+            },
+            {
+              "title": "OAuth 2.0 para aplicações web (Google)",
+              "url": "https://developers.google.com/identity/protocols/oauth2/web-server"
+            },
+            {
+              "title": "Autorizar aplicativos OAuth (GitHub)",
+              "url": "https://docs.github.com/pt/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+            },
+            {
+              "title": "OAuth 2.0",
+              "url": "https://oauth.net/2/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "oauth-login-social-python-1",
+              "question": "No fluxo de código de autorização do OAuth 2.0, o que o Google devolve para a URL de callback da sua API?",
+              "options": [
+                "A senha da conta Google da pessoa, criptografada",
+                "O perfil completo da pessoa, já em formato JSON",
+                "Um JWT assinado com a chave secreta da sua API",
+                "Um código temporário que a API troca por tokens"
+              ],
+              "answerIndex": 3,
+              "explanation": "O callback recebe um código de uso único. A API o troca por tokens numa chamada servidor a servidor, usando o client secret."
+            },
+            {
+              "id": "oauth-login-social-python-2",
+              "question": "Para que serve o parâmetro state no início do fluxo OAuth?",
+              "options": [
+                "Proteger o callback contra CSRF, conferindo o valor na volta",
+                "Guardar a URL para onde o usuário volta depois de fazer o logout",
+                "Informar ao provedor o país e o idioma do usuário",
+                "Escolher quais dados do perfil a API quer receber"
+              ],
+              "answerIndex": 0,
+              "explanation": "A API gera um valor aleatório, guarda na sessão e confere quando o provedor redireciona de volta. Quem escolhe os dados é o scope."
+            },
+            {
+              "id": "oauth-login-social-python-3",
+              "question": "Onde deve ficar o client secret do app registrado no Google ou no GitHub?",
+              "options": [
+                "No código do frontend, para o navegador fazer o login",
+                "Num arquivo JSON público do repositório do projeto",
+                "Só no servidor, lido de uma variável de ambiente",
+                "No README, para quem clonar conseguir testar o login"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com o client secret, qualquer um se passa pela sua aplicação. Ele nunca vai para o navegador nem para o repositório."
+            },
+            {
+              "id": "oauth-login-social-python-4",
+              "question": "Depois do login social, qual o caminho comum para a API?",
+              "options": [
+                "Repassar ao frontend o token do Google, para ele enviar em toda requisição",
+                "Achar ou criar o usuário pelo e-mail e emitir o próprio JWT",
+                "Salvar a senha do Google na tabela de usuários da API",
+                "Pedir à pessoa que crie também uma senha local no site"
+              ],
+              "answerIndex": 1,
+              "explanation": "O provedor só confirma quem a pessoa é. A partir daí a API segue com os próprios tokens, como no login com senha."
+            }
+          ],
+          "videos": [
+            {
+              "title": "OAuth 2 // Dicionário do Programador",
+              "url": "https://www.youtube.com/watch?v=z-RuvnMlw34",
+              "channel": "Código Fonte TV"
+            },
+            {
+              "title": "Entenda de vez OAuth 2.0 e OpenID Connect",
+              "url": "https://www.youtube.com/watch?v=XAMsFZmJWng",
+              "channel": "Gbrottas"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Login e papéis na API de e-commerce",
+        "description": "Adicione à API da loja cadastro e login com senhas em hash, tokens JWT e dois papéis, cliente e administrador, de forma que só administradores gerenciem produtos e cada cliente veja apenas os próprios pedidos. Exercita hash de senhas, OAuth2 com JWT e dependências de autorização.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "A API de e-commerce do módulo anterior com as rotas de cadastro e login",
+          "Uma migration do Alembic que cria a tabela de usuários com o papel de cada um",
+          "As dependências de segurança (usuário atual e exigir administrador) num módulo próprio",
+          "Um README com o passo a passo para conseguir um token e chamar uma rota protegida"
+        ],
+        "steps": [
+          "Adicione as dependências com uv add pyjwt \"pwdlib[argon2]\".",
+          "Crie o modelo e a migration de usuário, com e-mail único, senha em hash e papel (cliente ou admin).",
+          "No cadastro, gere o hash da senha com o pwdlib; a senha pura nunca é salva nem devolvida.",
+          "Crie a rota POST /token, que recebe um OAuth2PasswordRequestForm, confere a senha e devolve um JWT com o e-mail no sub, o papel numa claim e expiração curta.",
+          "Escreva a dependência get_usuario_atual com OAuth2PasswordBearer: ela decodifica o token com o PyJWT e responde 401 quando ele é inválido ou expirou.",
+          "Escreva a dependência exigir_admin, que usa get_usuario_atual e responde 403 a quem não é administrador, e aplique-a às rotas de criar, editar e remover produtos.",
+          "Na listagem de pedidos, filtre pelo usuário autenticado, e responda 404 a um pedido de outra pessoa.",
+          "Leia a chave de assinatura do JWT das Settings, a partir de uma variável de ambiente."
+        ],
+        "doneWhen": [
+          "Uma chamada sem token a uma rota protegida devolve 401",
+          "Um cliente que tenta criar um produto recebe 403",
+          "Um cliente não consegue ver o pedido de outro cliente",
+          "No banco, as senhas aparecem só como hash do Argon2",
+          "Um token expirado ou com a assinatura alterada é recusado",
+          "A chave do JWT não está escrita no repositório"
+        ]
+      }
+    },
+    {
+      "slug": "testes-e-qualidade",
+      "title": "Testes e Qualidade de Código",
+      "description": "Testes automatizados com pytest e o TestClient do FastAPI, testes com banco real, padronização do código com Ruff e integração contínua para entregar código confiável.",
+      "topics": [
+        {
+          "slug": "pytest-testes-unitarios",
+          "title": "Testes unitários com pytest",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "py-classes-objetos"
+          ],
+          "searchQuery": "pytest tutorial testes unitários python",
+          "docs": [
+            {
+              "title": "Primeiros passos com o pytest",
+              "url": "https://docs.pytest.org/en/stable/getting-started.html"
+            },
+            {
+              "title": "Usando fixtures",
+              "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html"
+            },
+            {
+              "title": "Parametrizando testes",
+              "url": "https://docs.pytest.org/en/stable/how-to/parametrize.html"
+            },
+            {
+              "title": "Escrevendo asserts",
+              "url": "https://docs.pytest.org/en/stable/how-to/assert.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "pytest-testes-unitarios-1",
+              "question": "Como o pytest encontra os testes de um projeto por padrão?",
+              "options": [
+                "Por funções marcadas com o decorador @pytest.test",
+                "Por qualquer função escrita dentro da pasta src do projeto",
+                "Por arquivos test_*.py com funções que começam com test_",
+                "Pela lista de testes declarada na seção [tool.pytest] do pyproject.toml"
+              ],
+              "answerIndex": 2,
+              "explanation": "O pytest procura arquivos test_*.py ou *_test.py e, dentro deles, funções e métodos cujo nome começa com test."
+            },
+            {
+              "id": "pytest-testes-unitarios-2",
+              "question": "Como se verifica no pytest que calcular_media([]) lança ValueError?",
+              "options": [
+                "with pytest.raises(ValueError): calcular_media([])",
+                "assert calcular_media([]) == ValueError",
+                "pytest.expect(ValueError, calcular_media([]))",
+                "assert raises ValueError in calcular_media([])"
+              ],
+              "answerIndex": 0,
+              "explanation": "pytest.raises é um gerenciador de contexto: o teste passa só se o bloco lançar a exceção indicada."
+            },
+            {
+              "id": "pytest-testes-unitarios-3",
+              "question": "Para que serve uma fixture do pytest?",
+              "options": [
+                "Marcar testes que devem ser ignorados na execução normal",
+                "Preparar dados ou recursos que os testes recebem como parâmetro",
+                "Medir quanto tempo cada teste leva para terminar a execução",
+                "Gerar relatórios em HTML com o resultado de todos os testes do projeto"
+              ],
+              "answerIndex": 1,
+              "explanation": "O teste declara a fixture pelo nome do parâmetro e o pytest a entrega pronta. Com yield, a fixture também limpa no fim."
+            },
+            {
+              "id": "pytest-testes-unitarios-4",
+              "question": "O que @pytest.mark.parametrize permite fazer?",
+              "options": [
+                "Rodar os testes em paralelo, em vários processos",
+                "Ler os parâmetros do teste das variáveis de ambiente do sistema",
+                "Repetir o teste até ele passar pelo menos uma vez",
+                "Rodar o mesmo teste com vários conjuntos de entradas"
+              ],
+              "answerIndex": 3,
+              "explanation": "Cada conjunto de valores vira um caso separado no relatório, sem copiar o teste."
+            }
+          ],
+          "videos": [
+            {
+              "title": "PyTest - testes profissionais para seus códigos Python",
+              "url": "https://www.youtube.com/watch?v=FW-mYXr2M8w",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Pytest: Uma introdução - Live de Python #167",
+              "url": "https://www.youtube.com/watch?v=MjQCvJmc31A",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Pytest Fixtures - Live de Python #168",
+              "url": "https://www.youtube.com/watch?v=sidi9Z_IkLU",
+              "channel": "Eduardo Mendes"
+            }
+          ]
+        },
+        {
+          "slug": "fastapi-testes-de-api",
+          "title": "Testando rotas do FastAPI com TestClient",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "pytest-testes-unitarios",
+            "fastapi-banco-camadas"
+          ],
+          "searchQuery": "fastapi testes testclient pytest",
+          "docs": [
+            {
+              "title": "Testando (FastAPI)",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/testing/"
+            },
+            {
+              "title": "Testando dependências com sobreposições",
+              "url": "https://fastapi.tiangolo.com/pt/advanced/testing-dependencies/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "fastapi-testes-de-api-1",
+              "question": "O que o TestClient do FastAPI permite fazer?",
+              "options": [
+                "Gerar os testes sozinho a partir da documentação /docs",
+                "Abrir um navegador e clicar nas telas da aplicação",
+                "Medir o tempo de resposta da API em produção",
+                "Chamar as rotas da API nos testes sem subir um servidor"
+              ],
+              "answerIndex": 3,
+              "explanation": "O TestClient, baseado no HTTPX, envia requisições direto para o app, e o teste confere status e JSON."
+            },
+            {
+              "id": "fastapi-testes-de-api-2",
+              "question": "Como trocar a sessão do banco real por uma de teste em todas as rotas?",
+              "options": [
+                "app.dependencies.replace(get_session, get_session_teste)",
+                "app.dependency_overrides[get_session] = get_session_teste",
+                "get_session.override(app, new=get_session_teste)",
+                "TestClient(app, dependencies={get_session: get_session_teste})"
+              ],
+              "answerIndex": 1,
+              "explanation": "dependency_overrides é um dicionário: onde a rota pede get_session, o FastAPI passa a chamar a versão de teste."
+            },
+            {
+              "id": "fastapi-testes-de-api-3",
+              "question": "Num teste de POST /tarefas com título vazio, o que conferir na resposta?",
+              "options": [
+                "Que o status é 200 e a tarefa volta sem título",
+                "Que o servidor caiu e o teste terminou lançando uma exceção",
+                "Que o status é 422 e o corpo aponta o campo título",
+                "Que o status é 500, já que o dado veio errado"
+              ],
+              "answerIndex": 2,
+              "explanation": "Dados inválidos devem dar 422 com o detalhe do campo. Testar o caso de erro é tão importante quanto o caminho feliz."
+            },
+            {
+              "id": "fastapi-testes-de-api-4",
+              "question": "Por que cada teste deve começar com o banco num estado conhecido?",
+              "options": [
+                "Para o resultado não depender da ordem dos testes",
+                "Para o pytest conseguir rodar os testes em paralelo",
+                "Porque o TestClient só funciona com o banco vazio",
+                "Para os testes ocuparem menos espaço no disco"
+              ],
+              "answerIndex": 0,
+              "explanation": "Se um teste depende do que outro gravou, ele quebra quando roda sozinho ou noutra ordem. Fixtures que limpam o banco resolvem."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Configuração do ambiente e hello world com testes | Aula 01",
+              "url": "https://www.youtube.com/watch?v=f6bkf67lXLo",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Teste de software em Python com FastAPI utilizando pytest e MagicMock",
+              "url": "https://www.youtube.com/watch?v=-wtCc38bGSw",
+              "channel": "Leonardo Crestani"
+            }
+          ]
+        },
+        {
+          "slug": "testes-integracao-postgres-python",
+          "title": "Testes de integração com PostgreSQL real",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-testes-de-api",
+            "docker-postgres-local"
+          ],
+          "searchQuery": "testes de integração python postgres docker pytest",
+          "docs": [
+            {
+              "title": "Escopo de fixtures (pytest)",
+              "url": "https://docs.pytest.org/en/stable/how-to/fixtures.html#scope-sharing-fixtures-across-classes-modules-packages-or-session"
+            },
+            {
+              "title": "Criar contêineres de serviço PostgreSQL",
+              "url": "https://docs.github.com/pt/actions/tutorials/use-containerized-services/create-postgresql-service-containers"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "testes-integracao-postgres-python-1",
+              "question": "Por que testar com um PostgreSQL real em vez de um banco em memória como o SQLite?",
+              "options": [
+                "Porque o SQLAlchemy não consegue se conectar a um banco SQLite",
+                "Para pegar diferenças de SQL e de tipos do banco de produção",
+                "Porque o pytest só roda testes que usam o PostgreSQL",
+                "Para os testes rodarem mais rápido que num banco em memória"
+              ],
+              "answerIndex": 1,
+              "explanation": "SQLite e PostgreSQL diferem em tipos, restrições e funções. Um teste que passa num pode falhar no outro."
+            },
+            {
+              "id": "testes-integracao-postgres-python-2",
+              "question": "Qual escopo de fixture evita subir um container de banco novo a cada teste?",
+              "options": [
+                "scope=\"function\"",
+                "scope=\"test\"",
+                "scope=\"session\"",
+                "scope=\"each\""
+              ],
+              "answerIndex": 2,
+              "explanation": "Com scope=\"session\", a fixture roda uma vez para toda a execução. O padrão, function, roda a cada teste."
+            },
+            {
+              "id": "testes-integracao-postgres-python-3",
+              "question": "Como isolar os testes que usam o mesmo banco real?",
+              "options": [
+                "Rodar todos os testes dentro de uma única transação",
+                "Criar um usuário diferente do banco para cada teste",
+                "Apagar o container do banco depois de cada asserção",
+                "Desfazer com rollback o que cada teste gravou"
+              ],
+              "answerIndex": 3,
+              "explanation": "Uma transação por teste, desfeita no fim, deixa o banco limpo para o próximo sem recriar nada."
+            },
+            {
+              "id": "testes-integracao-postgres-python-4",
+              "question": "No GitHub Actions, como ter um PostgreSQL disponível para os testes do job?",
+              "options": [
+                "Declarar o banco em services no workflow",
+                "Instalar o PostgreSQL pelo pip no passo de testes",
+                "Usar o banco de produção com um usuário de teste",
+                "Rodar alembic upgrade head sem banco nenhum"
+              ],
+              "answerIndex": 0,
+              "explanation": "Os contêineres de serviço sobem junto com o job, e os testes se conectam a eles como a qualquer banco."
+            }
+          ],
+          "videos": [
+            {
+              "title": "[PySE 2018] Pytest + Docker: um jeito fácil de ter testes de integração",
+              "url": "https://www.youtube.com/watch?v=T2HNwlbaszs",
+              "channel": "Python Sudeste 2018"
+            },
+            {
+              "title": "Testcontainers: O segredo do reuso de containers",
+              "url": "https://www.youtube.com/watch?v=3NUIiOD-KvQ",
+              "channel": "Full Cycle"
+            }
+          ]
+        },
+        {
+          "slug": "ruff-formatacao-lint",
+          "title": "Padronização de código Python com Ruff",
+          "level": "iniciante",
+          "required": false,
+          "estimatedHours": 2,
+          "knownSkill": null,
+          "prerequisites": [
+            "py-modulos-dependencias-uv"
+          ],
+          "searchQuery": "ruff python lint format",
+          "docs": [
+            {
+              "title": "Ruff",
+              "url": "https://docs.astral.sh/ruff/"
+            },
+            {
+              "title": "O linter do Ruff",
+              "url": "https://docs.astral.sh/ruff/linter/"
+            },
+            {
+              "title": "O formatador do Ruff",
+              "url": "https://docs.astral.sh/ruff/formatter/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ruff-formatacao-lint-1",
+              "question": "Qual comando do Ruff aponta problemas no código, como imports não usados?",
+              "options": [
+                "ruff check",
+                "ruff format",
+                "ruff lint --all",
+                "ruff test"
+              ],
+              "answerIndex": 0,
+              "explanation": "ruff check roda o linter; com --fix, ele corrige sozinho o que for seguro."
+            },
+            {
+              "id": "ruff-formatacao-lint-2",
+              "question": "O que ruff format faz?",
+              "options": [
+                "Procura erros de lógica e avisa onde o código vai quebrar",
+                "Reescreve o código num estilo padrão de formatação",
+                "Converte o código para a versão mais nova do Python",
+                "Remove do projeto os arquivos que não são importados"
+              ],
+              "answerIndex": 1,
+              "explanation": "O formatador cuida de espaços, aspas e quebras de linha, para que todo o time escreva no mesmo estilo."
+            },
+            {
+              "id": "ruff-formatacao-lint-3",
+              "question": "Onde se costuma configurar o Ruff de um projeto?",
+              "options": [
+                "No arquivo requirements.txt do projeto",
+                "Num comentário no topo de cada arquivo .py",
+                "Na seção [tool.ruff] do pyproject.toml",
+                "Nas variáveis de ambiente do sistema"
+              ],
+              "answerIndex": 2,
+              "explanation": "Ali se define, por exemplo, o tamanho de linha e quais regras ligar."
+            },
+            {
+              "id": "ruff-formatacao-lint-4",
+              "question": "Por que rodar o Ruff também na integração contínua?",
+              "options": [
+                "Para o Ruff corrigir os testes que falharam no CI",
+                "Para o deploy só acontecer em horário comercial",
+                "Para o GitHub gerar a documentação do projeto",
+                "Para barrar código fora do padrão antes do merge"
+              ],
+              "answerIndex": 3,
+              "explanation": "No CI, a regra vale para todo mundo, mesmo para quem esqueceu de rodar o Ruff na própria máquina."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Ruff: lint e format no Python",
+              "url": "https://www.youtube.com/watch?v=zL92D9A2vEA",
+              "channel": "Leandro Hirt"
+            },
+            {
+              "title": "Ambiente Python Moderno 2025: VS Code, Ruff, Pyright, pyproject.toml e Venv",
+              "url": "https://www.youtube.com/watch?v=QTw5eB6GTM8",
+              "channel": "Otávio Miranda"
+            },
+            {
+              "title": "MyPy e Ruff no Python: Tipagem, Lint e Pré-Commit para Evitar Bugs em Produção",
+              "url": "https://www.youtube.com/watch?v=_FFKA5pqdYo",
+              "channel": "Leonardo Leite"
+            }
+          ]
+        },
+        {
+          "slug": "github-actions-ci-python",
+          "title": "Integração contínua com GitHub Actions, uv e pytest",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "pytest-testes-unitarios",
+            "github-repositorios-remotos"
+          ],
+          "searchQuery": "github actions python pytest integração contínua",
+          "docs": [
+            {
+              "title": "Compilar e testar Python",
+              "url": "https://docs.github.com/pt/actions/tutorials/build-and-test-code/python"
+            },
+            {
+              "title": "Usando o uv no GitHub Actions",
+              "url": "https://docs.astral.sh/uv/guides/integration/github/"
+            },
+            {
+              "title": "Entendendo o GitHub Actions",
+              "url": "https://docs.github.com/pt/actions/get-started/understand-github-actions"
+            },
+            {
+              "title": "Sintaxe de fluxo de trabalho",
+              "url": "https://docs.github.com/pt/actions/reference/workflows-and-actions/workflow-syntax"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "github-actions-ci-python-1",
+              "question": "Onde ficam os arquivos de workflow do GitHub Actions num repositório?",
+              "options": [
+                ".github/workflows",
+                ".github/pipelines",
+                "ci/github-workflows",
+                ".actions"
+              ],
+              "answerIndex": 0,
+              "explanation": "Cada arquivo YAML dentro de .github/workflows é um workflow."
+            },
+            {
+              "id": "github-actions-ci-python-2",
+              "question": "Num workflow com uv, qual sequência instala o projeto e roda os testes?",
+              "options": [
+                "pip install uv e depois python -m unittest",
+                "uv add pytest e depois uv test",
+                "uv lock e depois pytest --uv",
+                "uv sync --locked e depois uv run pytest"
+              ],
+              "answerIndex": 3,
+              "explanation": "uv sync instala exatamente o que está no uv.lock, e uv run executa o pytest dentro do ambiente do projeto."
+            },
+            {
+              "id": "github-actions-ci-python-3",
+              "question": "Por que usar --locked no uv sync do CI?",
+              "options": [
+                "Para impedir que outros jobs usem o mesmo cache",
+                "Para instalar só as dependências de desenvolvimento",
+                "Para falhar se o uv.lock não bater com o pyproject.toml",
+                "Para travar o repositório até o fim da execução"
+              ],
+              "answerIndex": 2,
+              "explanation": "Sem --locked, o uv poderia atualizar o lock no CI. Com ele, um lock esquecido vira erro visível."
+            },
+            {
+              "id": "github-actions-ci-python-4",
+              "question": "Qual evento faz um workflow rodar a cada pull request aberto ou atualizado?",
+              "options": [
+                "on: merge_request",
+                "on: pull_request",
+                "on: pr_update",
+                "on: review_requested"
+              ],
+              "answerIndex": 1,
+              "explanation": "pull_request dispara ao abrir e ao atualizar o PR; push dispara a cada envio para uma branch."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Automatizando os testes com Integração Contínua (CI) - GH-Actions | Aula 12",
+              "url": "https://www.youtube.com/watch?v=n4EBcc1Mafo",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Configurando Integração contínua para o nosso pacote Python com GitHub Actions #CodaComigo",
+              "url": "https://www.youtube.com/watch?v=1C6Pe3Wy7Mc",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Criando um Workflow AUTOMATIZADO de CI com o Github Actions",
+              "url": "https://www.youtube.com/watch?v=F51HlrEeedw",
+              "channel": "Fernanda Kipper"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce testada com CI",
+        "description": "Cubra a API da loja com testes unitários dos serviços, testes das rotas com o TestClient e testes dos fluxos de login e pedidos, rodando a cada push no GitHub Actions. Exercita pytest, fixtures, sobreposição de dependências, Ruff e integração contínua.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Testes unitários do serviço de pedidos, com o repositório substituído por um dublê",
+          "Testes das rotas com o TestClient, incluindo respostas de erro",
+          "Um workflow do GitHub Actions em .github/workflows que roda o Ruff e o pytest",
+          "Um selo do workflow no README mostrando se os testes passam"
+        ],
+        "steps": [
+          "Adicione as ferramentas como dependências de desenvolvimento com uv add --dev pytest ruff.",
+          "Escreva testes unitários do serviço de pedidos (pedido criado, estoque insuficiente e produto inexistente) usando um repositório falso em memória.",
+          "Dê nomes que descrevem o comportamento e siga o padrão preparar, executar e verificar em cada teste.",
+          "Crie no conftest.py uma fixture client com o TestClient e use app.dependency_overrides para apontar a sessão para um banco de teste.",
+          "Teste as rotas de produtos conferindo o status e o JSON de sucesso, de validação (422) e de recurso inexistente (404).",
+          "Teste as regras de acesso: sem token a resposta é 401, e um cliente que tenta criar produto recebe 403.",
+          "Crie o workflow com astral-sh/setup-uv, uv sync --locked, uv run ruff check e uv run pytest, disparado em push e pull request.",
+          "Quebre um teste de propósito, envie e veja o workflow falhar; depois corrija."
+        ],
+        "doneWhen": [
+          "uv run pytest passa na sua máquina e no GitHub Actions",
+          "O serviço de pedidos tem testes para o caminho feliz e para estoque insuficiente",
+          "Os testes das rotas cobrem ao menos uma resposta 422 e uma 404",
+          "Há testes provando que as rotas de administrador recusam um cliente",
+          "Um push com um teste quebrado ou com erro do Ruff deixa o workflow vermelho"
+        ]
+      }
+    },
+    {
+      "slug": "producao-e-arquitetura",
+      "title": "Deploy, Escalabilidade e Arquitetura",
+      "description": "Empacotar a API em imagem Docker, publicar na nuvem e conhecer as técnicas que tornam um backend observável, rápido e sustentável: logs, cache, tarefas em segundo plano e arquitetura em camadas.",
+      "topics": [
+        {
+          "slug": "dockerfile-compose-python",
+          "title": "Dockerfile e Docker Compose para aplicações FastAPI",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "docker",
+          "prerequisites": [
+            "docker-postgres-local",
+            "pydantic-settings-configuracao"
+          ],
+          "searchQuery": "dockerfile python fastapi docker compose",
+          "docs": [
+            {
+              "title": "FastAPI em contêineres (Docker)",
+              "url": "https://fastapi.tiangolo.com/pt/deployment/docker/"
+            },
+            {
+              "title": "Usando o uv no Docker",
+              "url": "https://docs.astral.sh/uv/guides/integration/docker/"
+            },
+            {
+              "title": "Docker Compose",
+              "url": "https://docs.docker.com/compose/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "dockerfile-compose-python-1",
+              "question": "Por que copiar o pyproject.toml e o uv.lock e instalar as dependências antes de copiar o código?",
+              "options": [
+                "Porque o uv não consegue instalar nada depois que o código foi copiado",
+                "Para a imagem final não incluir o arquivo pyproject.toml",
+                "Porque o Dockerfile só aceita um COPY depois de cada RUN",
+                "Para o Docker reaproveitar o cache dessa camada quando só o código muda"
+              ],
+              "answerIndex": 3,
+              "explanation": "Cada instrução vira uma camada. Se os arquivos de dependência não mudaram, o Docker pula a instalação e o build fica rápido."
+            },
+            {
+              "id": "dockerfile-compose-python-2",
+              "question": "Qual instrução define o comando que sobe a API quando o container inicia?",
+              "options": [
+                "RUN fastapi run app/main.py --port 80",
+                "ENTRY fastapi dev app/main.py",
+                "CMD [\"fastapi\", \"run\", \"app/main.py\"]",
+                "EXPOSE fastapi run app/main.py"
+              ],
+              "answerIndex": 2,
+              "explanation": "RUN executa durante o build; CMD define o que roda ao iniciar o container. Em produção, use fastapi run, e não fastapi dev."
+            },
+            {
+              "id": "dockerfile-compose-python-3",
+              "question": "No docker-compose.yml, como a API acha o banco que está no serviço db?",
+              "options": [
+                "Usando localhost, pois tudo roda na mesma máquina",
+                "Usando db como host na URL de conexão",
+                "Pelo IP do computador, configurado à mão",
+                "Pela porta 5432 publicada no host com ports"
+              ],
+              "answerIndex": 1,
+              "explanation": "O Compose cria uma rede em que cada serviço é encontrado pelo nome. Dentro do container, localhost é o próprio container."
+            },
+            {
+              "id": "dockerfile-compose-python-4",
+              "question": "Por que não colocar o .env com senhas dentro da imagem Docker?",
+              "options": [
+                "Qualquer um com acesso à imagem conseguiria ler as senhas",
+                "O Docker apaga os arquivos ocultos durante o build",
+                "A imagem com .env não consegue rodar em outro sistema operacional",
+                "O .env deixa o container lento ao iniciar"
+              ],
+              "answerIndex": 0,
+              "explanation": "As camadas da imagem podem ser inspecionadas. Passe os segredos como variáveis de ambiente ao rodar, e liste o .env no .dockerignore."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Dockerizando a nossa aplicação e introduzindo o PostgreSQL | Aula 11",
+              "url": "https://www.youtube.com/watch?v=faf7jhti5tg",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Dockerize sua API Python com FastAPI + Docker Compose",
+              "url": "https://www.youtube.com/watch?v=4dXoJ22HGg4",
+              "channel": "DeltaOps"
+            }
+          ]
+        },
+        {
+          "slug": "deploy-api-fastapi",
+          "title": "Deploy de uma API FastAPI e PostgreSQL em uma plataforma de nuvem",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "cloud",
+          "prerequisites": [
+            "dockerfile-compose-python"
+          ],
+          "searchQuery": "deploy fastapi render postgres",
+          "docs": [
+            {
+              "title": "Deploy de uma API FastAPI (Render)",
+              "url": "https://render.com/docs/deploy-fastapi"
+            },
+            {
+              "title": "PostgreSQL gerenciado (Render)",
+              "url": "https://render.com/docs/postgresql"
+            },
+            {
+              "title": "Conceitos de implantação (FastAPI)",
+              "url": "https://fastapi.tiangolo.com/pt/deployment/concepts/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "deploy-api-fastapi-1",
+              "question": "Por que a API deve escutar na porta da variável de ambiente PORT na plataforma de nuvem?",
+              "options": [
+                "Porque a porta 8000 é bloqueada por todos os navegadores",
+                "Para o banco de dados saber em qual porta deve responder",
+                "A plataforma define a porta e manda o tráfego para ela",
+                "Porque o FastAPI só aceita portas definidas por variável"
+              ],
+              "answerIndex": 2,
+              "explanation": "Plataformas como o Render escolhem a porta. Ler PORT, como em --port $PORT, faz a API funcionar em qualquer uma."
+            },
+            {
+              "id": "deploy-api-fastapi-2",
+              "question": "Quando rodar as migrations do Alembic num deploy?",
+              "options": [
+                "Antes de a nova versão da API começar a atender",
+                "Só quando algum usuário relatar um erro de tabela",
+                "Uma vez por dia, num horário com pouco acesso",
+                "Nunca: o SQLAlchemy cria as tabelas sozinho"
+              ],
+              "answerIndex": 0,
+              "explanation": "O código novo espera o banco já no formato novo. Muitas plataformas têm um comando de pré-deploy para isso."
+            },
+            {
+              "id": "deploy-api-fastapi-3",
+              "question": "Onde ficam a URL do banco e a chave do JWT na plataforma de nuvem?",
+              "options": [
+                "Num arquivo .env enviado junto no repositório",
+                "Nas variáveis de ambiente configuradas no painel",
+                "Escritas no Dockerfile com a instrução ENV",
+                "Num comentário no main.py, fora do código"
+              ],
+              "answerIndex": 1,
+              "explanation": "A plataforma injeta as variáveis ao iniciar, e as Settings do pydantic-settings as leem."
+            },
+            {
+              "id": "deploy-api-fastapi-4",
+              "question": "Para que serve o health check configurado na plataforma?",
+              "options": [
+                "Medir quantos usuários novos se cadastram na API a cada dia",
+                "Renovar o certificado HTTPS da API todo mês",
+                "Reiniciar o banco de dados quando ele fica lento",
+                "Saber se a API está no ar e só mandar tráfego se estiver"
+              ],
+              "answerIndex": 3,
+              "explanation": "A plataforma chama uma rota como /health. Se ela falhar, a versão nova não entra no ar ou a instância é reiniciada."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de FastAPI 2025 - Fazendo deploy da aplicação no Fly.io | Aula 13",
+              "url": "https://www.youtube.com/watch?v=pZxOSOHmDtg",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "#49 - FastAPI: Deploy API com Docker na RENDER",
+              "url": "https://www.youtube.com/watch?v=0t9CtGOeb7w",
+              "channel": "Rogerio Silva"
+            }
+          ]
+        },
+        {
+          "slug": "logs-observabilidade-python",
+          "title": "Logs, health checks e observabilidade em Python",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-rotas-crud"
+          ],
+          "searchQuery": "python logging observabilidade opentelemetry",
+          "docs": [
+            {
+              "title": "Guia de logging",
+              "url": "https://docs.python.org/pt-br/3/howto/logging.html"
+            },
+            {
+              "title": "logging: registro de eventos",
+              "url": "https://docs.python.org/pt-br/3/library/logging.html"
+            },
+            {
+              "title": "OpenTelemetry para Python",
+              "url": "https://opentelemetry.io/docs/languages/python/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "logs-observabilidade-python-1",
+              "question": "Qual é a forma recomendada de obter um logger num módulo Python?",
+              "options": [
+                "logger = logging.Logger(__name__, \"INFO\")",
+                "logger = print.logger()",
+                "logger = logging.new(__file__)",
+                "logger = logging.getLogger(__name__)"
+              ],
+              "answerIndex": 3,
+              "explanation": "getLogger(__name__) cria um logger com o nome do módulo, o que mostra de onde veio cada mensagem."
+            },
+            {
+              "id": "logs-observabilidade-python-2",
+              "question": "Sem configuração, a partir de qual nível o logging do Python mostra mensagens?",
+              "options": [
+                "DEBUG",
+                "WARNING",
+                "INFO",
+                "CRITICAL"
+              ],
+              "answerIndex": 1,
+              "explanation": "O padrão é WARNING: mensagens de DEBUG e INFO só aparecem depois de configurar um nível mais baixo."
+            },
+            {
+              "id": "logs-observabilidade-python-3",
+              "question": "Por que preferir logs estruturados (por exemplo, em JSON) em produção?",
+              "options": [
+                "Ocupam menos espaço que o texto puro em qualquer caso",
+                "Escondem os dados sensíveis sem nenhuma configuração",
+                "Ficam fáceis de filtrar e buscar por campo nas ferramentas",
+                "Deixam a aplicação mais rápida que com logs em texto"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com campos como rota, status e id da requisição, dá para achar todos os erros de uma rota sem procurar em texto livre."
+            },
+            {
+              "id": "logs-observabilidade-python-4",
+              "question": "O que nunca deve ir para um log da aplicação?",
+              "options": [
+                "Senhas, tokens e dados pessoais completos",
+                "O id da requisição que deu erro",
+                "O tempo que a rota levou para responder ao cliente",
+                "O nível e o horário da mensagem"
+              ],
+              "answerIndex": 0,
+              "explanation": "Logs são lidos por muita gente e guardados por muito tempo. Segredos e dados pessoais ali viram vazamento."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Logging em Python - Como Criar Logs dos Seus Programas",
+              "url": "https://www.youtube.com/watch?v=Z7ojOhYdolk",
+              "channel": "Hashtag Programação"
+            },
+            {
+              "title": "Como criar logs em Python? - Live de Python #198 [Logging, Loguru, Sentry]",
+              "url": "https://www.youtube.com/watch?v=PGAOqAWuwC0",
+              "channel": "Eduardo Mendes"
+            },
+            {
+              "title": "Introdução a observabilidade com OpenTelemetry | Live de Python #261",
+              "url": "https://www.youtube.com/watch?v=9mifCIFhtIQ",
+              "channel": "Eduardo Mendes"
+            }
+          ]
+        },
+        {
+          "slug": "cache-redis-python",
+          "title": "Cache com Redis em Python: expiração e invalidação",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-banco-camadas"
+          ],
+          "searchQuery": "redis cache python",
+          "docs": [
+            {
+              "title": "Guia do redis-py (Python)",
+              "url": "https://redis.io/docs/latest/develop/clients/redis-py/"
+            },
+            {
+              "title": "Comando SET (expiração com EX)",
+              "url": "https://redis.io/docs/latest/commands/set/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cache-redis-python-1",
+              "question": "No padrão cache-aside, o que a API faz quando o dado não está no cache?",
+              "options": [
+                "Responde 404 até o cache ser preenchido por outro processo",
+                "Busca no banco, grava no cache e devolve o resultado",
+                "Espera o Redis buscar sozinho o dado no PostgreSQL",
+                "Devolve um valor vazio e agenda a busca para depois"
+              ],
+              "answerIndex": 1,
+              "explanation": "A aplicação consulta o cache primeiro; na falta, busca no banco e guarda o resultado para as próximas leituras."
+            },
+            {
+              "id": "cache-redis-python-2",
+              "question": "Para que serve o parâmetro ex em r.set(\"produtos\", dados, ex=60)?",
+              "options": [
+                "Guarda a chave por no máximo 60 leituras",
+                "Limita o valor a 60 kilobytes de tamanho",
+                "Repete a gravação a cada 60 segundos",
+                "Faz a chave expirar após 60 segundos"
+              ],
+              "answerIndex": 3,
+              "explanation": "Com expiração, um dado desatualizado some sozinho, mesmo que a invalidação falhe."
+            },
+            {
+              "id": "cache-redis-python-3",
+              "question": "Um produto teve o preço alterado. O que fazer com o cache da listagem?",
+              "options": [
+                "Apagar a chave da listagem para ela ser refeita",
+                "Nada: o cache sempre lê o valor novo do banco",
+                "Reiniciar o Redis para limpar todas as chaves",
+                "Esperar o próximo deploy da API para limpar tudo"
+              ],
+              "answerIndex": 0,
+              "explanation": "O Redis não sabe que o banco mudou. Apagar a chave na escrita faz a próxima leitura buscar o preço novo."
+            },
+            {
+              "id": "cache-redis-python-4",
+              "question": "Que tipo de dado é um bom candidato a cache?",
+              "options": [
+                "O saldo da conta, que muda a cada compra",
+                "A senha do usuário, para o login ser rápido",
+                "Dados lidos com frequência e que mudam pouco",
+                "Respostas que são diferentes a cada requisição"
+              ],
+              "answerIndex": 2,
+              "explanation": "Um catálogo de produtos é o exemplo clássico: muita leitura e pouca escrita."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Cache de Dados #2 – Como Configurar e Usar Redis Cache na Prática",
+              "url": "https://www.youtube.com/watch?v=YGYwPA13XL0",
+              "channel": "Python Brasil"
+            },
+            {
+              "title": "Redis com Python - 2 Sobre o Redis (Parte 1)",
+              "url": "https://www.youtube.com/watch?v=dY7zH5BAQC4",
+              "channel": "Programador Lhama"
+            },
+            {
+              "title": "Redis (O Banco de Dados em Memória mais Popular do Mundo) // Dicionário do Programador",
+              "url": "https://www.youtube.com/watch?v=HMEwYxXFTjM",
+              "channel": "Código Fonte TV"
+            }
+          ]
+        },
+        {
+          "slug": "tarefas-segundo-plano-celery",
+          "title": "Tarefas em segundo plano: BackgroundTasks e Celery",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-banco-camadas"
+          ],
+          "searchQuery": "celery python tarefas em segundo plano fastapi",
+          "docs": [
+            {
+              "title": "Tarefas em segundo plano (FastAPI)",
+              "url": "https://fastapi.tiangolo.com/pt/tutorial/background-tasks/"
+            },
+            {
+              "title": "Primeiros passos com o Celery",
+              "url": "https://docs.celeryq.dev/en/stable/getting-started/first-steps-with-celery.html"
+            },
+            {
+              "title": "Tarefas no Celery",
+              "url": "https://docs.celeryq.dev/en/stable/userguide/tasks.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "tarefas-segundo-plano-celery-1",
+              "question": "Quando BackgroundTasks.add_task executa a função agendada?",
+              "options": [
+                "Depois que a resposta é enviada ao cliente",
+                "Antes de a rota começar a ser executada",
+                "Num servidor separado, em outra máquina",
+                "Só quando a aplicação for reiniciada"
+              ],
+              "answerIndex": 0,
+              "explanation": "A tarefa roda no mesmo processo, logo após a resposta. É bom para trabalhos curtos, como enviar um e-mail."
+            },
+            {
+              "id": "tarefas-segundo-plano-celery-2",
+              "question": "Por que usar o Celery em vez de BackgroundTasks para enviar milhares de e-mails?",
+              "options": [
+                "O Celery envia os e-mails sem precisar de servidor SMTP",
+                "As tarefas ficam numa fila e rodam em workers separados da API",
+                "O BackgroundTasks não consegue chamar nenhuma função que receba parâmetros",
+                "O Celery deixa cada requisição da API mais rápida"
+              ],
+              "answerIndex": 1,
+              "explanation": "Com fila e workers, o trabalho pesado não disputa recursos com a API, e uma tarefa que falha pode ser repetida."
+            },
+            {
+              "id": "tarefas-segundo-plano-celery-3",
+              "question": "No Celery, o que é o broker, como o Redis ou o RabbitMQ?",
+              "options": [
+                "O banco onde ficam os usuários e os pedidos da API",
+                "O processo que executa o código de cada tarefa",
+                "O painel que mostra os gráficos das tarefas",
+                "A fila que leva as tarefas da API até os workers"
+              ],
+              "answerIndex": 3,
+              "explanation": "A API publica a tarefa no broker, e os workers a retiram de lá para executar."
+            },
+            {
+              "id": "tarefas-segundo-plano-celery-4",
+              "question": "Por que uma tarefa que pode ser reexecutada deve ser idempotente?",
+              "options": [
+                "Para rodar mais rápido quando há muitas tarefas paradas na fila",
+                "Para o worker não precisar se conectar ao broker",
+                "Para que repetir não duplique o efeito, como cobrar duas vezes",
+                "Para a tarefa não precisar receber nenhum parâmetro"
+              ],
+              "answerIndex": 2,
+              "explanation": "Filas podem entregar a mesma tarefa mais de uma vez. Uma tarefa idempotente confere se o trabalho já foi feito antes de fazer."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Distribuição e agendamento de tarefas com Python e Celery | py_live #010",
+              "url": "https://www.youtube.com/watch?v=G7PTQMtVVQk",
+              "channel": "PycodeBR"
+            },
+            {
+              "title": "O que é um Sistema de Filas? + Uso do Celery",
+              "url": "https://www.youtube.com/watch?v=-SxhhYKkhaU",
+              "channel": "Canal DevPro"
+            },
+            {
+              "title": "Executando Tarefas em Segundo Plano com FastAPI",
+              "url": "https://www.youtube.com/watch?v=oSqLwN8smAM",
+              "channel": "PalancaCode"
+            }
+          ]
+        },
+        {
+          "slug": "solid-arquitetura-camadas-python",
+          "title": "SOLID e arquitetura em camadas em aplicações Python",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "fastapi-banco-camadas"
+          ],
+          "searchQuery": "solid python princípios arquitetura em camadas",
+          "docs": [
+            {
+              "title": "Princípios de arquitetura",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+            },
+            {
+              "title": "typing.Protocol",
+              "url": "https://docs.python.org/pt-br/3/library/typing.html#typing.Protocol"
+            },
+            {
+              "title": "abc: classes base abstratas",
+              "url": "https://docs.python.org/pt-br/3/library/abc.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "solid-arquitetura-camadas-python-1",
+              "question": "O que diz o princípio da responsabilidade única (o S do SOLID)?",
+              "options": [
+                "Cada classe deve ter um único método público e nenhum privado",
+                "Cada classe ou módulo deve ter um só motivo para mudar",
+                "Cada projeto deve ter uma única camada de código",
+                "Cada função deve ser chamada de um só lugar"
+              ],
+              "answerIndex": 1,
+              "explanation": "Se uma classe muda por motivos diferentes, como regra de negócio e formato do banco, ela faz coisas demais."
+            },
+            {
+              "id": "solid-arquitetura-camadas-python-2",
+              "question": "Como aplicar a inversão de dependência num serviço de pedidos do FastAPI?",
+              "options": [
+                "O serviço recebe o repositório pronto, de preferência pela abstração",
+                "O serviço cria o próprio repositório e a sessão do banco dentro dele",
+                "O repositório passa a importar e chamar o serviço de pedidos",
+                "As rotas acessam o banco direto, sem serviço no meio"
+              ],
+              "answerIndex": 0,
+              "explanation": "Recebendo o repositório de fora, o serviço não depende do banco concreto, e nos testes recebe um repositório falso."
+            },
+            {
+              "id": "solid-arquitetura-camadas-python-3",
+              "question": "Para que serve um typing.Protocol como RepositorioPedidos?",
+              "options": [
+                "Criar uma tabela no banco com os campos declarados",
+                "Executar os métodos de forma assíncrona e paralela",
+                "Descrever os métodos esperados, sem exigir herança",
+                "Impedir que a classe seja usada em outros módulos"
+              ],
+              "answerIndex": 2,
+              "explanation": "Qualquer classe com os mesmos métodos satisfaz o Protocol, e o verificador de tipos confere isso."
+            },
+            {
+              "id": "solid-arquitetura-camadas-python-4",
+              "question": "Qual o ganho prático de separar rotas, serviços e repositórios?",
+              "options": [
+                "A API passa a responder mais rápido em todas as rotas",
+                "O banco de dados deixa de precisar de migrations",
+                "O FastAPI passa a gerar sozinho a documentação de cada camada",
+                "Testar as regras de negócio sem HTTP e sem banco de verdade"
+              ],
+              "answerIndex": 3,
+              "explanation": "As regras ficam no serviço, que se testa com dublês. Rotas e repositórios ficam finos e fáceis de trocar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Princípios de SOLID com Python: Exemplos Simples e Práticos!",
+              "url": "https://www.youtube.com/watch?v=Y8iXloKJxRk",
+              "channel": "Guilherme"
+            },
+            {
+              "title": "SOLID (O básico para você programar melhor) // Dicionário do Programador",
+              "url": "https://www.youtube.com/watch?v=mkx0CdWiPRA",
+              "channel": "Código Fonte TV"
+            },
+            {
+              "title": "Orientação a Objetos em Python (Remake) - Aula 6 - SOLID (S) - Responsabilidade Única",
+              "url": "https://www.youtube.com/watch?v=MdTs8Kpy0ps",
+              "channel": "Programador Lhama"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce em produção",
+        "description": "Empacote a API da loja numa imagem Docker, suba tudo localmente com Docker Compose e publique API e banco na nuvem com variáveis de ambiente seguras, documentando o processo no README. Para quem fez os opcionais, adicione logs estruturados, cache do catálogo no Redis e e-mail de confirmação de pedido em segundo plano.",
+        "estimatedHours": 10,
+        "deliverables": [
+          "Um Dockerfile que gera a imagem da API com o uv",
+          "Um docker-compose.yml que sobe a API e o PostgreSQL juntos",
+          "A API publicada numa URL pública, ligada a um PostgreSQL gerenciado",
+          "Um README com a arquitetura, as variáveis de ambiente e o passo a passo do deploy"
+        ],
+        "steps": [
+          "Escreva o Dockerfile a partir de uma imagem python slim, copie o uv da imagem oficial, instale as dependências com uv sync --locked --no-dev antes de copiar o código e rode a API sem ser root.",
+          "Adicione um .dockerignore com .venv, .env e __pycache__, para nada disso entrar na imagem.",
+          "Monte o docker-compose.yml com a API e o PostgreSQL, passando a URL do banco e a chave do JWT por variáveis de ambiente.",
+          "Faça o container rodar alembic upgrade head antes de iniciar a API e confira, com docker compose up --build, que as tabelas são criadas no banco vazio.",
+          "Crie um PostgreSQL gerenciado numa plataforma de nuvem e publique a API apontando para ele, com as variáveis configuradas no painel.",
+          "Crie uma rota GET /health e configure-a como health check na plataforma, se ela oferecer.",
+          "Opcional: guarde em cache no Redis a listagem de produtos, com expiração, e apague a chave quando um produto mudar.",
+          "Opcional: ao confirmar um pedido, envie o e-mail de confirmação com BackgroundTasks ou numa tarefa do Celery, fora da requisição."
+        ],
+        "doneWhen": [
+          "docker compose up --build sobe API e banco do zero, sem passos manuais",
+          "A imagem final não contém o .env, o .venv da sua máquina nem as dependências de desenvolvimento",
+          "A API responde numa URL pública e grava os dados no banco gerenciado",
+          "Nenhuma senha ou chave está escrita no repositório ou na imagem",
+          "O README permite a outra pessoa rodar o projeto e repetir o deploy"
+        ]
+      }
     }
   ]
 }

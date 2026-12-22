@@ -239,6 +239,8 @@ export const OFFICIAL_DOC_HOSTS = [
   'sqlalchemy.org',
   'pytest.org',
   'docs.celeryq.dev',
+  'render.com',
+  'authlib.org',
   'yaml.org',
   'json.org',
   'about.gitlab.com',
