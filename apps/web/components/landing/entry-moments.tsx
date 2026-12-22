@@ -13,7 +13,15 @@ import { MOMENTS, saveMoment } from "@/lib/wizard/moments";
  * Quem não tem conta vai para o cadastro; quem já tem sessão, direto para o
  * diagnóstico.
  */
-export function EntryMoments() {
+export function EntryMoments({
+  onHover,
+  onFocus,
+}: {
+  /** Opção sob o mouse; `null` quando ele sai da lista. No toque, não dispara. */
+  onHover: (id: EntryMoment | null) => void;
+  /** Opção com foco de teclado; `null` quando o foco sai da lista. */
+  onFocus: (id: EntryMoment | null) => void;
+}) {
   const router = useRouter();
 
   function choose(event: React.MouseEvent, id: EntryMoment) {
@@ -32,12 +40,26 @@ export function EntryMoments() {
       <p id="momento" className="font-semibold">
         Em que momento você está?
       </p>
-      <ul className="flex flex-col gap-2.5">
+      {/* A saída é da lista, não do item: assim o vão entre as opções não pisca. */}
+      <ul
+        className="flex flex-col gap-2.5"
+        onPointerLeave={() => onHover(null)}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) onFocus(null);
+        }}
+      >
         {MOMENTS.map((moment) => (
           <li key={moment.id}>
             <Link
               href="/register"
               onClick={(event) => choose(event, moment.id)}
+              onPointerEnter={(event) => {
+                if (event.pointerType !== "touch") onHover(moment.id);
+              }}
+              onFocus={(event) => {
+                // O toque também foca o link, mas sem `:focus-visible`.
+                if (event.currentTarget.matches(":focus-visible")) onFocus(moment.id);
+              }}
               className="group border-input bg-card hover:border-foreground flex min-h-16 items-center gap-3.5 rounded-lg border px-4 py-3 transition-[border-color,box-shadow] hover:shadow-[0_3px_0_var(--border)]"
             >
               <span

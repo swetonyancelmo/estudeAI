@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, Check, FileText, Play } from "lucide-react";
+import { ArrowRight, FileText, Play, type LucideIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ForkIcon } from "@/components/brand/icons";
-import { RouteLine } from "@/components/brand/route-line";
 import { Wordmark } from "@/components/brand/wordmark";
-import { EntryMoments } from "@/components/landing/entry-moments";
+import { EXAMPLE_TOPICS } from "@/components/landing/example-topics";
+import { HeroStage } from "@/components/landing/hero-stage";
+import { Station } from "@/components/landing/station";
 import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { trackPath } from "@/lib/site";
@@ -56,23 +57,13 @@ const TRACKS = [
 /** Quantas opções de uma pergunta a landing mostra antes de resumir em "+N". */
 const MAX_OPTIONS_SHOWN = 6;
 
-/** Módulo de exemplo da seção "O que você recebe". Ilustrativo, não é dado real. */
-const EXAMPLE_TOPICS = [
-  { title: "Box model e unidades", hours: 2, done: true },
-  {
-    title: "Flexbox na prática",
-    hours: 3,
-    done: true,
-    resource: { icon: Play, title: "Flexbox do zero em um projeto", host: "youtube.com" },
-  },
-  {
-    title: "CSS Grid",
-    hours: 3,
-    done: false,
-    resource: { icon: FileText, title: "Guia de layout em grade", host: "developer.mozilla.org" },
-  },
-  { title: "Layout responsivo", hours: 4, done: false },
-] as const;
+/** Material sugerido em alguns tópicos do módulo de exemplo. Ilustrativo. */
+const EXAMPLE_RESOURCES: Partial<
+  Record<(typeof EXAMPLE_TOPICS)[number]["title"], { icon: LucideIcon; title: string; host: string }>
+> = {
+  "Flexbox na prática": { icon: Play, title: "Flexbox do zero em um projeto", host: "youtube.com" },
+  "CSS Grid": { icon: FileText, title: "Guia de layout em grade", host: "developer.mozilla.org" },
+};
 
 const DELIVERABLES = [
   {
@@ -160,22 +151,17 @@ export default function Home() {
 
       <main className="flex flex-1 flex-col">
         {/* Hero */}
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pt-10 pb-16 sm:px-10 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-          <div className="flex flex-col items-start gap-7">
-            <h1 className="text-display font-extrabold tracking-[-0.035em]">
-              Saiba exatamente o que estudar{" "}
-              <span className="text-brand">amanhã.</span>
-            </h1>
-            <p className="text-muted-foreground max-w-xl text-lg">
-              Algumas perguntas sobre seu objetivo, seu tempo e o que você já
-              sabe. Você recebe uma trilha de programação em módulos, com horas
-              estimadas e links gratuitos para estudar cada tópico.
-            </p>
-            <EntryMoments />
-          </div>
-
-          <HeroPreview />
-        </section>
+        <HeroStage>
+          <h1 className="text-display font-extrabold tracking-[-0.035em]">
+            Saiba exatamente o que estudar{" "}
+            <span className="text-brand">amanhã.</span>
+          </h1>
+          <p className="text-muted-foreground max-w-xl text-lg">
+            Algumas perguntas sobre seu objetivo, seu tempo e o que você já
+            sabe. Você recebe uma trilha de programação em módulos, com horas
+            estimadas e links gratuitos para estudar cada tópico.
+          </p>
+        </HeroStage>
 
         {/* A linha: cada seção é uma estação */}
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-10">
@@ -375,53 +361,6 @@ export default function Home() {
   );
 }
 
-/** Prévia do produto no hero: um roadmap em andamento, do jeito que ele aparece. */
-function HeroPreview() {
-  return (
-    <div
-      role="img"
-      aria-label="Prévia de um roadmap: trilha Frontend com 38% concluído, parada atual CSS e layout, próxima parada JavaScript"
-      className="track-frontend border-foreground bg-card flex flex-col gap-6 rounded-lg border-2 p-6 shadow-[6px_6px_0_var(--brand)] sm:p-7 lg:rotate-1"
-    >
-      <div className="flex items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <span className="flex items-center gap-2.5">
-            <span className="bg-line size-3 rounded-full" />
-            <span className="font-heading text-xl font-bold">Trilha Frontend</span>
-          </span>
-          <span className="data-label text-ink-faint">2/6 módulos · ~41h pela frente</span>
-        </div>
-        <span className="font-heading text-3xl leading-none font-extrabold">
-          38<span className="text-xl">%</span>
-        </span>
-      </div>
-
-      <RouteLine stops={7} reached={2} />
-
-      <div className="border-border flex flex-col gap-3 border-t pt-5">
-        <span className="text-brand-ink text-xs font-semibold">Você está aqui</span>
-        <span className="font-heading text-xl font-bold">CSS e layout</span>
-        <ul className="flex flex-col">
-          {EXAMPLE_TOPICS.slice(0, 3).map((topic) => (
-            <li
-              key={topic.title}
-              className="border-border flex items-center gap-3 border-b py-2.5 last:border-0"
-            >
-              <Station done={topic.done} />
-              <span className={cn("flex-1", topic.done && "text-muted-foreground line-through")}>
-                {topic.title}
-              </span>
-              <span className="data-label text-ink-faint">~{topic.hours}h</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <span className="data-label text-ink-faint">próxima parada: JavaScript</span>
-    </div>
-  );
-}
-
 /** Um módulo inteiro, com recursos, como na tela de detalhe. */
 function ExampleModule() {
   return (
@@ -442,30 +381,31 @@ function ExampleModule() {
           </div>
 
           <ul className="flex flex-col">
-            {EXAMPLE_TOPICS.map((topic) => (
-              <li key={topic.title} className="border-border border-b py-2.5 last:border-0">
-                <div className="flex items-center gap-3">
-                  <Station done={topic.done} />
-                  <span className={cn("flex-1", topic.done && "text-muted-foreground line-through")}>
-                    {topic.title}
-                  </span>
-                  <span className="data-label text-ink-faint">~{topic.hours}h</span>
-                </div>
-                {"resource" in topic && (
-                  <div className="mt-2 ml-9 flex items-center gap-3">
-                    <span className="bg-muted text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-sm">
-                      <topic.resource.icon className="size-4" />
+            {EXAMPLE_TOPICS.map((topic) => {
+              const resource = EXAMPLE_RESOURCES[topic.title];
+              return (
+                <li key={topic.title} className="border-border border-b py-2.5 last:border-0">
+                  <div className="flex items-center gap-3">
+                    <Station done={topic.done} />
+                    <span className={cn("flex-1", topic.done && "text-muted-foreground line-through")}>
+                      {topic.title}
                     </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="truncate text-sm">{topic.resource.title}</span>
-                      <span className="text-ink-faint font-mono text-xs">
-                        {topic.resource.host}
-                      </span>
-                    </span>
+                    <span className="data-label text-ink-faint">~{topic.hours}h</span>
                   </div>
-                )}
-              </li>
-            ))}
+                  {resource && (
+                    <div className="mt-2 ml-9 flex items-center gap-3">
+                      <span className="bg-muted text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-sm">
+                        <resource.icon className="size-4" />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate text-sm">{resource.title}</span>
+                        <span className="text-ink-faint font-mono text-xs">{resource.host}</span>
+                      </span>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -473,19 +413,5 @@ function ExampleModule() {
         Exemplo ilustrativo de um módulo da trilha Frontend.
       </figcaption>
     </figure>
-  );
-}
-
-/** Marcador de tópico (parada), igual ao do produto, sem interação. */
-function Station({ done }: { done: boolean }) {
-  return (
-    <span
-      className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-        done ? "border-line bg-line text-white" : "border-input bg-card",
-      )}
-    >
-      {done && <Check className="size-3.5" strokeWidth={3.5} />}
-    </span>
   );
 }

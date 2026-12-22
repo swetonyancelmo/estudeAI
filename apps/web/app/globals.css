@@ -76,7 +76,7 @@
   --text-2xl--line-height: 1.1;
   --text-3xl: 2.5rem; /* 40 — h1 */
   --text-3xl--line-height: 1.05;
-  --text-display: clamp(2.75rem, 7.5vw, 5.5rem); /* hero */
+  --text-display: clamp(2.375rem, 1.625rem + 3.2vw, 4rem); /* hero: até 3 linhas */
   --text-display--line-height: 0.95;
   /* Campos de formulário: 16px evita o zoom automático do iOS ao focar. */
   --text-field: 1rem;
