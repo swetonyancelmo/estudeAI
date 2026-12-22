@@ -72,6 +72,7 @@ export const SKILL_NAMES: Record<KnownSkill, string> = {
   angular: 'Angular',
   nodejs: 'Node.js',
   java: 'Java',
+  python: 'Python',
   docker: 'Docker',
   cloud: 'nuvem',
 };

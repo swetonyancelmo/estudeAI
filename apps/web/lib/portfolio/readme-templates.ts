@@ -190,6 +190,62 @@ docker compose up -d   # sobe o banco
 
 - [Uma escolha que você fez e por quê]
 `,
+  "backend-python": `# [Nome da API]
+
+[Uma ou duas frases: que problema a API resolve e quem a usaria.]
+
+**No ar:** [link da API ou da documentação em /docs]
+
+## Rotas principais
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | \`/[recurso]\` | [descrição] |
+| POST | \`/[recurso]\` | [descrição] |
+
+Exemplo:
+
+\`\`\`bash
+curl -X POST [url]/[recurso] \\
+  -H "Content-Type: application/json" \\
+  -d '{ "[campo]": "[valor]" }'
+\`\`\`
+
+## Tecnologias
+
+- [Ex.: Python 3.14, FastAPI, SQLAlchemy, Alembic, PostgreSQL]
+
+## Como rodar
+
+Pré-requisitos: [uv](https://docs.astral.sh/uv/) e Docker. O uv instala a versão certa do Python.
+
+\`\`\`bash
+git clone [url-do-repositorio]
+cd [pasta]
+cp .env.example .env
+docker compose up -d   # sobe o banco
+uv sync
+uv run alembic upgrade head
+uv run fastapi dev   # http://localhost:8000/docs
+\`\`\`
+
+## Testes
+
+\`\`\`bash
+uv run pytest
+\`\`\`
+
+## Variáveis de ambiente
+
+| Nome | Para que serve |
+|---|---|
+| \`DATABASE_URL\` | conexão com o banco |
+| \`SECRET_KEY\` | assinatura dos tokens JWT |
+
+## Decisões
+
+- [Uma escolha que você fez e por quê]
+`,
   fullstack: `# [Nome do produto]
 
 [Uma ou duas frases: que problema resolve e para quem.]
