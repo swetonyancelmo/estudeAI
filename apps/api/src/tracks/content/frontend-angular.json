@@ -872,6 +872,976 @@
           "`ng build` termina sem erros nem avisos de tipo"
         ]
       }
+    },
+    {
+      "slug": "aplicacoes-com-angular",
+      "title": "Aplicações com Angular",
+      "description": "Aplicações completas com Angular: serviços e injeção de dependência, RxJS, requisições HTTP, rotas protegidas, renderização no servidor e publicação.",
+      "topics": [
+        {
+          "slug": "angular-servicos-injecao",
+          "title": "Serviços e injeção de dependência no Angular",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-entradas-saidas-composicao"
+          ],
+          "searchQuery": "angular serviços injeção de dependência inject",
+          "docs": [
+            {
+              "title": "Criando e usando serviços",
+              "url": "https://angular.dev/guide/di/creating-and-using-services"
+            },
+            {
+              "title": "Design modular com injeção de dependência",
+              "url": "https://angular.dev/essentials/dependency-injection"
+            },
+            {
+              "title": "Injeção de dependência: visão geral",
+              "url": "https://angular.dev/guide/di"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-servicos-injecao-1",
+              "question": "Para que serve um serviço em uma aplicação Angular?",
+              "options": [
+                "Guardar lógica e estado que vários componentes usam, fora do template.",
+                "Desenhar uma parte da tela que pode ser reaproveitada em outras páginas.",
+                "Definir as rotas e decidir qual componente aparece em cada endereço.",
+                "Guardar o HTML e o CSS que um componente carrega de outros arquivos."
+              ],
+              "answerIndex": 0,
+              "explanation": "Componentes cuidam da tela. Serviços concentram busca de dados, regras de negócio e estado compartilhado, e chegam aos componentes por injeção de dependência."
+            },
+            {
+              "id": "angular-servicos-injecao-2",
+              "question": "No Angular 22, o que `@Service()` tem em comum com `@Injectable({ providedIn: 'root' })`?",
+              "options": [
+                "Os dois criam uma instância nova para cada componente que injeta o serviço.",
+                "Os dois só funcionam em projetos que ainda usam NgModule para organizar.",
+                "Os dois criam um serviço único na raiz; @Service é o atalho mais novo.",
+                "Os dois registram o serviço no servidor, e o navegador recebe uma cópia."
+              ],
+              "answerIndex": 2,
+              "explanation": "A doc apresenta @Service() como atalho de @Injectable({ providedIn: 'root' }): uma instância compartilhada por toda a aplicação, que sai do bundle se ninguém a usar. @Injectable continua sendo preciso em casos avançados, como injeção pelo construtor."
+            },
+            {
+              "id": "angular-servicos-injecao-3",
+              "question": "Como um componente obtém a instância de `CarrinhoService`?",
+              "options": [
+                "Com `new CarrinhoService()` dentro do construtor do próprio componente.",
+                "Importando a classe e chamando os métodos estáticos dela diretamente.",
+                "Declarando `carrinho = input(CarrinhoService)` e esperando o pai passar.",
+                "Com `private carrinho = inject(CarrinhoService)` num campo da classe."
+              ],
+              "answerIndex": 3,
+              "explanation": "inject() pede a instância ao injetor do Angular, que cria o serviço uma vez e entrega a mesma a todos. Com new, cada componente teria a sua cópia e o estado não seria compartilhado."
+            },
+            {
+              "id": "angular-servicos-injecao-4",
+              "question": "Um serviço guarda os itens do carrinho num signal. Qual cuidado mantém o estado previsível?",
+              "options": [
+                "Deixar o signal público para cada componente chamar set quando precisar.",
+                "Expor só a leitura com asReadonly() e mudar os itens por métodos do serviço.",
+                "Copiar a lista em cada componente e manter as cópias iguais com um effect.",
+                "Guardar a lista numa variável global para não depender de injeção nenhuma."
+              ],
+              "answerIndex": 1,
+              "explanation": "Com asReadonly(), os componentes leem o estado, mas só os métodos do serviço o alteram. Assim existe um único lugar com as regras de mudança."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Novidades Angular 22 - Signals, Services, InjectAsync e HttpResource",
+              "url": "https://www.youtube.com/watch?v=FbFxEx965Fw",
+              "channel": "Ralf Lima"
+            },
+            {
+              "title": "PARE de fazer INJEÇÃO DE DEPENDÊNCIA via CONSTRUCTOR! #angular #typescript #frontend #javascript",
+              "url": "https://www.youtube.com/watch?v=KaAQwHpaOOo",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Angular - Services e @Injectable",
+              "url": "https://www.youtube.com/watch?v=X0u-3cxmqcs",
+              "channel": "Prof Francisco Calaça"
+            },
+            {
+              "title": "Curso Angular 12/50 - Injeção de dependência",
+              "url": "https://www.youtube.com/watch?v=fNSfRrjI4nU",
+              "channel": "devaluizio"
+            }
+          ]
+        },
+        {
+          "slug": "rxjs-essencial",
+          "title": "RxJS essencial: Observables e operadores",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "js-assincrono-promises",
+            "angular-servicos-injecao"
+          ],
+          "searchQuery": "rxjs angular observable operadores",
+          "docs": [
+            {
+              "title": "Introdução ao RxJS",
+              "url": "https://rxjs.dev/guide/overview"
+            },
+            {
+              "title": "Observable",
+              "url": "https://rxjs.dev/guide/observable"
+            },
+            {
+              "title": "Operadores do RxJS",
+              "url": "https://rxjs.dev/guide/operators"
+            },
+            {
+              "title": "Integração entre sinais e RxJS",
+              "url": "https://angular.dev/ecosystem/rxjs-interop"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "rxjs-essencial-1",
+              "question": "Qual a principal diferença entre uma Promise e um Observable?",
+              "options": [
+                "A Promise pode entregar vários valores, e o Observable apenas um de cada vez.",
+                "O Observable roda assim que é criado, mesmo que ninguém tenha se inscrito.",
+                "O Observable pode entregar vários valores e só começa quando alguém se inscreve.",
+                "A Promise pode ser cancelada com unsubscribe, e o Observable não tem como parar."
+              ],
+              "answerIndex": 2,
+              "explanation": "Uma Promise resolve uma vez só e já começou a rodar. Um Observable é preguiçoso: só executa com subscribe, pode emitir vários valores e pode ser cancelado com unsubscribe."
+            },
+            {
+              "id": "rxjs-essencial-2",
+              "question": "O que faz `busca$.pipe(debounceTime(300), distinctUntilChanged())`?",
+              "options": [
+                "Repete a busca a cada 300 ms e descarta as respostas que vierem repetidas.",
+                "Espera 300 ms sem digitação nova e ignora o termo se for igual ao anterior.",
+                "Limita a busca a 300 caracteres e apaga o texto se ele mudar de repente.",
+                "Atrasa cada termo em 300 ms e entrega todos, inclusive os repetidos."
+              ],
+              "answerIndex": 1,
+              "explanation": "debounceTime só deixa o valor passar depois de um intervalo sem emissões, e distinctUntilChanged descarta valores iguais ao último. A dupla evita uma requisição por tecla."
+            },
+            {
+              "id": "rxjs-essencial-3",
+              "question": "Numa busca que chama a API a cada termo, por que usar `switchMap`?",
+              "options": [
+                "Ele cancela a requisição anterior quando chega um termo novo; só vale a última.",
+                "Ele dispara as requisições todas em paralelo e junta as respostas numa só lista.",
+                "Ele guarda a resposta da primeira busca e a repete para os termos seguintes.",
+                "Ele espera cada requisição terminar antes de começar a do termo seguinte."
+              ],
+              "answerIndex": 0,
+              "explanation": "switchMap troca o Observable interno a cada valor novo e cancela o anterior, então uma resposta atrasada não sobrescreve a mais recente. mergeMap rodaria em paralelo e concatMap em fila."
+            },
+            {
+              "id": "rxjs-essencial-4",
+              "question": "Como mostrar no template, como sinal, o valor de um Observable que vem de um serviço?",
+              "options": [
+                "Lendo `observable$.value` direto no template, que devolve o último valor emitido.",
+                "Usando `signal(observable$)`, que se inscreve e atualiza o sinal sozinho.",
+                "Chamando `subscribe` no próprio template para cada valor que for chegando.",
+                "Convertendo com `toSignal(observable$)`, do pacote @angular/core/rxjs-interop."
+              ],
+              "answerIndex": 3,
+              "explanation": "toSignal se inscreve no Observable e expõe o último valor como sinal, cancelando a inscrição quando o componente é destruído. A alternativa clássica é o pipe async."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Promise vs Observable, entenda de uma vez as diferenças! #angular #rxjs",
+              "url": "https://www.youtube.com/watch?v=Hs6ABhw4Paw",
+              "channel": "Paulo Santana - Lab2App"
+            },
+            {
+              "title": "ANGULAR OBSERVABLES INICIANTES GUIA PRÁTICO",
+              "url": "https://www.youtube.com/watch?v=8ZKpJ5A5Ru4",
+              "channel": "Cristian William Dev"
+            },
+            {
+              "title": "5 operadores RxJS que você precisa conhecer em Angular",
+              "url": "https://www.youtube.com/watch?v=gpclL7oHYB0",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "RXJS - SWITCH MAP E EXHAUST MAP COM EXEMPLOS | ANGULAR",
+              "url": "https://www.youtube.com/watch?v=QFKDS-pKFxY",
+              "channel": "Cristian William Dev"
+            }
+          ]
+        },
+        {
+          "slug": "angular-httpclient-interceptors",
+          "title": "Requisições HTTP no Angular: HttpClient, httpResource e interceptors",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "rxjs-essencial",
+            "fetch-apis-json"
+          ],
+          "searchQuery": "angular httpclient interceptor consumir api",
+          "docs": [
+            {
+              "title": "Fazendo requisições",
+              "url": "https://angular.dev/guide/http/making-requests"
+            },
+            {
+              "title": "Busca reativa de dados com httpResource",
+              "url": "https://angular.dev/guide/http/http-resource"
+            },
+            {
+              "title": "Interceptando requisições e respostas",
+              "url": "https://angular.dev/guide/http/interceptors"
+            },
+            {
+              "title": "Configurando o HttpClient",
+              "url": "https://angular.dev/guide/http/setup"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-httpclient-interceptors-1",
+              "question": "O que `this.http.get<Produto[]>('/api/produtos')` devolve?",
+              "options": [
+                "Uma Promise que já começou a requisição e resolve com a lista de produtos.",
+                "A lista de produtos, porque o HttpClient espera a resposta antes de seguir.",
+                "Um signal que guarda a resposta e se atualiza sozinho a cada minuto.",
+                "Um Observable que só faz a requisição quando alguém se inscreve nele."
+              ],
+              "answerIndex": 3,
+              "explanation": "Os métodos do HttpClient devolvem Observables: nada vai para a rede até o subscribe, o toSignal ou o pipe async. O tipo genérico só informa ao TypeScript o formato esperado; ele não valida a resposta."
+            },
+            {
+              "id": "angular-httpclient-interceptors-2",
+              "question": "O que mudou no uso do HttpClient a partir do Angular 21?",
+              "options": [
+                "Ele passou a exigir um NgModule próprio, importado em cada componente que o usa.",
+                "Ele já pode ser injetado sem configurar nada; provideHttpClient ativa os extras.",
+                "Ele foi trocado pelo fetch do navegador, e inject(HttpClient) virou um erro.",
+                "Ele só funciona depois de chamar provideHttpClient dentro de cada serviço."
+              ],
+              "answerIndex": 1,
+              "explanation": "Pela doc, o HttpClient pode ser injetado por padrão desde a versão 21. provideHttpClient(...) em app.config.ts continua sendo o lugar para ativar recursos como withInterceptors."
+            },
+            {
+              "id": "angular-httpclient-interceptors-3",
+              "question": "Como se escreve um interceptor que adiciona o token em toda requisição?",
+              "options": [
+                "Uma função (req, next) que clona a requisição com o cabeçalho e chama next.",
+                "Uma classe que altera req.headers direto, já que a requisição pode mudar.",
+                "Um effect que observa as requisições e escreve o cabeçalho depois do envio.",
+                "Um componente que envolve a aplicação e repassa o token por input()."
+              ],
+              "answerIndex": 0,
+              "explanation": "Requisições são imutáveis: use req.clone({ setHeaders: { Authorization: ... } }) e devolva next(clone). O interceptor entra com provideHttpClient(withInterceptors([...]))."
+            },
+            {
+              "id": "angular-httpclient-interceptors-4",
+              "question": "Para que serve `httpResource`?",
+              "options": [
+                "Guardar as respostas no localStorage para a aplicação funcionar sem internet.",
+                "Criar um servidor HTTP dentro do Angular para responder às próprias requisições.",
+                "Buscar dados de forma reativa, refazendo a requisição quando um sinal da URL muda.",
+                "Trocar o HttpClient pelo fetch em todas as requisições feitas pela aplicação."
+              ],
+              "answerIndex": 2,
+              "explanation": "httpResource recebe uma função que monta a URL a partir de sinais e expõe value(), isLoading(), error() e hasValue() como sinais. Quando um sinal lido muda, a requisição é refeita."
+            }
+          ],
+          "videos": [
+            {
+              "title": "HttpClient no Angular: JSON Server e Mock de Dados | Aula 24",
+              "url": "https://www.youtube.com/watch?v=fAaDgXvQtKM",
+              "channel": "AFG7 Group"
+            },
+            {
+              "title": "ANGULAR: CONSUMINDO API ATUALIZADO 2023",
+              "url": "https://www.youtube.com/watch?v=rjrQpMYtTUw",
+              "channel": "Cristian William Dev"
+            },
+            {
+              "title": "Como utilizar o novo HTTP Interceptor Funcional - Angular",
+              "url": "https://www.youtube.com/watch?v=B1lZyaMmh2M",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "ANGULAR INTERCEPTORS 2025 | TRABALHANDO COM TOKENS E AUTO REFRESH TOKES NA PRÁTICA",
+              "url": "https://www.youtube.com/watch?v=audsxoA_AP0",
+              "channel": "Cristian William Dev"
+            }
+          ]
+        },
+        {
+          "slug": "angular-rotas-guards",
+          "title": "Rotas no Angular: navegação, parâmetros e guards",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "angular",
+          "prerequisites": [
+            "angular-servicos-injecao"
+          ],
+          "searchQuery": "angular rotas router guards",
+          "docs": [
+            {
+              "title": "Definindo rotas",
+              "url": "https://angular.dev/guide/routing/define-routes"
+            },
+            {
+              "title": "Navegando entre rotas",
+              "url": "https://angular.dev/guide/routing/navigate-to-routes"
+            },
+            {
+              "title": "Lendo o estado da rota",
+              "url": "https://angular.dev/guide/routing/read-route-state"
+            },
+            {
+              "title": "Controlando o acesso com guards",
+              "url": "https://angular.dev/guide/routing/route-guards"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-rotas-guards-1",
+              "question": "Onde o Angular desenha o componente da rota atual?",
+              "options": [
+                "No elemento `<router-outlet />`, colocado no template do componente principal.",
+                "No elemento `<ng-content />`, que recebe o componente da rota que foi escolhida.",
+                "No body da página, trocando todo o HTML a cada navegação que acontece.",
+                "Num iframe que o Router cria para isolar o componente de cada rota."
+              ],
+              "answerIndex": 0,
+              "explanation": "As rotas ficam num array Routes passado a provideRouter, e o componente da rota ativa aparece no router-outlet. O resto do layout, como cabeçalho e menu, fica fora dele."
+            },
+            {
+              "id": "angular-rotas-guards-2",
+              "question": "Por que usar `routerLink=\"/produtos\"` em vez de `href=\"/produtos\"` nos links internos?",
+              "options": [
+                "O routerLink abre qualquer site externo, e o href só funciona em rotas internas.",
+                "O href não funciona no Angular, e o link fica sem resposta até ser trocado.",
+                "O routerLink navega sem recarregar, e o href recarrega a aplicação inteira.",
+                "O routerLink guarda a página no cache, e o href baixa os dados de novo."
+              ],
+              "answerIndex": 2,
+              "explanation": "Com href, o navegador pede uma página nova ao servidor e o estado da aplicação se perde. O routerLink faz a navegação pelo Router, no próprio navegador."
+            },
+            {
+              "id": "angular-rotas-guards-3",
+              "question": "Na rota `{ path: 'produtos/:id', component: DetalheProduto }`, como o componente lê o id?",
+              "options": [
+                "Lendo `window.location.search`, onde o Angular coloca os parâmetros da rota.",
+                "Pedindo ao pai que passe o id por input, já que a rota não tem acesso a ele.",
+                "Chamando `router.getParam('id')` no construtor de qualquer componente.",
+                "Com `withComponentInputBinding()` no provideRouter e um `id = input<string>()`."
+              ],
+              "answerIndex": 3,
+              "explanation": "Com withComponentInputBinding, os parâmetros da rota viram inputs do componente. Outra forma é injetar ActivatedRoute e ler o paramMap."
+            },
+            {
+              "id": "angular-rotas-guards-4",
+              "question": "Um guard `CanActivate` de login deve mandar para /login quem não entrou. O que ele devolve?",
+              "options": [
+                "false, e depois muda window.location para recarregar a página de login.",
+                "Um UrlTree para /login, criado com `router.createUrlTree(['/login'])`.",
+                "Uma string '/login', que o Router entende como o endereço de destino.",
+                "null, e a rota fica em branco até a pessoa digitar o endereço certo."
+              ],
+              "answerIndex": 1,
+              "explanation": "Guards podem devolver boolean, UrlTree ou RedirectCommand. Um UrlTree cancela a navegação atual e redireciona sem recarregar a página. O guard só melhora a experiência: quem protege os dados é a API."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Definindo rotas na aplicação Angular | Aula 10",
+              "url": "https://www.youtube.com/watch?v=FumxSra4ms0",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "Parâmetros de rotas do Angular | Aula 11",
+              "url": "https://www.youtube.com/watch?v=cc3maKc4q9M",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "Curso Angular 16/50 - RouterLink Angular",
+              "url": "https://www.youtube.com/watch?v=DBj-0Dlghjo",
+              "channel": "devaluizio"
+            },
+            {
+              "title": "Curso Angular 15/50 - Route Guards",
+              "url": "https://www.youtube.com/watch?v=drvh80DbeoY",
+              "channel": "devaluizio"
+            }
+          ]
+        },
+        {
+          "slug": "angular-ssr-desempenho",
+          "title": "Renderização no servidor e desempenho no Angular",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "angular-rotas-guards"
+          ],
+          "searchQuery": "angular ssr hydration defer desempenho",
+          "docs": [
+            {
+              "title": "Renderização no servidor e híbrida",
+              "url": "https://angular.dev/guide/ssr"
+            },
+            {
+              "title": "Hidratação",
+              "url": "https://angular.dev/guide/hydration"
+            },
+            {
+              "title": "Carregamento adiado com @defer",
+              "url": "https://angular.dev/guide/templates/defer"
+            },
+            {
+              "title": "Otimizando imagens com NgOptimizedImage",
+              "url": "https://angular.dev/guide/image-optimization"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-ssr-desempenho-1",
+              "question": "O que a renderização no servidor (SSR) muda para quem abre a página?",
+              "options": [
+                "O HTML já chega montado do servidor e aparece antes de o JavaScript rodar.",
+                "A página passa a funcionar sem JavaScript, inclusive cliques e formulários.",
+                "O servidor guarda o estado de cada pessoa e responde a cada clique dela.",
+                "O navegador deixa de baixar JavaScript, que passa a rodar só no servidor."
+              ],
+              "answerIndex": 0,
+              "explanation": "Com SSR, o primeiro HTML vem pronto, o que ajuda no primeiro carregamento e nos buscadores. Depois o JavaScript chega e assume a página para torná-la interativa."
+            },
+            {
+              "id": "angular-ssr-desempenho-2",
+              "question": "O que é a hidratação (hydration)?",
+              "options": [
+                "O Angular pede ao servidor um HTML novo toda vez que um sinal muda de valor.",
+                "O Angular reaproveita o HTML vindo do servidor em vez de desenhar tudo de novo.",
+                "O navegador guarda o HTML no cache para abrir a página sem internet depois.",
+                "O servidor manda o CSS separado e o navegador o aplica depois do JavaScript."
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem hidratação, o app apagaria o HTML do servidor e o recriaria, com piscadas na tela. Com ela, o Angular liga eventos e estado ao DOM que já existe."
+            },
+            {
+              "id": "angular-ssr-desempenho-3",
+              "question": "Para que serve o bloco `@defer`?",
+              "options": [
+                "Atrasar a renderização da página inteira até que todas as requisições terminem.",
+                "Repetir uma parte do template de tempos em tempos para buscar dados novos.",
+                "Esconder uma parte do template com CSS até a pessoa rolar a página até ela.",
+                "Carregar depois, num arquivo à parte, um trecho do template que não é urgente."
+              ],
+              "answerIndex": 3,
+              "explanation": "O conteúdo de @defer e suas dependências vão para um chunk separado, baixado quando um gatilho dispara, como on viewport ou on interaction. Isso diminui o JavaScript inicial."
+            },
+            {
+              "id": "angular-ssr-desempenho-4",
+              "question": "Qual ganho a diretiva NgOptimizedImage (`ngSrc`) traz?",
+              "options": [
+                "Converte as imagens para outro formato no próprio navegador antes de mostrá-las.",
+                "Guarda as imagens no localStorage para não precisar baixá-las de novo.",
+                "Aplica boas práticas de imagem, como lazy loading e prioridade à principal.",
+                "Junta todas as imagens num arquivo só, com uma requisição por página."
+              ],
+              "answerIndex": 2,
+              "explanation": "Com ngSrc, width e height, o Angular evita que o layout pule, carrega sob demanda as imagens fora da tela e permite marcar a principal com priority."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Angular: SPA vs SSR vs SSG - Qual a Melhor Escolha para seu Projeto?",
+              "url": "https://www.youtube.com/watch?v=imFbHqSaa9Y",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Angular SSR: Como a Non-Destructive Hydration melhorou como criamos aplicações",
+              "url": "https://www.youtube.com/watch?v=6QokPRjgybg",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Angular Defer - Como deixar seu projeto angular mais performático",
+              "url": "https://www.youtube.com/watch?v=6jNW8vU1SVQ",
+              "channel": "O Dev Lucas"
+            },
+            {
+              "title": "Angular Deferrable Views: Entendendo o defer e todas suas possibilidades",
+              "url": "https://www.youtube.com/watch?v=ZCTZm9y4pbM",
+              "channel": "Philip Ramkeerat"
+            }
+          ]
+        },
+        {
+          "slug": "deploy-angular",
+          "title": "Deploy de uma aplicação Angular na Vercel",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": "cloud",
+          "prerequisites": [
+            "angular-rotas-guards",
+            "github-repositorios-remotos"
+          ],
+          "searchQuery": "deploy angular vercel build produção",
+          "docs": [
+            {
+              "title": "Deploy de aplicações Angular",
+              "url": "https://angular.dev/tools/cli/deployment"
+            },
+            {
+              "title": "Ambientes de build",
+              "url": "https://angular.dev/tools/cli/environments"
+            },
+            {
+              "title": "Deploy de repositórios Git na Vercel",
+              "url": "https://vercel.com/docs/git"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "deploy-angular-1",
+              "question": "Onde o `ng build` coloca os arquivos que vão para a hospedagem?",
+              "options": [
+                "Em `dist/<nome-do-projeto>/browser`, com HTML, JavaScript e CSS otimizados.",
+                "Na pasta `src`, trocando os arquivos .ts pelos .js gerados na compilação.",
+                "Em `node_modules/.angular`, de onde a hospedagem lê o projeto pronto.",
+                "Na raiz do projeto, num único arquivo app.js com tudo junto dentro."
+              ],
+              "answerIndex": 0,
+              "explanation": "Por padrão o build vai para dist/<projeto>, e a parte do navegador fica em browser/. Num app sem SSR, é essa pasta que a hospedagem serve."
+            },
+            {
+              "id": "deploy-angular-2",
+              "question": "A página /produtos/42 abre navegando pelo app, mas dá 404 ao recarregar. O que falta?",
+              "options": [
+                "Criar um arquivo produtos/42.html para cada produto antes de cada novo deploy.",
+                "Trocar todos os routerLink da aplicação por links com href comum.",
+                "Desligar o Router e juntar todas as páginas num único componente.",
+                "Configurar a hospedagem para devolver o index.html em rotas sem arquivo."
+              ],
+              "answerIndex": 3,
+              "explanation": "Num app que roda só no navegador, o servidor não conhece as rotas do Angular. A doc pede que ele devolva o index.html para endereços sem arquivo, e o Router resolve a rota. Na Vercel isso se faz com uma rewrite."
+            },
+            {
+              "id": "deploy-angular-3",
+              "question": "Como o Angular troca valores, como o endereço da API, entre desenvolvimento e produção?",
+              "options": [
+                "Lendo process.env no navegador, que recebe as variáveis da hospedagem ao abrir a página.",
+                "Pedindo à pessoa que digite o endereço da API na primeira vez que abre o app.",
+                "Com arquivos de environment trocados no build por fileReplacements no angular.json.",
+                "Com um if no código que testa se o endereço da página começa com localhost."
+              ],
+              "answerIndex": 2,
+              "explanation": "ng generate environments cria os arquivos, e a configuração de produção os troca na hora do build. Tudo ali vai para o JavaScript público: nunca coloque segredos nesses arquivos."
+            },
+            {
+              "id": "deploy-angular-4",
+              "question": "Com o repositório ligado à Vercel, o que acontece num push para a branch principal?",
+              "options": [
+                "A Vercel só avisa por e-mail, e o deploy precisa ser feito à mão.",
+                "A Vercel roda o build e publica a nova versão em produção.",
+                "A Vercel publica o código-fonte sem build, e o navegador compila o TypeScript.",
+                "A Vercel apaga a versão anterior antes de começar o build da nova."
+              ],
+              "answerIndex": 1,
+              "explanation": "Com a integração ao Git, cada push na branch de produção gera um deploy de produção, e as outras branches e os pull requests ganham deploys de preview."
+            }
+          ],
+          "videos": [
+            {
+              "title": "COMO FAZER DEPLOY DA SUA APLICAÇÃO ANGULAR NA VERCEL - how to deploy angular project on vercel",
+              "url": "https://www.youtube.com/watch?v=-ktZTaeAFnI",
+              "channel": "Function Dev - Keidson Roby"
+            },
+            {
+              "title": "Como hospedar um projeto (deploy) - Netlify e Vercel",
+              "url": "https://www.youtube.com/watch?v=PbR82W8otf8",
+              "channel": "Julio Code"
+            },
+            {
+              "title": "Como PUBLICAR EM PRODUÇÃO (DEPLOY) uma aplicação ANGULAR SSR | Angular 19 + WEBDOCK",
+              "url": "https://www.youtube.com/watch?v=XIUZcbxLe6A",
+              "channel": "Code Dimension"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Loja com catálogo, carrinho e login, publicada",
+        "description": "Construa uma loja em Angular que busca produtos numa API, tem página de detalhe, carrinho compartilhado entre as telas e uma área protegida por login, publicada na Vercel. Exercita serviços, RxJS, HttpClient, interceptors, rotas, guards e deploy.",
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com a loja em Angular",
+          "Catálogo com busca, página de detalhe por rota e carrinho com total",
+          "Login com uma área protegida por guard e o token enviado por interceptor",
+          "O endereço publicado na Vercel e um README com o link e os comandos"
+        ],
+        "steps": [
+          "Crie o projeto com ng new e defina as rotas: catálogo, detalhe (produtos/:id), carrinho, login e minha conta.",
+          "Crie um ProdutosService que busca os produtos numa API pública, como dummyjson.com/products, com o HttpClient.",
+          "Mostre o catálogo com estados de carregando e de erro, usando httpResource ou toSignal.",
+          "Faça a busca com debounceTime e switchMap, para que só a resposta do último termo apareça.",
+          "Na página de detalhe, leia o id da rota como input, com withComponentInputBinding.",
+          "Crie um CarrinhoService com os itens num signal só de leitura para fora e o total em computed; o contador do cabeçalho lê esse total.",
+          "Faça o login (a API de teste dummyjson.com/auth/login serve) guardando o token, e um guard que manda para /login quem abre minha conta sem entrar.",
+          "Escreva um interceptor que adiciona o token no cabeçalho Authorization das requisições.",
+          "Publique na Vercel com uma rewrite para o index.html e confira que recarregar uma página de detalhe funciona."
+        ],
+        "doneWhen": [
+          "Dá para navegar entre catálogo, detalhe e carrinho sem recarregar a página",
+          "A busca não dispara uma requisição por tecla e nunca mostra o resultado de um termo antigo",
+          "O carrinho mantém os itens ao trocar de página, e o total do cabeçalho bate com o da página do carrinho",
+          "Abrir minha conta sem login leva para /login",
+          "Toda requisição feita depois do login leva o cabeçalho Authorization",
+          "Recarregar a página de um produto no endereço publicado abre o produto, sem 404"
+        ]
+      }
+    },
+    {
+      "slug": "qualidade-e-mercado",
+      "title": "Testes, Estado Global e Automação",
+      "description": "Práticas que as empresas cobram de quem entra no time: testes automatizados, estado global, bibliotecas de componentes e integração contínua.",
+      "topics": [
+        { "use": "testes-unitarios-vitest" },
+        {
+          "slug": "angular-testes-componentes",
+          "title": "Testes de componentes e serviços no Angular",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "testes-unitarios-vitest",
+            "angular-httpclient-interceptors"
+          ],
+          "searchQuery": "angular testes unitários vitest testbed",
+          "docs": [
+            {
+              "title": "Testes: visão geral",
+              "url": "https://angular.dev/guide/testing"
+            },
+            {
+              "title": "Fundamentos de testes de componentes",
+              "url": "https://angular.dev/guide/testing/components-basics"
+            },
+            {
+              "title": "Cenários de testes de componentes",
+              "url": "https://angular.dev/guide/testing/components-scenarios"
+            },
+            {
+              "title": "Testando serviços",
+              "url": "https://angular.dev/guide/testing/services"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-testes-componentes-1",
+              "question": "Qual executor de testes um projeto novo da Angular CLI usa?",
+              "options": [
+                "O Karma com Jasmine, que abre um navegador de verdade para cada teste.",
+                "O Vitest, com jsdom para simular o DOM, rodado pelo comando ng test.",
+                "O Jest, que precisa ser instalado e configurado à mão antes do primeiro teste.",
+                "O Playwright, que roda os testes de unidade dentro de um navegador real."
+              ],
+              "answerIndex": 1,
+              "explanation": "Projetos novos já vêm com Vitest e jsdom. Projetos antigos com Karma podem migrar seguindo o guia de migração da doc."
+            },
+            {
+              "id": "angular-testes-componentes-2",
+              "question": "Para que serve o `TestBed` num teste de componente?",
+              "options": [
+                "Medir quanto tempo o componente leva para aparecer e reprovar se for lento.",
+                "Gravar a tela para comparar com a versão anterior do mesmo componente.",
+                "Montar o componente num ambiente de teste, com as dependências que ele usa.",
+                "Abrir o componente no navegador da pessoa para ver se ela consegue usar."
+              ],
+              "answerIndex": 2,
+              "explanation": "TestBed.createComponent cria o componente e devolve um ComponentFixture, com acesso à instância e ao DOM. Em configureTestingModule entram providers e dublês."
+            },
+            {
+              "id": "angular-testes-componentes-3",
+              "question": "Depois de clicar num botão no teste, o texto da tela ainda não mudou. O que costuma faltar?",
+              "options": [
+                "Esperar a tela atualizar com `await fixture.whenStable()` antes de conferir.",
+                "Recriar o componente com TestBed para ele ler o estado novo do zero.",
+                "Chamar o método do clique duas vezes seguidas para garantir que ele rodou mesmo.",
+                "Trocar o expect por console.log para ver o valor durante o teste."
+              ],
+              "answerIndex": 0,
+              "explanation": "A atualização da tela não acontece no mesmo instante do clique. Esperar whenStable (ou chamar detectChanges) atualiza o DOM antes do expect."
+            },
+            {
+              "id": "angular-testes-componentes-4",
+              "question": "Como testar um serviço que chama a API sem fazer requisições de verdade?",
+              "options": [
+                "Apontando o serviço para a API de produção e conferindo os dados que voltarem.",
+                "Apagando as chamadas HTTP do serviço só enquanto os testes estiverem rodando.",
+                "Subindo um servidor local igual ao real antes de cada um dos testes do arquivo.",
+                "Com provideHttpClientTesting e HttpTestingController respondendo no lugar do servidor."
+              ],
+              "answerIndex": 3,
+              "explanation": "O HttpTestingController intercepta as requisições: o teste confere a URL e o método esperados e devolve uma resposta falsa com flush."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Vitest no Angular 21: O NOVO Padrão que Você PRECISA Conhecer!",
+              "url": "https://www.youtube.com/watch?v=RrvGPpBvL9U",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Como criar Testes Unitários com Angular",
+              "url": "https://www.youtube.com/watch?v=8JWkGaqObAA",
+              "channel": "Code Dimension"
+            },
+            {
+              "title": "Usando o TestBed do teste unitário - Angular 18 (Aula 02)",
+              "url": "https://www.youtube.com/watch?v=_QkwW-9c_lw",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "ANGULAR TESTES PARA INICIANTES (SIGNALS, SERVICES, DIRETIVAS, COMPONENTS)",
+              "url": "https://www.youtube.com/watch?v=8D_a9wr8yMA",
+              "channel": "Cristian William Dev"
+            }
+          ]
+        },
+        {
+          "slug": "angular-estado-global-ngrx",
+          "title": "Estado global com NgRx SignalStore",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "angular-httpclient-interceptors"
+          ],
+          "searchQuery": "ngrx signal store angular gerenciamento de estado",
+          "docs": [
+            {
+              "title": "NgRx Signals",
+              "url": "https://ngrx.io/guide/signals"
+            },
+            {
+              "title": "SignalStore",
+              "url": "https://ngrx.io/guide/signals/signal-store"
+            },
+            {
+              "title": "NgRx Store (o modelo clássico)",
+              "url": "https://ngrx.io/guide/store"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-estado-global-ngrx-1",
+              "question": "Quando vale a pena trazer o NgRx para um projeto Angular?",
+              "options": [
+                "Sempre, porque o Angular não consegue guardar estado sem uma biblioteca externa instalada.",
+                "Quando muitas telas leem e mudam o mesmo estado e serviços com sinais já não bastam.",
+                "Em qualquer formulário, para guardar o valor de cada campo enquanto se digita.",
+                "Só em projetos com NgModule, já que o NgRx não funciona com componentes standalone."
+              ],
+              "answerIndex": 1,
+              "explanation": "Em muitos apps, serviços com signals resolvem. O NgRx ajuda quando o estado é grande e compartilhado e o time quer um padrão único para lê-lo e alterá-lo."
+            },
+            {
+              "id": "angular-estado-global-ngrx-2",
+              "question": "Como se cria uma store com `signalStore`?",
+              "options": [
+                "Estendendo uma classe Store e sobrescrevendo os métodos get e set de cada campo.",
+                "Escrevendo actions, reducers e effects, que são obrigatórios em qualquer store.",
+                "Juntando recursos como withState, withComputed e withMethods numa só chamada.",
+                "Criando um signal global fora de qualquer classe e importando-o nos componentes."
+              ],
+              "answerIndex": 2,
+              "explanation": "signalStore(withState(inicial), withComputed(...), withMethods(...)) gera um serviço injetável. Actions e reducers são do @ngrx/store clássico, não da SignalStore."
+            },
+            {
+              "id": "angular-estado-global-ngrx-3",
+              "question": "Dentro de withMethods, como atualizar o estado da SignalStore?",
+              "options": [
+                "Atribuindo direto, como `store.carregando = true`, já que o estado da store é público.",
+                "Chamando `store.set({ carregando: true })`, que apaga os outros campos.",
+                "Disparando um evento do navegador que a store escuta e grava no estado.",
+                "Com `patchState(store, { carregando: true })`, que troca só os campos informados."
+              ],
+              "answerIndex": 3,
+              "explanation": "patchState aplica uma atualização parcial e imutável. Os campos do estado chegam aos componentes como sinais só de leitura."
+            },
+            {
+              "id": "angular-estado-global-ngrx-4",
+              "question": "Como um componente usa uma SignalStore criada com `providedIn: 'root'`?",
+              "options": [
+                "Injetando com `inject(ProdutosStore)` e lendo os campos como sinais: `store.itens()`.",
+                "Importando o arquivo da store e chamando withState diretamente dentro do componente.",
+                "Recebendo a store por input() do componente pai, em cada nível da árvore.",
+                "Assinando com subscribe, porque a SignalStore só entrega Observables."
+              ],
+              "answerIndex": 0,
+              "explanation": "A store é um serviço: inject a entrega, os campos do estado são sinais e os métodos de withMethods são chamados direto, como store.carregar()."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Gerenciamento de Estado no Angular com Signals | Trilha SAAS | #05",
+              "url": "https://www.youtube.com/watch?v=AvWlwfgmZtI",
+              "channel": "Bruno Souza Dev | Moeb"
+            },
+            {
+              "title": "ANGULAR NGRX MASTERCLASS: Effects, Reducers, Actions, Stores Explicados com Exemplos Práticos",
+              "url": "https://www.youtube.com/watch?v=xIzccU3TUSs",
+              "channel": "Cristian William Dev"
+            },
+            {
+              "title": "Angular com NgRx - Visão Geral",
+              "url": "https://www.youtube.com/watch?v=uB2Wk9zS6H0",
+              "channel": "Maransatto"
+            },
+            {
+              "title": "NgRx - Gerenciamento de Estado - Angular Avançado",
+              "url": "https://www.youtube.com/watch?v=-sNxjNeEEUs",
+              "channel": "Ral Oliver"
+            }
+          ]
+        },
+        {
+          "slug": "angular-material-componentes",
+          "title": "Interfaces com Angular Material",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "angular-formularios"
+          ],
+          "searchQuery": "angular material instalação componentes",
+          "docs": [
+            {
+              "title": "Primeiros passos com o Angular Material",
+              "url": "https://material.angular.dev/guide/getting-started"
+            },
+            {
+              "title": "Componentes do Angular Material",
+              "url": "https://material.angular.dev/components/categories"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "angular-material-componentes-1",
+              "question": "Qual comando adiciona o Angular Material a um projeto da CLI?",
+              "options": [
+                "`npm install material`, que baixa os componentes do Material Design.",
+                "`ng generate material`, que cria os componentes na pasta do projeto.",
+                "`ng add @angular/material`, que instala e configura o tema e a tipografia.",
+                "`ng new --material`, que só funciona ao criar um projeto do zero."
+              ],
+              "answerIndex": 2,
+              "explanation": "ng add instala o pacote e o CDK e pergunta pelo tema e pela tipografia globais. Depois, cada componente importa só o que usa do Material."
+            },
+            {
+              "id": "angular-material-componentes-2",
+              "question": "Como usar o botão do Material num componente standalone?",
+              "options": [
+                "Instalando o CSS do Material e escrevendo a classe mat-button em cada botão.",
+                "Trocando cada button por um elemento `<mat-button>`, registrado sozinho.",
+                "Registrando o Material uma vez no main.ts para todos os componentes.",
+                "Importando MatButtonModule em imports e pondo `matButton` no `<button>`."
+              ],
+              "answerIndex": 3,
+              "explanation": "Cada componente do Material vem num módulo ou componente que entra em imports. O botão continua sendo um <button> nativo com a diretiva por cima, o que preserva a acessibilidade."
+            },
+            {
+              "id": "angular-material-componentes-3",
+              "question": "Por que preferir um componente pronto como o mat-datepicker a fazer um calendário do zero?",
+              "options": [
+                "Ele deixa o bundle menor do que qualquer calendário escrito à mão.",
+                "Ele já vem testado, funciona com teclado e leitor de tela e segue o tema.",
+                "Ele funciona sem JavaScript, então abre mais rápido no celular.",
+                "Ele dispensa validação, porque não aceita datas inválidas de jeito nenhum."
+              ],
+              "answerIndex": 1,
+              "explanation": "Componentes como datepicker, dialog e autocomplete têm muitos detalhes de foco, teclado e ARIA. A biblioteca resolve isso, e você customiza pelo tema."
+            },
+            {
+              "id": "angular-material-componentes-4",
+              "question": "Como ligar um campo com `matInput` a um formulário?",
+              "options": [
+                "Como um input comum, já que matInput fica no próprio elemento input nativo.",
+                "Com uma API própria do Material, separada dos formulários do próprio Angular.",
+                "Lendo o valor pelo DOM no envio, porque o Material não faz binding.",
+                "Trocando o formulário por um mat-form-group, que valida tudo sozinho."
+              ],
+              "answerIndex": 0,
+              "explanation": "matInput é uma diretiva num input nativo dentro de mat-form-field, então as diretivas de formulário funcionam como sempre. O mat-form-field adiciona rótulo, dica e mensagem de erro."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Angular Material: Instalação e Configuração | Aula 18",
+              "url": "https://www.youtube.com/watch?v=QqIiL7exLMU",
+              "channel": "AFG7 Group"
+            },
+            {
+              "title": "Angular Material na prática: começando do zero",
+              "url": "https://www.youtube.com/watch?v=lRoOIkN3C4k",
+              "channel": "Guilherme Vieira Dev"
+            },
+            {
+              "title": "Angular - Aula 07 - Componentes Material no Angular",
+              "url": "https://www.youtube.com/watch?v=ts69sVwHJmE",
+              "channel": "Prof. Fernando Fernandes"
+            }
+          ]
+        },
+        {
+          "use": "testes-e2e-playwright",
+          "prerequisites": [
+            "angular-testes-componentes"
+          ]
+        },
+        { "use": "github-actions-ci" }
+      ],
+      "project": {
+        "title": "Loja testada e com CI",
+        "description": "Adicione à loja testes de serviços, componentes e guard com Vitest e TestBed, sem nenhuma requisição de verdade. Exercita testes unitários, testes de componente e dublês de HTTP e, para quem fez os opcionais, Playwright e GitHub Actions.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "A loja com testes do carrinho, do serviço de produtos, de um componente e do guard",
+          "O comando ng test passando do começo ao fim",
+          "Uma seção no README explicando como rodar os testes"
+        ],
+        "steps": [
+          "Rode ng test no projeto e confira que o teste gerado pela CLI passa.",
+          "Teste o CarrinhoService: adicionar, remover, somar quantidades e calcular o total.",
+          "Teste o ProdutosService com provideHttpClientTesting e HttpTestingController, conferindo a URL e devolvendo uma lista falsa.",
+          "Teste o componente do item do catálogo: o nome e o preço aparecem na tela e o clique em adicionar emite o output.",
+          "Teste o guard: sem token, ele devolve um UrlTree para /login.",
+          "Opcional: escreva um teste com Playwright que busca um produto, adiciona ao carrinho e confere o total.",
+          "Opcional: crie um workflow do GitHub Actions que roda ng test --no-watch e ng build a cada push e pull request."
+        ],
+        "doneWhen": [
+          "ng test --no-watch passa do começo ao fim, sem nenhum teste pulado",
+          "Nenhum teste faz requisição de verdade para a API",
+          "Quebrar de propósito o cálculo do total faz pelo menos um teste falhar",
+          "O teste do componente confere o que aparece na tela, não só os campos da classe",
+          "O README explica como rodar os testes"
+        ]
+      }
     }
   ]
 }
