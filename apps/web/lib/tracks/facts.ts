@@ -18,8 +18,8 @@ export const TRACK_FACTS: Record<
   { stations: number; stops: number; projects: number; challenges: number }
 > = {
   frontend: { stations: 9, stops: 52, projects: 9, challenges: 11 },
-  // Ainda não publicada: o conteúdo entra aos poucos (módulos 1 a 6 por ora).
-  "frontend-angular": { stations: 6, stops: 35, projects: 6, challenges: 9 },
+  // Ainda não publicada: o conteúdo entra aos poucos (módulos 1 a 7 por ora).
+  "frontend-angular": { stations: 7, stops: 41, projects: 7, challenges: 9 },
   backend: { stations: 9, stops: 53, projects: 9, challenges: 0 },
   "backend-java": { stations: 9, stops: 55, projects: 9, challenges: 0 },
   fullstack: { stations: 9, stops: 53, projects: 9, challenges: 0 },

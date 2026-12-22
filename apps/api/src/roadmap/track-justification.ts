@@ -69,6 +69,7 @@ export const SKILL_NAMES: Record<KnownSkill, string> = {
   sql: 'SQL',
   'http-apis': 'HTTP e APIs',
   react: 'React',
+  angular: 'Angular',
   nodejs: 'Node.js',
   java: 'Java',
   docker: 'Docker',
