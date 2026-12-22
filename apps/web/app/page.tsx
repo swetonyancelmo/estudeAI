@@ -15,9 +15,9 @@ import { LANDING_STEPS, STEP_SHORT_LABELS } from "@/lib/wizard/steps";
 
 /**
  * Landing desenhada como uma LINHA de mapa (docs/REDESIGN.md §4.1): um trilho
- * vertical atravessa a página e cada seção é uma estação. O trecho até "Como
- * funciona" já vem percorrido; o resto é tracejado e termina no destino, onde
- * está o CTA final.
+ * vertical atravessa a página e cada seção é uma estação. O trilho se preenche
+ * com a rolagem até o destino, onde está o CTA final. Sem suporte a isso (ou
+ * com "reduzir movimento"), só o trecho até "Como funciona" vem percorrido.
  *
  * As perguntas e opções de "Como funciona" saem de `WIZARD_STEPS` — a landing
  * não pode prometer uma opção que o diagnóstico não tem.
@@ -83,6 +83,21 @@ const DELIVERABLES = [
 
 type StationState = "done" | "upcoming" | "destination";
 
+/**
+ * Trecho do trilho: o tracejado fica por baixo e `rail-fill` o cobre. Sem
+ * animação por rolagem, só o trecho `reached` aparece preenchido.
+ */
+function RailTrack({ reached = false, className }: { reached?: boolean; className?: string }) {
+  return (
+    <span className={cn("relative w-[3px]", className)}>
+      <span className="border-input absolute inset-0 border-l-[3px] border-dashed" />
+      <span
+        className={cn("rail-fill bg-brand absolute inset-0", reached && "rail-fill-reached")}
+      />
+    </span>
+  );
+}
+
 /** Uma seção-estação: desenha seu trecho do trilho e o marcador ao lado do título. */
 function RailSection({
   id,
@@ -95,27 +110,19 @@ function RailSection({
   isLast?: boolean;
   children: React.ReactNode;
 }) {
-  const reached = state === "done";
-
   return (
     <section id={id} className="flex scroll-mt-4 gap-4 sm:gap-8">
       <div className="flex w-6 shrink-0 flex-col items-center" aria-hidden="true">
+        <RailTrack reached={state === "done"} className="h-16" />
         <span
           className={cn(
-            "h-16 w-0 border-l-[3px]",
-            reached ? "border-brand rail-grow" : "border-input border-dashed",
+            "rail-station size-6 shrink-0 rounded-full border-[3px]",
+            state === "done" && "border-brand bg-brand",
+            state === "upcoming" && "border-foreground bg-background",
+            state === "destination" && "border-foreground bg-background border-dashed",
           )}
         />
-        <span
-          className={cn(
-            "size-6 shrink-0 rounded-full",
-            state === "done" && "bg-brand",
-            state === "upcoming" && "border-foreground bg-background border-[3px]",
-            state === "destination" &&
-              "border-foreground bg-background border-[3px] border-dashed",
-          )}
-        />
-        {!isLast && <span className="border-input w-0 flex-1 border-l-[3px] border-dashed" />}
+        {!isLast && <RailTrack className="flex-1" />}
       </div>
       <div className={cn("min-w-0 flex-1 pt-15", isLast ? "pb-24" : "pb-10")}>
         {children}
