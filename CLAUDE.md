@@ -5,7 +5,7 @@
 
 ## 1. O que é o projeto
 
-Plataforma que aplica um wizard de diagnóstico (objetivo, área, o que a pessoa já sabe, tempo semanal e estilo de aprendizado) e entrega um roadmap de estudos de uma das **trilhas curadas** (Frontend com React, Frontend com Angular, Backend com Node.js, Backend com Java, Fullstack, DevOps), organizado em módulos e tópicos. Quando uma área tem mais de uma trilha publicada, o wizard pergunta a tecnologia; "não sei" dá a trilha padrão, a primeira do catálogo (`TRACK_CATALOG` em `packages/shared-types/src/tracks.ts`). Usuário autenticado acompanha progresso, estuda com vídeos, docs, quizzes e desafios de código, e pode pedir reajuste do roadmap.
+Plataforma que aplica um wizard de diagnóstico (objetivo, área, o que a pessoa já sabe, tempo semanal e estilo de aprendizado) e entrega um roadmap de estudos de uma das **trilhas curadas** (Frontend com React, Frontend com Angular, Backend com Node.js, Backend com Java, Backend com Python, Fullstack, DevOps), organizado em módulos e tópicos. Quando uma área tem mais de uma trilha publicada, o wizard pergunta a tecnologia; "não sei" dá a trilha padrão, a primeira do catálogo (`TRACK_CATALOG` em `packages/shared-types/src/tracks.ts`). Usuário autenticado acompanha progresso, estuda com vídeos, docs, quizzes e desafios de código, e pode pedir reajuste do roadmap.
 
 O conteúdo das trilhas **não é gerado a cada pedido**: vem de JSONs versionados em `apps/api/src/tracks/content/*.json`, sincronizados com o banco ao subir a API. O Gemini fica só na **justificativa** da trilha e no **reajuste** do roadmap, e na geração de candidatos de quiz e docs pelos scripts de curadoria (que sempre passam por revisão humana).
 
@@ -15,7 +15,7 @@ Status: **ambiente de testes**, em planos gratuitos (Neon, Render, Vercel), sem 
 
 Todos os FRs de `REQUIREMENTS.md` estão implementados (FR-01 a FR-09). Em aberto:
 
-- Ampliar as trilhas: o Frontend tem React e Angular, e o Backend tem Node.js e Java. Próximas tecnologias, nesta ordem: Python e C# (Backend). Novos roadmaps além das 4 áreas.
+- Ampliar as trilhas: o Frontend tem React e Angular, e o Backend tem Node.js, Java e Python. Próxima tecnologia: C# (Backend). Novos roadmaps além das 4 áreas.
 - Uma trilha nova entra no catálogo com `published: false`, recebe o conteúdo completo (tópicos comuns vêm de `shared-topics.json` com `{ "use": slug }`) e só depois é publicada.
 - Testes E2E do fluxo do wizard no front (hoje só há testes unitários na API).
 - Domínio próprio e saída do ambiente de testes.
