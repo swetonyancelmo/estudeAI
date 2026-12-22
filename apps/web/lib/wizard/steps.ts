@@ -308,13 +308,15 @@ export const LANDING_STEPS: ReadonlyArray<WizardStepConfig> = WIZARD_STEPS.filte
     step.field !== "technology" || TARGET_AREAS.some((area) => hasTechnologyChoice(area)),
 );
 
-/** As perguntas que ESTA pessoa vai responder, dadas as respostas até aqui. */
+/**
+ * As perguntas que ESTA pessoa vai responder, dadas as respostas até aqui. A
+ * landing passa `LANDING_STEPS`.
+ */
 export function visibleSteps(
   answers: Partial<WizardAnswers>,
+  steps: ReadonlyArray<WizardStepConfig> = WIZARD_STEPS,
 ): ReadonlyArray<WizardStepConfig> {
-  return WIZARD_STEPS.filter(
-    (step: WizardStepConfig) => !step.when || step.when(answers),
-  );
+  return steps.filter((step) => !step.when || step.when(answers));
 }
 
 /** Rótulo da opção de um campo de escolha única ("Entrar no mercado"…). */

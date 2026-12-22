@@ -7,11 +7,11 @@ import { Wordmark } from "@/components/brand/wordmark";
 import { EXAMPLE_TOPICS } from "@/components/landing/example-topics";
 import { HeroStage } from "@/components/landing/hero-stage";
 import { Station } from "@/components/landing/station";
+import { MiniDiagnostic } from "@/components/landing/mini-diagnostic";
 import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { trackPath } from "@/lib/site";
 import { trackFactsLine } from "@/lib/tracks/facts";
-import { LANDING_STEPS, STEP_SHORT_LABELS } from "@/lib/wizard/steps";
 
 /**
  * Landing desenhada como uma LINHA de mapa (docs/REDESIGN.md §4.1): um trilho
@@ -19,7 +19,7 @@ import { LANDING_STEPS, STEP_SHORT_LABELS } from "@/lib/wizard/steps";
  * com a rolagem até o destino, onde está o CTA final. Sem suporte a isso (ou
  * com "reduzir movimento"), só o trecho até "Como funciona" vem percorrido.
  *
- * As perguntas e opções de "Como funciona" saem de `WIZARD_STEPS` — a landing
+ * As perguntas e opções de "Como funciona" saem de `LANDING_STEPS` — a landing
  * não pode prometer uma opção que o diagnóstico não tem.
  */
 
@@ -53,9 +53,6 @@ const TRACKS = [
     stops: ["Linux e redes", "Docker", "CI/CD", "Nuvem", "Observabilidade"],
   },
 ] as const;
-
-/** Quantas opções de uma pergunta a landing mostra antes de resumir em "+N". */
-const MAX_OPTIONS_SHOWN = 6;
 
 /** Material sugerido em alguns tópicos do módulo de exemplo. Ilustrativo. */
 const EXAMPLE_RESOURCES: Partial<
@@ -181,47 +178,7 @@ export default function Home() {
               </p>
             </div>
 
-            <ol className="mt-10 grid gap-x-0 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-              {LANDING_STEPS.map((step, index) => (
-                <li key={step.field} className="flex flex-col gap-4 pr-6">
-                  <div className="flex items-center" aria-hidden="true">
-                    <span className="bg-foreground text-background data-label flex size-7 shrink-0 items-center justify-center rounded-full">
-                      {index + 1}
-                    </span>
-                    <span
-                      className={cn(
-                        "border-foreground -mr-6 flex-1 border-t-[3px]",
-                        index === LANDING_STEPS.length - 1 && "border-input border-dashed",
-                      )}
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="data-label text-ink-faint">
-                      {STEP_SHORT_LABELS[step.field]}
-                    </span>
-                    <h3>{step.title}</h3>
-                    {"note" in step && (
-                      <p className="text-ink-faint text-sm">{step.note}</p>
-                    )}
-                  </div>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {step.options.slice(0, MAX_OPTIONS_SHOWN).map((option) => (
-                      <li
-                        key={option.value}
-                        className="border-input bg-card rounded-sm border px-2 py-1 text-sm"
-                      >
-                        {option.label}
-                      </li>
-                    ))}
-                    {step.options.length > MAX_OPTIONS_SHOWN && (
-                      <li className="text-ink-faint data-label px-1 py-1.5">
-                        +{step.options.length - MAX_OPTIONS_SHOWN}
-                      </li>
-                    )}
-                  </ul>
-                </li>
-              ))}
-            </ol>
+            <MiniDiagnostic />
 
             <p className="border-border mt-10 flex max-w-2xl items-start gap-3 border-t pt-6">
               <ForkIcon className="text-brand-ink mt-0.5 size-6" />
