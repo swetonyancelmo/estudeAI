@@ -53,6 +53,9 @@ const SITE_NAMES: [host: string, name: string][] = [
   ["docs.celeryq.dev", "Celery"],
   ["render.com", "Render"],
   ["authlib.org", "Authlib"],
+  ["learn.microsoft.com", "Microsoft Learn"],
+  ["xunit.net", "xUnit"],
+  ["npgsql.org", "Npgsql"],
 ];
 
 function hostOf(url: string): string | null {

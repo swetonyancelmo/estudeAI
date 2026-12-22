@@ -82,7 +82,13 @@ describe('loadTrack com tópicos compartilhados', () => {
       (slug, index) => loadTrack(slug, directory).hash !== before[index],
     );
 
-    expect(changed).toEqual(['frontend-angular', 'backend', 'backend-java', 'backend-python']);
+    expect(changed).toEqual([
+      'frontend-angular',
+      'backend',
+      'backend-java',
+      'backend-python',
+      'backend-csharp',
+    ]);
   });
 
   it('referência quebrada vira erro de conteúdo da trilha', () => {

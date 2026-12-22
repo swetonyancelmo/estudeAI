@@ -246,6 +246,61 @@ uv run pytest
 
 - [Uma escolha que você fez e por quê]
 `,
+  "backend-csharp": `# [Nome da API]
+
+[Uma ou duas frases: que problema a API resolve e quem a usaria.]
+
+**No ar:** [link da API ou da documentação OpenAPI]
+
+## Rotas principais
+
+| Método | Rota | O que faz |
+|---|---|---|
+| GET | \`/[recurso]\` | [descrição] |
+| POST | \`/[recurso]\` | [descrição] |
+
+Exemplo:
+
+\`\`\`bash
+curl -X POST [url]/[recurso] \\
+  -H "Content-Type: application/json" \\
+  -d '{ "[campo]": "[valor]" }'
+\`\`\`
+
+## Tecnologias
+
+- [Ex.: C# 14, .NET 10, ASP.NET Core, Entity Framework Core, PostgreSQL]
+
+## Como rodar
+
+Pré-requisitos: [SDK do .NET 10](https://learn.microsoft.com/pt-br/dotnet/core/install/) e Docker.
+
+\`\`\`bash
+git clone [url-do-repositorio]
+cd [pasta]
+docker compose up -d   # sobe o banco
+dotnet tool restore
+dotnet ef database update
+dotnet run --project [Projeto.Api]   # a URL aparece no terminal
+\`\`\`
+
+## Testes
+
+\`\`\`bash
+dotnet test
+\`\`\`
+
+## Variáveis de ambiente
+
+| Nome | Para que serve |
+|---|---|
+| \`ConnectionStrings__Default\` | conexão com o banco |
+| \`Jwt__Key\` | assinatura dos tokens JWT |
+
+## Decisões
+
+- [Uma escolha que você fez e por quê]
+`,
   fullstack: `# [Nome do produto]
 
 [Uma ou duas frases: que problema resolve e para quem.]
