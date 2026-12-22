@@ -54,7 +54,7 @@ export function openContentTarget(
     const raw = readSharedTopics(directory) as { topics: TrackTopicContent[] };
     return {
       file,
-      title: 'Base comum a várias trilhas, sem linguagem nem framework',
+      title: 'Base comum às trilhas de uma área, sem o framework de cada uma',
       modules: [
         { slug: name, title: 'Tópicos compartilhados', topics: raw.topics },
       ],

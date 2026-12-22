@@ -1227,6 +1227,3127 @@
           "channel": "Bóson Treinamentos"
         }
       ]
+    },
+    {
+      "slug": "ambiente-de-desenvolvimento",
+      "title": "Configurando o ambiente: VS Code, extensões e DevTools do navegador",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 2,
+      "knownSkill": null,
+      "prerequisites": [],
+      "searchQuery": "configurar vs code para desenvolvimento web iniciante",
+      "docs": [
+        {
+          "title": "Documentação do Visual Studio Code",
+          "url": "https://code.visualstudio.com/docs"
+        },
+        {
+          "title": "Visão geral do Chrome DevTools",
+          "url": "https://developer.chrome.com/docs/devtools"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "ambiente-de-desenvolvimento-1",
+          "question": "O que acontece ao alterar um arquivo no VS Code com o Auto Save desativado e atualizar a página no navegador?",
+          "options": [
+            "O navegador exibe a versão anterior salva no disco.",
+            "O navegador mostra as novas alterações automaticamente.",
+            "O VS Code força o navegador a recarregar a página.",
+            "O arquivo é salvo na memória temporária do navegador."
+          ],
+          "answerIndex": 0,
+          "explanation": "Sem o salvamento automático, o disco rígido ainda contém o arquivo antigo, que é o que o navegador lê ao ser atualizado."
+        },
+        {
+          "id": "ambiente-de-desenvolvimento-2",
+          "question": "Qual é a principal utilidade da aba Elements no Chrome DevTools para quem está desenvolvendo em HTML e CSS?",
+          "options": [
+            "Verificar erros de sintaxe no código JavaScript do projeto.",
+            "Monitorar o consumo de memória RAM do computador.",
+            "Inspecionar e modificar o DOM e os estilos em tempo real.",
+            "Testar a velocidade de download de imagens e fontes."
+          ],
+          "answerIndex": 2,
+          "explanation": "A aba Elements permite ver a árvore do DOM e testar regras CSS na hora, sem precisar alterar o código-fonte original do projeto."
+        },
+        {
+          "id": "ambiente-de-desenvolvimento-3",
+          "question": "Para que serve a aba Console no Chrome DevTools durante o desenvolvimento frontend?",
+          "options": [
+            "Para editar diretamente a estrutura dos arquivos HTML salvos.",
+            "Para criar novas pastas e arquivos dentro do projeto no VS Code.",
+            "Para gerenciar as extensões instaladas no navegador.",
+            "Para visualizar mensagens de log e executar comandos JavaScript."
+          ],
+          "answerIndex": 3,
+          "explanation": "O console é o ambiente interativo de JavaScript do navegador e exibe avisos ou erros gerados pelo código da página."
+        },
+        {
+          "id": "ambiente-de-desenvolvimento-4",
+          "question": "Qual é a função do arquivo `settings.json` no VS Code?",
+          "options": [
+            "Listar todas as dependências e bibliotecas externas do projeto.",
+            "Armazenar as preferências e configurações personalizadas do editor.",
+            "Guardar o histórico de commits feitos no sistema de controle de versão.",
+            "Conectar o editor diretamente aos servidores de hospedagem."
+          ],
+          "answerIndex": 1,
+          "explanation": "O `settings.json` centraliza as preferências do usuário, como tamanho de fonte, tema e comportamento do editor."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Instalação e Configuração do Visual Studio Code para Web com extensões e temas em 6 minutos",
+          "url": "https://www.youtube.com/watch?v=vsAH0h8b_kM",
+          "channel": "bit loop"
+        },
+        {
+          "title": "CURSO DE HTML - AULA 1 - INSTALAÇÃO DO VSCODE E EXTENSÕES",
+          "url": "https://www.youtube.com/watch?v=sOVMmyPVVhE",
+          "channel": "Classe Final"
+        }
+      ]
+    },
+    {
+      "slug": "dns-dominios-hospedagem",
+      "title": "DNS, domínios e hospedagem de sites",
+      "level": "iniciante",
+      "required": false,
+      "estimatedHours": 3,
+      "knownSkill": "http-apis",
+      "prerequisites": ["como-a-web-funciona"],
+      "searchQuery": "o que é dns dominio e hospedagem de site explicado",
+      "docs": [
+        {
+          "title": "Como a Web funciona",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dns-dominios-hospedagem-1",
+          "question": "Qual é a principal função do DNS na arquitetura da web?",
+          "options": [
+            "Criptografar os dados enviados entre o navegador e o servidor.",
+            "Armazenar os arquivos HTML e CSS do site para acesso público.",
+            "Traduzir nomes de domínios em endereços IP numéricos.",
+            "Gerenciar o layout das páginas exibidas nos navegadores."
+          ],
+          "answerIndex": 2,
+          "explanation": "O DNS atua como a agenda da internet, convertendo endereços legíveis em IPs que os computadores usam para se conectar."
+        },
+        {
+          "id": "dns-dominios-hospedagem-2",
+          "question": "O que armazena os arquivos de um site, como imagens, HTML e scripts, para que fiquem acessíveis 24h?",
+          "options": [
+            "Um provedor de registro de domínio.",
+            "Um certificado de segurança SSL.",
+            "O navegador do usuário final.",
+            "Um servidor de hospedagem web."
+          ],
+          "answerIndex": 3,
+          "explanation": "A hospedagem consiste em alugar espaço em um servidor conectado à internet para manter os arquivos do site sempre disponíveis."
+        },
+        {
+          "id": "dns-dominios-hospedagem-3",
+          "question": "Qual é a utilidade prática de registrar um nome de domínio na web?",
+          "options": [
+            "Aumentar automaticamente a velocidade de carregamento das páginas.",
+            "Garantir um endereço exclusivo e fácil de lembrar para o site.",
+            "Substituir a necessidade de contratar um serviço de hospedagem.",
+            "Impedir que qualquer vírus infecte os visitantes da página."
+          ],
+          "answerIndex": 1,
+          "explanation": "O domínio serve apenas como o endereço amigável para localizar o site, sem relação direta com desempenho ou segurança do servidor."
+        },
+        {
+          "id": "dns-dominios-hospedagem-4",
+          "question": "Quando um usuário digita um endereço no navegador, quem faz a requisição inicial para buscar a página?",
+          "options": [
+            "O navegador atuando como cliente.",
+            "O servidor DNS local.",
+            "O banco de dados da hospedagem.",
+            "O provedor de registro do domínio."
+          ],
+          "answerIndex": 0,
+          "explanation": "O navegador é o cliente que inicia o ciclo requisitando a página, enquanto o servidor remoto processa e devolve a resposta."
+        }
+      ],
+      "videos": [
+        {
+          "title": "O que é domínio, DNS, hospedagem e qual a diferença entre .com e .com.br",
+          "url": "https://www.youtube.com/watch?v=jZiqYQYwnfU",
+          "channel": "Davide Almeida"
+        },
+        {
+          "title": "O que é DNS e como funciona 🤔 Apontamento DNS 🗺️",
+          "url": "https://www.youtube.com/watch?v=XoLQHCPZS9s",
+          "channel": "HostGator Brasil"
+        },
+        {
+          "title": "O que é DNS?",
+          "url": "https://www.youtube.com/watch?v=YdoLa_ONO6c",
+          "channel": "Gnew"
+        }
+      ]
+    },
+    {
+      "slug": "html-estrutura-semantica",
+      "title": "HTML: estrutura do documento e tags semânticas",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 5,
+      "knownSkill": "html-css",
+      "prerequisites": ["ambiente-de-desenvolvimento"],
+      "searchQuery": "html semântico tutorial completo para iniciantes",
+      "docs": [
+        {
+          "title": "HTML básico",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content"
+        },
+        {
+          "title": "Elementos HTML",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "html-estrutura-semantica-1",
+          "question": "Qual elemento deve envolver todo o conteúdo visível e interativo de uma página web?",
+          "options": [
+            "<main>",
+            "<section>",
+            "<html>",
+            "<body>"
+          ],
+          "answerIndex": 3,
+          "explanation": "O elemento <body> abriga todo o conteúdo exibido aos usuários, enquanto o <html> engloba o documento inteiro, incluindo o <head>."
+        },
+        {
+          "id": "html-estrutura-semantica-2",
+          "question": "Onde devem ser colocadas informações como o título da aba e metadados da página?",
+          "options": [
+            "No início da tag <body>.",
+            "Dentro da tag <header>.",
+            "Dentro da tag <head>.",
+            "Logo após a tag de fechamento </html>."
+          ],
+          "answerIndex": 2,
+          "explanation": "A tag <head> armazena metadados que não são exibidos diretamente na página, mas que ajudam navegadores e mecanismos de busca."
+        },
+        {
+          "id": "html-estrutura-semantica-3",
+          "question": "Qual tag semântica deve ser usada para representar o conteúdo principal de um documento?",
+          "options": [
+            "<article>",
+            "<main>",
+            "<section>",
+            "<div>"
+          ],
+          "answerIndex": 1,
+          "explanation": "A tag <main> indica o conteúdo central e exclusivo daquela página, sendo única por documento."
+        },
+        {
+          "id": "html-estrutura-semantica-4",
+          "question": "Qual tag é a mais adequada para agrupar links de rodapé, como política de privacidade e contato?",
+          "options": [
+            "<footer>",
+            "<bottom>",
+            "<section>",
+            "<aside>"
+          ],
+          "answerIndex": 0,
+          "explanation": "O elemento <footer> representa o rodapé de seu ancestral mais próximo, contendo informações sobre autor, links legais ou dados de contato."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Curso HTML Completo (4 Horas)",
+          "url": "https://www.youtube.com/watch?v=nPEpaft1y1k",
+          "channel": "Programação Web"
+        },
+        {
+          "title": "Curso de HTML5 e CSS3 - Tags article e section - Conceitos e Diferenças #06",
+          "url": "https://www.youtube.com/watch?v=7-ZmUBvqn74",
+          "channel": "Emerson Carvalho - PontoCanal"
+        },
+        {
+          "title": "#6 – Estruturação da página utilizando tags Semânticas do HTML5",
+          "url": "https://www.youtube.com/watch?v=6V3msF_YBQk",
+          "channel": "Prof. Tiago Segato"
+        }
+      ]
+    },
+    {
+      "slug": "html-formularios",
+      "title": "Formulários HTML: inputs, labels e validação nativa",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 4,
+      "knownSkill": "html-css",
+      "prerequisites": ["html-estrutura-semantica"],
+      "searchQuery": "formulários html input label validação tutorial",
+      "docs": [
+        {
+          "title": "<form> HTML form element",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form"
+        },
+        {
+          "title": "<input>",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/HTML/Reference/Elements/input"
+        },
+        {
+          "title": "Form data validation",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Extensions/Forms/Form_validation"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "html-formularios-1",
+          "question": "O que acontece se você enviar um formulário com um input que possui o atributo `required` vazio?",
+          "options": [
+            "O formulário é enviado e o campo recebe o valor nulo no servidor.",
+            "O JavaScript é executado automaticamente para preencher o campo.",
+            "O navegador converte o input obrigatório em opcional temporariamente.",
+            "O navegador bloqueia o envio e exibe uma mensagem nativa de erro."
+          ],
+          "answerIndex": 3,
+          "explanation": "O atributo `required` ativa a validação nativa do navegador, impedindo o envio do formulário caso o campo esteja vazio."
+        },
+        {
+          "id": "html-formularios-2",
+          "question": "Qual tipo de `<input>` você deve usar para garantir que o navegador valide se o valor digitado possui o formato de um endereço eletrônico?",
+          "options": [
+            "type=\"text\"",
+            "type=\"email\"",
+            "type=\"url\"",
+            "type=\"address\""
+          ],
+          "answerIndex": 1,
+          "explanation": "O tipo `email` aciona validações nativas específicas para verificar o formato básico de um e-mail."
+        },
+        {
+          "id": "html-formularios-3",
+          "question": "Para que serve o atributo `name` em um elemento `<input>` dentro de um formulário?",
+          "options": [
+            "Identificar a chave do dado enviado no corpo da requisição.",
+            "Definir o texto de dica que aparece dentro da caixa de texto.",
+            "Vincular o estilo CSS específico para aquele campo.",
+            "Permitir que o JavaScript selecione o elemento por ID."
+          ],
+          "answerIndex": 0,
+          "explanation": "O atributo `name` define a chave associada ao valor digitado quando o formulário é submetido, formando pares chave-valor."
+        },
+        {
+          "id": "html-formularios-4",
+          "question": "Como o atributo `placeholder` deve ser utilizado corretamente em um formulário?",
+          "options": [
+            "Como substituto permanente para a tag label.",
+            "Para definir o valor padrão que será enviado se o campo ficar vazio.",
+            "Para fornecer um exemplo breve do formato esperado do dado.",
+            "Para tornar o preenchimento do campo obrigatório."
+          ],
+          "answerIndex": 2,
+          "explanation": "O placeholder serve como dica visual rápida do formato esperado, mas nunca deve substituir o label, pois some ao digitar e pode sumir em leitores de tela."
+        }
+      ],
+      "videos": [
+        {
+          "title": "HTML5 Tutorial: COMO VALIDAR um formulário WEB usando input e CSS",
+          "url": "https://www.youtube.com/watch?v=kF52i1U8iiQ",
+          "channel": "Mauro de Boni | Engenharia de Software"
+        },
+        {
+          "title": "Curso de HTML e CSS   Elemento Label em Formulários",
+          "url": "https://www.youtube.com/watch?v=XOGaBMM3O10",
+          "channel": "Bóson Treinamentos"
+        },
+        {
+          "title": "Crie Um FORMULÁRIO COMPLETO com HTML, CSS & JavaScript",
+          "url": "https://www.youtube.com/watch?v=3Ec9zY1C2og",
+          "channel": "Felipe Rocha • Full Stack Club"
+        }
+      ]
+    },
+    {
+      "slug": "html-acessibilidade-basica",
+      "title": "Acessibilidade na web: alt, hierarquia de títulos, foco e ARIA básico",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 4,
+      "knownSkill": null,
+      "prerequisites": ["html-formularios"],
+      "searchQuery": "acessibilidade web html para iniciantes aria",
+      "docs": [
+        {
+          "title": "What is accessibility?",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/What_is_accessibility"
+        },
+        {
+          "title": "HTML: Boas práticas em acessibilidade",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Accessibility/HTML"
+        },
+        {
+          "title": "WAI-ARIA basics",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/WAI-ARIA_basics"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "html-acessibilidade-basica-1",
+          "question": "Qual é a principal função do atributo `alt` em uma imagem informativa?",
+          "options": [
+            "Aumentar o SEO da página nos motores de busca.",
+            "Descrever o conteúdo visual para leitores de tela.",
+            "Exibir um texto flutuante quando o mouse passa por cima.",
+            "Servir de legenda visível abaixo da foto."
+          ],
+          "answerIndex": 1,
+          "explanation": "O atributo alt fornece um texto alternativo essencial para usuários com deficiência visual que utilizam leitores de tela. Ele não deve ser usado apenas para SEO ou tooltips."
+        },
+        {
+          "id": "html-acessibilidade-basica-2",
+          "question": "Como a hierarquia de títulos (`<h1>` a `<h6>`) deve ser estruturada em uma página?",
+          "options": [
+            "De forma sequencial, sem pular níveis de cabeçalho.",
+            "Sempre usando a mesma tag para manter o design padronizado.",
+            "Baseada unicamente no tamanho de fonte desejado para o texto.",
+            "Colocando vários `<h1>` para destacar diferentes seções."
+          ],
+          "answerIndex": 0,
+          "explanation": "A ordem lógica dos títulos ajuda tecnologias assistivas a entenderem a estrutura do documento. Pular níveis, como ir de `<h1>` direto para `<h4>`, confunde a navegação."
+        },
+        {
+          "id": "html-acessibilidade-basica-3",
+          "question": "Por que o uso excessivo de atributos ARIA avançados pode ser prejudicial?",
+          "options": [
+            "Eles deixam o código HTML mais pesado e lento para carregar.",
+            "Os navegadores modernos bloqueiam tags ARIA desconhecidas.",
+            "Eles quebram a estilização feita com CSS.",
+            "Eles podem conflitar com a semântica nativa do HTML."
+          ],
+          "answerIndex": 3,
+          "explanation": "A regra de ouro do ARIA é priorizar elementos HTML nativos sempre que possível, pois o uso incorreto de ARIA pode confundir leitores de tela em vez de ajudar."
+        },
+        {
+          "id": "html-acessibilidade-basica-4",
+          "question": "Qual elemento HTML deve ser usado para o rodapé principal de um site?",
+          "options": [
+            "<bottom>",
+            "<section>",
+            "`<footer>`",
+            "<div id=\"footer\">"
+          ],
+          "answerIndex": 2,
+          "explanation": "O elemento footer possui semântica própria para rodapés, enquanto bottom não existe no HTML padrão e div não transmite significado de acessibilidade."
+        }
+      ],
+      "videos": [
+        {
+          "title": "HTML Acessibilidade: Aula #01 - Introdução ao atributo role e aria",
+          "url": "https://www.youtube.com/watch?v=sCHO4A-EIkc",
+          "channel": "Programador Cego"
+        },
+        {
+          "title": "Acessibilidade em páginas web",
+          "url": "https://www.youtube.com/watch?v=pOmdL9LzDJg",
+          "channel": "Matheus Castiglioni"
+        },
+        {
+          "title": "Teste e corrija o contraste de cores do seu site (WCAG)",
+          "url": "https://www.youtube.com/watch?v=bjn60fJRsI4",
+          "channel": "Aylton Inacio"
+        }
+      ]
+    },
+    {
+      "slug": "html-imagens-midia",
+      "title": "Imagens responsivas, áudio, vídeo e formatos modernos",
+      "level": "iniciante",
+      "required": false,
+      "estimatedHours": 3,
+      "knownSkill": "html-css",
+      "prerequisites": ["html-estrutura-semantica"],
+      "searchQuery": "imagens responsivas html picture srcset video",
+      "docs": [
+        {
+          "title": "Conteúdo de vídeo e áudio",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Structuring_content/HTML_video_and_audio"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "html-imagens-midia-1",
+          "question": "Qual elemento HTML é recomendado para incorporar um vídeo com controles nativos de reprodução?",
+          "options": [
+            "<media>",
+            "<movie>",
+            "<video>",
+            "<player>"
+          ],
+          "answerIndex": 2,
+          "explanation": "A tag <video> é a padrão na HTML5 para incorporar vídeos, aceitando atributos como controls para exibir os botões de reprodução."
+        },
+        {
+          "id": "html-imagens-midia-2",
+          "question": "Para que serve o atributo controls nas tags de áudio e vídeo?",
+          "options": [
+            "Permitir reprodução automática ao carregar a página.",
+            "Garantir compatibilidade com navegadores antigos.",
+            "Definir a largura máxima do elemento na tela.",
+            "Exibir a barra com botões de play, pause e volume."
+          ],
+          "answerIndex": 3,
+          "explanation": "O atributo boolean controls adiciona a interface padrão do navegador para o usuário controlar a mídia, como play e volume."
+        },
+        {
+          "id": "html-imagens-midia-3",
+          "question": "Como podemos fornecer múltiplos formatos de áudio para garantir suporte em diferentes navegadores?",
+          "options": [
+            "Repetindo o atributo src com URLs separadas por vírgula.",
+            "Usando várias tags <source> dentro do elemento <audio>.",
+            "Convertendo o arquivo via CSS antes de renderizar.",
+            "Adicionando múltiplos atributos controls no elemento."
+          ],
+          "answerIndex": 1,
+          "explanation": "O elemento <audio> pode conter várias tags <source> com diferentes tipos MIME. O navegador escolhe o primeiro formato que consegue reproduzir."
+        },
+        {
+          "id": "html-imagens-midia-4",
+          "question": "Qual é a principal vantagem de usar o elemento <source> dentro de <video>?",
+          "options": [
+            "Permitir que o navegador escolha o formato compatível.",
+            "Aumentar a velocidade de download do arquivo.",
+            "Ocultar o vídeo caso o dispositivo esteja sem som.",
+            "Carregar legendas automáticas em múltiplos idiomas."
+          ],
+          "answerIndex": 0,
+          "explanation": "O uso de <source> permite oferecer diferentes formatos e resoluções, dando flexibilidade para o navegador escolher a melhor opção."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Imagens Responsivas em HTML: tutorial usando srcset e sizes",
+          "url": "https://www.youtube.com/watch?v=0voi7aYqYZo",
+          "channel": "Mauro de Boni | Engenharia de Software"
+        },
+        {
+          "title": "Curso de HTML5 - 31 - Áudio e Vídeo em HTML5 - by Gustavo Guanabara",
+          "url": "https://www.youtube.com/watch?v=SDAr3NIbIVM",
+          "channel": "Curso em Vídeo"
+        },
+        {
+          "title": "Como inserir vídeo e áudio no site com HTML5",
+          "url": "https://www.youtube.com/watch?v=YQ9SPWTmr9M",
+          "channel": "Estudar TI"
+        }
+      ]
+    },
+    {
+      "slug": "seo-meta-tags",
+      "title": "SEO básico: meta tags, Open Graph e boas práticas",
+      "level": "iniciante",
+      "required": false,
+      "estimatedHours": 3,
+      "knownSkill": null,
+      "prerequisites": ["html-estrutura-semantica"],
+      "searchQuery": "seo para desenvolvedores meta tags open graph",
+      "docs": [
+        {
+          "title": "O que está no cabeçalho? Metadados em HTML",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "seo-meta-tags-1",
+          "question": "Para que serve a tag `<title>` dentro da seção `<head>` de uma página web?",
+          "options": [
+            "Criar o título principal que aparece visível no topo do conteúdo da página.",
+            "Adicionar um estilo visual padrão para os textos do corpo do site.",
+            "Definir o título exibido na aba do navegador e nos resultados de busca.",
+            "Garantir que a página seja carregada mais rapidamente pelos buscadores."
+          ],
+          "answerIndex": 2,
+          "explanation": "A tag title define o texto da aba e o título principal nos motores de busca. O título visível na página é feito com h1."
+        },
+        {
+          "id": "seo-meta-tags-2",
+          "question": "Qual é a principal função da meta tag description para os mecanismos de busca?",
+          "options": [
+            "Indexar automaticamente todas as imagens presentes no corpo do site.",
+            "Fornecer uma lista de palavras-chave para o algoritmo ranquear o site.",
+            "Determinar a ordem exata em que o site aparecerá no topo da busca.",
+            "Resumir o conteúdo da página para atrair cliques nos resultados de pesquisa."
+          ],
+          "answerIndex": 3,
+          "explanation": "A meta description serve como um resumo exibido sob o link nos buscadores. Palavras-chave em meta keywords já não são usadas para ranqueamento."
+        },
+        {
+          "id": "seo-meta-tags-3",
+          "question": "Para que servem as propriedades Open Graph, como `og:title` e `og:image`, no `<head>`?",
+          "options": [
+            "Controlar como o link da página aparece quando compartilhado em redes sociais.",
+            "Melhorar a acessibilidade para leitores de tela usados por deficientes visuais.",
+            "Definir o layout responsivo do site para diferentes tamanhos de tela.",
+            "Proteger o código fonte contra cópias não autorizadas por outros usuários."
+          ],
+          "answerIndex": 0,
+          "explanation": "O protocolo Open Graph padroniza a exibição de prévias ricas com títulos, descrições e imagens em redes sociais."
+        },
+        {
+          "id": "seo-meta-tags-4",
+          "question": "Qual é a prática recomendada ao definir a tag description de uma página?",
+          "options": [
+            "Colocar uma lista longa com dezenas de palavras-chave separadas por vírgula.",
+            "Escrever um texto conciso e único que descreva fielmente o conteúdo.",
+            "Repetir o nome da marca vinte vezes para aumentar a relevância.",
+            "Copiar exatamente a mesma descrição em todas as páginas do site."
+          ],
+          "answerIndex": 1,
+          "explanation": "A descrição deve ser única, clara e relevante para o usuário. Textos repetidos ou cheios de palavras-chave artificiais são desvalorizados."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Como utilizar a meta tag Title e Description para melhorar o SEO do seu site!",
+          "url": "https://www.youtube.com/watch?v=uObsi0FhuPc",
+          "channel": "Prof Roberto Oliveira"
+        },
+        {
+          "title": "Cadê a prévia de compartilhamento do meu site nas redes socias?",
+          "url": "https://www.youtube.com/watch?v=WLzL5UnSTM8",
+          "channel": "Aylton Inacio"
+        },
+        {
+          "title": "Open Graph Facebook: Controle como seu site é compartilhado",
+          "url": "https://www.youtube.com/watch?v=DFMB8P2kb1I",
+          "channel": "Aylton Inacio"
+        }
+      ]
+    },
+    {
+      "slug": "css-seletores-cascata",
+      "title": "CSS: seletores, cascata, especificidade e herança",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 5,
+      "knownSkill": "html-css",
+      "prerequisites": ["html-estrutura-semantica"],
+      "searchQuery": "css seletores especificidade cascata tutorial",
+      "docs": [
+        {
+          "title": "Especificidade",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Cascade/Specificity"
+        },
+        {
+          "title": "Introduction to the CSS cascade",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction"
+        },
+        {
+          "title": "Seletores CSS",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Selectors"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "css-seletores-cascata-1",
+          "question": "Como o navegador decide qual regra CSS aplicar quando dois seletores diferentes competem pelo mesmo elemento?",
+          "options": [
+            "Aplica sempre a regra que foi escrita por último na folha de estilos.",
+            "Combina as propriedades de ambos os seletores em uma única regra.",
+            "Prioriza seletores que usam nomes de tags em vez de classes.",
+            "Calcula a especificidade de cada seletor para determinar a prioridade."
+          ],
+          "answerIndex": 3,
+          "explanation": "A especificidade é o peso calculado com base nos tipos de seletores usados. A ordem de aparição só importa se a especificidade for exatamente igual."
+        },
+        {
+          "id": "css-seletores-cascata-2",
+          "question": "Qual é o nível de especificidade dos seletores de classe comparados aos seletores de ID?",
+          "options": [
+            "Classes e IDs possuem exatamente a mesma especificidade.",
+            "Classes possuem especificidade maior que IDs.",
+            "Classes possuem especificidade menor que IDs.",
+            "Classes só funcionam se não houver IDs na página."
+          ],
+          "answerIndex": 2,
+          "explanation": "IDs têm o peso mais alto na especificidade básica, enquanto classes têm peso intermediário, superadas apenas por IDs e estilos inline."
+        },
+        {
+          "id": "css-seletores-cascata-3",
+          "question": "O que acontece com propriedades relacionadas a fontes e cores quando nenhum estilo é definido diretamente em um elemento filho?",
+          "options": [
+            "Elas assumem valores aleatórios definidos pelo navegador.",
+            "Elas são herdadas do elemento pai por padrão.",
+            "Elas ficam invisíveis até que uma classe seja aplicada.",
+            "Elas são sempre resetadas para o padrão inicial da tag."
+          ],
+          "answerIndex": 1,
+          "explanation": "Propriedades de texto e cor são herdadas dos elementos ancestrais. O erro comum é achar que todas as propriedades do CSS se comportam assim."
+        },
+        {
+          "id": "css-seletores-cascata-4",
+          "question": "Qual seletor CSS você usaria para estilizar especificamente um elemento que possui o atributo `id='principal'`?",
+          "options": [
+            "#principal",
+            ".principal",
+            "id.principal",
+            "*principal"
+          ],
+          "answerIndex": 0,
+          "explanation": "O caractere cerquilha (#) denota um seletor de ID no CSS. O ponto (.) é usado para classes."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Cascata, Especificidade e Herança em CSS: A Chave para Estilos Eficientes - Aprenda HTML5 & CSS3 #15",
+          "url": "https://www.youtube.com/watch?v=QtxI8bdwjJg",
+          "channel": "Crônicas de Código"
+        },
+        {
+          "title": "Aprenda todos os seletores css do básico ao avançado",
+          "url": "https://www.youtube.com/watch?v=Gu-IPxZux-w",
+          "channel": "CssDescomplicado"
+        },
+        {
+          "title": "Curso de CSS: Especificidade - Aula 4",
+          "url": "https://www.youtube.com/watch?v=7LeufwIL08w",
+          "channel": "Fellyph Cintra"
+        },
+        {
+          "title": "Como Usar Seletores no CSS: Tags, Class e ID",
+          "url": "https://www.youtube.com/watch?v=FdI5FG9yBOA",
+          "channel": "Programação para iniciantes"
+        }
+      ]
+    },
+    {
+      "slug": "css-box-model-unidades",
+      "title": "Box model, unidades (px, rem, %, vw) e tipografia",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 5,
+      "knownSkill": "html-css",
+      "prerequisites": ["css-seletores-cascata"],
+      "searchQuery": "css box model unidades rem em tutorial",
+      "docs": [
+        {
+          "title": "The box model",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Styling_basics/Box_model"
+        },
+        {
+          "title": "CSS values and units",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics/Values_and_units"
+        },
+        {
+          "title": "Fundamental text and font styling",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Text_styling/Fundamentals"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "css-box-model-unidades-1",
+          "question": "Como o tamanho total de um elemento na largura é calculado no box model padrão do CSS?",
+          "options": [
+            "Apenas a largura definida na propriedade width.",
+            "Largura mais margens, bordas e preenchimento.",
+            "Largura somada apenas com as margens laterais.",
+            "Largura definida subtraindo o preenchimento."
+          ],
+          "answerIndex": 1,
+          "explanation": "No box model padrão, padding e border são somados às dimensões especificadas pelo width. O erro comum é achar que width define o tamanho total visível."
+        },
+        {
+          "id": "css-box-model-unidades-2",
+          "question": "Qual é a principal diferença entre as unidades de medida `rem` e `em`?",
+          "options": [
+            "`rem` é relativo à janela e `em` ao elemento pai.",
+            "`rem` é fixo em pixels e `em` é relativo ao elemento pai.",
+            "`rem` baseia-se no elemento pai e `em` na raiz do documento.",
+            "`rem` baseia-se na raiz, enquanto `em` no elemento pai."
+          ],
+          "answerIndex": 3,
+          "explanation": "A unidade rem calcula seu valor com base na fonte do elemento raiz (html), evitando o acúmulo indesejado que ocorre com o em em elementos aninhados."
+        },
+        {
+          "id": "css-box-model-unidades-3",
+          "question": "O que acontece com a altura de um bloco quando definimos `height: 100%`?",
+          "options": [
+            "Assume 100% da altura do elemento pai direto.",
+            "Assume 100% da altura total da janela de visualização.",
+            "Adapta-se automaticamente ao conteúdo interno do bloco.",
+            "Garante que o elemento ocupe toda a tela do dispositivo."
+          ],
+          "answerIndex": 0,
+          "explanation": "A porcentagem em height é relativa à altura do elemento pai. Para ocupar a tela toda, a unidade correta costuma ser vw ou vh."
+        },
+        {
+          "id": "css-box-model-unidades-4",
+          "question": "Para que serve a propriedade `box-sizing: border-box`?",
+          "options": [
+            "Remove completamente as margens externas do elemento.",
+            "Transforma o elemento em um bloco flexível na tela.",
+            "Inclui borda e preenchimento dentro da largura total.",
+            "Adiciona uma borda automática ao redor do conteúdo."
+          ],
+          "answerIndex": 2,
+          "explanation": "O border-box altera o cálculo padrão, fazendo com que padding e border fiquem contidos dentro do width informado, facilitando o layout."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Unidades de medida no CSS (px, em, rem, vw, vh, vmax, vmin e %) - Curso de HTML e CSS - Aula 26",
+          "url": "https://www.youtube.com/watch?v=xCvXXIOQtwI",
+          "channel": "Otávio Miranda"
+        },
+        {
+          "title": "Dominando as Unidades de Medidas CSS px, em, rem, vh, vw e ch (CSS Units) - Aprenda HTML5 & CSS3 #16",
+          "url": "https://www.youtube.com/watch?v=RFgVJdG8trw",
+          "channel": "Crônicas de Código"
+        },
+        {
+          "title": "Em e Rem em CSS de uma vez por todas",
+          "url": "https://www.youtube.com/watch?v=qUSg2OwgJ88",
+          "channel": "3DSNC"
+        }
+      ]
+    },
+    {
+      "slug": "flexbox-alinhamento",
+      "title": "Flexbox: alinhamento e distribuição",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "html-css",
+      "prerequisites": ["css-box-model-unidades"],
+      "searchQuery": "flexbox css tutorial completo",
+      "docs": [
+        {
+          "title": "Aligning Items in a Flex Container",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Flexible_box_layout/Aligning_items"
+        },
+        {
+          "title": "Dominando o Flexbox",
+          "url": "https://web.dev/learn/css/flexbox"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "flexbox-alinhamento-1",
+          "question": "Qual propriedade do Flexbox alinha os itens no sentido do eixo principal (main axis)?",
+          "options": [
+            "justify-content",
+            "align-items",
+            "align-content",
+            "flex-direction"
+          ],
+          "answerIndex": 0,
+          "explanation": "O justify-content controla a distribuição dos itens ao longo do eixo principal. O align-items cuida do eixo cruzado."
+        },
+        {
+          "id": "flexbox-alinhamento-2",
+          "question": "Para alinhar os itens no eixo cruzado (cross axis) em um container flexível, qual propriedade devemos usar?",
+          "options": [
+            "justify-content",
+            "align-items",
+            "align-self",
+            "flex-align"
+          ],
+          "answerIndex": 1,
+          "explanation": "A propriedade align-items define o alinhamento padrão dos itens ao longo do eixo cruzado. Para um item específico, usamos align-self."
+        },
+        {
+          "id": "flexbox-alinhamento-3",
+          "question": "Como podemos fazer com que os itens flexíveis que não cabem em uma linha passem para a linha seguinte?",
+          "options": [
+            "flex-flow: nowrap",
+            "overflow: wrap",
+            "flex-direction: wrap",
+            "flex-wrap: wrap"
+          ],
+          "answerIndex": 3,
+          "explanation": "Por padrão, o flexbox tenta colocar tudo em uma linha. Usar flex-wrap: wrap permite quebra de linha automática."
+        },
+        {
+          "id": "flexbox-alinhamento-4",
+          "question": "Qual valor de justify-content distribui o espaço disponível de forma igual ao redor de cada item?",
+          "options": [
+            "space-between",
+            "space-evenly",
+            "space-around",
+            "center"
+          ],
+          "answerIndex": 2,
+          "explanation": "O space-around coloca espaços iguais nas duas extremidades de cada item, fazendo com que o espaço entre itens seja o dobro do espaço nas pontas."
+        }
+      ],
+      "videos": [
+        {
+          "title": "CSS Flexbox - Tudo o que você precisa saber",
+          "url": "https://www.youtube.com/watch?v=3C7v3S-tnFw",
+          "channel": "Otávio Miranda"
+        },
+        {
+          "title": "DESCOMPLICANDO o CSS Flexbox 🤯  [curso gratuito no final]",
+          "url": "https://www.youtube.com/watch?v=gOMK_xruAqc",
+          "channel": "Mayk Brito"
+        },
+        {
+          "title": "CSS Flexbox - Entendendo suas propriedades",
+          "url": "https://www.youtube.com/watch?v=CVJekim0HIg",
+          "channel": "TreinaWeb"
+        }
+      ]
+    },
+    {
+      "slug": "css-grid-layout",
+      "title": "CSS Grid: layouts em linhas e colunas",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "html-css",
+      "prerequisites": ["flexbox-alinhamento"],
+      "searchQuery": "css grid layout tutorial completo",
+      "docs": [
+        {
+          "title": "Conceitos básicos de layout de grade",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Grid_layout/Basic_concepts"
+        },
+        {
+          "title": "CSS Grid Layout",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Grid_layout"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "css-grid-layout-1",
+          "question": "Qual propriedade CSS transforma um elemento container em um Grid Container?",
+          "options": [
+            "display: grid;",
+            "grid-type: container;",
+            "layout: grid;",
+            "display: flexgrid;"
+          ],
+          "answerIndex": 0,
+          "explanation": "Para ativar o Grid Layout, define-se a propriedade display como grid no elemento pai. Os demais valores listados não existem na especificação."
+        },
+        {
+          "id": "css-grid-layout-2",
+          "question": "Como definir três colunas de tamanhos iguais em um container Grid?",
+          "options": [
+            "grid-columns: repeat(3, equal);",
+            "grid-template-columns: 1fr 1fr 1fr;",
+            "columns: 3fr;",
+            "grid-template-columns: 33% 33% 33%;"
+          ],
+          "answerIndex": 1,
+          "explanation": "A unidade fr representa uma fração do espaço disponível no container. Usar 1fr três vezes divide o espaço igualmente."
+        },
+        {
+          "id": "css-grid-layout-3",
+          "question": "Qual propriedade define o espaçamento entre as linhas e colunas de um Grid?",
+          "options": [
+            "spacing",
+            "grid-space",
+            "margin-grid",
+            "gap"
+          ],
+          "answerIndex": 3,
+          "explanation": "A propriedade gap (ou grid-gap) define a distância entre as células do grid de forma simples e direta."
+        },
+        {
+          "id": "css-grid-layout-4",
+          "question": "Para que serve a unidade fr no CSS Grid?",
+          "options": [
+            "Para definir medidas fixas baseadas em pixels.",
+            "Para ajustar o tamanho com base na fonte.",
+            "Para distribuir o espaço livre proporcionalmente.",
+            "Para criar colunas com largura automática."
+          ],
+          "answerIndex": 2,
+          "explanation": "A unidade fr calcula o tamanho com base no espaço livre restante do container, adaptando-se a diferentes telas."
+        }
+      ],
+      "videos": [
+        {
+          "title": "CSS Grid Layout na prática (parte 1) - @CursoemVideo HTML5 + CSS3",
+          "url": "https://www.youtube.com/watch?v=1FKUfMWBcLM",
+          "channel": "Curso em Vídeo"
+        },
+        {
+          "title": "O que é Grid Layout? - @CursoemVideo HTML5 + CSS3",
+          "url": "https://www.youtube.com/watch?v=p8q2_VIk-2Y",
+          "channel": "Curso em Vídeo"
+        },
+        {
+          "title": "CSS Grid - Entendendo seus conceitos",
+          "url": "https://www.youtube.com/watch?v=xsg2nCNvkr0",
+          "channel": "TreinaWeb"
+        }
+      ]
+    },
+    {
+      "slug": "responsividade-media-queries",
+      "title": "Responsividade: mobile first e media queries",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "html-css",
+      "prerequisites": ["css-grid-layout"],
+      "searchQuery": "site responsivo mobile first media queries css",
+      "docs": [
+        {
+          "title": "Usando Media Queries",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Media_queries/Using"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "responsividade-media-queries-1",
+          "question": "O que significa adotar a abordagem \"mobile first\" no desenvolvimento CSS?",
+          "options": [
+            "Criar arquivos CSS separados exclusivamente para dispositivos móveis e desktops.",
+            "Escrever os estilos base para telas pequenas primeiro e usar media queries para telas maiores.",
+            "Usar JavaScript para detectar o tamanho da tela antes de carregar as folhas de estilo.",
+            "Aplicar efeitos visuais apenas em smartphones e deixar desktops sem estilização."
+          ],
+          "answerIndex": 1,
+          "explanation": "Mobile first significa projetar e codificar para dispositivos móveis antes, expandindo o layout com media queries para telas maiores."
+        },
+        {
+          "id": "responsividade-media-queries-2",
+          "question": "Na abordagem mobile first, qual operador em media queries costuma ser mais utilizado?",
+          "options": [
+            "max-width",
+            "device-pixel-ratio",
+            "orientation",
+            "min-width"
+          ],
+          "answerIndex": 3,
+          "explanation": "No mobile first, usamos \"min-width\" para adicionar regras à medida que a tela cresce a partir de um valor mínimo."
+        },
+        {
+          "id": "responsividade-media-queries-3",
+          "question": "Se um estilo CSS está fora de qualquer media query em um projeto mobile first, onde ele será aplicado?",
+          "options": [
+            "Em telas de todos os tamanhos, servindo de base para o layout.",
+            "Apenas em computadores de mesa e notebooks.",
+            "Exclusivamente em smartphones na orientação retrato.",
+            "Em nenhum lugar, pois todo CSS precisa estar dentro de uma media query."
+          ],
+          "answerIndex": 0,
+          "explanation": "Os estilos globais fora das media queries aplicam-se a qualquer dispositivo e são sobrescritos ou complementados nas media queries."
+        },
+        {
+          "id": "responsividade-media-queries-4",
+          "question": "Qual destas regras CSS aplica estilos quando a largura da tela for de pelo menos 768 pixels?",
+          "options": [
+            "@media (max-width: 768px) { ... }",
+            "@media (width > 768px) { ... }",
+            "@media (min-width: 768px) { ... }",
+            "@media screen and (min: 768px) { ... }"
+          ],
+          "answerIndex": 2,
+          "explanation": "A propriedade min-width indica que a regra vale para 768px ou mais."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Media queries para design responsivo - Curso de HTML e CSS - Aula 29",
+          "url": "https://www.youtube.com/watch?v=mYipHGv5adU",
+          "channel": "Otávio Miranda"
+        },
+        {
+          "title": "Media Queries na prática - Web Design Responsivo",
+          "url": "https://www.youtube.com/watch?v=LjNZjqFnlDM",
+          "channel": "Arnaldo Junior"
+        }
+      ]
+    },
+    {
+      "slug": "css-variaveis-animacoes",
+      "title": "Variáveis CSS, transições e animações",
+      "level": "intermediario",
+      "required": false,
+      "estimatedHours": 5,
+      "knownSkill": "html-css",
+      "prerequisites": ["css-box-model-unidades"],
+      "searchQuery": "css variáveis transition animation keyframes tutorial",
+      "docs": [
+        {
+          "title": "Utilizando propriedades CSS personalizadas (variáveis)",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"
+        },
+        {
+          "title": "Using CSS transitions",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Transitions/Using"
+        },
+        {
+          "title": "Usando animações CSS",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/CSS/Guides/Animations/Using"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "css-variaveis-animacoes-1",
+          "question": "Como você define uma variável CSS de escopo global em um documento?",
+          "options": [
+            "Declarando a variável diretamente no corpo da tag script.",
+            "Utilizando o seletor :root com a sintaxe --nome-var: valor.",
+            "Utilizando o seletor body com a sintaxe var(--nome-var: valor).",
+            "Definindo a propriedade global na tag html sem hífens."
+          ],
+          "answerIndex": 1,
+          "explanation": "Variáveis CSS globais são declaradas no seletor :root usando dois hífens antes do nome. O erro comum é tentar definir usando a função var() na declaração."
+        },
+        {
+          "id": "css-variaveis-animacoes-2",
+          "question": "Como você aplica uma animação `@keyframes` chamada 'fade' a um elemento?",
+          "options": [
+            "Chamando a função transition: fade no seletor.",
+            "Atribuindo o nome diretamente na propriedade display: fade;",
+            "Usando a propriedade animation-name: fade;",
+            "Inserindo o identificador em animation-trigger: fade;"
+          ],
+          "answerIndex": 2,
+          "explanation": "Para associar um keyframe criado, utiliza-se a propriedade animation-name. Transições e triggers não são propriedades válidas para essa finalidade."
+        },
+        {
+          "id": "css-variaveis-animacoes-3",
+          "question": "Para que serve a propriedade animation-fill-mode com o valor 'forwards'?",
+          "options": [
+            "Faz a animação rodar de trás para frente a cada repetição.",
+            "Acelera o início da animação ignorando os primeiros quadros.",
+            "Preenche o fundo do elemento com a cor do último keyframe.",
+            "Mantém os estilos finais aplicados após o término da animação."
+          ],
+          "answerIndex": 3,
+          "explanation": "O valor forwards faz com que o elemento retenha os estilos definidos no último keyframe após o término da execução. O erro comum é confundir com direção."
+        },
+        {
+          "id": "css-variaveis-animacoes-4",
+          "question": "Como atualizar o valor de uma variável CSS via JavaScript?",
+          "options": [
+            "Usando element.style.setProperty('--cor', 'red').",
+            "Alterando diretamente via element.style.var.cor = 'red'.",
+            "Modificando a propriedade com element.css('--cor', 'red').",
+            "Atribuindo o novo valor com element.variable['cor'] = 'red'."
+          ],
+          "answerIndex": 0,
+          "explanation": "Variáveis CSS são manipuladas em JavaScript através do método setProperty no objeto style do elemento. Acesso direto por ponto não funciona."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Aprenda a fazer animações com CSS (Transition e Transform)",
+          "url": "https://www.youtube.com/watch?v=mNLDrNBp7DU",
+          "channel": "Larissa Kich"
+        },
+        {
+          "title": "HTML5 E CSS3 AVANÇADO - ANIMAÇÃO #4 - COMO USAR KEYFRAMES NO CSS?",
+          "url": "https://www.youtube.com/watch?v=x432AZJ1hgA",
+          "channel": "Desenvolvedor Web"
+        },
+        {
+          "title": "AULA de TRANSITION - ENTENDA TODAS as PROPRIEDADES do CSS TRANSITION e COMO UTILIZAR no seu SITE",
+          "url": "https://www.youtube.com/watch?v=LUX2qkodA0c",
+          "channel": "Oi Pedim"
+        }
+      ]
+    },
+    {
+      "slug": "js-variaveis-tipos-operadores",
+      "title": "JavaScript: variáveis, tipos de dados e operadores",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "logica-programacao",
+      "prerequisites": ["ambiente-de-desenvolvimento"],
+      "searchQuery": "javascript para iniciantes variáveis tipos operadores",
+      "docs": [
+        {
+          "title": "Sintaxe e tipos",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Grammar_and_types"
+        },
+        {
+          "title": "let",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/let"
+        },
+        {
+          "title": "Expressões e operadores",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Expressions_and_operators"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-variaveis-tipos-operadores-1",
+          "question": "Qual é a principal diferença entre declarar uma variável com `let` e com `var`?",
+          "options": [
+            "O `let` possui escopo de bloco, enquanto o `var` possui escopo de função.",
+            "O `let` cria constantes que não podem ser alteradas após a atribuição.",
+            "O `var` é a forma moderna recomendada para evitar erros globais.",
+            "O `let` sofre de içamento (hoisting), tornando-se acessível antes da linha de declaração."
+          ],
+          "answerIndex": 0,
+          "explanation": "O `let` respeita o bloco onde foi declarado (como dentro de um if ou for), enquanto o `var` vaza para fora do bloco, limitando-se apenas ao escopo da função."
+        },
+        {
+          "id": "js-variaveis-tipos-operadores-2",
+          "question": "O que o operador de igualdade estrita (`===`) faz em JavaScript?",
+          "options": [
+            "Compara apenas o valor, convertendo os tipos automaticamente se necessário.",
+            "Compara se os dois operandos apontam para o mesmo espaço na memória.",
+            "Atribui o valor da direita para a variável da esquerda e retorna verdadeiro.",
+            "Compara tanto o valor quanto o tipo de dado dos dois operandos."
+          ],
+          "answerIndex": 3,
+          "explanation": "A igualdade estrita (`===`) exige que ambos os valores sejam idênticos e do mesmo tipo, evitando conversões implícitas indesejadas que ocorrem com o `==`."
+        },
+        {
+          "id": "js-variaveis-tipos-operadores-3",
+          "question": "Qual é o resultado da expressão `3 + 2 + '1'` em JavaScript?",
+          "options": [
+            "\"321\"",
+            "6",
+            "\"51\"",
+            "\"33\""
+          ],
+          "answerIndex": 2,
+          "explanation": "A adição é avaliada da esquerda para a direita. Primeiro, 3 + 2 resulta em 5; depois, 5 é somado à string \"1\", resultando na concatenação \"51\"."
+        },
+        {
+          "id": "js-variaveis-tipos-operadores-4",
+          "question": "Como você deve proceder se precisar declarar uma variável cujo valor inicial não será reatribuído no código?",
+          "options": [
+            "Utilizar a palavra-chave `let`, pois ela protege o valor contra modificações acidentais.",
+            "Utilizar a palavra-chave `const` para indicar que a referência é imutável.",
+            "Utilizar a palavra-chave `var` para garantir compatibilidade global.",
+            "Declarar a variável sem nenhuma palavra-chave antes do nome."
+          ],
+          "answerIndex": 1,
+          "explanation": "O `const` é ideal para valores fixos, pois gera um erro se você tentar atribuir um novo valor a essa variável posteriormente, aumentando a segurança do código."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-variaveis-tipos-operadores-d1",
+          "title": "Conversor de temperatura",
+          "prompt": "Implemente `celsiusParaFahrenheit(celsius)`, que recebe uma temperatura em graus Celsius e devolve o valor em Fahrenheit.\n\nA fórmula é `F = C × 9 / 5 + 32`. Devolva sempre um número, mesmo quando o valor recebido vier como texto, por exemplo `\"25\"`.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function celsiusParaFahrenheit(celsius) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { celsiusParaFahrenheit } from \"./exercicio\";\n\ntest(\"0 °C são 32 °F\", () => {\n  expect(celsiusParaFahrenheit(0)).toBe(32);\n});\n\ntest(\"100 °C são 212 °F\", () => {\n  expect(celsiusParaFahrenheit(100)).toBe(212);\n});\n\ntest(\"-40 é igual nas duas escalas\", () => {\n  expect(celsiusParaFahrenheit(-40)).toBe(-40);\n});\n\ntest(\"aceita casas decimais\", () => {\n  expect(celsiusParaFahrenheit(37)).toBeCloseTo(98.6);\n});\n\ntest('converte texto como \"25\" para número antes de calcular', () => {\n  expect(celsiusParaFahrenheit(\"25\")).toBe(77);\n});\n",
+          "solution": {
+            "/exercicio.js": "export function celsiusParaFahrenheit(celsius) {\n  return (Number(celsius) * 9) / 5 + 32;\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Fundamentos de Programação com JavaScript Curso Completo (+8 horas de vídeo)",
+          "url": "https://www.youtube.com/watch?v=aA31cVca_hI",
+          "channel": "freeCodeCamp em Português"
+        },
+        {
+          "title": "BÁSICOS DO JAVASCRIPT, Variáveis, Tipos, Condições, Operadores, Switch  | Curso JS  - 01 | 2022",
+          "url": "https://www.youtube.com/watch?v=07JumUI3zPg",
+          "channel": "João Pster"
+        },
+        {
+          "title": "Curso de JAVASCRIPT #Aula2 [Tudo sobre VARIÁVEIS JAVASCRIPT]",
+          "url": "https://www.youtube.com/watch?v=LiNYvhZ1u5c",
+          "channel": "Alexandre Leutz"
+        }
+      ]
+    },
+    {
+      "slug": "js-condicionais-lacos",
+      "title": "Condicionais e laços de repetição em JavaScript",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "logica-programacao",
+      "prerequisites": ["js-variaveis-tipos-operadores"],
+      "searchQuery": "javascript if else for while exercícios lógica",
+      "docs": [
+        {
+          "title": "Controle de Fluxo e Manipulação de Erro",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+        },
+        {
+          "title": "if...else",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/if...else"
+        },
+        {
+          "title": "Laços e iterações",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Loops_and_iteration"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-condicionais-lacos-1",
+          "question": "Como você deve proceder se precisar executar um bloco de código repetidamente enquanto uma condição for verdadeira, mas garantindo que o bloco execute pelo menos uma vez?",
+          "options": [
+            "Utilizar a estrutura `while` padrão.",
+            "Utilizar um laço `for` tradicional.",
+            "Utilizar o método `forEach` em um array vazio.",
+            "Utilizar a estrutura `do...while`."
+          ],
+          "answerIndex": 3,
+          "explanation": "O laço `do...while` testa a condição apenas no final de cada iteração, garantindo que o corpo do laço seja executado ao menos uma vez antes da checagem."
+        },
+        {
+          "id": "js-condicionais-lacos-2",
+          "question": "Ao utilizar um laço `for` clássico com a declaração `let` no inicializador, qual é o escopo da variável de controle?",
+          "options": [
+            "A variável de controle possui escopo de bloco restrito apenas ao interior do laço.",
+            "A variável fica disponível globalmente em todo o arquivo script.",
+            "A variável possui escopo de função, visível em toda a função onde o laço está.",
+            "A variável é recriada com escopo mutável apenas após o término da última iteração."
+          ],
+          "answerIndex": 0,
+          "explanation": "O uso de `let` cria uma nova ligação de escopo para cada iteração do laço, limitando a visibilidade da variável de controle ao bloco do `for`."
+        },
+        {
+          "id": "js-condicionais-lacos-3",
+          "question": "Qual instrução deve ser usada dentro de um laço de repetição para interromper imediatamente a execução de todo o laço e avançar para o código seguinte?",
+          "options": [
+            "continue",
+            "break",
+            "return",
+            "skip"
+          ],
+          "answerIndex": 1,
+          "explanation": "A instrução `break` encerra o laço por completo. Já o `continue` apenas pula a iteração atual e avança para a próxima."
+        },
+        {
+          "id": "js-condicionais-lacos-4",
+          "question": "O que acontece se a condição de um laço `while` nunca se tornar falsa durante a execução?",
+          "options": [
+            "O JavaScript converte automaticamente a condição para falsa após dez mil iterações.",
+            "O interpretador ignora o laço e gera um erro de sintaxe no console.",
+            "Ocorre um loop infinito, travando a aba do navegador ou o processo.",
+            "O laço é convertido silenciosamente em um laço `for` estruturado."
+          ],
+          "answerIndex": 2,
+          "explanation": "Se a expressão avaliada no `while` permanecer sempre verdadeira, o código continuará executando indefinidamente, causando travamento."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-condicionais-lacos-d1",
+          "title": "FizzBuzz",
+          "prompt": "Implemente `fizzBuzz(n)`, que devolve uma lista com os números de 1 até `n`, trocando:\n\n- múltiplos de 3 por `\"Fizz\"`;\n- múltiplos de 5 por `\"Buzz\"`;\n- múltiplos de 3 e de 5 ao mesmo tempo por `\"FizzBuzz\"`.\n\nOs demais números entram como texto: `fizzBuzz(5)` é `[\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]`. Com `n` menor que 1, devolva uma lista vazia.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function fizzBuzz(n) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { fizzBuzz } from \"./exercicio\";\n\ntest(\"de 1 a 5\", () => {\n  expect(fizzBuzz(5)).toEqual([\"1\", \"2\", \"Fizz\", \"4\", \"Buzz\"]);\n});\n\ntest(\"15 vira FizzBuzz\", () => {\n  expect(fizzBuzz(15)[14]).toBe(\"FizzBuzz\");\n});\n\ntest(\"tamanho da lista é n\", () => {\n  expect(fizzBuzz(30)).toHaveLength(30);\n});\n\ntest(\"n menor que 1 devolve lista vazia\", () => {\n  expect(fizzBuzz(0)).toEqual([]);\n});\n",
+          "solution": {
+            "/exercicio.js": "export function fizzBuzz(n) {\n  const resultado = [];\n  for (let i = 1; i <= n; i++) {\n    if (i % 15 === 0) resultado.push(\"FizzBuzz\");\n    else if (i % 3 === 0) resultado.push(\"Fizz\");\n    else if (i % 5 === 0) resultado.push(\"Buzz\");\n    else resultado.push(String(i));\n  }\n  return resultado;\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Laços de repetição em Javascript - do-while, while e for | Aprendendo a Programar com JS #4",
+          "url": "https://www.youtube.com/watch?v=tqwRRVOh3ME",
+          "channel": "Angelo Luz"
+        },
+        {
+          "title": "Laços de repetição - for, while, do while e forEach no JavaScript",
+          "url": "https://www.youtube.com/watch?v=SYMxV4HM224",
+          "channel": "Douglas Dev"
+        },
+        {
+          "title": "Estruturas Condicionais em JavaScript (if, else e else if) #aprenderprogramar",
+          "url": "https://www.youtube.com/watch?v=3jvMfNS7XE8",
+          "channel": "Bora Programar Kids"
+        }
+      ]
+    },
+    {
+      "slug": "js-funcoes-escopo",
+      "title": "Funções, arrow functions, escopo e closures",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-condicionais-lacos"],
+      "searchQuery": "javascript funções arrow function escopo closure",
+      "docs": [
+        {
+          "title": "Funções",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Functions"
+        },
+        {
+          "title": "Arrow functions",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Functions/Arrow_functions"
+        },
+        {
+          "title": "Closures",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Closures"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-funcoes-escopo-1",
+          "question": "Qual é a principal diferença de comportamento do `this` em uma arrow function em comparação com uma função tradicional?",
+          "options": [
+            "A arrow function cria seu próprio `this` vinculado ao objeto global.",
+            "A arrow function herda o `this` do contexto léxico onde foi criada.",
+            "O `this` na arrow function muda dependendo de quem chama a função.",
+            "A arrow function não permite o uso da palavra-chave `this` no escopo."
+          ],
+          "answerIndex": 1,
+          "explanation": "Arrow functions não possuem seu propio `this`, capturando o valor do escopo pai (léxico). Isso evita problemas comuns em callbacks."
+        },
+        {
+          "id": "js-funcoes-escopo-2",
+          "question": "O que acontece ao tentar acessar uma variável declarada com `let` dentro de uma função antes da linha de sua declaração?",
+          "options": [
+            "A variável retorna o valor `undefined` sem gerar erros.",
+            "A variável é elevada automaticamente com o valor `null`.",
+            "O interpretador ignora a linha e executa o restante do código.",
+            "Ocorre um erro de referência devido à zona morta temporal."
+          ],
+          "answerIndex": 3,
+          "explanation": "Variáveis com `let` sofrem hoisting, mas ficam em uma Zona Morta Temporal (TDZ) até a linha de inicialização, lançando um ReferenceError se acessadas antes."
+        },
+        {
+          "id": "js-funcoes-escopo-3",
+          "question": "Qual é a sintaxe correta para uma arrow function sem parâmetros e que retorna um objeto literal `{ status: true }`?",
+          "options": [
+            "() => { status: true }",
+            "() => return { status: true }",
+            "() => ({ status: true })",
+            "() => { return status: true }"
+          ],
+          "answerIndex": 2,
+          "explanation": "Como chaves delimitam blocos de código em arrow functions, para retornar um objeto literal diretamente é necessário envolvê-lo entre parênteses."
+        },
+        {
+          "id": "js-funcoes-escopo-4",
+          "question": "Qual é o valor impresso no console ao executar: `let x = 10; function teste() { console.log(x); let x = 20; } teste();`?",
+          "options": [
+            "Um erro de referência (ReferenceError).",
+            "O número 10, pois a variável global é lida primeiro.",
+            "O número 20, devido ao encadeamento de escopos.",
+            "O valor `undefined`, pois a variável foi içada."
+          ],
+          "answerIndex": 0,
+          "explanation": "A declaração `let x = 20` dentro da função cria uma nova variável local que sofre hoisting para o topo da função, ativando a TDZ para o identificador `x` antes de sua atribuição."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-funcoes-escopo-d1",
+          "title": "Contador com closure",
+          "prompt": "Implemente `criarContador(inicio)`, que devolve um objeto com três funções:\n\n- `incrementar()` soma 1 e devolve o valor novo;\n- `decrementar()` subtrai 1 e devolve o valor novo;\n- `valor()` devolve o valor atual.\n\nSem `inicio`, o contador começa em 0. Cada contador tem o seu próprio valor: mexer em um não muda o outro. O valor não pode ficar exposto como propriedade do objeto, só acessível pelas funções.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function criarContador(inicio) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { criarContador } from \"./exercicio\";\n\ntest(\"começa em 0 por padrão\", () => {\n  expect(criarContador().valor()).toBe(0);\n});\n\ntest(\"incrementa e decrementa a partir do início informado\", () => {\n  const contador = criarContador(10);\n  expect(contador.incrementar()).toBe(11);\n  expect(contador.incrementar()).toBe(12);\n  expect(contador.decrementar()).toBe(11);\n  expect(contador.valor()).toBe(11);\n});\n\ntest(\"cada contador tem o próprio valor\", () => {\n  const a = criarContador();\n  const b = criarContador();\n  a.incrementar();\n  a.incrementar();\n  b.incrementar();\n  expect(a.valor()).toBe(2);\n  expect(b.valor()).toBe(1);\n});\n\ntest(\"o valor não fica exposto como propriedade\", () => {\n  const contador = criarContador(5);\n  expect(Object.keys(contador).sort()).toEqual([\"decrementar\", \"incrementar\", \"valor\"]);\n});\n",
+          "solution": {
+            "/exercicio.js": "export function criarContador(inicio = 0) {\n  let atual = inicio;\n  return {\n    incrementar: () => ++atual,\n    decrementar: () => --atual,\n    valor: () => atual,\n  };\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Curso de JavaScript #10 - Funções & Arrow Functions",
+          "url": "https://www.youtube.com/watch?v=y-KOA4BcqUk",
+          "channel": "Felipe Rocha • Full Stack Club"
+        },
+        {
+          "title": "CURSO DE JAVASCRIPT #07 - Escopo, hoisting e outros assuntos",
+          "url": "https://www.youtube.com/watch?v=Sx3Kh6UVCOI",
+          "channel": "Matheus Battisti - Hora de Codar"
+        },
+        {
+          "title": "Curso de JavaScript #8 - Closures (2020)",
+          "url": "https://www.youtube.com/watch?v=MR8IyuhrDK8",
+          "channel": "Ayrton Teshima - Programador a Bordo"
+        }
+      ]
+    },
+    {
+      "slug": "js-arrays-objetos",
+      "title": "Arrays e objetos em JavaScript",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-funcoes-escopo"],
+      "searchQuery": "javascript arrays e objetos tutorial iniciante",
+      "docs": [
+        {
+          "title": "Array",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array"
+        },
+        {
+          "title": "Trabalhando com objetos",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Working_with_objects"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-arrays-objetos-1",
+          "question": "Como você acessa a propriedade 'nome' de um objeto chamado 'usuario'?",
+          "options": [
+            "usuario[nome]",
+            "usuario(nome)",
+            "usuario.nome",
+            "nome.usuario"
+          ],
+          "answerIndex": 2,
+          "explanation": "A notação de ponto (usuario.nome) é a forma padrão para acessar propriedades de objetos. Usar usuario[nome] sem aspas tentaria buscar o valor de uma variável chamada nome."
+        },
+        {
+          "id": "js-arrays-objetos-2",
+          "question": "Qual método adiciona um novo elemento ao final de um array em JavaScript?",
+          "options": [
+            "push()",
+            "pop()",
+            "shift()",
+            "unshift()"
+          ],
+          "answerIndex": 0,
+          "explanation": "O método push() adiciona elementos no final do array. O pop() remove do final, shift() remove do início e unshift() adiciona no início."
+        },
+        {
+          "id": "js-arrays-objetos-3",
+          "question": "Como verificar se a chave 'idade' existe em um objeto chamado 'pessoa'?",
+          "options": [
+            "pessoa.has('idade')",
+            "pessoa.contem('idade')",
+            "existe(pessoa.idade)",
+            "'idade' in pessoa"
+          ],
+          "answerIndex": 3,
+          "explanation": "O operador 'in' verifica se uma chave específica existe diretamente no objeto. Objetos literais em JavaScript não possuem um método .has()."
+        },
+        {
+          "id": "js-arrays-objetos-4",
+          "question": "O que a propriedade .length retorna quando aplicada a um array?",
+          "options": [
+            "O índice do último elemento do array.",
+            "A quantidade total de elementos presentes no array.",
+            "A quantidade de bytes ocupados pelo array na memória.",
+            "O número máximo de elementos que o array pode armazenar."
+          ],
+          "answerIndex": 1,
+          "explanation": "A propriedade length retorna o número de itens no array, que é sempre um a mais do que o índice do último elemento devido à indexação baseada em zero."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-arrays-objetos-d1",
+          "title": "Contar palavras",
+          "prompt": "Implemente `contarPalavras(texto)`, que devolve um objeto dizendo quantas vezes cada palavra aparece no texto.\n\n- Ignore maiúsculas e minúsculas: `\"Casa\"` e `\"casa\"` são a mesma palavra.\n- As palavras são separadas por um ou mais espaços.\n- Texto vazio devolve um objeto vazio.\n\nExemplo: `contarPalavras(\"o gato e o rato\")` é `{ o: 2, gato: 1, e: 1, rato: 1 }`.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function contarPalavras(texto) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { contarPalavras } from \"./exercicio\";\n\ntest(\"conta repetições\", () => {\n  expect(contarPalavras(\"o gato e o rato\")).toEqual({ o: 2, gato: 1, e: 1, rato: 1 });\n});\n\ntest(\"ignora maiúsculas\", () => {\n  expect(contarPalavras(\"Casa casa CASA\")).toEqual({ casa: 3 });\n});\n\ntest(\"aceita vários espaços entre as palavras\", () => {\n  expect(contarPalavras(\"  sol   e    mar \")).toEqual({ sol: 1, e: 1, mar: 1 });\n});\n\ntest(\"texto vazio devolve objeto vazio\", () => {\n  expect(contarPalavras(\"\")).toEqual({});\n});\n",
+          "solution": {
+            "/exercicio.js": "export function contarPalavras(texto) {\n  const contagem = {};\n  const palavras = texto.toLowerCase().split(\" \").filter((palavra) => palavra !== \"\");\n  for (const palavra of palavras) {\n    contagem[palavra] = (contagem[palavra] || 0) + 1;\n  }\n  return contagem;\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Arrays em JavaScript Para Iniciantes [GUIA DEFINITIVO]",
+          "url": "https://www.youtube.com/watch?v=oAqloSDtdrM",
+          "channel": "Brazilian Dev"
+        },
+        {
+          "title": "Como Trabalhar com Arrays em Javascript? Aula para Iniciantes 🔥",
+          "url": "https://www.youtube.com/watch?v=Y0bHvvOncmo",
+          "channel": "Serliv | Daniel Tapias Morales"
+        },
+        {
+          "title": "Introdução a Arrays e Objects no JavaScript.",
+          "url": "https://www.youtube.com/watch?v=JKSOQ8OlKXI",
+          "channel": "Vinicius Dacal"
+        }
+      ]
+    },
+    {
+      "slug": "js-metodos-de-array",
+      "title": "Métodos de array: map, filter, reduce, find e sort",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-arrays-objetos"],
+      "searchQuery": "javascript map filter reduce explicado",
+      "docs": [
+        {
+          "title": "Array.prototype.map()",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/map"
+        },
+        {
+          "title": "Array.prototype.filter()",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/filter"
+        },
+        {
+          "title": "Array.prototype.reduce()",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-metodos-de-array-1",
+          "question": "Qual é o principal comportamento retornado pelo método `map()` ao ser executado em um array?",
+          "options": [
+            "Um novo array com o mesmo número de elementos transformados.",
+            "Um único valor resultante da acumulação dos itens.",
+            "O array original modificado diretamente na memória.",
+            "Um novo array contendo apenas os elementos que passaram em um teste lógico."
+          ],
+          "answerIndex": 0,
+          "explanation": "O map() sempre retorna um array do mesmo tamanho do original, aplicando a função callback a cada elemento. O erro comum é confundi-lo com o filter()."
+        },
+        {
+          "id": "js-metodos-de-array-2",
+          "question": "Deseja-se obter apenas os números pares de um array numérico. Qual método é o mais adequado?",
+          "options": [
+            "map()",
+            "reduce()",
+            "filter()",
+            "sort()"
+          ],
+          "answerIndex": 2,
+          "explanation": "O filter() cria um novo array com todos os elementos que passam no teste implementado pela função fornecida. Usar o map() retornaria booleanos em vez dos números."
+        },
+        {
+          "id": "js-metodos-de-array-3",
+          "question": "O método `reduce()` pode ser utilizado para transformar um array em um único valor final. O que representa o segundo parâmetro opcional passado após a função callback?",
+          "options": [
+            "O índice do elemento atual sendo processado.",
+            "O valor inicial do acumulador.",
+            "O tamanho total do array original.",
+            "A função de callback a ser executada no próximo ciclo."
+          ],
+          "answerIndex": 1,
+          "explanation": "O segundo argumento do reduce() define o valor inicial (initialValue) do acumulador. Se omitido, o primeiro elemento do array assume esse papel."
+        },
+        {
+          "id": "js-metodos-de-array-4",
+          "question": "Ao utilizar o método `sort()` em um array de números sem passar uma função de comparação, qual é o resultado inesperado comum?",
+          "options": [
+            "O array original permanece inalterado e um novo array ordenado é retornado.",
+            "O JavaScript gera um erro de execução por falta de parâmetros.",
+            "Os números são ordenados do maior para o menor automaticamente.",
+            "Os números são ordenados convertendo-os em strings em ordem alfabética."
+          ],
+          "answerIndex": 3,
+          "explanation": "Por padrão, o sort() converte os elementos para string e os compara pela tabela UTF-16, o que faz '10' vir antes de '2'."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-metodos-de-array-d1",
+          "title": "Resumo do carrinho",
+          "prompt": "Implemente `resumoDoCarrinho(itens)`. Cada item é um objeto `{ nome, preco, quantidade }`. Devolva:\n\n- `totalItens`: a soma das quantidades;\n- `valorTotal`: a soma de `preco × quantidade`, arredondada para 2 casas decimais;\n- `maisCaro`: o `nome` do item com o maior preço unitário (ou `null` com o carrinho vazio).\n\nTente resolver com `map`, `filter`, `reduce` e afins, sem laços `for`.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function resumoDoCarrinho(itens) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { resumoDoCarrinho } from \"./exercicio\";\n\nconst carrinho = [\n  { nome: \"Caderno\", preco: 12.5, quantidade: 2 },\n  { nome: \"Caneta\", preco: 2.3, quantidade: 5 },\n  { nome: \"Mochila\", preco: 89.9, quantidade: 1 },\n];\n\ntest(\"soma as quantidades\", () => {\n  expect(resumoDoCarrinho(carrinho).totalItens).toBe(8);\n});\n\ntest(\"soma preço × quantidade com 2 casas\", () => {\n  expect(resumoDoCarrinho(carrinho).valorTotal).toBe(126.4);\n});\n\ntest(\"acha o item de maior preço unitário\", () => {\n  expect(resumoDoCarrinho(carrinho).maisCaro).toBe(\"Mochila\");\n});\n\ntest(\"carrinho vazio\", () => {\n  expect(resumoDoCarrinho([])).toEqual({ totalItens: 0, valorTotal: 0, maisCaro: null });\n});\n",
+          "solution": {
+            "/exercicio.js": "export function resumoDoCarrinho(itens) {\n  const totalItens = itens.reduce((soma, item) => soma + item.quantidade, 0);\n  const valorTotal = itens.reduce((soma, item) => soma + item.preco * item.quantidade, 0);\n  const maisCaro = itens.reduce(\n    (maior, item) => (maior === null || item.preco > maior.preco ? item : maior),\n    null,\n  );\n  return {\n    totalItens,\n    valorTotal: Math.round(valorTotal * 100) / 100,\n    maisCaro: maisCaro ? maisCaro.nome : null,\n  };\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Curso de JavaScript #11 - map, filter e reduce (2020)",
+          "url": "https://www.youtube.com/watch?v=D_MExaVe95w",
+          "channel": "Ayrton Teshima - Programador a Bordo"
+        },
+        {
+          "title": "Curso de JavaScript #04 - Map, Filter & Reduce",
+          "url": "https://www.youtube.com/watch?v=mgnSSwgTiFU",
+          "channel": "Felipe Rocha • Full Stack Club"
+        },
+        {
+          "title": "ARRAYS no JAVASCRIPT para INICIANTES (forEach, map, find, filter e reduce)",
+          "url": "https://www.youtube.com/watch?v=k3Yj7iEiCuU",
+          "channel": "Coffstack"
+        }
+      ]
+    },
+    {
+      "slug": "js-moderno-modulos",
+      "title": "JavaScript moderno: desestruturação, spread, template literals e módulos ES",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 5,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-metodos-de-array"],
+      "searchQuery": "javascript es6 desestruturação spread import export",
+      "docs": [
+        {
+          "title": "Atribuição via desestruturação (destructuring assignment)",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/Destructuring"
+        },
+        {
+          "title": "Sintaxe de Espalhamento",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Operators/Spread_syntax"
+        },
+        {
+          "title": "Módulos JavaScript",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Modules"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-moderno-modulos-1",
+          "question": "Como extrair a propriedade 'nome' de um objeto 'usuario' renomeando-a para 'nomeUsuario'?",
+          "options": [
+            "const { nome: { nomeUsuario } } = usuario;",
+            "const { nomeUsuario } = usuario.nome;",
+            "const { nome: nomeUsuario } = usuario;",
+            "const [ nome: nomeUsuario ] = usuario;"
+          ],
+          "answerIndex": 2,
+          "explanation": "Utilizamos dois pontos após o nome da propriedade original para definir um novo nome para a variável na desestruturação de objetos."
+        },
+        {
+          "id": "js-moderno-modulos-2",
+          "question": "Qual é o comportamento ao usar o operador spread (...) para copiar um objeto que possui propriedades aninhadas?",
+          "options": [
+            "Ele realiza uma cópia rasa (shallow copy), mantendo as referências dos objetos internos.",
+            "Ele cria uma cópia profunda (deep copy) de todas as propriedades e objetos internos.",
+            "Ele gera um erro de execução, pois o spread não é compatível com objetos aninhados.",
+            "Ele ignora completamente as propriedades aninhadas na nova estrutura criada."
+          ],
+          "answerIndex": 0,
+          "explanation": "O operador spread cria apenas uma cópia rasa, o que significa que objetos dentro do objeto copiado ainda apontam para a mesma referência."
+        },
+        {
+          "id": "js-moderno-modulos-3",
+          "question": "Como importar uma função exportada como padrão (default) de um arquivo chamado 'api.js'?",
+          "options": [
+            "import { minhaFuncao } from './api.js';",
+            "import minhaFuncao from './api.js';",
+            "import * as minhaFuncao from './api.js';",
+            "const minhaFuncao = require('./api.js');"
+          ],
+          "answerIndex": 1,
+          "explanation": "Exportações padrão (default) são importadas sem o uso de chaves ao redor do nome, ao contrário das exportações nomeadas."
+        },
+        {
+          "id": "js-moderno-modulos-4",
+          "question": "O que acontece ao tentar usar a desestruturação para extrair uma propriedade que não existe em um objeto?",
+          "options": [
+            "O interpretador JavaScript interrompe a execução com um erro crítico.",
+            "A propriedade é criada automaticamente com um valor booleano falso.",
+            "O programa busca a propriedade de forma recursiva no protótipo global.",
+            "A variável correspondente recebe o valor undefined."
+          ],
+          "answerIndex": 3,
+          "explanation": "Quando a chave buscada não existe no objeto, a variável criada via desestruturação assume o valor undefined por padrão."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-moderno-modulos-d1",
+          "title": "Mesclar configurações",
+          "prompt": "Implemente `mesclarConfig(padrao, personalizada)`, que devolve um objeto novo com as configurações padrão sobrescritas pelas personalizadas.\n\n- O objeto `tema` dentro da configuração também deve ser mesclado: mudar só `tema.cor` mantém o restante de `tema`.\n- Nenhum dos dois objetos recebidos pode ser alterado.\n- Sem configuração personalizada, devolva uma cópia do padrão.\n\nUse desestruturação e o operador spread (`...`).",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function mesclarConfig(padrao, personalizada) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { mesclarConfig } from \"./exercicio\";\n\nconst padrao = { idioma: \"pt-BR\", notificacoes: true, tema: { cor: \"claro\", fonte: 16 } };\n\ntest(\"sobrescreve o que foi personalizado\", () => {\n  expect(mesclarConfig(padrao, { notificacoes: false }).notificacoes).toBe(false);\n  expect(mesclarConfig(padrao, { notificacoes: false }).idioma).toBe(\"pt-BR\");\n});\n\ntest(\"mescla o tema em vez de substituir\", () => {\n  expect(mesclarConfig(padrao, { tema: { cor: \"escuro\" } }).tema).toEqual({ cor: \"escuro\", fonte: 16 });\n});\n\ntest(\"não altera os objetos recebidos\", () => {\n  const personalizada = { tema: { cor: \"escuro\" } };\n  const resultado = mesclarConfig(padrao, personalizada);\n  expect(padrao.tema.cor).toBe(\"claro\");\n  expect(personalizada).toEqual({ tema: { cor: \"escuro\" } });\n  expect(resultado).not.toBe(padrao);\n  expect(resultado.tema).not.toBe(padrao.tema);\n});\n\ntest(\"sem personalização devolve uma cópia do padrão\", () => {\n  const resultado = mesclarConfig(padrao);\n  expect(resultado).toEqual(padrao);\n  expect(resultado).not.toBe(padrao);\n});\n",
+          "solution": {
+            "/exercicio.js": "export function mesclarConfig(padrao, personalizada = {}) {\n  const { tema = {}, ...resto } = personalizada;\n  return { ...padrao, ...resto, tema: { ...padrao.tema, ...tema } };\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Import e export em JavaScript",
+          "url": "https://www.youtube.com/watch?v=I8cDieBWXQc",
+          "channel": "runCode"
+        },
+        {
+          "title": "Destructuring + rest/spread operator - Manipular objetos e arrays como um mestre",
+          "url": "https://www.youtube.com/watch?v=S1_THoiTBvU",
+          "channel": "Kevin Beltrão"
+        },
+        {
+          "title": "Spread Operator (JS): Tudo que você precisa saber!",
+          "url": "https://www.youtube.com/watch?v=W7xDTAxyDN0",
+          "channel": "LuizTools"
+        }
+      ]
+    },
+    {
+      "slug": "dom-selecao-manipulacao",
+      "title": "DOM: selecionar, criar e modificar elementos",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-arrays-objetos", "responsividade-media-queries"],
+      "searchQuery": "javascript dom manipulação querySelector tutorial",
+      "docs": [
+        {
+          "title": "JavaScript e CSS",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Scripting/DOM_scripting"
+        },
+        {
+          "title": "Document",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Document"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "dom-selecao-manipulacao-1",
+          "question": "Qual método é mais recomendado para selecionar um elemento específico usando o seu atributo id?",
+          "options": [
+            "document.querySelector()",
+            "document.getElementsByClassName()",
+            "document.getElementById()",
+            "document.createElement()"
+          ],
+          "answerIndex": 2,
+          "explanation": "O método getElementById é focado e otimizado para buscar elementos pelo ID. O querySelector também funciona, mas o getId é direto para esse caso."
+        },
+        {
+          "id": "dom-selecao-manipulacao-2",
+          "question": "Qual propriedade permite alterar o texto visível dentro de um elemento HTML selecionado?",
+          "options": [
+            "textContent",
+            "innerTextNode",
+            "htmlValue",
+            "nodeText"
+          ],
+          "answerIndex": 0,
+          "explanation": "A propriedade textContent define ou retorna o texto contido em um nó e seus descendentes. É a forma padrão e segura para textos."
+        },
+        {
+          "id": "dom-selecao-manipulacao-3",
+          "question": "Qual método é usado para anexar um novo elemento criado como o último filho de um elemento pai?",
+          "options": [
+            "insertLast()",
+            "appendChild()",
+            "pushChild()",
+            "addChild()"
+          ],
+          "answerIndex": 1,
+          "explanation": "O método appendChild adiciona um nó ao final da lista de filhos de um elemento pai especificado. Push é usado em arrays."
+        },
+        {
+          "id": "dom-selecao-manipulacao-4",
+          "question": "Como você remove um elemento filho diretamente da página usando uma referência a ele?",
+          "options": [
+            "elemento.delete()",
+            "elemento.clear()",
+            "elemento.destroy()",
+            "elemento.remove()"
+          ],
+          "answerIndex": 3,
+          "explanation": "O método moderno remove() apaga o próprio elemento do DOM de forma direta. O método antigo exige chamar removeChild no elemento pai."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "dom-selecao-manipulacao-d1",
+          "title": "Montar uma lista na página",
+          "prompt": "Implemente `renderizarLista(container, itens)`, que mostra os textos de `itens` como uma lista dentro do elemento `container`.\n\n- Crie um `<ul>` com um `<li>` para cada item, na mesma ordem.\n- Chamar de novo substitui a lista anterior: o `container` nunca fica com mais de um `<ul>`.\n- Com a lista vazia, mostre um `<p>` com o texto `Nenhum item`.\n\nCrie os elementos com `document.createElement` e use `textContent`, não `innerHTML`.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function renderizarLista(container, itens) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { renderizarLista } from \"./exercicio\";\n\ntest(\"cria um li por item, na ordem\", () => {\n  const container = document.createElement(\"div\");\n  renderizarLista(container, [\"HTML\", \"CSS\", \"JS\"]);\n  const itens = container.querySelectorAll(\"ul > li\");\n  expect(itens).toHaveLength(3);\n  expect([...itens].map((li) => li.textContent)).toEqual([\"HTML\", \"CSS\", \"JS\"]);\n});\n\ntest(\"chamar de novo substitui a lista\", () => {\n  const container = document.createElement(\"div\");\n  renderizarLista(container, [\"a\", \"b\"]);\n  renderizarLista(container, [\"c\"]);\n  expect(container.querySelectorAll(\"ul\")).toHaveLength(1);\n  expect(container.textContent).toBe(\"c\");\n});\n\ntest(\"lista vazia mostra a mensagem\", () => {\n  const container = document.createElement(\"div\");\n  renderizarLista(container, []);\n  expect(container.querySelector(\"ul\")).toBeNull();\n  expect(container.querySelector(\"p\").textContent).toBe(\"Nenhum item\");\n});\n\ntest(\"texto com HTML aparece como texto, sem virar elemento\", () => {\n  const container = document.createElement(\"div\");\n  renderizarLista(container, [\"<b>negrito</b>\"]);\n  expect(container.querySelector(\"b\")).toBeNull();\n  expect(container.querySelector(\"li\").textContent).toBe(\"<b>negrito</b>\");\n});\n",
+          "solution": {
+            "/exercicio.js": "export function renderizarLista(container, itens) {\n  container.textContent = \"\";\n  if (itens.length === 0) {\n    const vazio = document.createElement(\"p\");\n    vazio.textContent = \"Nenhum item\";\n    container.append(vazio);\n    return;\n  }\n  const lista = document.createElement(\"ul\");\n  for (const item of itens) {\n    const li = document.createElement(\"li\");\n    li.textContent = item;\n    lista.append(li);\n  }\n  container.append(lista);\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "querySelector e querySelectorAll. Manipulando DOM #P4 - Curso de Javascript Moderno - Aula 33",
+          "url": "https://www.youtube.com/watch?v=2V7rfcVg5UQ",
+          "channel": "CFBCursos"
+        },
+        {
+          "title": "JavaScript DOM: Aula #08 - document.querySelector e document.querySelectorAll",
+          "url": "https://www.youtube.com/watch?v=lCtlEPV1vxk",
+          "channel": "Programador Cego"
+        },
+        {
+          "title": "Curso de JavaScript #13 - Manipulando Elementos do DOM",
+          "url": "https://www.youtube.com/watch?v=yDWLxaRQl5Q",
+          "channel": "Felipe Rocha • Full Stack Club"
+        }
+      ]
+    },
+    {
+      "slug": "eventos-dom",
+      "title": "Eventos: cliques, formulários, teclado e delegação",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 5,
+      "knownSkill": "javascript",
+      "prerequisites": ["dom-selecao-manipulacao"],
+      "searchQuery": "javascript addEventListener eventos formulário tutorial",
+      "docs": [
+        {
+          "title": "Introdução a eventos",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Learn_web_development/Core/Scripting/Events"
+        },
+        {
+          "title": "Element.addEventListener()",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/EventTarget/addEventListener"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "eventos-dom-1",
+          "question": "Como você adiciona corretamente uma função chamada `tratarClique` para ser executada quando um botão for clicado?",
+          "options": [
+            "botao.addEventListener('click', tratarClique());",
+            "botao.onclique = tratarClique;",
+            "botao.addEventListener('click', tratarClique);",
+            "botao.click(tratarClique);"
+          ],
+          "answerIndex": 2,
+          "explanation": "Passamos a referência da função sem parênteses para o addEventListener. O erro comum é executar a função imediatamente colocando os parênteses."
+        },
+        {
+          "id": "eventos-dom-2",
+          "question": "Qual propriedade do objeto de evento (`event`) indica exatamente qual tecla foi pressionada em um evento de teclado?",
+          "options": [
+            "event.text",
+            "event.key",
+            "event.value",
+            "event.codeChar"
+          ],
+          "answerIndex": 1,
+          "explanation": "A propriedade `event.key` retorna o valor literal da tecla pressionada, como 'Enter' ou 'a'. O erro comum é buscar propriedades inexistentes como text."
+        },
+        {
+          "id": "eventos-dom-3",
+          "question": "Por que usamos a delegação de eventos em listas grandes com vários itens gerados dinamicamente?",
+          "options": [
+            "Para escutar eventos no elemento pai e economizar memória.",
+            "Para impedir que o evento suba na árvore do DOM.",
+            "Para carregar os itens mais rápido via requisição HTTP.",
+            "Para garantir que o CSS seja aplicado corretamente nos filhos."
+          ],
+          "answerIndex": 0,
+          "explanation": "A delegação aproveita a propagação (bubbling) para gerenciar eventos no elemento pai, evitando adicionar listeners em cada novo item."
+        },
+        {
+          "id": "eventos-dom-4",
+          "question": "O que o método `event.preventDefault()` faz em um manipulador de eventos?",
+          "options": [
+            "Para a propagação do evento para os elementos pai.",
+            "Apaga o elemento do DOM permanentemente.",
+            "Desativa o botão para evitar cliques duplos.",
+            "Cancela o comportamento padrão associado àquele evento."
+          ],
+          "answerIndex": 3,
+          "explanation": "Ele impede a ação nativa do navegador, como o envio de formulários ou a navegação de links. Parar a propagação é papel do stopPropagation."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "eventos-dom-d1",
+          "title": "Botão que conta cliques",
+          "prompt": "Implemente `criarBotaoContador(container)`, que cria um botão dentro de `container`.\n\n- O botão começa com o texto `Cliques: 0`.\n- A cada clique, o número aumenta em 1 (`Cliques: 1`, `Cliques: 2`...).\n- Devolva o botão criado.\n\nUse `addEventListener` para tratar o clique. Cada botão criado tem a própria contagem.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export function criarBotaoContador(container) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { criarBotaoContador } from \"./exercicio\";\n\ntest(\"cria o botão com o texto inicial\", () => {\n  const container = document.createElement(\"div\");\n  const botao = criarBotaoContador(container);\n  expect(botao.tagName).toBe(\"BUTTON\");\n  expect(container.contains(botao)).toBe(true);\n  expect(botao.textContent).toBe(\"Cliques: 0\");\n});\n\ntest(\"cada clique soma 1\", () => {\n  const botao = criarBotaoContador(document.createElement(\"div\"));\n  botao.click();\n  botao.click();\n  botao.click();\n  expect(botao.textContent).toBe(\"Cliques: 3\");\n});\n\ntest(\"botões diferentes contam separado\", () => {\n  const container = document.createElement(\"div\");\n  const a = criarBotaoContador(container);\n  const b = criarBotaoContador(container);\n  a.click();\n  a.click();\n  b.click();\n  expect(a.textContent).toBe(\"Cliques: 2\");\n  expect(b.textContent).toBe(\"Cliques: 1\");\n});\n",
+          "solution": {
+            "/exercicio.js": "export function criarBotaoContador(container) {\n  let cliques = 0;\n  const botao = document.createElement(\"button\");\n  botao.type = \"button\";\n  botao.textContent = \"Cliques: 0\";\n  botao.addEventListener(\"click\", () => {\n    cliques += 1;\n    botao.textContent = `Cliques: ${cliques}`;\n  });\n  container.append(botao);\n  return botao;\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Curso de Javascript #33 - addEventListener (Eventos)",
+          "url": "https://www.youtube.com/watch?v=rKjEHhudwvU",
+          "channel": "CFBCursos"
+        },
+        {
+          "title": "Introdução a Eventos no Javascript - Usando o addEventListener",
+          "url": "https://www.youtube.com/watch?v=pQheR_EeUjM",
+          "channel": "Professor Miltin"
+        },
+        {
+          "title": "Aprenda EVENTOS no JAVASCRIPT em 6 Minutos",
+          "url": "https://www.youtube.com/watch?v=Cq0UFeEY6mM",
+          "channel": "DevZito"
+        }
+      ]
+    },
+    {
+      "slug": "js-assincrono-promises",
+      "title": "JavaScript assíncrono: callbacks, promises e async/await",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-funcoes-escopo"],
+      "searchQuery": "javascript promises async await explicado",
+      "docs": [
+        {
+          "title": "Usando promises",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Using_promises"
+        },
+        {
+          "title": "Funções assíncronas",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Statements/async_function"
+        },
+        {
+          "title": "Promise",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/Promise"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "js-assincrono-promises-1",
+          "question": "Qual é a principal vantagem de usar `async/await` em vez de encadear vários `.then()` em Promises?",
+          "options": [
+            "Eliminar totalmente a necessidade de tratamento de erros com blocos try/catch.",
+            "Acelerar a execução das requisições de rede executando-as em paralelo por padrão.",
+            "Tornar o código assíncrono com uma leitura sequencial linear semelhante ao código síncrono.",
+            "Transformar funções assíncronas em funções síncronas que bloqueiam a thread principal."
+          ],
+          "answerIndex": 2,
+          "explanation": "O async/await melhora a legibilidade do código assíncrono usando a mesma estrutura visual do código síncrono. O erro comum é achar que ele muda o comportamento subjacente para síncrono ou elimina a assincronicidade."
+        },
+        {
+          "id": "js-assincrono-promises-2",
+          "question": "O que acontece se uma Promise dentro de uma função `async` retornar um erro e ele não for capturado?",
+          "options": [
+            "A função async retorna uma nova Promise rejeitada com esse erro.",
+            "O script inteiro é interrompido imediatamente com um erro fatal na console.",
+            "O navegador exibe um alerta nativo informando a falha não tratada.",
+            "A execução continua ignorando o erro silenciosamente e retorna undefined."
+          ],
+          "answerIndex": 0,
+          "explanation": "Funções async sempre retornam uma Promise. Se ocorrer um erro interno e não tratado, a Promise resultante é rejeitada."
+        },
+        {
+          "id": "js-assincrono-promises-3",
+          "question": "Dada uma função `async function f() { return 42; }`, o que o seu retorno produz quando chamada?",
+          "options": [
+            "O número inteiro 42 de forma síncrona.",
+            "Uma Promise pendente que aguarda um .then para definir o valor.",
+            "Um erro de sintaxe pois falta a palavra return junto com await.",
+            "Uma Promise resolvida com o valor 42."
+          ],
+          "answerIndex": 3,
+          "explanation": "Qualquer valor retornado de uma função async é automaticamente envolvido em uma Promise resolvida. O erro comum é pensar que retorna o valor primitivo diretamente."
+        },
+        {
+          "id": "js-assincrono-promises-4",
+          "question": "Qual é o principal problema clássico do uso excessivo de callbacks aninhados que as Promises ajudam a resolver?",
+          "options": [
+            "O vazamento de memória causado por escopos de funções não limpas.",
+            "A pirâmide de doom, que dificulta a leitura e a manutenção do código.",
+            "A execução síncrona acidental de códigos que deveriam rodar em segundo plano.",
+            "A impossibilidade de retornar valores entre diferentes arquivos de script."
+          ],
+          "answerIndex": 1,
+          "explanation": "Callbacks aninhados criam o problema conhecido como pyramid of doom. As promises permitem encadear operações de forma linear."
+        }
+      ],
+      "challenges": [
+        {
+          "id": "js-assincrono-promises-d1",
+          "title": "Tarefas em sequência",
+          "prompt": "Implemente a função assíncrona `executarEmSequencia(tarefas)`. Cada tarefa é uma função que devolve uma Promise.\n\n- Execute uma tarefa por vez, na ordem: a próxima só começa quando a anterior terminar.\n- Devolva (numa Promise) a lista com o resultado de cada tarefa, na mesma ordem.\n- Se uma tarefa falhar, as seguintes não rodam e a Promise devolvida é rejeitada com o mesmo erro.\n\nUse `async`/`await`. `Promise.all` não serve aqui: ele começa todas as tarefas ao mesmo tempo.",
+          "template": "vanilla",
+          "files": {
+            "/exercicio.js": "export async function executarEmSequencia(tarefas) {\n  // Seu código aqui\n}\n"
+          },
+          "tests": "import { executarEmSequencia } from \"./exercicio\";\n\nconst esperar = (ms, valor) => new Promise((resolver) => setTimeout(() => resolver(valor), ms));\n\ntest(\"devolve os resultados na ordem\", async () => {\n  const resultados = await executarEmSequencia([\n    () => esperar(30, \"a\"),\n    () => esperar(5, \"b\"),\n    () => esperar(10, \"c\"),\n  ]);\n  expect(resultados).toEqual([\"a\", \"b\", \"c\"]);\n});\n\ntest(\"uma tarefa só começa depois da anterior\", async () => {\n  const log = [];\n  const tarefa = (nome, ms) => async () => {\n    log.push(`início ${nome}`);\n    await esperar(ms);\n    log.push(`fim ${nome}`);\n    return nome;\n  };\n  await executarEmSequencia([tarefa(\"1\", 20), tarefa(\"2\", 5)]);\n  expect(log).toEqual([\"início 1\", \"fim 1\", \"início 2\", \"fim 2\"]);\n});\n\ntest(\"para no primeiro erro\", async () => {\n  let rodouDepois = false;\n  const erro = new Error(\"falhou\");\n  await expect(\n    executarEmSequencia([\n      () => esperar(5, 1),\n      () => Promise.reject(erro),\n      async () => {\n        rodouDepois = true;\n      },\n    ]),\n  ).rejects.toBe(erro);\n  expect(rodouDepois).toBe(false);\n});\n\ntest(\"lista vazia devolve lista vazia\", async () => {\n  await expect(executarEmSequencia([])).resolves.toEqual([]);\n});\n",
+          "solution": {
+            "/exercicio.js": "export async function executarEmSequencia(tarefas) {\n  const resultados = [];\n  for (const tarefa of tarefas) {\n    resultados.push(await tarefa());\n  }\n  return resultados;\n}\n"
+          }
+        }
+      ],
+      "videos": [
+        {
+          "title": "Curso de JavaScript Assíncrono - Callbacks, Promises & Async/Await",
+          "url": "https://www.youtube.com/watch?v=WUmAAxH9n-A",
+          "channel": "Felipe Rocha • Full Stack Club"
+        },
+        {
+          "title": "Por Que Seu JavaScript Executa Fora de Ordem (Callbacks, Promises e Async/Await)",
+          "url": "https://www.youtube.com/watch?v=7Bs4-rqbCQc",
+          "channel": "DevPleno"
+        },
+        {
+          "title": "Promise e Callback no JavaScript - Aprenda usar o async e await e o then e catch  (Tutorial)",
+          "url": "https://www.youtube.com/watch?v=dUSLm948F7c",
+          "channel": "Coffstack"
+        }
+      ]
+    },
+    {
+      "slug": "fetch-apis-json",
+      "title": "Consumindo APIs REST com fetch e JSON",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "http-apis",
+      "prerequisites": ["js-assincrono-promises", "como-a-web-funciona"],
+      "searchQuery": "javascript fetch api consumir api rest json",
+      "docs": [
+        {
+          "title": "Usando Fetch",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Fetch_API/Using_Fetch"
+        },
+        {
+          "title": "fetch()",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Window/fetch"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "fetch-apis-json-1",
+          "question": "O que a função `fetch()` retorna quando a requisição é bem-sucedida?",
+          "options": [
+            "Os dados JSON parseados diretamente da resposta.",
+            "Uma Promise que resolve para um objeto Response.",
+            "Um objeto contendo o corpo da resposta em formato de texto.",
+            "O código de status HTTP numérico da requisição."
+          ],
+          "answerIndex": 1,
+          "explanation": "O `fetch` não retorna os dados diretamente, mas sim uma Promise que resolve em um objeto Response, o qual precisa ser processado com métodos como `.json()`."
+        },
+        {
+          "id": "fetch-apis-json-2",
+          "question": "Qual é a forma correta de enviar dados JSON em uma requisição POST com `fetch`?",
+          "options": [
+            "Usar `body: JSON.stringify(dados)` e o cabeçalho 'Content-Type'.",
+            "Passar o objeto JavaScript diretamente na propriedade `body`.",
+            "Atribuir o objeto JSON serializado diretamente à URL da requisição.",
+            "Utilizar o método `response.json()` antes de enviar os dados."
+          ],
+          "answerIndex": 0,
+          "explanation": "O corpo de uma requisição POST precisa ser uma string, exigindo o uso de `JSON.stringify()`, além de indicar o tipo do conteúdo no cabeçalho."
+        },
+        {
+          "id": "fetch-apis-json-3",
+          "question": "Qual o propósito de usar `AbortController` em conjunto com o `fetch()`?",
+          "options": [
+            "Forçar o `fetch` a rejeitar a Promise caso demore mais de 2 segundos.",
+            "Tentar novamente a requisição de forma automática se houver falha de rede.",
+            "Permitir o cancelamento de uma requisição HTTP emandamento.",
+            "Validar se o servidor remoto está ativo antes de iniciar o envio."
+          ],
+          "answerIndex": 2,
+          "explanation": "O `AbortController` fornece um sinal (`signal`) que pode ser passado ao `fetch` para cancelar a operação assíncrona caso não seja mais necessária."
+        },
+        {
+          "id": "fetch-apis-json-4",
+          "question": "O que acontece se uma requisição `fetch` falhar devido a uma queda de conexão?",
+          "options": [
+            "A resposta retornará com a propriedade `ok` definida como falsa.",
+            "O navegador tentará reenviar a requisição três vezes antes de falhar.",
+            "A função `fetch` lançará um erro síncrono que interrompe a aplicação.",
+            "A Promise é rejeitada e o erro pode ser capturado no bloco `catch`."
+          ],
+          "answerIndex": 3,
+          "explanation": "Problemas de rede impedem que a requisição seja concluída, resultando na rejeição da Promise capturada pelo `catch`."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Usando a Fetch API no JavaScript",
+          "url": "https://www.youtube.com/watch?v=1d5jNmKdwlY",
+          "channel": "Otávio Miranda"
+        },
+        {
+          "title": "Como CONSUMIR uma API com JAVASCRIPT PURO e colocar no HTML",
+          "url": "https://www.youtube.com/watch?v=YVf7iy2sIOw",
+          "channel": "Programando Com Roger"
+        },
+        {
+          "title": "FETCH API na Prática: Consumindo API com JavaScript",
+          "url": "https://www.youtube.com/watch?v=1O5GyaGcpos",
+          "channel": "DevZito"
+        }
+      ]
+    },
+    {
+      "slug": "localstorage-armazenamento",
+      "title": "Persistindo dados no navegador com localStorage",
+      "level": "iniciante",
+      "required": false,
+      "estimatedHours": 3,
+      "knownSkill": "javascript",
+      "prerequisites": ["eventos-dom"],
+      "searchQuery": "javascript localStorage salvar dados tutorial",
+      "docs": [
+        {
+          "title": "Usando a API Web Storage",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Web_Storage_API/Using_the_Web_Storage_API"
+        },
+        {
+          "title": "Window.localStorage",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/API/Window/localStorage"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "localstorage-armazenamento-1",
+          "question": "Qual é o tipo de dado que o localStorage aceita nativamente para armazenamento?",
+          "options": [
+            "Qualquer tipo de dado JavaScript",
+            "Apenas números e booleanos",
+            "Apenas strings",
+            "Objetos JSON diretamente"
+          ],
+          "answerIndex": 2,
+          "explanation": "O localStorage converte automaticamente qualquer dado inserido para o formato de string. Para salvar objetos complexos, é necessário usar JSON.stringify antes."
+        },
+        {
+          "id": "localstorage-armazenamento-2",
+          "question": "O que acontece com os dados salvos no localStorage quando o navegador é fechado?",
+          "options": [
+            "Eles são apagados imediatamente",
+            "Eles continuam salvos indefinidamente",
+            "Eles expiram após 24 horas",
+            "Eles são movidos para o sessionStorage"
+          ],
+          "answerIndex": 1,
+          "explanation": "Diferente do sessionStorage, os dados no localStorage persistem mesmo após fechar o navegador ou reiniciar o computador, até que sejam removidos manualmente."
+        },
+        {
+          "id": "localstorage-armazenamento-3",
+          "question": "Como podemos recuperar um valor armazenado chamado 'usuario' no localStorage?",
+          "options": [
+            "localStorage.fetch('usuario')",
+            "localStorage.load('usuario')",
+            "localStorage.read('usuario')",
+            "localStorage.getItem('usuario')"
+          ],
+          "answerIndex": 3,
+          "explanation": "O método correto para ler um valor guardado é o getItem passando a chave correspondente. O erro comum é tentar inventar nomes de métodos como read ou fetch."
+        },
+        {
+          "id": "localstorage-armazenamento-4",
+          "question": "Se tentarmos ler uma chave que não existe no localStorage, o que o método retorna?",
+          "options": [
+            "null",
+            "undefined",
+            "Uma string vazia",
+            "Um erro de exceção"
+          ],
+          "answerIndex": 0,
+          "explanation": "Quando a chave buscada não é encontrada no armazenamento, a API retorna o valor null. Um erro comum é achar que o retorno será undefined."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Aprenda a usar o Local Storage e salve dados no navegador como um PRO! 🚀🔥  - Aula #51",
+          "url": "https://www.youtube.com/watch?v=KyeCvq7QqSw",
+          "channel": "Devox"
+        },
+        {
+          "title": "Aprenda como usar localStorage com JavaScript",
+          "url": "https://www.youtube.com/watch?v=rCnC-yfZprM",
+          "channel": "Instrutor Feijó"
+        },
+        {
+          "title": "Como usar o localStorage para Armazenamento Local no Navegador",
+          "url": "https://www.youtube.com/watch?v=ewnyMjQjda0",
+          "channel": "Everton Dev"
+        }
+      ]
+    },
+    {
+      "slug": "erros-e-debug-devtools",
+      "title": "Tratamento de erros e depuração com DevTools",
+      "level": "intermediario",
+      "required": false,
+      "estimatedHours": 4,
+      "knownSkill": "javascript",
+      "prerequisites": ["js-assincrono-promises"],
+      "searchQuery": "debug javascript chrome devtools try catch",
+      "docs": [
+        {
+          "title": "Controle de Fluxo e Manipulação de Erro",
+          "url": "https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Guide/Control_flow_and_error_handling"
+        },
+        {
+          "title": "Visão geral do console do Chrome DevTools",
+          "url": "https://developer.chrome.com/docs/devtools/console"
+        },
+        {
+          "title": "Comece a depurar JavaScript no Chrome DevTools",
+          "url": "https://developer.chrome.com/docs/devtools/javascript"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "erros-e-debug-devtools-1",
+          "question": "Como o bloco `catch` lida com um erro lançado dentro de uma função assíncrona usando `async/await`?",
+          "options": [
+            "Ele intercepta erros de sintaxe ocorridos no carregamento do script.",
+            "Ele recupera automaticamente falhas de rede do servidor HTTP.",
+            "Ele captura erros gerados caso a Promise seja rejeitada.",
+            "Ele reinicia a execução da função a partir da linha que falhou."
+          ],
+          "answerIndex": 2,
+          "explanation": "O mecanismo de try/catch funciona com async/await porque rejeições de Promise são convertidas em exceções que o catch consegue interceptar."
+        },
+        {
+          "id": "erros-e-debug-devtools-2",
+          "question": "Qual é a principal utilidade do comando `debugger;` inserido diretamente no código JavaScript?",
+          "options": [
+            "Forçar o recarregamento imediato da página para limpar o cache.",
+            "Imprimir o rastreamento da pilha de chamadas diretamente na página.",
+            "Desativar temporariamente todos os event listeners da página.",
+            "Pausar a execução do script no navegador se o DevTools estiver aberto."
+          ],
+          "answerIndex": 3,
+          "explanation": "A instrução debugger age como um ponto de interrupção (breakpoint) programático, paralisando o código para inspeção no navegador."
+        },
+        {
+          "id": "erros-e-debug-devtools-3",
+          "question": "Para que serve a aba 'Network' do Chrome DevTools ao debugar problemas em uma aplicação frontend?",
+          "options": [
+            "Para monitorar o consumo de memória RAM e vazamentos de variáveis.",
+            "Para inspecionar requisições HTTP, cabeçalhos e respostas de APIs.",
+            "Para testar a responsividade do layout em diferentes tamanhos de tela.",
+            "Para visualizar os erros de sintaxe detectados antes da compilação."
+          ],
+          "answerIndex": 1,
+          "explanation": "A aba Network é dedicada ao tráfego de rede, permitindo verificar status, payloads e tempos de resposta das requisições fetch ou XMLHttpRequest."
+        },
+        {
+          "id": "erros-e-debug-devtools-4",
+          "question": "O que acontece quando ocorre um erro não tratado dentro de um bloco `try...catch`?",
+          "options": [
+            "O fluxo de execução é desviado para o bloco catch correspondente.",
+            "O navegador fecha a aba atual automaticamente por segurança.",
+            "O código continua rodando a partir da linha seguinte ao erro.",
+            "A variável global de erros é atualizada com a mensagem do problema."
+          ],
+          "answerIndex": 0,
+          "explanation": "Quando um erro ocorre no bloco try, a execução pula imediatamente para o bloco catch, evitando que o script pare totalmente de funcionar."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Debugger JavaScript no Google Chrome DevTools - Aprenda a Debugar",
+          "url": "https://www.youtube.com/watch?v=ReL1M9m2wqc",
+          "channel": "hcode"
+        },
+        {
+          "title": "Curso de Javascript #22 - Tratamento de erros / try catch finally",
+          "url": "https://www.youtube.com/watch?v=AWroMPi9PXU",
+          "channel": "CFBCursos"
+        },
+        {
+          "title": "Tratamento de Exceções em JavaScript: TRY CATCH e THROW NEW ERROR na Prática",
+          "url": "https://www.youtube.com/watch?v=ClrQtlh22MU",
+          "channel": "Desvendando o Código"
+        }
+      ]
+    },
+    {
+      "slug": "npm-pacotes-vite",
+      "title": "npm, package.json e projetos com Vite",
+      "level": "iniciante",
+      "required": true,
+      "estimatedHours": 4,
+      "knownSkill": "nodejs",
+      "prerequisites": ["js-moderno-modulos", "terminal-basico"],
+      "searchQuery": "npm package.json vite criar projeto tutorial",
+      "docs": [
+        {
+          "title": "Guia Oficial do Vite",
+          "url": "https://vite.dev/guide/"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "npm-pacotes-vite-1",
+          "question": "Qual comando do npm é utilizado para criar a estrutura inicial de um projeto Node.js gerando o arquivo package.json de forma interativa?",
+          "options": [
+            "npm init",
+            "npm start",
+            "npm create",
+            "npm install"
+          ],
+          "answerIndex": 0,
+          "explanation": "O comando `npm init` inicia o assistente interativo para criar o package.json. O npm start serve para executar scripts definidos no projeto."
+        },
+        {
+          "id": "npm-pacotes-vite-2",
+          "question": "No arquivo package.json, qual seção deve conter as bibliotecas necessárias para a aplicação rodar em produção, como o React?",
+          "options": [
+            "devDependencies",
+            "scripts",
+            "dependencies",
+            "peerDependencies"
+          ],
+          "answerIndex": 2,
+          "explanation": "Dependências de produção ficam em dependencies. O Vite e ferramentas de build costumam ficar em devDependencies."
+        },
+        {
+          "id": "npm-pacotes-vite-3",
+          "question": "Ao clonar um projeto existente que possui o arquivo package.json, qual comando você deve executar para baixar todas as dependências necessárias?",
+          "options": [
+            "npm update",
+            "npm install",
+            "npm add",
+            "npm get"
+          ],
+          "answerIndex": 1,
+          "explanation": "O comando `npm install` lê o package.json e baixa tudo o que está faltando na pasta node_modules. O npm add não é o comando padrão do npm."
+        },
+        {
+          "id": "npm-pacotes-vite-4",
+          "question": "Qual comando executa o servidor de desenvolvimento do Vite em um projeto configurado corretamente?",
+          "options": [
+            "npm run build",
+            "npm serve",
+            "npm start vite",
+            "npm run dev"
+          ],
+          "answerIndex": 3,
+          "explanation": "O script de desenvolvimento padrão gerado pelo Vite no package.json é chamado via `npm run dev`. O build serve para gerar a versão de produção."
+        }
+      ],
+      "videos": [
+        {
+          "title": "AULÃO: APRENDA A GERENCIAR SEU PROJETO NODE COM O PACKAGE.JSON",
+          "url": "https://www.youtube.com/watch?v=GnXkpTW0bF8",
+          "channel": "Código Fonte TV"
+        },
+        {
+          "title": "Como criar projetos com Vite",
+          "url": "https://www.youtube.com/watch?v=RO-G9zb8SHw",
+          "channel": "Fellyph Cintra"
+        },
+        {
+          "title": "Como criar sua aplicação com Vite JS (rápido e do zero)",
+          "url": "https://www.youtube.com/watch?v=dRqZyiwuz38",
+          "channel": "laiza do conecta elas ⚡"
+        }
+      ]
+    },
+    {
+      "slug": "typescript-tipos-basicos",
+      "title": "TypeScript: tipos primitivos, arrays, objetos e funções tipadas",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "typescript",
+      "prerequisites": ["npm-pacotes-vite"],
+      "searchQuery": "typescript para iniciantes tipos básicos",
+      "docs": [
+        {
+          "title": "Tipos básicos no TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/basic-types.html"
+        },
+        {
+          "title": "Funções no TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html"
+        },
+        {
+          "title": "Objetos no TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "typescript-tipos-basicos-1",
+          "question": "Como declarar explicitamente um array de números no TypeScript?",
+          "options": [
+            "number[]",
+            "Array(number)",
+            "number.list",
+            "list<number>"
+          ],
+          "answerIndex": 0,
+          "explanation": "A sintaxe padrão e mais recomendada para arrays no TypeScript utiliza o tipo seguido por colchetes, como number[]."
+        },
+        {
+          "id": "typescript-tipos-basicos-2",
+          "question": "O que acontece ao tentar atribuir uma string a uma variável declarada como number?",
+          "options": [
+            "A variável converte o valor automaticamente para string.",
+            "O código compila, mas gera um erro no console em tempo de execução.",
+            "O TypeScript ignora a tipagem por inferência fraca.",
+            "Erro de compilação bloqueia a geração do código."
+          ],
+          "answerIndex": 3,
+          "explanation": "O TypeScript realiza checagem estática em tempo de compilação, impedindo a geração do JavaScript se houver incompatibilidade de tipos."
+        },
+        {
+          "id": "typescript-tipos-basicos-3",
+          "question": "Como definir uma propriedade opcional em um tipo de objeto?",
+          "options": [
+            "Utilizando a palavra-chave optional antes da propriedade.",
+            "Atribuindo o valor null explicitamente à chave.",
+            "Usando um ponto de interrogação após o nome da propriedade.",
+            "Colocando um asterisco no final do tipo da propriedade."
+          ],
+          "answerIndex": 2,
+          "explanation": "O ponto de interrogação (?) indica que a propriedade pode ou não estar presente no objeto."
+        },
+        {
+          "id": "typescript-tipos-basicos-4",
+          "question": "Qual é a forma correta de tipar o retorno de uma função que não retorna nenhum valor?",
+          "options": [
+            "null",
+            "void",
+            "undefined",
+            "empty"
+          ],
+          "answerIndex": 1,
+          "explanation": "O tipo void é utilizado especificamente para indicar que uma função não possui valor de retorno."
+        }
+      ],
+      "videos": [
+        {
+          "title": "CURSO DE TYPESCRIPT para INICIANTES | Aprenda Typescript na Prática",
+          "url": "https://www.youtube.com/watch?v=QoqDr4H2G8U",
+          "channel": "Fernanda Kipper"
+        },
+        {
+          "title": "Tutorial Typescript Iniciantes: Aprenda o Básico do Typescript",
+          "url": "https://www.youtube.com/watch?v=k7JFBZ2nHhI",
+          "channel": "Mago Acadêmico"
+        },
+        {
+          "title": "Introdução ao TypeScript para iniciantes",
+          "url": "https://www.youtube.com/watch?v=HMjXHypKF0o",
+          "channel": "Manual do Dev"
+        }
+      ]
+    },
+    {
+      "slug": "typescript-interfaces-generics",
+      "title": "TypeScript: interfaces, types, unions e generics",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 6,
+      "knownSkill": "typescript",
+      "prerequisites": ["typescript-tipos-basicos"],
+      "searchQuery": "typescript interface type union generics tutorial",
+      "docs": [
+        {
+          "title": "Tipos do TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html"
+        },
+        {
+          "title": "Tipos Avançados",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/types-from-types.html"
+        },
+        {
+          "title": "Generics no TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "typescript-interfaces-generics-1",
+          "question": "Como você tipa corretamente uma função genérica em TypeScript que aceita qualquer tipo de argumento mas deve retornar exatamente o mesmo tipo recebido?",
+          "options": [
+            "function identidade(valor: any): any { return valor; }",
+            "function identidade<T>(valor: unknown): T { return valor as T; }",
+            "function identidade<T>(valor: T): unknown { return valor; }",
+            "function identidade<T>(valor: T): T { return valor; }"
+          ],
+          "answerIndex": 3,
+          "explanation": "Usar a variável de tipo <T> tanto no parâmetro quanto no retorno garante que o TypeScript preserve a informação exata do tipo passado."
+        },
+        {
+          "id": "typescript-interfaces-generics-2",
+          "question": "Dado o tipo `type Status = 'ativo' | 'inativo' | 'pendente';`, o que acontece se você tentar atribuir a string `'cancelado'` a uma variável desse tipo?",
+          "options": [
+            "O TypeScript converte automaticamente a string para o valor padrão 'pendente'.",
+            "O compilador emite um erro informando que o valor não pertence ao union type.",
+            "A variável assume o tipo string genérico em tempo de execução.",
+            "O código compila com sucesso, mas gera um alerta no console do navegador."
+          ],
+          "answerIndex": 1,
+          "explanation": "Union types funcionam como restrições estritas. Atribuir um valor fora do conjunto especificado resulta em erro de compilação imediato."
+        },
+        {
+          "id": "typescript-interfaces-generics-3",
+          "question": "Dada uma interface `type User = { id: number; name: string; }`, como criar um novo tipo `Admin` que adiciona a propriedade `permissions: string[]`?",
+          "options": [
+            "type Admin = User & { permissions: string[] };",
+            "type Admin = User + { permissions: string[] };",
+            "type Admin = { User, permissions: string[] };",
+            "type Admin = User.extend({ permissions: string[] });"
+          ],
+          "answerIndex": 0,
+          "explanation": "O operador `&` (intersection type) combina múltiplos tipos em um único tipo que possui todas as propriedades combinadas."
+        },
+        {
+          "id": "typescript-interfaces-generics-4",
+          "question": "Qual é a melhor abordagem para tipar uma propriedade que pode conter um objeto User ou ser nula (`null`)?",
+          "options": [
+            "user: User?",
+            "user: Optional<User>",
+            "user: User | null",
+            "user: User & null"
+          ],
+          "answerIndex": 2,
+          "explanation": "O operador pipe (`|`) cria um union type permitindo múltiplos tipos válidos para a mesma variável, neste caso o objeto ou null."
+        }
+      ],
+      "videos": [
+        {
+          "title": "União e Interseção de Tipos no TypeScript - Aula 07 - Curso de TypeScript 💙",
+          "url": "https://www.youtube.com/watch?v=xE2gXp6PS5s",
+          "channel": "Dev Victor Navarro"
+        },
+        {
+          "title": "Aprenda Generics com Typescript do jeito certo!",
+          "url": "https://www.youtube.com/watch?v=Gf9vS0yu7zc",
+          "channel": "Mago Acadêmico"
+        },
+        {
+          "title": "Ninguém te explica o que são GENERICS no TypeScript (até agora!)",
+          "url": "https://www.youtube.com/watch?v=5h0vKVTbSGc",
+          "channel": "Desvendando o Código"
+        }
+      ]
+    },
+    {
+      "slug": "typescript-narrowing-utility-types",
+      "title": "TypeScript: narrowing, utility types e tsconfig",
+      "level": "avancado",
+      "required": false,
+      "estimatedHours": 5,
+      "knownSkill": "typescript",
+      "prerequisites": ["typescript-interfaces-generics"],
+      "searchQuery": "typescript utility types narrowing tsconfig",
+      "docs": [
+        {
+          "title": "Narrowing no TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+        },
+        {
+          "title": "Tipos Utilitários no TypeScript",
+          "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html"
+        },
+        {
+          "title": "Referência do tsconfig.json",
+          "url": "https://www.typescriptlang.org/tsconfig/"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "typescript-narrowing-utility-types-1",
+          "question": "Como o TypeScript realiza o narrowing de uma união usando um predicado de tipo personalizado?",
+          "options": [
+            "Através de uma função que retorna um booleano usando o operador `is`.",
+            "Usando a asserção de tipo com o operador `as` na verificação.",
+            "Verificando a presença de propriedades diretamente com o operador `in`.",
+            "Checando o tipo primitivo retornado pela função `typeof`."
+          ],
+          "answerIndex": 0,
+          "explanation": "Um type guard personalizado usa o tipo de retorno `param is Type` para informar ao compilador qual é o tipo narrowing aplicado no escopo."
+        },
+        {
+          "id": "typescript-narrowing-utility-types-2",
+          "question": "Qual utilitário transforma todas as propriedades de um tipo em opcionais?",
+          "options": [
+            "Required<T>",
+            "Readonly<T>",
+            "Pick<T>",
+            "Partial<T>"
+          ],
+          "answerIndex": 3,
+          "explanation": "O utilitário Partial<T> percorre todas as chaves do tipo T e adiciona o modificador de opcionalidade (?) a elas."
+        },
+        {
+          "id": "typescript-narrowing-utility-types-3",
+          "question": "Como remover determinadas propriedades de um tipo existente usando tipos utilitários?",
+          "options": [
+            "Utilizando Pick<T, K> para selecionar as chaves indesejadas.",
+            "Utilizando Exclude<T, K> diretamente na interface do objeto.",
+            "Utilizando Omit<T, K> para excluir as chaves especificadas.",
+            "Utilizando Extract<T, K> para filtrar as propriedades do objeto."
+          ],
+          "answerIndex": 2,
+          "explanation": "Omit<T, K> constrói um tipo pegando todas as propriedades de T e removendo a união de chaves K especificada."
+        },
+        {
+          "id": "typescript-narrowing-utility-types-4",
+          "question": "Qual é o comportamento da verificação de narrowing ao usar `typeof` em tipos de referência?",
+          "options": [
+            "Ele diferencia perfeitamente arrays de objetos literais automaticamente.",
+            "O `typeof` retorna 'object' para arrays e null, limitando o narrowing refinado.",
+            "Ele converte o tipo dinamicamente para a interface correspondente.",
+            "Ele dispara um erro de compilação por ser inválido em objetos."
+          ],
+          "answerIndex": 1,
+          "explanation": "O operador typeof possui limitações em tempo de execução no JS, retornando 'object' para null e arrays, exigindo outras checagens."
+        }
+      ],
+      "videos": [
+        {
+          "title": "TypeScript: Type Narrowing e Validação com Invariant",
+          "url": "https://www.youtube.com/watch?v=SXVx99SNnag",
+          "channel": "DevPleno"
+        }
+      ]
+    },
+    {
+      "slug": "eslint-prettier",
+      "title": "Qualidade de código com ESLint e Prettier",
+      "level": "iniciante",
+      "required": false,
+      "estimatedHours": 2,
+      "knownSkill": null,
+      "prerequisites": ["npm-pacotes-vite"],
+      "searchQuery": "configurar eslint prettier vs code projeto",
+      "docs": [
+        {
+          "title": "Introdução ao ESLint",
+          "url": "https://eslint.org/docs/latest/use/getting-started"
+        },
+        {
+          "title": "Opções de configuração do Prettier",
+          "url": "https://prettier.io/docs/options.html"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "eslint-prettier-1",
+          "question": "Qual é a principal função do Prettier em um projeto frontend?",
+          "options": [
+            "Encontrar bugs lógicos no código JavaScript.",
+            "Formatar o código de maneira padronizada.",
+            "Executar os testes automatizados da aplicação.",
+            "Converter arquivos TypeScript em JavaScript puro."
+          ],
+          "answerIndex": 1,
+          "explanation": "O Prettier é um formatador de código opinativo focado no estilo visual, como espaçamentos e quebras de linha."
+        },
+        {
+          "id": "eslint-prettier-2",
+          "question": "O que o ESLint faz principalmente que o diferencia de um formatador de código?",
+          "options": [
+            "Define a indentação exata usada em todo o projeto.",
+            "Adiciona ponto e vírgula automaticamente onde falta.",
+            "Identifica padrões problemáticos e erros lógicos.",
+            "Organiza a ordem dos imports de forma alfabética."
+          ],
+          "answerIndex": 2,
+          "explanation": "Enquanto o Prettier cuida da estética, o ESLint foca na qualidade do código e na detecção de potenciais bugs."
+        },
+        {
+          "id": "eslint-prettier-3",
+          "question": "Por que muitas vezes usamos ESLint e Prettier juntos no mesmo projeto?",
+          "options": [
+            "Para que o ESLint cuide das regras lógicas e o Prettier da formatação.",
+            "Porque o Prettier precisa do ESLint para conseguir rodar no navegador.",
+            "Para substituir completamente a necessidade de testes unitários.",
+            "Porque o ESLint não consegue ler arquivos que usam TypeScript."
+          ],
+          "answerIndex": 0,
+          "explanation": "Eles se complementam: o ESLint analisa o código estaticamente e o Prettier garante a consistência visual."
+        },
+        {
+          "id": "eslint-prettier-4",
+          "question": "Onde geralmente ficam armazenadas as regras personalizadas de formatação do Prettier?",
+          "options": [
+            "No arquivo `package-lock.json` na pasta principal.",
+            "Na pasta `node_modules` junto com as dependências.",
+            "Diretamente dentro do arquivo HTML principal.",
+            "No arquivo `.prettierrc` na raiz do projeto."
+          ],
+          "answerIndex": 3,
+          "explanation": "O Prettier utiliza arquivos de configuração dedicados, sendo o `.prettierrc` um dos mais comuns."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Configurando o EsLint e Prettier - Parte 01 - Primeiros Passos no Javascript",
+          "url": "https://www.youtube.com/watch?v=3RABbi7A4tA",
+          "channel": "Mestres da Web"
+        },
+        {
+          "title": "Saiba como configurar ESlint e Prettier em projeto React",
+          "url": "https://www.youtube.com/watch?v=XSq4lGZvw7U",
+          "channel": "Marco Bruno"
+        },
+        {
+          "title": "Como configurar o Prettier + Eslint no pre-commit do seu projeto React",
+          "url": "https://www.youtube.com/watch?v=vTI6pPZMhBU",
+          "channel": "Vinicius Dacal"
+        }
+      ]
+    },
+    {
+      "slug": "tailwind-css",
+      "title": "Tailwind CSS: estilização com classes utilitárias",
+      "level": "intermediario",
+      "required": false,
+      "estimatedHours": 6,
+      "knownSkill": null,
+      "prerequisites": ["npm-pacotes-vite", "responsividade-media-queries"],
+      "searchQuery": "tailwind css tutorial completo iniciantes",
+      "docs": [
+        {
+          "title": "Instalação do Tailwind CSS",
+          "url": "https://tailwindcss.com/docs/installation/using-vite"
+        },
+        {
+          "title": "Conceitos Fundamentais do Tailwind CSS",
+          "url": "https://tailwindcss.com/docs/styling-with-utility-classes"
+        },
+        {
+          "title": "Manipulação de Hover, Focus e outros Estados",
+          "url": "https://tailwindcss.com/docs/hover-focus-and-other-states"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "tailwind-css-1",
+          "question": "Qual é a forma correta de aplicar um estilo que só deve ocorrer quando o mouse estiver sobre o elemento?",
+          "options": [
+            "Adicionar a pseudo-classe tradicional `hover` diretamente dentro da tag de estilo inline.",
+            "Criar um evento JavaScript separado que altera a classe CSS no momento do clique.",
+            "Utilizar o prefixo `hover:` seguido da classe utilitária desejada.",
+            "Utilizar a classe utilitária `mouse-over` para disparar o comportamento padrão."
+          ],
+          "answerIndex": 2,
+          "explanation": "O Tailwind usa modificadores de estado antes dos dois-pontos, como `hover:bg-blue-500`, para aplicar estilos condicionais de forma declarativa."
+        },
+        {
+          "id": "tailwind-css-2",
+          "question": "Como aplicar um estilo responsivo que seja ativado apenas em telas a partir do tamanho 'medium' (md)?",
+          "options": [
+            "Escrever a regra de mídia dentro de um arquivo CSS separado usando `@media md`.",
+            "Usar a classe `screen-md` para encapsular os elementos que mudam de tamanho.",
+            "Adicionar o atributo `responsive=\"md\"` diretamente na tag HTML desejada.",
+            "Usar o prefixo `md:` antes da classe utilitária correspondente."
+          ],
+          "answerIndex": 3,
+          "explanation": "Prefixos de breakpoint como `md:` aplicam a classe a partir da largura mínima configurada para aquele ponto de interrupção, seguindo uma abordagem mobile-first."
+        },
+        {
+          "id": "tailwind-css-3",
+          "question": "Como combinar múltiplos estados condicionais em um único elemento, como um botão com foco e hover?",
+          "options": [
+            "Aplicando apenas o estado mais prioritário, pois o Tailwind não permite múltiplos estados.",
+            "Encadeando os modificadores separados por dois-pontos, como `hover:focus:bg-red-500`.",
+            "Utilizando o operador de adição para somar as regras, como `hover+focus:bg-red-500`.",
+            "Criando uma nova classe personalizada no arquivo de configuração para cada combinação."
+          ],
+          "answerIndex": 1,
+          "explanation": "Os modificadores de estado podem ser empilhados na ordem desejada para aplicar estilos quando múltiplas condições forem atendidas simultaneamente."
+        },
+        {
+          "id": "tailwind-css-4",
+          "question": "Por que o uso excessivo de classes utilitárias longas em uma única tag HTML costuma gerar debates na comunidade?",
+          "options": [
+            "Pode dificultar a leitura visual do HTML devido ao alto volume de classes na mesma linha.",
+            "Invalida automaticamente a validação de sintaxe padrão feita pelos navegadores modernos.",
+            "Gera falhas graves de performance no carregamento inicial da página web.",
+            "Impede o uso posterior de estilizações dinâmicas baseadas em variáveis CSS."
+          ],
+          "answerIndex": 0,
+          "explanation": "O principal ponto de discussão é a poluição visual do HTML (conhecida como 'HTML soup'), o que muitas vezes leva desenvolvedores a extraírem componentes."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Tailwind CSS - Curso Novo - Origamid",
+          "url": "https://www.youtube.com/watch?v=JwEz-9CmeBg",
+          "channel": "Origamid"
+        },
+        {
+          "title": "Tailwind CSS para Iniciantes | Aprenda na Prática do Zero",
+          "url": "https://www.youtube.com/watch?v=SLa18pVJ09s",
+          "channel": "Formare"
+        },
+        {
+          "title": "Tutorial Tailwind CSS para Iniciantes: Crie Seu Primeiro Site do Zero! 🚀",
+          "url": "https://www.youtube.com/watch?v=om_wwhAOBBE",
+          "channel": "Quinn Software | Português"
+        }
+      ]
+    },
+    {
+      "slug": "testes-unitarios-vitest",
+      "title": "Testes unitários com Vitest",
+      "level": "intermediario",
+      "required": true,
+      "estimatedHours": 5,
+      "knownSkill": null,
+      "prerequisites": ["typescript-tipos-basicos"],
+      "searchQuery": "vitest testes unitários tutorial typescript",
+      "docs": [
+        {
+          "title": "Guia Inicial do Vitest",
+          "url": "https://vitest.dev/guide/"
+        },
+        {
+          "title": "API de Testes do Vitest",
+          "url": "https://vitest.dev/api/test"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "testes-unitarios-vitest-1",
+          "question": "Como você agrupa múltiplos testes relacionados em um bloco lógico usando o Vitest?",
+          "options": [
+            "Utilizando a função `group`.",
+            "Utilizando a função `suite`.",
+            "Utilizando a função `bundle`.",
+            "Utilizando a função `describe`."
+          ],
+          "answerIndex": 3,
+          "explanation": "O Vitest usa a API compatível com Jest, onde `describe` é a função padrão para agrupar blocos de testes."
+        },
+        {
+          "id": "testes-unitarios-vitest-2",
+          "question": "Qual é a principal vantagem de usar o Vitest em comparação ao Jest em projetos modernos baseados em Vite?",
+          "options": [
+            "Ele compartilha a mesma configuração e transformações do Vite.",
+            "Ele executa testes diretamente no navegador sem Node.js.",
+            "Ele elimina completamente a necessidade de mocks em componentes.",
+            "Ele possui suporte nativo exclusivo para testes de UI visuais."
+          ],
+          "answerIndex": 0,
+          "explanation": "O Vitest aproveita o pipeline de desenvolvimento do Vite, garantindo alta velocidade e compartilhamento de configurações."
+        },
+        {
+          "id": "testes-unitarios-vitest-3",
+          "question": "Como criar um mock de uma função inteira usando os recursos do Vitest?",
+          "options": [
+            "Utilizando `vi.mockFunction()`.",
+            "Utilizando `vi.createMock()`.",
+            "Utilizando `vi.fn()`.",
+            "Utilizando `vi.spy()`."
+          ],
+          "answerIndex": 2,
+          "explanation": "`vi.fn()` cria uma função espiã simulada (mock) que pode registrar chamadas e retornar valores customizados."
+        },
+        {
+          "id": "testes-unitarios-vitest-4",
+          "question": "Qual matcher do Vitest você usaria para garantir que um array contém um item específico?",
+          "options": [
+            "O matcher `toHaveItem`.",
+            "O matcher `toContain`.",
+            "O matcher `includes`.",
+            "O matcher `hasElement`."
+          ],
+          "answerIndex": 1,
+          "explanation": "O matcher `toContain` verifica se um valor específico está presente em um array ou iterável."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Vitest do Zero: Testes Unitários e Mocks na Prática (Guia Completo)",
+          "url": "https://www.youtube.com/watch?v=2A3ylIjy6qg",
+          "channel": "Clovin DEV"
+        },
+        {
+          "title": "Testes Unitários Frontend - @rodrigoodev Curso de Testes no Frontend",
+          "url": "https://www.youtube.com/watch?v=MfEcEjSaO_E",
+          "channel": "Rodrigo Gabriel Dev"
+        },
+        {
+          "title": "Como Escrever Testes Unitários Com Vitest Em 2024",
+          "url": "https://www.youtube.com/watch?v=KNcFTirghdY",
+          "channel": "DevClub PRO"
+        }
+      ]
+    },
+    {
+      "slug": "testes-e2e-playwright",
+      "title": "Testes end-to-end com Playwright",
+      "level": "avancado",
+      "required": false,
+      "estimatedHours": 5,
+      "knownSkill": null,
+      "prerequisites": ["testes-componentes-testing-library"],
+      "searchQuery": "playwright testes e2e tutorial",
+      "docs": [
+        {
+          "title": "Primeiros passos no Playwright",
+          "url": "https://playwright.dev/docs/intro"
+        },
+        {
+          "title": "Escrevendo testes e asserções",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "Configuração de ambiente e execução de testes",
+          "url": "https://playwright.dev/docs/test-configuration"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "testes-e2e-playwright-1",
+          "question": "Como o Playwright lida nativamente com elementos assíncronos durante uma ação como `click()`?",
+          "options": [
+            "Ele falha imediatamente caso o elemento não esteja renderizado no exato milissegundo da chamada.",
+            "Ele exige que o desenvolvedor insira pausas manuais com `setTimeout` antes de cada interação.",
+            "Ele aguarda automaticamente que o elemento esteja visível, estável e acionável antes de interagir.",
+            "Ele desativa todas as animações CSS da página para acelerar a localização dos seletores."
+          ],
+          "answerIndex": 2,
+          "explanation": "O Playwright possui esperas automáticas (auto-waiting) integradas, eliminando a necessidade de sleeps manuais ou tratamento explícito de race conditions comuns em testes E2E."
+        },
+        {
+          "id": "testes-e2e-playwright-2",
+          "question": "Qual é a principal vantagem de usar contextos de navegador (`browserContext`) separados em testes paralelos?",
+          "options": [
+            "Eles reduzem o consumo de memória RAM do sistema operacional ao compartilhar o mesmo processo de rede.",
+            "Eles fornecem isolamento completo de estado, cookies e sessão entre os testes executados.",
+            "Eles permitem executar múltiplos navegadores de marcas diferentes na mesma aba simultaneamente.",
+            "Eles garantem que o cache do disco rígido seja persistido entre diferentes arquivos de teste."
+          ],
+          "answerIndex": 1,
+          "explanation": "Contextos de navegador funcionam como instâncias anônimas independentes, permitindo rodar testes em paralelo sem vazamento de dados de sessão."
+        },
+        {
+          "id": "testes-e2e-playwright-3",
+          "question": "Em um cenário onde uma API externa responde com dados instáveis, qual abordagem é recomendada no Playwright?",
+          "options": [
+            "Utilizar `page.route()` para interceptar e mockar as requisições de rede com dados previsíveis.",
+            "Aumentar o tempo limite global (`timeout`) da suíte de testes para tolerar a lentidão da API.",
+            "Executar os testes em modo headed para forçar o navegador a recarregar a página automaticamente.",
+            "Desativar a camada de rede do navegador utilizando a flag de inicialização offline."
+          ],
+          "answerIndex": 0,
+          "explanation": "O recurso `page.route` permite interceptar requisições HTTP, ideal para simular respostas de APIs e isolar o teste E2E de instabilidades externas."
+        },
+        {
+          "id": "testes-e2e-playwright-4",
+          "question": "Qual é a utilidade do comando `npx playwright codegen` no fluxo de desenvolvimento avançado?",
+          "options": [
+            "Criar automaticamente mocks de todas as rotas de API consumidas pela aplicação.",
+            "Traduzir testes escritos em Cypress ou Selenium para a sintaxe nativa do Playwright.",
+            "Otimizar o tamanho dos seletores CSS gerando identificadores únicos baseados em inteligência artificial.",
+            "Gerar rascunhos de código de teste gravando as interações do usuário diretamente no navegador."
+          ],
+          "answerIndex": 3,
+          "explanation": "O codegen abre um navegador que grava suas ações e gera o código correspondente do teste, servindo como ponto de partida rápido para novos cenários."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Tutorial de Testes E2E com Playwright",
+          "url": "https://www.youtube.com/watch?v=iXDkQPcYnso",
+          "channel": "Mago Acadêmico"
+        },
+        {
+          "title": "Curso de Automação de Testes com Playwright – Introdução",
+          "url": "https://www.youtube.com/watch?v=WYgDL106aVI",
+          "channel": "Willames Vital"
+        },
+        {
+          "title": "Conheça o Playwright 🚀 - #QATW1",
+          "url": "https://www.youtube.com/watch?v=Rp2y-uotumE",
+          "channel": "Papito | Roverstack"
+        }
+      ]
+    },
+    {
+      "slug": "github-actions-ci",
+      "title": "Integração contínua com GitHub Actions",
+      "level": "intermediario",
+      "required": false,
+      "estimatedHours": 4,
+      "knownSkill": null,
+      "prerequisites": ["testes-unitarios-vitest", "github-repositorios-remotos"],
+      "searchQuery": "github actions ci rodar testes automaticamente",
+      "docs": [
+        {
+          "title": "Entendendo o GitHub Actions",
+          "url": "https://docs.github.com/pt/actions/get-started/understand-github-actions"
+        },
+        {
+          "title": "Início rápido para o GitHub Actions",
+          "url": "https://docs.github.com/pt/actions/get-started/quickstart"
+        }
+      ],
+      "quiz": [
+        {
+          "id": "github-actions-ci-1",
+          "question": "Onde devem ficar armazenados os arquivos de configuração dos workflows do GitHub Actions no repositório?",
+          "options": [
+            "Na pasta raiz do projeto com a extensão .github.",
+            "Dentro de um diretório chamado .actions na raiz.",
+            "Na pasta .github/workflows na raiz do projeto.",
+            "Na pasta node_modules do projeto principal."
+          ],
+          "answerIndex": 2,
+          "explanation": "O GitHub Actions exige que os arquivos YAML fiquem exatamente no diretório .github/workflows para serem reconhecidos."
+        },
+        {
+          "id": "github-actions-ci-2",
+          "question": "Qual é a principal função de um arquivo de workflow em formato YAML no GitHub Actions?",
+          "options": [
+            "Controlar as permissões de acesso dos colaboradores.",
+            "Armazenar tokens secretos de acesso com segurança.",
+            "Configurar o gerenciador de pacotes do projeto.",
+            "Definir os gatilhos, passos e comandos para a automação."
+          ],
+          "answerIndex": 3,
+          "explanation": "O workflow descreve quando e como o processo de automação deve ser executado através de jobs e steps."
+        },
+        {
+          "id": "github-actions-ci-3",
+          "question": "O que define a propriedade 'on' dentro de um arquivo de configuração de workflow?",
+          "options": [
+            "O status atual se o workflow está ativo ou pausado.",
+            "Os eventos do repositório que disparam a execução.",
+            "O ambiente de sistema operacional que será usado.",
+            "O servidor externo onde o código será publicado."
+          ],
+          "answerIndex": 1,
+          "explanation": "A chave 'on' especifica quais eventos do GitHub, como push ou pull_request, acionam o workflow."
+        },
+        {
+          "id": "github-actions-ci-4",
+          "question": "Como o comando 'actions/checkout@v4' é geralmente utilizado nos passos de um job?",
+          "options": [
+            "Para baixar o código do repositório na máquina virtual.",
+            "Para enviar o build final para um servidor de produção.",
+            "Para verificar se há erros de sintaxe no código fonte.",
+            "Para instalar as dependências listadas no package.json."
+          ],
+          "answerIndex": 0,
+          "explanation": "A action de checkout copia o código do seu repositório para o executor para que os passos seguintes possam usá-lo."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Como Configurar GitHub Actions Passo a Passo (Guia Completo)",
+          "url": "https://www.youtube.com/watch?v=sPXNK25vU6o",
+          "channel": "CodandoTV"
+        },
+        {
+          "title": "Criando um Workflow AUTOMATIZADO de CI com o Github Actions",
+          "url": "https://www.youtube.com/watch?v=F51HlrEeedw",
+          "channel": "Fernanda Kipper"
+        }
+      ]
     }
   ]
 }
