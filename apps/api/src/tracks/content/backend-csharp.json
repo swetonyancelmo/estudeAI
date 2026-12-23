@@ -2269,6 +2269,1745 @@
           "Listar pedidos com seus itens faz um número fixo de consultas, não uma por pedido"
         ]
       }
+    },
+    {
+      "slug": "autenticacao-e-seguranca",
+      "title": "Autenticação, Autorização e Segurança com ASP.NET Core",
+      "description": "Cadastro e login seguros na API: senhas em hash, tokens JWT, controle de acesso por papéis e políticas, renovação de sessão e proteção da API contra ataques comuns.",
+      "topics": [
+        {
+          "slug": "hash-senhas-aspnet",
+          "title": "Armazenando senhas com segurança no ASP.NET Core: hash com PasswordHasher",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "efcore-modelos-dbcontext"
+          ],
+          "searchQuery": "hash de senha c# asp.net core",
+          "docs": [
+            {
+              "title": "Guia de armazenamento de senhas (OWASP)",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+            },
+            {
+              "title": "PasswordHasher<TUser>",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/api/microsoft.aspnetcore.identity.passwordhasher-1?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Hash de senhas no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/data-protection/consumer-apis/password-hashing?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "hash-senhas-aspnet-1",
+              "question": "Por que a senha do usuário deve ser salva como hash, e não como texto?",
+              "options": [
+                "Para que o banco ocupe menos espaço com a tabela de usuários",
+                "Para que o login fique mais rápido em bancos com muitos dados",
+                "Para que o próprio usuário possa recuperar a senha esquecida",
+                "Para que um vazamento do banco não revele as senhas originais"
+              ],
+              "answerIndex": 3,
+              "explanation": "O hash não volta para a senha original. Se o banco vazar, quem o obtém não tem as senhas em texto."
+            },
+            {
+              "id": "hash-senhas-aspnet-2",
+              "question": "Qual destas opções é própria para guardar senhas?",
+              "options": [
+                "SHA-256 aplicado uma única vez no texto",
+                "PBKDF2, com sal e muitas iterações",
+                "MD5, por ser rápido e já vir no .NET",
+                "Base64, que já vem pronto no .NET"
+              ],
+              "answerIndex": 1,
+              "explanation": "Algoritmos de senha são lentos de propósito. O PasswordHasher do ASP.NET Core usa PBKDF2; Argon2 e bcrypt também servem. Base64 nem é hash."
+            },
+            {
+              "id": "hash-senhas-aspnet-3",
+              "question": "Como conferir a senha no login usando o PasswordHasher<TUser>?",
+              "options": [
+                "Chamar VerifyHashedPassword com o hash salvo e a senha digitada",
+                "Gerar um hash novo com HashPassword e comparar os dois com ==",
+                "Descriptografar o hash salvo e comparar com o texto digitado",
+                "Comparar a senha e o hash com string.Equals, ignorando maiúsculas"
+              ],
+              "answerIndex": 0,
+              "explanation": "Cada hash leva um sal aleatório, então dois HashPassword da mesma senha dão textos diferentes. VerifyHashedPassword devolve Success ou Failed."
+            },
+            {
+              "id": "hash-senhas-aspnet-4",
+              "question": "Por que o sal (salt) é gerado aleatoriamente para cada senha?",
+              "options": [
+                "Para o hash caber numa coluna menor do banco",
+                "Para o login ficar mais rápido nas próximas vezes",
+                "Para senhas iguais gerarem hashes diferentes no banco",
+                "Para o usuário poder recuperar a senha original"
+              ],
+              "answerIndex": 2,
+              "explanation": "Sem sal, duas pessoas com a mesma senha teriam o mesmo hash, e tabelas prontas de hashes quebrariam várias contas de uma vez."
+            }
+          ],
+          "videos": [
+            {
+              "title": "20-API C# .NET Core Avançado -  Criptografando senhas com o Bcrypt.",
+              "url": "https://www.youtube.com/watch?v=FpHVMn24Cog",
+              "channel": "Programe VC"
+            },
+            {
+              "title": "[Segurança] Salt Key - Armazenando senhas com segurança",
+              "url": "https://www.youtube.com/watch?v=U_hWBcdRU94",
+              "channel": "Cristiano Cunha"
+            }
+          ]
+        },
+        {
+          "slug": "jwt-aspnet",
+          "title": "Autenticação com JWT no ASP.NET Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "hash-senhas-aspnet"
+          ],
+          "searchQuery": "autenticação jwt asp.net core web api",
+          "docs": [
+            {
+              "title": "Configurar a autenticação de portador JWT",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Visão geral da autenticação no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Autorização simples com [Authorize]",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/simple?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Introdução ao JWT",
+              "url": "https://www.jwt.io/introduction"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "jwt-aspnet-1",
+              "question": "Qual pacote valida os tokens JWT recebidos numa API ASP.NET Core?",
+              "options": [
+                "Microsoft.AspNetCore.Authentication.OpenIdConnect",
+                "Microsoft.AspNetCore.Authentication.JwtBearer",
+                "System.IdentityModel.Tokens.Validation.Api",
+                "Microsoft.EntityFrameworkCore.TokenStorage"
+              ],
+              "answerIndex": 1,
+              "explanation": "Com ele, AddAuthentication().AddJwtBearer(...) lê o cabeçalho Authorization: Bearer e valida o token a cada requisição."
+            },
+            {
+              "id": "jwt-aspnet-2",
+              "question": "Em que ordem os middlewares de segurança devem aparecer no Program.cs?",
+              "options": [
+                "app.UseAuthorization() e depois app.UseAuthentication()",
+                "Tanto faz: o ASP.NET Core reordena os dois sozinho",
+                "Só app.UseAuthorization(), que já autentica o usuário",
+                "app.UseAuthentication() e depois app.UseAuthorization()"
+              ],
+              "answerIndex": 3,
+              "explanation": "Primeiro se descobre quem é o usuário; só então se decide o que ele pode fazer."
+            },
+            {
+              "id": "jwt-aspnet-3",
+              "question": "Ao validar um token, o que os TokenValidationParameters devem conferir?",
+              "options": [
+                "A assinatura, o emissor, o público e a validade do token",
+                "Só se o token tem o formato de três partes separadas",
+                "O IP de quem enviou e o navegador que foi usado",
+                "Se o e-mail do token existe na tabela de usuários"
+              ],
+              "answerIndex": 0,
+              "explanation": "Assinatura prova que o token não foi alterado; emissor e público, que é para esta API; a validade (exp) recusa tokens vencidos."
+            },
+            {
+              "id": "jwt-aspnet-4",
+              "question": "Qual resposta a API dá quando a ação tem [Authorize] e o token não foi enviado?",
+              "options": [
+                "403 Forbidden",
+                "500 Internal Server Error",
+                "401 Unauthorized",
+                "404 Not Found"
+              ],
+              "answerIndex": 2,
+              "explanation": "401 significa que falta autenticação válida. 403 é para quem está autenticado, mas não tem permissão."
+            }
+          ],
+          "videos": [
+            {
+              "title": "A forma MAIS FÁCIL de criar Tokens JWT no ASP.NET | #balta",
+              "url": "https://www.youtube.com/watch?v=-eGSRK7z8-w",
+              "channel": "balta"
+            },
+            {
+              "title": "Autenticação JWT na API Asp net Core | Aula 17",
+              "url": "https://www.youtube.com/watch?v=rUYaj6di6VU",
+              "channel": "Café com Bug"
+            },
+            {
+              "title": "ASP.NET 5 e 6 - Autenticação e Autorização com Bearer e Token JWT | por André Baltieri #balta",
+              "url": "https://www.youtube.com/watch?v=vAUXU0YIWlU",
+              "channel": "balta"
+            }
+          ]
+        },
+        {
+          "slug": "autorizacao-papeis-politicas-aspnet",
+          "title": "Autorização por papéis e políticas no ASP.NET Core",
+          "level": "avancado",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-aspnet"
+          ],
+          "searchQuery": "asp.net core autorização roles policies",
+          "docs": [
+            {
+              "title": "Autorização baseada em função",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/roles?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Autorização baseada em política",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authorization/policies?view=aspnetcore-10.0"
+            },
+            {
+              "title": "OWASP API Security Top 10 (2023)",
+              "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "autorizacao-papeis-politicas-aspnet-1",
+              "question": "O que [Authorize(Roles = \"Admin\")] faz numa ação?",
+              "options": [
+                "Cria o papel Admin no banco ao iniciar a aplicação",
+                "Libera a ação para qualquer pessoa, logada ou não",
+                "Só deixa passar usuários autenticados com o papel Admin",
+                "Exige que o token tenha sido emitido nos últimos minutos"
+              ],
+              "answerIndex": 2,
+              "explanation": "O papel vem das claims de role do token. Sem o papel, a resposta é 403; sem token, 401."
+            },
+            {
+              "id": "autorizacao-papeis-politicas-aspnet-2",
+              "question": "Qual status a API deve devolver quando um cliente logado tenta criar um produto, ação só de administrador?",
+              "options": [
+                "401 Unauthorized",
+                "403 Forbidden",
+                "400 Bad Request",
+                "405 Method Not Allowed"
+              ],
+              "answerIndex": 1,
+              "explanation": "A pessoa está autenticada, mas não tem permissão para a ação: isso é 403."
+            },
+            {
+              "id": "autorizacao-papeis-politicas-aspnet-3",
+              "question": "Quando preferir uma política (policy) a listar papéis direto no atributo?",
+              "options": [
+                "Quando a regra combina condições e se repete em muitas ações",
+                "Sempre que a API tiver menos de dez rotas cadastradas no total",
+                "Quando o token não traz nenhuma claim do usuário",
+                "Só em APIs que usam cookies em vez de tokens"
+              ],
+              "answerIndex": 0,
+              "explanation": "A política é registrada uma vez, como AddPolicy(\"SomenteAdmin\", p => p.RequireRole(\"Admin\")), e usada com [Authorize(Policy = \"SomenteAdmin\")]."
+            },
+            {
+              "id": "autorizacao-papeis-politicas-aspnet-4",
+              "question": "Um cliente pede GET /pedidos/42, mas o pedido 42 é de outra pessoa. O que fazer?",
+              "options": [
+                "Devolver o pedido, pois o cliente está autenticado com token",
+                "Responder 500, porque houve um erro de permissão na consulta",
+                "Devolver o pedido sem os itens, só com os dados do cabeçalho",
+                "Buscar o pedido filtrando pelo id do usuário e responder 404"
+              ],
+              "answerIndex": 3,
+              "explanation": "Estar logado não dá acesso a qualquer objeto. Filtrar pelo dono evita a falha BOLA, e o 404 nem confirma que o pedido existe."
+            }
+          ],
+          "videos": [
+            {
+              "title": "ASP.NET Core + ASP.NET Identity - Autorização utilizando Policies (Políticas de Segurança)",
+              "url": "https://www.youtube.com/watch?v=W4s0H9ntRXk",
+              "channel": "André Secco"
+            },
+            {
+              "title": "Autenticação e autorização - Asp net Core API (C#) | Aula 21",
+              "url": "https://www.youtube.com/watch?v=8KFRDzG1BHs",
+              "channel": "Café com Bug"
+            }
+          ]
+        },
+        {
+          "slug": "refresh-token-aspnet",
+          "title": "Renovação de sessão com refresh token no ASP.NET Core",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-aspnet"
+          ],
+          "searchQuery": "refresh token jwt asp.net core",
+          "docs": [
+            {
+              "title": "O que é um refresh token (OAuth 2.0)",
+              "url": "https://oauth.net/2/refresh-tokens/"
+            },
+            {
+              "title": "Gerenciamento de sessão (OWASP)",
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "refresh-token-aspnet-1",
+              "question": "Por que usar um token de acesso curto junto com um refresh token?",
+              "options": [
+                "O token curto deixa as requisições da API mais rápidas",
+                "O refresh token dispensa a senha no primeiro login",
+                "Assim o servidor não precisa mais validar a assinatura",
+                "Um token roubado vale pouco tempo e a pessoa segue logada"
+              ],
+              "answerIndex": 3,
+              "explanation": "O token de acesso expira em minutos; o refresh token, guardado com mais cuidado, pede um novo sem obrigar outro login."
+            },
+            {
+              "id": "refresh-token-aspnet-2",
+              "question": "O que é rotação de refresh token?",
+              "options": [
+                "Gerar um novo token de acesso a cada requisição feita à API pelo cliente",
+                "Alternar entre duas chaves de assinatura a cada hora do dia",
+                "Trocar o refresh token por um novo a cada uso, anulando o antigo",
+                "Guardar o refresh token em vários cookies ao mesmo tempo"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com rotação, um refresh token roubado e usado depois do dono é detectado, porque o antigo já não vale."
+            },
+            {
+              "id": "refresh-token-aspnet-3",
+              "question": "Como gerar um refresh token seguro em C#?",
+              "options": [
+                "Com new Random().Next(), convertido em texto e salvo no banco de dados",
+                "Com RandomNumberGenerator, gerando bytes aleatórios suficientes",
+                "Com o e-mail do usuário codificado em Base64",
+                "Com Guid.Empty, que é igual para todos os usuários"
+              ],
+              "answerIndex": 1,
+              "explanation": "RandomNumberGenerator usa um gerador criptográfico. Random é previsível, e e-mail em Base64 qualquer um monta."
+            },
+            {
+              "id": "refresh-token-aspnet-4",
+              "question": "O que o logout deve fazer num sistema com refresh tokens?",
+              "options": [
+                "Revogar o refresh token no servidor, além de apagar no cliente",
+                "Só apagar o token de acesso guardado no navegador",
+                "Trocar a chave de assinatura usada pelos tokens de todos os usuários",
+                "Esperar o token de acesso expirar sozinho no servidor"
+              ],
+              "answerIndex": 0,
+              "explanation": "Apagar só no cliente deixa o refresh token válido para quem o copiou. Guarde o hash dele no banco e marque como revogado."
+            }
+          ],
+          "videos": [
+            {
+              "title": "ASP.NET WebApi JWT Refresh Token",
+              "url": "https://www.youtube.com/watch?v=HsypCNm56zs",
+              "channel": "balta"
+            },
+            {
+              "title": "MASTER CLASS AUTENTICAÇÃO JWT E REFRESH TOKEN .NET CORE NA PRÁTICA 2025",
+              "url": "https://www.youtube.com/watch?v=4cMe8MaRXes",
+              "channel": "Cristian William Dev"
+            }
+          ]
+        },
+        {
+          "slug": "seguranca-owasp-api-aspnet",
+          "title": "Segurança de APIs no ASP.NET Core: OWASP, CORS, HTTPS e limites",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-controllers-crud"
+          ],
+          "searchQuery": "segurança api asp.net core rate limiting cors",
+          "docs": [
+            {
+              "title": "OWASP API Security Top 10 (2023)",
+              "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/"
+            },
+            {
+              "title": "Habilitar CORS no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/cors?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Middleware de limitação de taxa",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/performance/rate-limit?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Impor HTTPS no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/enforcing-ssl?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "seguranca-owasp-api-aspnet-1",
+              "question": "O que um limitador de janela fixa, registrado com AddRateLimiter, permite fazer no login?",
+              "options": [
+                "Bloquear para sempre o IP que errar a senha uma única vez no login",
+                "Limitar tentativas por período e responder 429 ao exceder",
+                "Guardar no cache a senha certa para logins futuros",
+                "Aumentar o tempo de expiração do token a cada login"
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem limite, um atacante testa milhares de senhas por minuto. Defina RejectionStatusCode como 429 para a resposta dizer o motivo."
+            },
+            {
+              "id": "seguranca-owasp-api-aspnet-2",
+              "question": "Para que serve app.UseCors() com uma política nomeada?",
+              "options": [
+                "Dizer ao navegador quais origens podem chamar a API",
+                "Bloquear qualquer requisição que não venha do navegador",
+                "Criptografar o tráfego entre o frontend e a API",
+                "Limitar quantas requisições cada IP faz por minuto"
+              ],
+              "answerIndex": 0,
+              "explanation": "CORS é uma regra do navegador. Ele não protege contra chamadas feitas fora do navegador, como com curl."
+            },
+            {
+              "id": "seguranca-owasp-api-aspnet-3",
+              "question": "Por que a página de exceção do desenvolvedor não pode aparecer em produção?",
+              "options": [
+                "Ela deixa a resposta grande demais para o navegador",
+                "Ela faz o cliente repetir a requisição sem parar",
+                "Ela impede que o erro apareça nos logs do servidor",
+                "Ela revela detalhes internos que ajudam um atacante"
+              ],
+              "answerIndex": 3,
+              "explanation": "Stack trace, caminhos e versões ajudam a planejar um ataque. Em produção, use o UseExceptionHandler com Problem Details genérico."
+            },
+            {
+              "id": "seguranca-owasp-api-aspnet-4",
+              "question": "O que UseHttpsRedirection() e UseHsts() fazem juntos?",
+              "options": [
+                "Criptografam o banco de dados e todos os backups diários da aplicação",
+                "Geram e renovam sozinhos o certificado do domínio",
+                "Levam o cliente ao HTTPS e pedem ao navegador que só use HTTPS",
+                "Bloqueiam qualquer requisição que venha de outro país"
+              ],
+              "answerIndex": 2,
+              "explanation": "O redirecionamento manda o HTTP para HTTPS; o cabeçalho HSTS faz o navegador nem tentar HTTP nas próximas visitas."
+            }
+          ],
+          "videos": [
+            {
+              "title": "16 práticas de segurança para APIs ASP.NET Core no .NET 10 | #balta",
+              "url": "https://www.youtube.com/watch?v=sHApcuC_hQQ",
+              "channel": "balta"
+            },
+            {
+              "title": "Rate Limiting no ASP.NET - AULA COMPLETA",
+              "url": "https://www.youtube.com/watch?v=-O1IqB2yr6A",
+              "channel": "balta"
+            },
+            {
+              "title": "ASP.NET Core :  Usando Rate Limiting",
+              "url": "https://www.youtube.com/watch?v=JBwAo4aVTCc",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        },
+        {
+          "slug": "oauth-login-social-aspnet",
+          "title": "Login social com OAuth 2.0 no ASP.NET Core (Google e GitHub)",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "jwt-aspnet"
+          ],
+          "searchQuery": "login google asp.net core oauth",
+          "docs": [
+            {
+              "title": "Autenticação externa sem o ASP.NET Core Identity",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/social/social-without-identity?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Login externo do Google no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/authentication/social/google-logins?view=aspnetcore-10.0"
+            },
+            {
+              "title": "OAuth 2.0 para aplicações web (Google)",
+              "url": "https://developers.google.com/identity/protocols/oauth2/web-server"
+            },
+            {
+              "title": "Autorizar aplicativos OAuth (GitHub)",
+              "url": "https://docs.github.com/pt/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "oauth-login-social-aspnet-1",
+              "question": "No fluxo de código de autorização do OAuth 2.0, o que o Google devolve para a URL de callback da sua API?",
+              "options": [
+                "Um código temporário que a API troca por tokens",
+                "A senha da conta Google da pessoa, criptografada",
+                "O perfil completo da pessoa, já em formato JSON",
+                "Um JWT assinado com a chave secreta da sua API"
+              ],
+              "answerIndex": 0,
+              "explanation": "O callback recebe um código de uso único. A API o troca por tokens numa chamada servidor a servidor, usando o client secret."
+            },
+            {
+              "id": "oauth-login-social-aspnet-2",
+              "question": "Para que serve o parâmetro state no início do fluxo OAuth?",
+              "options": [
+                "Guardar a URL para onde o usuário volta depois de fazer o logout",
+                "Informar ao provedor o país e o idioma do usuário",
+                "Escolher quais dados do perfil a API quer receber",
+                "Proteger o callback contra CSRF, conferindo o valor na volta"
+              ],
+              "answerIndex": 3,
+              "explanation": "A API gera um valor aleatório e confere quando o provedor redireciona de volta. O handler do ASP.NET Core faz isso por você."
+            },
+            {
+              "id": "oauth-login-social-aspnet-3",
+              "question": "Onde deve ficar o client secret do app registrado no Google ou no GitHub?",
+              "options": [
+                "No código do frontend, para o navegador fazer o login",
+                "Num arquivo JSON público do repositório do projeto",
+                "Só no servidor, lido da configuração ou de um segredo",
+                "No README, para quem clonar conseguir testar o login"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com o client secret, qualquer um se passa pela sua aplicação. No desenvolvimento, use dotnet user-secrets; em produção, variáveis de ambiente."
+            },
+            {
+              "id": "oauth-login-social-aspnet-4",
+              "question": "Depois do login social, qual o caminho comum para a API?",
+              "options": [
+                "Repassar ao frontend o token do Google, para ele enviar em toda requisição",
+                "Achar ou criar o usuário pelo e-mail e emitir o próprio JWT",
+                "Salvar a senha do Google na tabela de usuários da API",
+                "Pedir à pessoa que crie também uma senha local no site"
+              ],
+              "answerIndex": 1,
+              "explanation": "O provedor só confirma quem a pessoa é. A partir daí a API segue com os próprios tokens, como no login com senha."
+            }
+          ],
+          "videos": [
+            {
+              "title": "OAuth 2 // Dicionário do Programador",
+              "url": "https://www.youtube.com/watch?v=z-RuvnMlw34",
+              "channel": "Código Fonte TV"
+            },
+            {
+              "title": "Entenda de vez OAuth 2.0 e OpenID Connect",
+              "url": "https://www.youtube.com/watch?v=XAMsFZmJWng",
+              "channel": "Gbrottas"
+            },
+            {
+              "title": "ASP.NET Core 3.1 - Autenticando com Google e Firebase | por André Baltieri #balta",
+              "url": "https://www.youtube.com/watch?v=8gM_gzl5l0E",
+              "channel": "balta"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Login e papéis na API de e-commerce",
+        "description": "Adicione à API da loja cadastro e login com senhas em hash, tokens JWT e dois papéis, cliente e administrador, de forma que só administradores gerenciem produtos e cada cliente veja apenas os próprios pedidos. Exercita hash de senhas, autenticação JWT e autorização por papéis.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "A API de e-commerce do módulo anterior com as rotas de cadastro e login",
+          "Uma migration do EF Core que cria a tabela de usuários com o papel de cada um",
+          "A configuração de autenticação e autorização separada do resto do Program.cs",
+          "Um README com o passo a passo para conseguir um token e chamar uma rota protegida"
+        ],
+        "steps": [
+          "Adicione o pacote Microsoft.AspNetCore.Authentication.JwtBearer com dotnet package add.",
+          "Crie a entidade Usuario, com e-mail único, hash da senha e papel (Cliente ou Admin), e a migration correspondente.",
+          "No cadastro, gere o hash com PasswordHasher<Usuario>; a senha pura nunca é salva nem devolvida.",
+          "Crie a rota POST /auth/login, que confere a senha com VerifyHashedPassword e devolve um JWT com o id do usuário, o papel numa claim de role e expiração curta.",
+          "Configure AddAuthentication().AddJwtBearer validando emissor, público, assinatura e validade, e chame UseAuthentication antes de UseAuthorization.",
+          "Proteja os controllers com [Authorize] e as ações de criar, editar e remover produtos com [Authorize(Roles = \"Admin\")].",
+          "Na listagem de pedidos, filtre pelo id do usuário autenticado, lido das claims, e responda 404 a um pedido de outra pessoa.",
+          "Leia a chave de assinatura da configuração (Jwt:Key), guardada com dotnet user-secrets no desenvolvimento."
+        ],
+        "doneWhen": [
+          "Uma chamada sem token a uma rota protegida devolve 401",
+          "Um cliente que tenta criar um produto recebe 403",
+          "Um cliente não consegue ver o pedido de outro cliente",
+          "No banco, as senhas aparecem só como hash do PasswordHasher",
+          "Um token expirado ou com a assinatura alterada é recusado",
+          "A chave do JWT não está escrita no repositório"
+        ]
+      }
+    },
+    {
+      "slug": "testes-e-qualidade",
+      "title": "Testes e Qualidade de Código",
+      "description": "Testes automatizados com xUnit, dublês com NSubstitute, testes de integração com WebApplicationFactory e com banco real, padronização do código e integração contínua para entregar código confiável.",
+      "topics": [
+        {
+          "slug": "xunit-testes-unitarios",
+          "title": "Testes unitários com xUnit",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "cs-classes-propriedades"
+          ],
+          "searchQuery": "xunit testes unitários c#",
+          "docs": [
+            {
+              "title": "Primeiros passos com o xUnit.net v3",
+              "url": "https://xunit.net/docs/getting-started/v3/getting-started"
+            },
+            {
+              "title": "Teste de unidade de C# com xUnit",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-csharp-with-xunit"
+            },
+            {
+              "title": "Práticas recomendadas para testes de unidade",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-best-practices"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "xunit-testes-unitarios-1",
+              "question": "Como criar um projeto de testes com o modelo do xUnit v3?",
+              "options": [
+                "dotnet package add xunit e depois dotnet test --new-project",
+                "dotnet new console e depois renomear a pasta para Tests",
+                "dotnet new xunit --version 3 dentro da pasta do projeto principal da API",
+                "dotnet new install xunit.v3.templates e depois dotnet new xunit3"
+              ],
+              "answerIndex": 3,
+              "explanation": "O primeiro comando instala os modelos do xUnit v3; o segundo cria o projeto. Os testes rodam com dotnet test."
+            },
+            {
+              "id": "xunit-testes-unitarios-2",
+              "question": "Qual a diferença entre [Fact] e [Theory]?",
+              "options": [
+                "[Fact] roda o mesmo teste com vários dados, como os de [InlineData]",
+                "[Theory] roda o mesmo teste com vários dados, como [InlineData]",
+                "[Theory] marca testes que ainda não foram escritos pelo time",
+                "[Fact] só roda em testes de integração com o banco de dados"
+              ],
+              "answerIndex": 1,
+              "explanation": "Um [Fact] é um caso fixo. Uma [Theory] recebe parâmetros, e cada [InlineData] vira um caso no relatório."
+            },
+            {
+              "id": "xunit-testes-unitarios-3",
+              "question": "Como verificar que Baixar(10) lança EstoqueInsuficienteException?",
+              "options": [
+                "Assert.Throws<EstoqueInsuficienteException>(() => estoque.Baixar(10))",
+                "Assert.Equal(EstoqueInsuficienteException, estoque.Baixar(10))",
+                "Assert.True(estoque.Baixar(10) is EstoqueInsuficienteException)",
+                "Assert.Catch(estoque.Baixar(10), typeof(EstoqueInsuficienteException))"
+              ],
+              "answerIndex": 0,
+              "explanation": "Assert.Throws recebe uma lambda, executa e passa só se a exceção certa for lançada. Para métodos assíncronos, use await Assert.ThrowsAsync."
+            },
+            {
+              "id": "xunit-testes-unitarios-4",
+              "question": "Em Assert.Equal(esperado, real), por que a ordem dos argumentos importa?",
+              "options": [
+                "Com a ordem trocada, o teste passa mesmo com valores diferentes",
+                "O xUnit só compara números se o esperado vier depois",
+                "A mensagem de falha mostra cada valor no papel certo",
+                "A ordem define se o teste roda em paralelo ou não"
+              ],
+              "answerIndex": 2,
+              "explanation": "O teste falha do mesmo jeito, mas com a ordem trocada a mensagem diz o contrário do que aconteceu e confunde quem lê."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Introdução aos Testes Unitários com C# e xUnit: Como Começar do Zero",
+              "url": "https://www.youtube.com/watch?v=FckBmlskTWA",
+              "channel": "AguiarDev"
+            },
+            {
+              "title": "FACT vs THEORY | TDD com xUnit | .NET Core | Aula 05",
+              "url": "https://www.youtube.com/watch?v=sGZiJkivc_4",
+              "channel": "Filipe Brito · BraboDev"
+            }
+          ]
+        },
+        {
+          "slug": "dubles-de-teste-csharp",
+          "title": "Dublês de teste em C#: stubs, mocks e NSubstitute",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "xunit-testes-unitarios",
+            "aspnet-servicos-dtos"
+          ],
+          "searchQuery": "mock testes unitários c# nsubstitute",
+          "docs": [
+            {
+              "title": "Práticas recomendadas: dublês (fakes, mocks e stubs)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/testing/unit-testing-best-practices"
+            },
+            {
+              "title": "NSubstitute: primeiros passos",
+              "url": "https://nsubstitute.github.io/help/getting-started/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "dubles-de-teste-csharp-1",
+              "question": "Qual a diferença entre um stub e um mock?",
+              "options": [
+                "O mock só devolve respostas prontas; o stub também confere as chamadas",
+                "O stub acessa o banco de dados real; o mock usa um banco em memória",
+                "O stub só devolve respostas prontas; o mock também confere as chamadas",
+                "Não há diferença: são só nomes de bibliotecas diferentes de testes"
+              ],
+              "answerIndex": 2,
+              "explanation": "Use um stub para alimentar o teste e um mock quando o que importa é a chamada, como conferir que o pedido foi salvo."
+            },
+            {
+              "id": "dubles-de-teste-csharp-2",
+              "question": "Com NSubstitute, o que faz repo.BuscarAsync(1).Returns(produto)?",
+              "options": [
+                "Faz o dublê devolver produto quando for chamado com o id 1",
+                "Busca o produto 1 no banco e guarda o resultado numa variável",
+                "Confere que BuscarAsync foi chamado uma vez com o id 1",
+                "Cria um produto novo com id 1 no repositório real da API"
+              ],
+              "answerIndex": 0,
+              "explanation": "O dublê é criado com Substitute.For<IProdutoRepositorio>(). Returns define a resposta para aquela chamada."
+            },
+            {
+              "id": "dubles-de-teste-csharp-3",
+              "question": "Com NSubstitute, como conferir que o pedido foi salvo uma vez?",
+              "options": [
+                "Assert.Equal(1, await repo.SalvarAsync(new Pedido()))",
+                "await repo.Received(1).SalvarAsync(Arg.Any<Pedido>())",
+                "repo.Called(nameof(SalvarAsync)).Times(1).Assert()",
+                "Assert.Single(repo.Calls.Where(c => c.Name == \"SalvarAsync\"))"
+              ],
+              "answerIndex": 1,
+              "explanation": "Received(1) falha o teste se SalvarAsync não tiver sido chamado exatamente uma vez. Arg.Any aceita qualquer pedido."
+            },
+            {
+              "id": "dubles-de-teste-csharp-4",
+              "question": "Por que usar dublês no teste unitário do serviço de pedidos?",
+              "options": [
+                "Para o teste cobrir também o SQL gerado pelo EF Core",
+                "Porque o xUnit não consegue chamar métodos assíncronos",
+                "Para o teste passar mesmo quando a regra estiver errada",
+                "Para testar só a regra do serviço, sem banco nem rede"
+              ],
+              "answerIndex": 3,
+              "explanation": "Sem banco, o teste roda em milissegundos e falha só quando a regra quebra. O SQL é coberto pelos testes de integração."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Mocking com NSubstitute - Testes unitários .NET",
+              "url": "https://www.youtube.com/watch?v=UQ7tb9Osn8c",
+              "channel": "Pablo Codes"
+            },
+            {
+              "title": "Testes unitários com Mock usando xUnit no C#",
+              "url": "https://www.youtube.com/watch?v=xE0qtaUBxYM",
+              "channel": "AguiarDev"
+            },
+            {
+              "title": "Como usar MOCKS nos TESTES UNITÁRIOS, com C# e MOQ",
+              "url": "https://www.youtube.com/watch?v=YccmHAOfwEE",
+              "channel": "Andre Okazaki"
+            }
+          ]
+        },
+        {
+          "slug": "aspnet-testes-integracao",
+          "title": "Testes de integração no ASP.NET Core com WebApplicationFactory",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "dubles-de-teste-csharp"
+          ],
+          "searchQuery": "testes de integração asp.net core webapplicationfactory",
+          "docs": [
+            {
+              "title": "Testes de integração no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/test/integration-tests?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "aspnet-testes-integracao-1",
+              "question": "O que o WebApplicationFactory<Program> faz num teste?",
+              "options": [
+                "Gera os controllers da API a partir dos testes já escritos",
+                "Publica a API num servidor de testes temporário na nuvem da Microsoft",
+                "Cria um banco de dados novo para cada linha do teste",
+                "Sobe a API em memória e entrega um HttpClient para chamá-la"
+              ],
+              "answerIndex": 3,
+              "explanation": "Ele vem do pacote Microsoft.AspNetCore.Mvc.Testing. O teste faz requisições HTTP de verdade, passando por rotas, filtros e middlewares."
+            },
+            {
+              "id": "aspnet-testes-integracao-2",
+              "question": "Como trocar o banco real por um de teste nos testes de integração?",
+              "options": [
+                "Mudando a connection string direto no Program.cs antes de cada teste",
+                "Substituindo o registro do DbContext no ConfigureWebHost da fábrica",
+                "Apagando as migrations para o EF Core usar a memória sozinho",
+                "Marcando o DbContext com [TestDatabase] na classe de teste"
+              ],
+              "answerIndex": 1,
+              "explanation": "Numa fábrica própria, que herda de WebApplicationFactory, você remove o registro original e adiciona o DbContext apontando para o banco de teste."
+            },
+            {
+              "id": "aspnet-testes-integracao-3",
+              "question": "Num teste de POST /produtos sem token, o que conferir?",
+              "options": [
+                "Que a resposta é 200, pois o teste roda como administrador",
+                "Que o controller foi instanciado uma única vez no teste",
+                "Que a resposta é 401 e nada foi gravado no banco",
+                "Que o serviço foi chamado com os dados enviados no JSON"
+              ],
+              "answerIndex": 2,
+              "explanation": "O teste de integração olha o comportamento visto de fora: status, corpo e o efeito no banco."
+            },
+            {
+              "id": "aspnet-testes-integracao-4",
+              "question": "Por que usar IClassFixture<WebApplicationFactory<Program>> na classe de teste?",
+              "options": [
+                "Para subir a API uma vez e reusá-la nos testes da classe",
+                "Para cada teste da classe subir uma API nova, limpa e isolada",
+                "Para o xUnit rodar os testes da classe fora de ordem",
+                "Para os testes usarem a API publicada em produção"
+              ],
+              "answerIndex": 0,
+              "explanation": "Subir a aplicação custa tempo. A fixture é criada uma vez, e cada teste cria o próprio HttpClient com CreateClient()."
+            }
+          ],
+          "videos": [
+            {
+              "title": "ASP.NET Core - Minimal APIs - Testes de Integração",
+              "url": "https://www.youtube.com/watch?v=i3DPbA3N8_E",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "[ONLINE]Talk Coders - Testes de Integração com .NET CORE e xUnit",
+              "url": "https://www.youtube.com/watch?v=EOxNkuIB78E",
+              "channel": "Canal Coders In Rio"
+            }
+          ]
+        },
+        {
+          "slug": "testcontainers-dotnet",
+          "title": "Testes com PostgreSQL real usando Testcontainers",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-testes-integracao",
+            "docker-postgres-local"
+          ],
+          "searchQuery": "testcontainers .net postgres",
+          "docs": [
+            {
+              "title": "Testcontainers para .NET",
+              "url": "https://dotnet.testcontainers.org/"
+            },
+            {
+              "title": "Módulo PostgreSQL do Testcontainers",
+              "url": "https://dotnet.testcontainers.org/modules/postgres/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "testcontainers-dotnet-1",
+              "question": "Por que testar com PostgreSQL real em vez do provedor InMemory do EF Core?",
+              "options": [
+                "O provedor InMemory não funciona com o xUnit v3 nem com o .NET 10",
+                "O InMemory não é relacional e esconde erros de SQL e restrições",
+                "Porque o PostgreSQL real deixa os testes bem mais rápidos",
+                "Porque o EF Core só gera migrations para o PostgreSQL"
+              ],
+              "answerIndex": 1,
+              "explanation": "O InMemory não aplica chaves estrangeiras, transações nem tipos do PostgreSQL. Um teste pode passar nele e a consulta falhar em produção."
+            },
+            {
+              "id": "testcontainers-dotnet-2",
+              "question": "O que o pacote Testcontainers.PostgreSql faz num teste?",
+              "options": [
+                "Instala o PostgreSQL na máquina como um serviço do sistema operacional",
+                "Conecta ao banco de produção usando um usuário só de leitura",
+                "Gera um arquivo SQL com o esquema do banco a partir das entidades",
+                "Sobe um container do PostgreSQL só para os testes e o descarta depois"
+              ],
+              "answerIndex": 3,
+              "explanation": "O container usa uma porta livre, e a connection string vem pronta de GetConnectionString(). No fim, ele é removido."
+            },
+            {
+              "id": "testcontainers-dotnet-3",
+              "question": "Onde iniciar e parar o container para uma classe inteira de testes no xUnit?",
+              "options": [
+                "No construtor de cada teste, com Thread.Sleep",
+                "No Program.cs da API, antes do app.Run()",
+                "Numa fixture que implementa IAsyncLifetime",
+                "Num método marcado com [Fact(Skip = \"banco\")]"
+              ],
+              "answerIndex": 2,
+              "explanation": "InitializeAsync sobe o container e DisposeAsync o remove. Com IClassFixture, todos os testes da classe compartilham o mesmo."
+            },
+            {
+              "id": "testcontainers-dotnet-4",
+              "question": "O que o runner do CI precisa ter para rodar testes com Testcontainers?",
+              "options": [
+                "Docker disponível, como nos runners ubuntu-latest do GitHub",
+                "Um PostgreSQL instalado e com as tabelas já criadas",
+                "Uma conta paga no Docker Hub para baixar as imagens oficiais",
+                "O Visual Studio instalado para iniciar os containers"
+              ],
+              "answerIndex": 0,
+              "explanation": "O Testcontainers conversa com o Docker para criar os containers. Nos runners Linux do GitHub Actions, o Docker já vem instalado."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Testcontainers + .NET: primeiros passos e boas práticas em testes com containers",
+              "url": "https://www.youtube.com/watch?v=BJfBH7i-0VE",
+              "channel": "Canal dotNET"
+            },
+            {
+              "title": "Testcontainers: O segredo do reuso de containers",
+              "url": "https://www.youtube.com/watch?v=3NUIiOD-KvQ",
+              "channel": "Full Cycle"
+            }
+          ]
+        },
+        {
+          "slug": "formatacao-analisadores-dotnet",
+          "title": "Padronização de código C#: dotnet format, .editorconfig e analisadores",
+          "level": "iniciante",
+          "required": false,
+          "estimatedHours": 2,
+          "knownSkill": null,
+          "prerequisites": [
+            "dotnet-cli-projetos-nuget"
+          ],
+          "searchQuery": "editorconfig dotnet format c#",
+          "docs": [
+            {
+              "title": "dotnet format",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/tools/dotnet-format"
+            },
+            {
+              "title": "Visão geral da análise de código",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/fundamentals/code-analysis/overview"
+            },
+            {
+              "title": "Opções de regras de estilo de código",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/fundamentals/code-analysis/code-style-rule-options"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "formatacao-analisadores-dotnet-1",
+              "question": "O que o comando dotnet format faz?",
+              "options": [
+                "Formata o disco antes de instalar o SDK do .NET",
+                "Converte o projeto para a versão mais nova do .NET e do C#",
+                "Apaga os arquivos que não são usados pelo projeto",
+                "Ajusta o código às regras de estilo do .editorconfig"
+              ],
+              "answerIndex": 3,
+              "explanation": "Ele corrige espaços, quebras de linha, usings e outras regras de estilo, para todo o time escrever igual."
+            },
+            {
+              "id": "formatacao-analisadores-dotnet-2",
+              "question": "Para que serve o .editorconfig num projeto C#?",
+              "options": [
+                "Guardar as configurações de conexão com o banco",
+                "Listar os pacotes NuGet que o projeto usa",
+                "Definir regras de estilo que editor e build compartilham",
+                "Escolher qual editor de código todo o time deve usar no projeto"
+              ],
+              "answerIndex": 2,
+              "explanation": "O arquivo fica na raiz do repositório. O VS Code, o Visual Studio e o dotnet format leem as mesmas regras."
+            },
+            {
+              "id": "formatacao-analisadores-dotnet-3",
+              "question": "Como fazer o CI falhar quando o código está fora do padrão?",
+              "options": [
+                "Rodando dotnet build --format no passo de testes",
+                "Rodando dotnet format --verify-no-changes",
+                "Rodando dotnet test --style no fim do workflow",
+                "Rodando dotnet format --fix-all depois do merge"
+              ],
+              "answerIndex": 1,
+              "explanation": "Com --verify-no-changes, o comando não altera nada e termina com erro se houver algo a formatar."
+            },
+            {
+              "id": "formatacao-analisadores-dotnet-4",
+              "question": "O que <TreatWarningsAsErrors>true</TreatWarningsAsErrors> no .csproj faz?",
+              "options": [
+                "Faz o build falhar quando houver avisos do compilador",
+                "Esconde os avisos do compilador na saída do build",
+                "Converte os erros em avisos para o build passar",
+                "Corrige sozinho os avisos durante a compilação"
+              ],
+              "answerIndex": 0,
+              "explanation": "Avisos de null e dos analisadores costumam apontar bugs. Tratá-los como erro impede que se acumulem."
+            }
+          ],
+          "videos": [
+            {
+              "title": "EditorConfig: Estilos de Código Padronizados [Tutorial Completo]",
+              "url": "https://www.youtube.com/watch?v=bU3qLfszKZ4",
+              "channel": "dpw"
+            },
+            {
+              "title": "Consistência no estilo de codificação com EditorConfig",
+              "url": "https://www.youtube.com/watch?v=E56BdTieruM",
+              "channel": "AlgaWorks"
+            }
+          ]
+        },
+        {
+          "slug": "github-actions-ci-dotnet",
+          "title": "Integração contínua com GitHub Actions para .NET",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "xunit-testes-unitarios",
+            "github-repositorios-remotos"
+          ],
+          "searchQuery": "github actions .net build test",
+          "docs": [
+            {
+              "title": "Criar e testar .NET",
+              "url": "https://docs.github.com/pt/actions/tutorials/build-and-test-code/net"
+            },
+            {
+              "title": "Entendendo o GitHub Actions",
+              "url": "https://docs.github.com/pt/actions/get-started/understand-github-actions"
+            },
+            {
+              "title": "Sintaxe de fluxo de trabalho",
+              "url": "https://docs.github.com/pt/actions/reference/workflows-and-actions/workflow-syntax"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "github-actions-ci-dotnet-1",
+              "question": "Onde ficam os arquivos de workflow do GitHub Actions num repositório?",
+              "options": [
+                ".github/pipelines",
+                ".github/workflows",
+                "ci/github-workflows",
+                ".actions"
+              ],
+              "answerIndex": 1,
+              "explanation": "Cada arquivo YAML dentro de .github/workflows é um workflow."
+            },
+            {
+              "id": "github-actions-ci-dotnet-2",
+              "question": "Qual action instala o SDK do .NET no runner?",
+              "options": [
+                "actions/install-dotnet",
+                "dotnet/setup-sdk",
+                "actions/setup-dotnet",
+                "actions/dotnet-cli"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com dotnet-version: '10.0.x', o job usa o SDK do .NET 10 mais recente."
+            },
+            {
+              "id": "github-actions-ci-dotnet-3",
+              "question": "Qual sequência de passos compila e testa a solução no CI?",
+              "options": [
+                "dotnet restore, dotnet build --no-restore e dotnet test --no-build",
+                "dotnet run, dotnet publish e dotnet test --watch no fim",
+                "dotnet new, dotnet build e dotnet test --force no fim",
+                "dotnet clean, dotnet run --no-build e dotnet format --test no fim"
+              ],
+              "answerIndex": 0,
+              "explanation": "Cada passo reaproveita o anterior: --no-restore e --no-build evitam refazer trabalho, e o log mostra em que etapa falhou."
+            },
+            {
+              "id": "github-actions-ci-dotnet-4",
+              "question": "Qual evento faz um workflow rodar a cada pull request aberto ou atualizado?",
+              "options": [
+                "on: merge_request",
+                "on: pr_update",
+                "on: review_requested",
+                "on: pull_request"
+              ],
+              "answerIndex": 3,
+              "explanation": "pull_request dispara ao abrir e ao atualizar o PR; push dispara a cada envio para uma branch."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Criando um Workflow AUTOMATIZADO de CI com o Github Actions",
+              "url": "https://www.youtube.com/watch?v=F51HlrEeedw",
+              "channel": "Fernanda Kipper"
+            },
+            {
+              "title": "Como criar Pipelines CI/CD com Github Actions",
+              "url": "https://www.youtube.com/watch?v=cmv8XjvfQZ4",
+              "channel": "Devinfra Brasil"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce testada com CI",
+        "description": "Cubra a API da loja com testes unitários dos serviços, testes de integração das rotas e testes dos fluxos de login e pedidos, rodando a cada push no GitHub Actions. Exercita xUnit, dublês com NSubstitute, WebApplicationFactory, dotnet format e integração contínua.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Testes unitários do serviço de pedidos, com o repositório substituído por um dublê",
+          "Testes de integração das rotas com WebApplicationFactory, incluindo respostas de erro",
+          "Um workflow do GitHub Actions em .github/workflows que confere a formatação e roda os testes",
+          "Um selo do workflow no README mostrando se os testes passam"
+        ],
+        "steps": [
+          "Crie uma solução com dotnet new sln, um projeto de testes com dotnet new xunit3 e adicione os dois projetos à solução com dotnet sln add.",
+          "Escreva testes unitários do serviço de pedidos (pedido criado, estoque insuficiente e produto inexistente) usando um dublê do repositório criado com NSubstitute.",
+          "Dê nomes que descrevem o comportamento e siga o padrão preparar, executar e verificar em cada teste.",
+          "Crie uma fábrica de teste com WebApplicationFactory<Program>, do pacote Microsoft.AspNetCore.Mvc.Testing, que troca o DbContext por um banco de teste.",
+          "Teste as rotas de produtos conferindo o status e o JSON de sucesso, de validação (400) e de recurso inexistente (404).",
+          "Teste as regras de acesso: sem token a resposta é 401, e um cliente que tenta criar produto recebe 403.",
+          "Crie o workflow com actions/setup-dotnet, dotnet restore, dotnet format --verify-no-changes, dotnet build e dotnet test, disparado em push e pull request.",
+          "Quebre um teste de propósito, envie e veja o workflow falhar; depois corrija."
+        ],
+        "doneWhen": [
+          "dotnet test passa na sua máquina e no GitHub Actions",
+          "O serviço de pedidos tem testes para o caminho feliz e para estoque insuficiente",
+          "Os testes das rotas cobrem ao menos uma resposta 400 e uma 404",
+          "Há testes provando que as rotas de administrador recusam um cliente",
+          "Um push com um teste quebrado ou com código fora do padrão deixa o workflow vermelho"
+        ]
+      }
+    },
+    {
+      "slug": "producao-e-arquitetura",
+      "title": "Deploy, Escalabilidade e Arquitetura",
+      "description": "Empacotar a API em imagem Docker, publicar na nuvem e conhecer as técnicas que tornam um backend observável, rápido e sustentável: logs, cache, mensageria e arquitetura em camadas.",
+      "topics": [
+        {
+          "slug": "dockerfile-compose-dotnet",
+          "title": "Dockerfile e Docker Compose para APIs ASP.NET Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "docker",
+          "prerequisites": [
+            "docker-postgres-local",
+            "aspnet-configuracao-ambientes"
+          ],
+          "searchQuery": "dockerfile asp.net core docker compose",
+          "docs": [
+            {
+              "title": "Executar o ASP.NET Core em contêineres do Docker",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/host-and-deploy/docker/building-net-docker-images?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Containerizar um aplicativo com o dotnet publish",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/containers/sdk-publish"
+            },
+            {
+              "title": "Docker Compose",
+              "url": "https://docs.docker.com/compose/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "dockerfile-compose-dotnet-1",
+              "question": "Por que o Dockerfile de uma API .NET costuma ter dois estágios, sdk e aspnet?",
+              "options": [
+                "Um estágio roda a API e o outro roda o banco de dados",
+                "O Docker exige dois FROM em todo Dockerfile de API",
+                "O primeiro estágio baixa do GitHub e o segundo testa",
+                "Compila na imagem do SDK e roda na do runtime, que é menor"
+              ],
+              "answerIndex": 3,
+              "explanation": "A imagem mcr.microsoft.com/dotnet/sdk:10.0 tem o compilador; a aspnet:10.0 só o necessário para rodar. A imagem final fica menor e com menos superfície de ataque."
+            },
+            {
+              "id": "dockerfile-compose-dotnet-2",
+              "question": "Desde o .NET 8, em qual porta uma API ASP.NET Core escuta por padrão dentro do container?",
+              "options": [
+                "80",
+                "8080",
+                "5000",
+                "443"
+              ],
+              "answerIndex": 1,
+              "explanation": "As imagens oficiais passaram a usar a 8080 e um usuário sem privilégios (app). Para mudar, use ASPNETCORE_HTTP_PORTS."
+            },
+            {
+              "id": "dockerfile-compose-dotnet-3",
+              "question": "No docker-compose.yml, como a API acha o banco que está no serviço db?",
+              "options": [
+                "Usando Host=localhost, pois tudo roda na mesma máquina",
+                "Pelo IP do computador, configurado à mão",
+                "Usando Host=db na connection string",
+                "Pela porta 5432 publicada no host com ports"
+              ],
+              "answerIndex": 2,
+              "explanation": "O Compose cria uma rede em que cada serviço é encontrado pelo nome. Dentro do container, localhost é o próprio container."
+            },
+            {
+              "id": "dockerfile-compose-dotnet-4",
+              "question": "Por que listar bin, obj e o .env no .dockerignore?",
+              "options": [
+                "Para artefatos locais e segredos não entrarem na imagem",
+                "Para o Docker compilar o projeto mais devagar e com cuidado",
+                "Porque o SDK do .NET não aceita pastas com esses nomes",
+                "Para o container criar essas pastas de novo ao iniciar"
+              ],
+              "answerIndex": 0,
+              "explanation": "O build deve partir do código-fonte. bin e obj da sua máquina podem quebrar a compilação, e o .env leva senhas para a imagem."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Containers Docker com APIs ASP.NET Core | Guia Completo",
+              "url": "https://www.youtube.com/watch?v=gvfJaum01F0",
+              "channel": "Luis Felipe (LuisDev)"
+            },
+            {
+              "title": "Configurando uma API ASP.NET Core (.NET 5) com Docker",
+              "url": "https://www.youtube.com/watch?v=RkYMEbY2Rqo",
+              "channel": "João Paulo S. Araújo | .NET, Cloud & Arquitetura"
+            },
+            {
+              "title": "Docker - ASP .NET Core, EF Core com SQL Server",
+              "url": "https://www.youtube.com/watch?v=VbEhMVcWOFs",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        },
+        {
+          "slug": "deploy-api-aspnet",
+          "title": "Deploy de uma API ASP.NET Core e PostgreSQL em uma plataforma de nuvem",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "cloud",
+          "prerequisites": [
+            "dockerfile-compose-dotnet"
+          ],
+          "searchQuery": "deploy api .net docker render",
+          "docs": [
+            {
+              "title": "Docker no Render",
+              "url": "https://render.com/docs/docker"
+            },
+            {
+              "title": "PostgreSQL gerenciado (Render)",
+              "url": "https://render.com/docs/postgresql"
+            },
+            {
+              "title": "Aplicação das migrações (EF Core)",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/managing-schemas/migrations/applying"
+            },
+            {
+              "title": "Verificações de integridade",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/host-and-deploy/health-checks?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "deploy-api-aspnet-1",
+              "question": "A plataforma manda o tráfego para a porta da variável PORT. Como a API ASP.NET Core passa a escutar nela?",
+              "options": [
+                "Mudando a porta no launchSettings.json do projeto antes do build",
+                "Configurando ASPNETCORE_HTTP_PORTS ou ASPNETCORE_URLS com essa porta",
+                "Expondo a porta 80 com a instrução EXPOSE no fim do Dockerfile da API",
+                "Nada: o Kestrel descobre a porta pela variável PORT sozinho"
+              ],
+              "answerIndex": 1,
+              "explanation": "O launchSettings.json só vale na sua máquina, e EXPOSE só documenta. A porta real vem das variáveis do ASP.NET Core."
+            },
+            {
+              "id": "deploy-api-aspnet-2",
+              "question": "Como aplicar as migrations do EF Core em produção de forma controlada?",
+              "options": [
+                "Rodar dotnet ef database update da sua máquina apontando para o banco de produção",
+                "Apagar o banco a cada deploy e deixar o EF Core recriar todas as tabelas",
+                "Copiar o arquivo da migration para o servidor e executá-lo pelo editor",
+                "Gerar um bundle com dotnet ef migrations bundle e rodá-lo antes da nova versão"
+              ],
+              "answerIndex": 3,
+              "explanation": "O bundle é um executável que aplica as migrations pendentes, sem precisar do SDK nem do código-fonte no servidor."
+            },
+            {
+              "id": "deploy-api-aspnet-3",
+              "question": "Onde ficam a connection string e a chave do JWT na plataforma de nuvem?",
+              "options": [
+                "Num arquivo .env enviado junto com o código no repositório",
+                "Escritas no Dockerfile com a instrução ENV",
+                "Nas variáveis de ambiente configuradas no painel",
+                "No appsettings.json que vai para o GitHub"
+              ],
+              "answerIndex": 2,
+              "explanation": "Variáveis como ConnectionStrings__Default e Jwt__Key vencem o appsettings.json e não ficam no código nem na imagem."
+            },
+            {
+              "id": "deploy-api-aspnet-4",
+              "question": "Como expor uma rota de health check no ASP.NET Core?",
+              "options": [
+                "AddHealthChecks() e app.MapHealthChecks(\"/health\")",
+                "app.MapGet(\"/health\") com um Thread.Sleep",
+                "AddHealth() e app.UseHealthPage(\"/health\")",
+                "[HttpHealth] num controller chamado HealthController"
+              ],
+              "answerIndex": 0,
+              "explanation": "A plataforma chama essa rota. Se ela falhar, a versão nova não entra no ar ou a instância é reiniciada."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Como PUBLICAR um projeto .NET de forma GRATUITA no RENDER?",
+              "url": "https://www.youtube.com/watch?v=pv2WGYlik94",
+              "channel": "Crislaine D'Paula"
+            },
+            {
+              "title": "Explorando o Render: Hospedagem de Web APIs Gratuitamente + Automatização de Deploy",
+              "url": "https://www.youtube.com/watch?v=msKpv6UHw-w",
+              "channel": "Mattioli Developer"
+            }
+          ]
+        },
+        {
+          "slug": "logs-observabilidade-dotnet",
+          "title": "Logs, métricas e rastreamento no .NET com ILogger e OpenTelemetry",
+          "level": "intermediario",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-configuracao-ambientes"
+          ],
+          "searchQuery": "logging ilogger asp.net core opentelemetry",
+          "docs": [
+            {
+              "title": "Registro em log em C# e .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/logging/overview"
+            },
+            {
+              "title": "Registro em log no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/logging/?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Observabilidade do .NET com o OpenTelemetry",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/diagnostics/observability-with-otel"
+            },
+            {
+              "title": "OpenTelemetry para .NET",
+              "url": "https://opentelemetry.io/docs/languages/dotnet/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "logs-observabilidade-dotnet-1",
+              "question": "Como um serviço recebe um logger no ASP.NET Core?",
+              "options": [
+                "Pedindo ILogger<PedidoService> no construtor",
+                "Criando new Logger() dentro de cada método",
+                "Lendo o Console.Out e escrevendo nele direto",
+                "Herdando da classe base LoggableService"
+              ],
+              "answerIndex": 0,
+              "explanation": "O logger vem pela injeção de dependência, e o tipo genérico vira a categoria, que mostra de onde veio cada mensagem."
+            },
+            {
+              "id": "logs-observabilidade-dotnet-2",
+              "question": "Por que escrever logger.LogInformation(\"Pedido {PedidoId} criado\", id) em vez de interpolar com $?",
+              "options": [
+                "O $ não funciona dentro dos métodos de log do .NET",
+                "O PedidoId vira um campo pesquisável no log estruturado",
+                "Assim a mensagem é traduzida para o idioma do servidor",
+                "O log só é gravado se a mensagem não tiver variáveis"
+              ],
+              "answerIndex": 1,
+              "explanation": "Com o modelo de mensagem, a ferramenta de logs guarda PedidoId separado e permite filtrar todos os logs de um pedido."
+            },
+            {
+              "id": "logs-observabilidade-dotnet-3",
+              "question": "Onde se ajusta o nível mínimo de log por categoria?",
+              "options": [
+                "No .csproj, na propriedade MinimumLogLevel",
+                "Num atributo [LogLevel] em cada controller",
+                "Na seção Logging:LogLevel do appsettings.json",
+                "No Program.cs, com Console.SetLevel(\"Warning\")"
+              ],
+              "answerIndex": 2,
+              "explanation": "Dá para deixar a aplicação em Information e o EF Core em Warning, e mudar por ambiente sem recompilar."
+            },
+            {
+              "id": "logs-observabilidade-dotnet-4",
+              "question": "O que nunca deve ir para um log da aplicação?",
+              "options": [
+                "O id da requisição que deu erro",
+                "O tempo que a rota levou para responder ao cliente",
+                "O nível e o horário da mensagem",
+                "Senhas, tokens e dados pessoais completos"
+              ],
+              "answerIndex": 3,
+              "explanation": "Logs são lidos por muita gente e guardados por muito tempo. Segredos e dados pessoais ali viram vazamento."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Logging com Serilog, ASP.NET Core e SQL Server | Guia Prático",
+              "url": "https://www.youtube.com/watch?v=Fjdsu32Uw3s",
+              "channel": "Luis Felipe (LuisDev)"
+            },
+            {
+              "title": "Logging no .NET",
+              "url": "https://www.youtube.com/watch?v=ARsHHPjtKDw",
+              "channel": "Milton Sampaio - Programação"
+            },
+            {
+              "title": "OpenTelemetry: uma visão geral e como implementar observabilidade nas mais variadas stacks",
+              "url": "https://www.youtube.com/watch?v=pTb9h6MwZnE",
+              "channel": "Canal dotNET"
+            }
+          ]
+        },
+        {
+          "slug": "cache-redis-dotnet",
+          "title": "Cache no ASP.NET Core com HybridCache e Redis",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-servicos-dtos"
+          ],
+          "searchQuery": "cache redis asp.net core hybridcache",
+          "docs": [
+            {
+              "title": "Biblioteca HybridCache no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/performance/caching/hybrid?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Cache distribuído no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/performance/caching/distributed?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Guia do StackExchange.Redis (C#/.NET)",
+              "url": "https://redis.io/docs/latest/develop/clients/dotnet/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cache-redis-dotnet-1",
+              "question": "No padrão cache-aside, o que a API faz quando o dado não está no cache?",
+              "options": [
+                "Busca no banco, grava no cache e devolve o resultado",
+                "Responde 404 até o cache ser preenchido por outro processo",
+                "Espera o Redis buscar sozinho o dado no PostgreSQL",
+                "Devolve um valor vazio e agenda a busca para depois"
+              ],
+              "answerIndex": 0,
+              "explanation": "A aplicação consulta o cache primeiro; na falta, busca no banco e guarda o resultado para as próximas leituras."
+            },
+            {
+              "id": "cache-redis-dotnet-2",
+              "question": "O que HybridCache.GetOrCreateAsync faz?",
+              "options": [
+                "Apaga a chave e busca sempre o valor novo no banco de dados",
+                "Cria uma conexão nova com o Redis a cada chamada feita",
+                "Devolve o valor do cache ou roda a fábrica e guarda o resultado",
+                "Guarda o valor só no navegador do usuário que chamou a API"
+              ],
+              "answerIndex": 2,
+              "explanation": "Se várias requisições pedem a mesma chave ao mesmo tempo, a fábrica roda uma vez só. Com Redis registrado, o valor fica também no cache distribuído."
+            },
+            {
+              "id": "cache-redis-dotnet-3",
+              "question": "Um produto teve o preço alterado. O que fazer com o cache da listagem?",
+              "options": [
+                "Nada: o cache sempre lê o valor novo do banco",
+                "Remover a chave da listagem para ela ser refeita",
+                "Reiniciar o Redis para limpar todas as chaves",
+                "Esperar o próximo deploy da API para limpar tudo"
+              ],
+              "answerIndex": 1,
+              "explanation": "O cache não sabe que o banco mudou. Chamar RemoveAsync na escrita faz a próxima leitura buscar o preço novo; a expiração é a rede de segurança."
+            },
+            {
+              "id": "cache-redis-dotnet-4",
+              "question": "Que tipo de dado é um bom candidato a cache?",
+              "options": [
+                "O saldo da conta, que muda a cada compra",
+                "A senha do usuário, para o login ser rápido",
+                "Respostas que são diferentes a cada requisição",
+                "Dados lidos com frequência e que mudam pouco"
+              ],
+              "answerIndex": 3,
+              "explanation": "Um catálogo de produtos é o exemplo clássico: muita leitura e pouca escrita."
+            }
+          ],
+          "videos": [
+            {
+              "title": "ASP.NET Core e Redis: cache distribuído com .NET 6",
+              "url": "https://www.youtube.com/watch?v=9z3vHqrbuM0",
+              "channel": "Luis Felipe (LuisDev)"
+            },
+            {
+              "title": "Caching Distribuído com Redis e ASP.NET Core 9 | Guia Completo",
+              "url": "https://www.youtube.com/watch?v=2tPLdcXE8ec",
+              "channel": "Luis Felipe (LuisDev)"
+            },
+            {
+              "title": "NET 9.0 - Apresentando o Hybrid Cache",
+              "url": "https://www.youtube.com/watch?v=hpYQZz2QqDE",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        },
+        {
+          "slug": "filas-rabbitmq-dotnet",
+          "title": "Mensageria com RabbitMQ e serviços em segundo plano no .NET",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-servicos-dtos"
+          ],
+          "searchQuery": "rabbitmq c# .net mensageria",
+          "docs": [
+            {
+              "title": "RabbitMQ: primeiro tutorial em .NET",
+              "url": "https://www.rabbitmq.com/tutorials/tutorial-one-dotnet"
+            },
+            {
+              "title": "Guia do cliente .NET do RabbitMQ",
+              "url": "https://www.rabbitmq.com/client-libraries/dotnet-api-guide"
+            },
+            {
+              "title": "Serviços de trabalho no .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/workers"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "filas-rabbitmq-dotnet-1",
+              "question": "Por que enviar o e-mail de confirmação do pedido por uma fila, e não dentro da requisição?",
+              "options": [
+                "A resposta não espera o envio, e uma falha pode ser tentada de novo",
+                "O RabbitMQ envia o e-mail sem precisar de nenhum servidor SMTP",
+                "Assim o pedido nem precisa ser gravado no banco de dados",
+                "A fila deixa o e-mail mais bonito e formatado para o cliente"
+              ],
+              "answerIndex": 0,
+              "explanation": "A API publica a mensagem e responde na hora. Um consumidor separado envia o e-mail no seu ritmo."
+            },
+            {
+              "id": "filas-rabbitmq-dotnet-2",
+              "question": "No ASP.NET Core, qual classe base serve para o consumidor que lê a fila em segundo plano?",
+              "options": [
+                "ControllerBase",
+                "DbContext",
+                "BackgroundService",
+                "ConsoleApplication"
+              ],
+              "answerIndex": 2,
+              "explanation": "Você sobrescreve ExecuteAsync e registra o serviço com AddHostedService. Ele roda junto com a API ou num projeto Worker."
+            },
+            {
+              "id": "filas-rabbitmq-dotnet-3",
+              "question": "No RabbitMQ, o que é uma fila (queue)?",
+              "options": [
+                "O banco onde ficam guardados os usuários e os pedidos da API",
+                "Onde as mensagens esperam até um consumidor processá-las",
+                "O processo que executa o código de cada mensagem",
+                "O painel que mostra os gráficos das mensagens"
+              ],
+              "answerIndex": 1,
+              "explanation": "O produtor publica, a fila guarda, e os consumidores retiram as mensagens para processar."
+            },
+            {
+              "id": "filas-rabbitmq-dotnet-4",
+              "question": "Para que serve confirmar (ack) a mensagem só depois de processá-la?",
+              "options": [
+                "Para avisar o cliente da API que o e-mail chegou na caixa de entrada",
+                "Para o RabbitMQ mandar a mesma mensagem a todos os consumidores",
+                "Para a mensagem ser gravada também no banco de dados da aplicação",
+                "Para o RabbitMQ só apagar a mensagem quando o trabalho deu certo"
+              ],
+              "answerIndex": 3,
+              "explanation": "Se o consumidor cair antes do ack, a mensagem volta para a fila. Por isso o processamento deve ser idempotente."
+            }
+          ],
+          "videos": [
+            {
+              "title": ".NET Core - Apresentando o RabbitMQ",
+              "url": "https://www.youtube.com/watch?v=CF63uG0rTcU",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "Mensageria na prática - RabbitMQ e C#",
+              "url": "https://www.youtube.com/watch?v=BPdPXtBrds4",
+              "channel": "Milton Sampaio - Programação"
+            },
+            {
+              "title": "RabbitMQ com C# - #01 – Comece do Jeito Certo: Mensageria + Montando o Ambiente",
+              "url": "https://www.youtube.com/watch?v=FXNSnsVQafE",
+              "channel": "Daniel Jesus"
+            }
+          ]
+        },
+        {
+          "slug": "solid-arquitetura-camadas-csharp",
+          "title": "SOLID e arquitetura em camadas em aplicações C#",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-servicos-dtos"
+          ],
+          "searchQuery": "solid c# arquitetura em camadas",
+          "docs": [
+            {
+              "title": "Princípios de arquitetura",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/architectural-principles"
+            },
+            {
+              "title": "Arquiteturas comuns de aplicativos Web",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures"
+            },
+            {
+              "title": "Interfaces",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/interfaces"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "solid-arquitetura-camadas-csharp-1",
+              "question": "O que diz o princípio da responsabilidade única (o S do SOLID)?",
+              "options": [
+                "Cada classe deve ter um único método público e nenhum privado",
+                "Cada projeto deve ter uma única camada de código",
+                "Cada classe ou módulo deve ter um só motivo para mudar",
+                "Cada função deve ser chamada de um só lugar"
+              ],
+              "answerIndex": 2,
+              "explanation": "Se uma classe muda por motivos diferentes, como regra de negócio e formato do banco, ela faz coisas demais."
+            },
+            {
+              "id": "solid-arquitetura-camadas-csharp-2",
+              "question": "Como aplicar a inversão de dependência num serviço de pedidos do ASP.NET Core?",
+              "options": [
+                "O serviço cria o próprio repositório e o DbContext dentro do construtor",
+                "O serviço recebe IPedidoRepositorio pelo construtor, e não a classe concreta",
+                "O repositório passa a receber e chamar o serviço de pedidos",
+                "Os controllers acessam o DbContext direto, sem serviço no meio"
+              ],
+              "answerIndex": 1,
+              "explanation": "Dependendo da interface, o serviço não conhece o EF Core, e nos testes recebe um dublê."
+            },
+            {
+              "id": "solid-arquitetura-camadas-csharp-3",
+              "question": "Na arquitetura limpa (Clean Architecture), para onde apontam as dependências entre as camadas?",
+              "options": [
+                "Para fora: o domínio depende do EF Core e do ASP.NET Core",
+                "Para os lados: cada camada depende de todas as outras camadas do sistema",
+                "Para o banco: todas as camadas dependem do DbContext da aplicação",
+                "Para dentro: a infraestrutura depende do domínio, nunca o contrário"
+              ],
+              "answerIndex": 3,
+              "explanation": "O domínio define interfaces; a infraestrutura as implementa. Assim, trocar o banco não mexe nas regras de negócio."
+            },
+            {
+              "id": "solid-arquitetura-camadas-csharp-4",
+              "question": "Qual o ganho prático de separar controllers, serviços e repositórios?",
+              "options": [
+                "Testar as regras de negócio sem HTTP e sem banco de verdade",
+                "A API passa a responder mais rápido em todas as rotas",
+                "O banco de dados deixa de precisar de migrations",
+                "O ASP.NET Core passa a gerar sozinho a documentação de cada camada"
+              ],
+              "answerIndex": 0,
+              "explanation": "As regras ficam no serviço, que se testa com dublês. Controllers e repositórios ficam finos e fáceis de trocar."
+            }
+          ],
+          "videos": [
+            {
+              "title": "SOLID fica FÁCIL com Essas Ilustrações",
+              "url": "https://www.youtube.com/watch?v=6SfrO3D4dHM",
+              "channel": "Filipe Deschamps"
+            },
+            {
+              "title": "Entenda o SRP (Single Responsibility Principle) | Série SOLID na Prática #balta",
+              "url": "https://www.youtube.com/watch?v=P5eqNeGSXRs",
+              "channel": "balta"
+            },
+            {
+              "title": ".NET - Usando a Clean Architecture - I",
+              "url": "https://www.youtube.com/watch?v=luyGoZa9is4",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce em produção",
+        "description": "Empacote a API da loja numa imagem Docker, suba tudo localmente com Docker Compose e publique API e banco na nuvem com variáveis de ambiente seguras, documentando o processo no README. Para quem fez os opcionais, adicione logs estruturados, cache do catálogo e e-mail de confirmação de pedido por uma fila.",
+        "estimatedHours": 10,
+        "deliverables": [
+          "Um Dockerfile de dois estágios que gera a imagem da API",
+          "Um docker-compose.yml que sobe a API e o PostgreSQL juntos",
+          "A API publicada numa URL pública, ligada a um PostgreSQL gerenciado",
+          "Um README com a arquitetura, as variáveis de ambiente e o passo a passo do deploy"
+        ],
+        "steps": [
+          "Escreva o Dockerfile com um estágio mcr.microsoft.com/dotnet/sdk:10.0, que roda dotnet publish -c Release, e um estágio final mcr.microsoft.com/dotnet/aspnet:10.0, que roda a API com USER $APP_UID.",
+          "Adicione um .dockerignore com bin, obj, .vs e .env, para nada disso entrar na imagem.",
+          "Monte o docker-compose.yml com a API e o PostgreSQL, passando ConnectionStrings__Default e Jwt__Key por variáveis de ambiente.",
+          "Aplique as migrations antes de a API atender, com um bundle gerado por dotnet ef migrations bundle, e confira com docker compose up --build que as tabelas são criadas no banco vazio.",
+          "Crie um PostgreSQL gerenciado numa plataforma de nuvem e publique a imagem apontando para ele, com as variáveis no painel e ASPNETCORE_HTTP_PORTS na porta que a plataforma espera.",
+          "Registre AddHealthChecks, mapeie GET /health e configure essa rota como health check na plataforma, se ela oferecer.",
+          "Opcional: guarde a listagem de produtos com HybridCache, com Redis por trás, e remova a chave quando um produto mudar.",
+          "Opcional: ao confirmar um pedido, publique uma mensagem no RabbitMQ e envie o e-mail de confirmação num BackgroundService."
+        ],
+        "doneWhen": [
+          "docker compose up --build sobe API e banco do zero, sem passos manuais",
+          "A imagem final parte da aspnet:10.0, sem o SDK, sem o .env e sem as pastas bin e obj da sua máquina",
+          "A API responde numa URL pública e grava os dados no banco gerenciado",
+          "Nenhuma senha ou chave está escrita no repositório ou na imagem",
+          "O README permite a outra pessoa rodar o projeto e repetir o deploy"
+        ]
+      }
     }
   ]
 }

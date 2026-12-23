@@ -56,6 +56,7 @@ const SITE_NAMES: [host: string, name: string][] = [
   ["learn.microsoft.com", "Microsoft Learn"],
   ["xunit.net", "xUnit"],
   ["npgsql.org", "Npgsql"],
+  ["nsubstitute.github.io", "NSubstitute"],
 ];
 
 function hostOf(url: string): string | null {
