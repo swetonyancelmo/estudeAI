@@ -14,7 +14,7 @@ Plataforma que monta um **roadmap de estudos personalizado** de Frontend, Backen
 ## O que faz
 
 - **Diagnóstico em etapas** (wizard) que define a área, o ritmo, o formato preferido de estudo e o que a pessoa já domina
-- **Trilhas curadas no banco:** o conteúdo de cada área é revisado e versionado no repositório (`apps/api/src/tracks/content`), e não gerado a cada pedido. O Frontend tem React e Angular, e o Backend tem Node.js, Java (Spring Boot) e Python (FastAPI), escolhidos no wizard; os tópicos comuns de cada área ficam num arquivo compartilhado
+- **Trilhas curadas no banco:** o conteúdo de cada área é revisado e versionado no repositório (`apps/api/src/tracks/content`), e não gerado a cada pedido. O Frontend tem React e Angular, e o Backend tem Node.js, Java (Spring Boot), Python (FastAPI) e C# (ASP.NET Core), escolhidos no wizard; os tópicos comuns de cada área ficam num arquivo compartilhado
 - **Recorte por pessoa, sem IA:** menos tempo por semana dá um roadmap mais enxuto, e os tópicos do que a pessoa já sabe entram concluídos
 - **Projeto prático em cada módulo** e duração estimada em semanas, no ritmo que a pessoa informou
 - **Justificativa escrita por IA** (Gemini), com um texto por regra de reserva: a geração nunca falha por erro de IA
@@ -85,7 +85,7 @@ Os testes da API cobrem escolha e recorte da trilha, validação do conteúdo da
 
 ## Próximos passos
 
-- **Ampliar as trilhas existentes:** o Frontend já tem React e Angular, e o Backend, Node.js, Java e Python. O próximo é C# no Backend
+- **Ampliar as trilhas existentes:** o Frontend já tem React e Angular, e o Backend, Node.js, Java, Python e C#. Novas tecnologias entram pelo mesmo caminho: catálogo com `published: false`, conteúdo completo e depois a publicação
 - **Mais roadmaps** além de Frontend, Backend, Fullstack e DevOps
 - Testes E2E do fluxo do wizard no front
 - Domínio próprio e saída do ambiente de testes

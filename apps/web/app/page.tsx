@@ -36,7 +36,7 @@ const TRACKS = [
     className: "track-backend",
     name: "Backend",
     description: "O que roda por trás: regras de negócio, dados e segurança.",
-    stops: ["Node.js ou Java", "APIs REST", "Banco de dados", "Autenticação", "Deploy"],
+    stops: ["Node.js, Java, Python ou C#", "APIs REST", "Banco de dados", "Autenticação", "Deploy"],
   },
   {
     area: "fullstack",
