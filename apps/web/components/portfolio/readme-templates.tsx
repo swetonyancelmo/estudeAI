@@ -14,8 +14,8 @@ const TRACKS = TRACK_CATALOG.filter((track) => track.published);
 export function ReadmeTemplates() {
   return (
     <Tabs defaultValue={TRACKS[0].slug} className="gap-4">
-      {/* Cinco abas não cabem lado a lado no celular: a lista rola na horizontal, e a aba cortada mostra que há mais. */}
-      <TabsList className="max-w-full justify-start overflow-x-auto [scrollbar-width:none]">
+      {/* Uma aba por trilha, e elas não cabem numa linha só: a lista quebra em mais linhas em vez de rolar para o lado, onde a última aba ficava cortada e escondida. */}
+      <TabsList className="flex-wrap justify-start">
         {TRACKS.map((track) => (
           <TabsTrigger key={track.slug} value={track.slug} className="flex-none">
             {track.label}
