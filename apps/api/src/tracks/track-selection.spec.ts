@@ -58,6 +58,7 @@ describe('área com mais de uma tecnologia', () => {
     expect(slugFor({ technology: 'java' })).toBe('backend-java');
     expect(slugFor({ technology: 'nodejs' })).toBe('backend');
     expect(slugFor({ technology: 'python' })).toBe('backend-python');
+    expect(slugFor({ technology: 'csharp' })).toBe('backend-csharp');
     expect(
       chooseTrack(
         { goal: 'mercado', area: 'backend', technology: 'java' },
@@ -94,7 +95,7 @@ describe('área com mais de uma tecnologia', () => {
     expect(
       hasTechnologyChoice('backend', [
         ...others.map((track) =>
-          track.slug === 'backend-python'
+          track.slug === 'backend-python' || track.slug === 'backend-csharp'
             ? { ...track, published: false }
             : track,
         ),
