@@ -73,6 +73,7 @@ export const SKILL_NAMES: Record<KnownSkill, string> = {
   nodejs: 'Node.js',
   java: 'Java',
   python: 'Python',
+  csharp: 'C#',
   docker: 'Docker',
   cloud: 'nuvem',
 };

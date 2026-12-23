@@ -124,6 +124,7 @@ const WIZARD_SKILL_OPTIONS: ReadonlyArray<StepOption<KnownSkill>> = [
   { value: "nodejs", label: "Node.js", hint: "Sobe um servidor HTTP com rotas e lê variáveis de ambiente." },
   { value: "java", label: "Java", hint: "Escreve classes, usa coleções e trata exceções sem consultar." },
   { value: "python", label: "Python", hint: "Escreve funções e classes, usa listas e dicionários e trata exceções." },
+  { value: "csharp", label: "C#", hint: "Escreve classes e métodos, usa List e Dictionary e trata exceções." },
   { value: "docker", label: "Docker", hint: "Escreve um Dockerfile e sobe serviços com docker compose." },
   { value: "cloud", label: "Nuvem", hint: "Já publicou uma aplicação num provedor de nuvem." },
 ];

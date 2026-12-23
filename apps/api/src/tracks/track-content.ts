@@ -241,6 +241,8 @@ export const OFFICIAL_DOC_HOSTS = [
   'docs.celeryq.dev',
   'render.com',
   'authlib.org',
+  'xunit.net',
+  'npgsql.org',
   'yaml.org',
   'json.org',
   'about.gitlab.com',

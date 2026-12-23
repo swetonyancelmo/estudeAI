@@ -22,6 +22,8 @@ export const TRACK_FACTS: Record<
   backend: { stations: 9, stops: 53, projects: 9, challenges: 0 },
   "backend-java": { stations: 9, stops: 55, projects: 9, challenges: 0 },
   "backend-python": { stations: 9, stops: 51, projects: 9, challenges: 0 },
+  // Ainda não publicada: o conteúdo entra aos poucos (módulos 1 a 3 por ora).
+  "backend-csharp": { stations: 3, stops: 17, projects: 3, challenges: 0 },
   fullstack: { stations: 9, stops: 53, projects: 9, challenges: 0 },
   devops: { stations: 9, stops: 52, projects: 9, challenges: 0 },
 };

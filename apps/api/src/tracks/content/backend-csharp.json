@@ -1,0 +1,1231 @@
+{
+  "slug": "backend-csharp",
+  "title": "Desenvolvimento Backend com C#",
+  "description": "Trilha completa do zero absoluto até o nível de vaga júnior em backend, usando C# 14, .NET 10, ASP.NET Core e PostgreSQL. Ao final, você será capaz de projetar e construir APIs REST seguras e testadas, modelar bancos de dados relacionais e colocar sua aplicação no ar em containers na nuvem.",
+  "modules": [
+    {
+      "slug": "fundamentos-e-ferramentas",
+      "title": "Fundamentos da Web e Ferramentas",
+      "description": "Como a web funciona e as ferramentas básicas de todo desenvolvedor backend: .NET, editor, terminal, Git e GitHub.",
+      "topics": [
+        {
+          "use": "como-a-web-funciona"
+        },
+        {
+          "slug": "ambiente-dotnet",
+          "title": "Configurando o ambiente: .NET 10, VS Code e o primeiro programa em C#",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 2,
+          "knownSkill": null,
+          "prerequisites": [],
+          "searchQuery": "como instalar .net e vs code para c#",
+          "docs": [
+            {
+              "title": "Instalar o .NET no Windows, Linux e macOS",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/install/"
+            },
+            {
+              "title": "Criar um aplicativo de console .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/tutorials/create-console-app?pivots=vscode"
+            },
+            {
+              "title": "CLI do .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/tools/"
+            },
+            {
+              "title": "C# no Visual Studio Code",
+              "url": "https://code.visualstudio.com/docs/csharp/get-started"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "ambiente-dotnet-1",
+              "question": "Qual comando mostra a versão do SDK do .NET instalada?",
+              "options": [
+                "dotnet version --sdk",
+                "dotnet --version",
+                "csharp --version",
+                "dotnet sdk show"
+              ],
+              "answerIndex": 1,
+              "explanation": "dotnet --version mostra o SDK em uso; dotnet --info traz também os runtimes instalados."
+            },
+            {
+              "id": "ambiente-dotnet-2",
+              "question": "O que o comando dotnet new console -o Gastos faz?",
+              "options": [
+                "Compila e executa o arquivo Gastos.cs da pasta atual",
+                "Instala o pacote Gastos a partir do NuGet",
+                "Abre um terminal interativo de C# chamado Gastos",
+                "Cria um projeto de console na pasta Gastos"
+              ],
+              "answerIndex": 3,
+              "explanation": "dotnet new usa um modelo; -o diz a pasta. Depois, dotnet run, dentro dela, compila e executa."
+            },
+            {
+              "id": "ambiente-dotnet-3",
+              "question": "Qual a diferença entre o SDK e o runtime do .NET?",
+              "options": [
+                "O SDK traz as ferramentas para criar e compilar; o runtime só executa",
+                "O runtime é a versão paga do SDK, com suporte técnico da Microsoft",
+                "O SDK só funciona no Windows, e o runtime é a versão para Linux e macOS",
+                "Não há diferença: são dois nomes para o mesmo instalador oficial"
+              ],
+              "answerIndex": 0,
+              "explanation": "Para programar você instala o SDK, que já inclui o runtime. Um servidor que só roda a aplicação precisa apenas do runtime."
+            },
+            {
+              "id": "ambiente-dotnet-4",
+              "question": "Num projeto novo de console, onde fica o código que roda primeiro?",
+              "options": [
+                "No arquivo Main.json, lido pelo comando dotnet run",
+                "No .csproj, dentro de uma tag chamada StartCode",
+                "No Program.cs, com instruções de nível superior",
+                "Num método Start() que o VS Code cria ao abrir"
+              ],
+              "answerIndex": 2,
+              "explanation": "O modelo usa instruções de nível superior: você escreve o código direto no Program.cs e o compilador gera o método Main."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de C# e .NET 8 | Como Executar uma Aplicação .NET no Visual Studio Code #1.1",
+              "url": "https://www.youtube.com/watch?v=3JIBmshOzu4",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "VS Code + .NET  | Como configurar em menos de 5 minutos!",
+              "url": "https://www.youtube.com/watch?v=DRa0MOTWrQY",
+              "channel": "Quinn Software | Português"
+            },
+            {
+              "title": "Como Instalar e Configurar o VS Code para C# e .NET (Passo a Passo)",
+              "url": "https://www.youtube.com/watch?v=UaG3sTYVA3o",
+              "channel": "Código Limpo"
+            }
+          ]
+        },
+        {
+          "use": "terminal-basico"
+        },
+        {
+          "use": "git-fundamentos"
+        },
+        {
+          "use": "github-repositorios-remotos"
+        },
+        {
+          "use": "linux-permissoes-processos"
+        }
+      ],
+      "project": {
+        "title": "Diário de estudos no GitHub",
+        "description": "Crie um repositório público com um README em Markdown que registre sua trilha de estudos, usando branches e pull requests para cada atualização. Exercita terminal, Git e GitHub, e vira o ponto de partida do seu portfólio.",
+        "estimatedHours": 4,
+        "deliverables": [
+          "Um repositório público no GitHub com um README.md",
+          "No README, o seu objetivo, o que está estudando agora e uma lista de tópicos concluídos",
+          "Uma pasta com o primeiro programa em C#, que roda com o comando dotnet run",
+          "Pelo menos três pull requests mesclados, um para cada atualização do diário"
+        ],
+        "steps": [
+          "Crie uma pasta para o projeto pelo terminal, entre nela e rode git init.",
+          "Escreva o README.md com um título, o seu objetivo de estudo e uma seção \"Diário\" com a data de hoje.",
+          "Faça o primeiro commit com uma mensagem que diga o que mudou, crie o repositório no GitHub e envie com git push.",
+          "Crie uma branch, gere o programa com dotnet new console -o PrimeiroPrograma, troque a mensagem do Program.cs e rode-o com dotnet run dentro da pasta.",
+          "Envie a branch, abra um pull request no GitHub, revise as mudanças na aba Files changed e mescle.",
+          "Volte para a main, rode git pull e apague a branch antiga.",
+          "Repita o ciclo de branch, commit e pull request a cada novo tópico estudado.",
+          "Gere um .gitignore com dotnet new gitignore na raiz, para que as pastas bin e obj fiquem de fora."
+        ],
+        "doneWhen": [
+          "O README aparece formatado na página do repositório, com títulos e listas",
+          "Na aba Pull requests há pelo menos três pull requests mesclados",
+          "git log --oneline mostra commits com mensagens que explicam o que mudou",
+          "Quem clonar o repositório consegue rodar dotnet run na pasta do programa",
+          "Nenhuma pasta bin nem obj aparece no repositório"
+        ]
+      }
+    },
+    {
+      "slug": "logica-com-csharp",
+      "title": "Lógica de Programação com C#",
+      "description": "Os fundamentos da programação usando C#: variáveis e tipos, decisões, repetições, métodos, arrays, listas e textos, e como depurar o código no editor.",
+      "topics": [
+        {
+          "slug": "cs-variaveis-tipos-operadores",
+          "title": "C#: variáveis, tipos e operadores",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "ambiente-dotnet"
+          ],
+          "searchQuery": "c# para iniciantes variáveis tipos operadores",
+          "docs": [
+            {
+              "title": "Trabalhar com números (tutorial)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/tour-of-csharp/tutorials/numbers-in-csharp"
+            },
+            {
+              "title": "Tipos internos",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/built-in-types"
+            },
+            {
+              "title": "Operadores e expressões",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/operators/"
+            },
+            {
+              "title": "Interpolação de cadeias de caracteres",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/tokens/interpolated"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-variaveis-tipos-operadores-1",
+              "question": "Qual é o resultado de 7 / 2 quando os dois valores são int em C#?",
+              "options": [
+                "3.5",
+                "4",
+                "3,5",
+                "3"
+              ],
+              "answerIndex": 3,
+              "explanation": "Entre dois int, a divisão é inteira e descarta a parte fracionária. Para obter 3.5, um dos lados precisa ser double ou decimal."
+            },
+            {
+              "id": "cs-variaveis-tipos-operadores-2",
+              "question": "Qual tipo é o mais indicado para guardar valores em dinheiro?",
+              "options": [
+                "O tipo decimal",
+                "O tipo double",
+                "O tipo float",
+                "O tipo int"
+              ],
+              "answerIndex": 0,
+              "explanation": "decimal representa valores em base 10 sem os arredondamentos de double e float. Os literais levam o sufixo m, como 19.90m."
+            },
+            {
+              "id": "cs-variaveis-tipos-operadores-3",
+              "question": "Por que int.Parse(Console.ReadLine()) pode quebrar o programa?",
+              "options": [
+                "Console.ReadLine() só lê números, nunca texto puro",
+                "Lança exceção se o texto não for um número válido",
+                "int.Parse só aceita números com casas decimais",
+                "O resultado é sempre zero quando a pessoa usa vírgula"
+              ],
+              "answerIndex": 1,
+              "explanation": "Se a pessoa digitar \"abc\", int.Parse lança FormatException. int.TryParse devolve false e não quebra o programa."
+            },
+            {
+              "id": "cs-variaveis-tipos-operadores-4",
+              "question": "Com nome = \"Ana\", qual linha exibe Olá, Ana! usando interpolação?",
+              "options": [
+                "Console.WriteLine(\"Olá, {nome}!\");",
+                "Console.WriteLine(f\"Olá, {nome}!\");",
+                "Console.WriteLine($\"Olá, {nome}!\");",
+                "Console.WriteLine($\"Olá, ${nome}!\");"
+              ],
+              "answerIndex": 2,
+              "explanation": "O $ antes das aspas ativa a interpolação, e as chaves recebem a expressão. Sem o $, as chaves saem como texto."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de C# e .NET 8 | Variáveis | Aula #2",
+              "url": "https://www.youtube.com/watch?v=BEBpG0HxmnY",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Curso de C# e .NET 8 | Operadores Aritméticos | Aula #5",
+              "url": "https://www.youtube.com/watch?v=MRC_7-UYh5k",
+              "channel": "Antônio Rocha"
+            }
+          ]
+        },
+        {
+          "slug": "cs-condicionais-lacos",
+          "title": "Condicionais e laços de repetição em C#",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-variaveis-tipos-operadores"
+          ],
+          "searchQuery": "c# if else switch for while foreach",
+          "docs": [
+            {
+              "title": "Branches e loops (tutorial)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/tour-of-csharp/tutorials/branches-and-loops"
+            },
+            {
+              "title": "Instruções if e switch",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/statements/selection-statements"
+            },
+            {
+              "title": "Instruções de iteração: for, foreach, do e while",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/statements/iteration-statements"
+            },
+            {
+              "title": "Expressão switch",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/operators/switch-expression"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-condicionais-lacos-1",
+              "question": "Qual laço é o mais indicado para percorrer todos os itens de uma lista?",
+              "options": [
+                "do-while",
+                "switch",
+                "goto",
+                "foreach"
+              ],
+              "answerIndex": 3,
+              "explanation": "O foreach entrega cada item da coleção, sem você controlar índices."
+            },
+            {
+              "id": "cs-condicionais-lacos-2",
+              "question": "Com nota = 5, o que devolve nota switch { >= 7 => \"Aprovado\", >= 5 => \"Recuperação\", _ => \"Reprovado\" }?",
+              "options": [
+                "Recuperação",
+                "Aprovado",
+                "Reprovado",
+                "Um erro de compilação"
+              ],
+              "answerIndex": 0,
+              "explanation": "A expressão switch testa os padrões de cima para baixo e usa o primeiro que combina. O _ pega qualquer outro valor."
+            },
+            {
+              "id": "cs-condicionais-lacos-3",
+              "question": "Qual a diferença entre while e do-while?",
+              "options": [
+                "O while roda o bloco ao menos uma vez antes de testar",
+                "O do-while só funciona com números inteiros no contador",
+                "O do-while roda o bloco ao menos uma vez antes de testar",
+                "O while não aceita break nem continue dentro do bloco"
+              ],
+              "answerIndex": 2,
+              "explanation": "O while testa a condição antes de cada volta; o do-while testa depois, então o bloco roda pelo menos uma vez. É útil em menus."
+            },
+            {
+              "id": "cs-condicionais-lacos-4",
+              "question": "O que a instrução continue faz dentro de um laço?",
+              "options": [
+                "Encerra o laço e segue depois dele",
+                "Pula para a próxima volta do laço",
+                "Reinicia o laço desde a primeira volta",
+                "Repete a volta atual mais uma vez"
+              ],
+              "answerIndex": 1,
+              "explanation": "continue pula o resto da volta atual. Quem encerra o laço é o break."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de C# e .NET 8 | Estrutura Condicional: If-Else | Aula #6",
+              "url": "https://www.youtube.com/watch?v=nOeg-0Fe6qs",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Curso de C# e .NET 8 | Switch | Aula #11",
+              "url": "https://www.youtube.com/watch?v=G2r5mh2LGzA",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Curso de C# e .NET 8 | For Loop | Aula #14",
+              "url": "https://www.youtube.com/watch?v=QqHhQ-cCx0Y",
+              "channel": "Antônio Rocha"
+            }
+          ]
+        },
+        {
+          "slug": "cs-metodos-escopo",
+          "title": "Métodos, parâmetros, retorno e escopo em C#",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-condicionais-lacos"
+          ],
+          "searchQuery": "c# métodos parâmetros retorno",
+          "docs": [
+            {
+              "title": "Métodos",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/programming-guide/classes-and-structs/methods"
+            },
+            {
+              "title": "Parâmetros e modificadores de método",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/keywords/method-parameters"
+            },
+            {
+              "title": "Funções locais",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/building-software/local-functions"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-metodos-escopo-1",
+              "question": "O que a palavra void indica na assinatura de um método?",
+              "options": [
+                "Que o método não devolve valor",
+                "Que o método não recebe parâmetros",
+                "Que o método pode devolver null",
+                "Que o método é privado da classe"
+              ],
+              "answerIndex": 0,
+              "explanation": "void significa \"sem retorno\". Um método que devolve um resultado declara o tipo, como int ou decimal."
+            },
+            {
+              "id": "cs-metodos-escopo-2",
+              "question": "Uma variável declarada dentro de um if pode ser usada depois do fecha-chaves?",
+              "options": [
+                "Sim, desde que o if tenha sido executado antes",
+                "Sim, se ela for declarada com var em vez de int",
+                "Não: ela só existe dentro do bloco onde foi declarada",
+                "Só se o método em que ela está for marcado como static"
+              ],
+              "answerIndex": 2,
+              "explanation": "O escopo de uma variável local é o bloco entre chaves onde ela nasce. Para usá-la depois, declare-a antes do if."
+            },
+            {
+              "id": "cs-metodos-escopo-3",
+              "question": "Para que serve o out em int.TryParse(texto, out int numero)?",
+              "options": [
+                "Marcar o parâmetro como opcional na hora da chamada",
+                "Impedir que o método altere o valor que foi recebido",
+                "Indicar que o valor vem da entrada digitada no terminal",
+                "Devolver um segundo resultado pela variável passada"
+              ],
+              "answerIndex": 3,
+              "explanation": "TryParse devolve true ou false e entrega o número convertido pela variável marcada com out."
+            },
+            {
+              "id": "cs-metodos-escopo-4",
+              "question": "O que é sobrecarga de métodos?",
+              "options": [
+                "Um método que chama a si mesmo várias vezes",
+                "Métodos com o mesmo nome e parâmetros diferentes",
+                "Um método com mais de dez linhas de código",
+                "Dois métodos com o mesmo nome e os mesmos parâmetros"
+              ],
+              "answerIndex": 1,
+              "explanation": "O compilador escolhe a versão pelos tipos e pela quantidade de argumentos. Mesmo nome e mesmos parâmetros dá erro."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de C# e .NET 8 | Métodos - Programação Orientada a Objetos  | Aula #23",
+              "url": "https://www.youtube.com/watch?v=yBBjaDR8tio",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Curso de C# e .NET 8 | Métodos com Retorno - Programação Orientada a Objetos  | Aula #24",
+              "url": "https://www.youtube.com/watch?v=T--YBbbM3CE",
+              "channel": "Antônio Rocha"
+            }
+          ]
+        },
+        {
+          "slug": "cs-arrays-listas-strings",
+          "title": "Arrays, listas e strings em C#",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-metodos-escopo"
+          ],
+          "searchQuery": "c# arrays list strings iniciante",
+          "docs": [
+            {
+              "title": "Coleções de dados (tutorial)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/tour-of-csharp/tutorials/list-collection"
+            },
+            {
+              "title": "Arrays",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/arrays"
+            },
+            {
+              "title": "List<T>",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.collections.generic.list-1?view=net-10.0"
+            },
+            {
+              "title": "Cadeias de caracteres",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/programming-guide/strings/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-arrays-listas-strings-1",
+              "question": "Qual a diferença principal entre um array int[] e uma List<int>?",
+              "options": [
+                "O array tem tamanho fixo; a List cresce com Add",
+                "O array guarda texto; a List guarda só números",
+                "A List é mais rápida e o array está obsoleto",
+                "O array só funciona dentro de um laço foreach"
+              ],
+              "answerIndex": 0,
+              "explanation": "O tamanho do array é definido na criação. A List aumenta conforme você adiciona itens."
+            },
+            {
+              "id": "cs-arrays-listas-strings-2",
+              "question": "Num array de 5 posições, qual é o índice do último elemento?",
+              "options": [
+                "5",
+                "-1",
+                "4",
+                "6"
+              ],
+              "answerIndex": 2,
+              "explanation": "Os índices começam em 0, então vão de 0 a 4. Acessar o índice 5 lança IndexOutOfRangeException."
+            },
+            {
+              "id": "cs-arrays-listas-strings-3",
+              "question": "Como saber quantos itens há numa List<string> chamada nomes?",
+              "options": [
+                "nomes.Length",
+                "nomes.Count",
+                "nomes.Size()",
+                "nomes.Total"
+              ],
+              "answerIndex": 1,
+              "explanation": "List usa a propriedade Count; arrays e strings usam Length."
+            },
+            {
+              "id": "cs-arrays-listas-strings-4",
+              "question": "Como comparar \"Mercado\" e \"mercado\" ignorando maiúsculas?",
+              "options": [
+                "a == b, porque o C# ignora maiúsculas ao comparar strings",
+                "a.CompareCase(b), que devolve true quando forem iguais",
+                "string.Same(a, b, ignoreCase: true), da classe String",
+                "string.Equals(a, b, StringComparison.OrdinalIgnoreCase)"
+              ],
+              "answerIndex": 3,
+              "explanation": "O == diferencia maiúsculas de minúsculas. Com StringComparison.OrdinalIgnoreCase, as duas palavras contam como iguais."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de C# e .NET 8 | Arrays | Aula #16",
+              "url": "https://www.youtube.com/watch?v=08IF-tgB8G8",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Curso de C# e .NET 8 | List (listas) | Aula #17",
+              "url": "https://www.youtube.com/watch?v=Ll9Tv4aDdNs",
+              "channel": "Antônio Rocha"
+            }
+          ]
+        },
+        {
+          "slug": "cs-depuracao",
+          "title": "Depurando código C# no VS Code: breakpoints e execução passo a passo",
+          "level": "iniciante",
+          "required": false,
+          "estimatedHours": 3,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-metodos-escopo"
+          ],
+          "searchQuery": "como debugar c# vs code breakpoint",
+          "docs": [
+            {
+              "title": "Depurar um aplicativo de console .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/tutorials/debug-console-app"
+            },
+            {
+              "title": "Depuração de C# no VS Code",
+              "url": "https://code.visualstudio.com/docs/csharp/debugging"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-depuracao-1",
+              "question": "O que é um breakpoint?",
+              "options": [
+                "Um erro que faz o programa parar de compilar",
+                "Um ponto onde a execução pausa para você inspecionar",
+                "Uma linha que o compilador ignora ao gerar o programa",
+                "Um aviso do VS Code sobre código que nunca roda"
+              ],
+              "answerIndex": 1,
+              "explanation": "Com F9 ou um clique na margem, você marca a linha. Ao rodar com o depurador (F5), a execução para ali."
+            },
+            {
+              "id": "cs-depuracao-2",
+              "question": "Com a execução pausada, qual a diferença entre Step Over (F10) e Step Into (F11)?",
+              "options": [
+                "O Step Over entra no método chamado; o Step Into o executa inteiro",
+                "O Step Into volta uma linha; o Step Over avança até o fim do método",
+                "O Step Into entra no método chamado; o Step Over o executa inteiro",
+                "Os dois são iguais; o F11 só existe por compatibilidade"
+              ],
+              "answerIndex": 2,
+              "explanation": "Use Step Into para seguir o que acontece dentro de um método e Step Over para pular o detalhe e ir à próxima linha."
+            },
+            {
+              "id": "cs-depuracao-3",
+              "question": "Onde ver o valor das variáveis enquanto a execução está pausada?",
+              "options": [
+                "No arquivo .csproj, que é atualizado a cada linha",
+                "Só imprimindo cada uma com Console.WriteLine",
+                "Na aba Problemas, que lista os valores atuais de cada uma",
+                "No painel Variáveis ou passando o mouse sobre elas"
+              ],
+              "answerIndex": 3,
+              "explanation": "O painel Variáveis mostra os valores locais naquele instante, e o painel Inspeção acompanha expressões que você escolher."
+            },
+            {
+              "id": "cs-depuracao-4",
+              "question": "Um cálculo de média dá o valor errado. Qual o primeiro passo com o depurador?",
+              "options": [
+                "Pausar antes do cálculo e conferir os valores linha a linha",
+                "Reescrever o cálculo inteiro até o resultado ficar certo",
+                "Apagar a pasta bin e compilar o projeto inteiro de novo",
+                "Trocar int por double em todas as variáveis do programa"
+              ],
+              "answerIndex": 0,
+              "explanation": "Ver os valores reais mostra onde a conta sai do esperado, como uma divisão entre int. Só então se corrige a causa."
+            }
+          ],
+          "videos": [
+            {
+              "title": "08 C# Basico - Como debugar no VsCode",
+              "url": "https://www.youtube.com/watch?v=MyEU1JgJqwc",
+              "channel": "CesarDev"
+            },
+            {
+              "title": "Como aprender a debugar no C# Visual Studio.",
+              "url": "https://www.youtube.com/watch?v=FsWtduP8Gj0",
+              "channel": "DevJonas"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Controle de gastos no terminal",
+        "description": "Escreva um programa em C# que cadastra gastos pelo terminal e mostra o total por categoria, o maior gasto e a média, organizado em métodos. Exercita variáveis, condicionais, laços, métodos, listas e strings.",
+        "estimatedHours": 6,
+        "deliverables": [
+          "Um repositório com o projeto de console em C# e um README explicando como rodar",
+          "Um menu no terminal para cadastrar gasto, listar gastos, ver o resumo e sair",
+          "Um resumo com o total geral, o total por categoria, o maior gasto e a média"
+        ],
+        "steps": [
+          "Crie o projeto com dotnet new console -o Gastos e escreva no Program.cs um laço que mostra o menu até a pessoa escolher sair.",
+          "Leia as opções com Console.ReadLine() e trate a escolha do menu com switch.",
+          "Guarde descrição, categoria e valor em três List (string, string e decimal), sempre na mesma posição.",
+          "Converta o valor com decimal.TryParse e recuse o cadastro quando o texto não for número ou o valor não for maior que zero.",
+          "Escreva um método para cada cálculo (total, total de uma categoria, maior gasto e média), recebendo as listas como parâmetros.",
+          "Compare as categorias com string.Equals e StringComparison.OrdinalIgnoreCase, para que \"Mercado\" e \"mercado\" contem juntas.",
+          "Mostre os valores com duas casas decimais usando interpolação, como {valor:N2}.",
+          "Cadastre uns cinco gastos de teste, confira as contas à mão e use o depurador para seguir um cálculo linha a linha."
+        ],
+        "doneWhen": [
+          "O programa roda com dotnet run e só termina quando a pessoa escolhe sair",
+          "Um valor zero, negativo ou que não é número é recusado com uma mensagem, sem encerrar o programa",
+          "O total por categoria bate com a conta feita à mão nos gastos de teste",
+          "Com nenhum gasto cadastrado, o resumo avisa que não há gastos em vez de dividir por zero",
+          "O laço do menu só chama métodos: nenhum cálculo fica escrito dentro dele"
+        ]
+      }
+    },
+    {
+      "slug": "orientacao-a-objetos-csharp",
+      "title": "Orientação a Objetos e C# Moderno",
+      "description": "Como organizar programas maiores com classes, herança e interfaces, e os recursos do C# moderno que todo projeto ASP.NET Core usa: generics, coleções, LINQ, exceções, null safety, records e async/await.",
+      "topics": [
+        {
+          "slug": "cs-classes-propriedades",
+          "title": "Classes, objetos, construtores e propriedades em C#",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-arrays-listas-strings"
+          ],
+          "searchQuery": "c# classes objetos propriedades construtor",
+          "docs": [
+            {
+              "title": "Classes",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/classes"
+            },
+            {
+              "title": "Propriedades",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/programming-guide/classes-and-structs/properties"
+            },
+            {
+              "title": "Construtores",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/programming-guide/classes-and-structs/constructors"
+            },
+            {
+              "title": "Novidades no C# 14",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/whats-new/csharp-14"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-classes-propriedades-1",
+              "question": "O que é uma propriedade como public string Nome { get; set; }?",
+              "options": [
+                "Um método que só pode ser chamado dentro da própria classe",
+                "Um membro com acessadores get e set para ler e alterar o valor",
+                "Uma variável global que todas as classes do projeto enxergam",
+                "Uma constante que recebe o valor uma vez, ao compilar o projeto"
+              ],
+              "answerIndex": 1,
+              "explanation": "Por fora parece um campo, mas get e set são métodos. Isso permite validar o valor sem mudar quem usa a classe."
+            },
+            {
+              "id": "cs-classes-propriedades-2",
+              "question": "O que o init permite em public string Cpf { get; init; }?",
+              "options": [
+                "Definir o valor a qualquer momento, sem validar",
+                "Ler o valor apenas dentro do construtor da classe",
+                "Criar o objeto sem chamar nenhum construtor",
+                "Definir o valor só na criação do objeto"
+              ],
+              "answerIndex": 3,
+              "explanation": "Com init, o valor entra no construtor ou no inicializador de objeto ({ Cpf = \"...\" }) e depois não muda mais."
+            },
+            {
+              "id": "cs-classes-propriedades-3",
+              "question": "Por que deixar os campos private e expor só propriedades e métodos?",
+              "options": [
+                "Para o programa rodar mais rápido em produção",
+                "Porque campos public não compilam no C# moderno",
+                "Para a classe controlar e validar como o estado muda",
+                "Para o objeto ocupar menos memória quando for criado com new"
+              ],
+              "answerIndex": 2,
+              "explanation": "É o encapsulamento: ninguém de fora deixa o objeto num estado inválido, como um preço negativo."
+            },
+            {
+              "id": "cs-classes-propriedades-4",
+              "question": "No C# 14, o que a palavra-chave field faz dentro de um acessador de propriedade?",
+              "options": [
+                "Acessa o campo de apoio que o compilador cria para a propriedade",
+                "Declara um novo campo público com o mesmo nome da propriedade",
+                "Lê o valor do campo de mesmo nome no banco de dados conectado",
+                "Transforma a propriedade numa constante após o primeiro set"
+              ],
+              "answerIndex": 0,
+              "explanation": "Com field, dá para validar no set (set => field = value.Trim()) sem declarar um campo privado à mão."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Curso de C# e .NET 8 | Classes - Programação Orientada a Objetos | Aula #21",
+              "url": "https://www.youtube.com/watch?v=KAVqbdPGpEg",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Curso de C# e .NET 8 | Construtores - Programação Orientada a Objetos  | Aula #26",
+              "url": "https://www.youtube.com/watch?v=GJ0sxF24rjw",
+              "channel": "Antônio Rocha"
+            },
+            {
+              "title": "Construtores e Propriedades no C#",
+              "url": "https://www.youtube.com/watch?v=eulN3clfCmQ",
+              "channel": "Fredi"
+            }
+          ]
+        },
+        {
+          "slug": "cs-heranca-interfaces",
+          "title": "Herança, classes abstratas, interfaces e polimorfismo em C#",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-classes-propriedades"
+          ],
+          "searchQuery": "c# herança interface polimorfismo",
+          "docs": [
+            {
+              "title": "Herança",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/object-oriented/inheritance"
+            },
+            {
+              "title": "Polimorfismo",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/object-oriented/polymorphism"
+            },
+            {
+              "title": "Interfaces",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/interfaces"
+            },
+            {
+              "title": "abstract",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/keywords/abstract"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-heranca-interfaces-1",
+              "question": "Quantas classes uma classe C# pode herdar diretamente?",
+              "options": [
+                "Uma só, mas pode implementar várias interfaces",
+                "Quantas quiser, separadas por vírgula na declaração",
+                "Nenhuma: o C# não tem herança entre classes",
+                "Duas, desde que uma delas seja abstrata"
+              ],
+              "answerIndex": 0,
+              "explanation": "C# tem herança simples de classes. Para combinar comportamentos, a classe implementa quantas interfaces quiser."
+            },
+            {
+              "id": "cs-heranca-interfaces-2",
+              "question": "Que par de palavras-chave permite a uma subclasse mudar um método da classe base?",
+              "options": [
+                "override na base e virtual na subclasse",
+                "abstract na subclasse e sealed na base",
+                "virtual na base e override na subclasse",
+                "new na base e static na subclasse"
+              ],
+              "answerIndex": 2,
+              "explanation": "A base marca o método como virtual (ou abstract) e a subclasse escreve a própria versão com override."
+            },
+            {
+              "id": "cs-heranca-interfaces-3",
+              "question": "Qual a diferença entre uma classe abstrata e uma interface?",
+              "options": [
+                "A interface pode ter estado e construtor; a abstrata define um contrato",
+                "A abstrata pode ter estado e construtor; a interface define um contrato",
+                "A classe abstrata pode ser instanciada com new; a interface não pode",
+                "Não há diferença: interface é só o nome antigo de classe abstrata"
+              ],
+              "answerIndex": 1,
+              "explanation": "Nenhuma das duas é instanciada com new. Use a classe abstrata para código comum entre parentes e a interface para uma capacidade."
+            },
+            {
+              "id": "cs-heranca-interfaces-4",
+              "question": "Uma List<Item> guarda Filme e Jogo. Por que item.PrecoDiaria() dá o preço certo de cada um sem if?",
+              "options": [
+                "O compilador cria um if escondido para cada tipo guardado na lista",
+                "A List converte cada item para o tipo do primeiro que foi adicionado",
+                "O método fica na interface e o C# escolhe o mais barato entre eles",
+                "Cada subclasse sobrescreve o método e o tipo real decide qual roda"
+              ],
+              "answerIndex": 3,
+              "explanation": "É o polimorfismo: a chamada é a mesma, mas roda a versão do tipo real do objeto, decidida durante a execução."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Orientação a objetos: Classe Abstrata VS Interface | por André Baltieri #balta",
+              "url": "https://www.youtube.com/watch?v=mWgeJdhrtDI",
+              "channel": "balta"
+            },
+            {
+              "title": "Como FUNCIONA a HERANÇA em Programação Orientada a Objetos? Veja tudo na PRÁTICA",
+              "url": "https://www.youtube.com/watch?v=43eoWguudUI",
+              "channel": "Giaretta"
+            },
+            {
+              "title": "APRENDA a utilizar a INTERFACE em C# de forma FÁCIL e PRÁTICA | Em detalhes...",
+              "url": "https://www.youtube.com/watch?v=a9N3cK2Hey0",
+              "channel": "Giaretta"
+            }
+          ]
+        },
+        {
+          "slug": "cs-generics-colecoes",
+          "title": "Generics e coleções em C#: List, Dictionary e HashSet",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-classes-propriedades"
+          ],
+          "searchQuery": "c# generics list dictionary coleções",
+          "docs": [
+            {
+              "title": "Tipos e métodos genéricos",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/generics"
+            },
+            {
+              "title": "Coleções e estruturas de dados",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/standard/collections/"
+            },
+            {
+              "title": "Dictionary<TKey,TValue>",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/api/system.collections.generic.dictionary-2?view=net-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-generics-colecoes-1",
+              "question": "Qual coleção é a mais indicada para buscar um item pelo código, como \"F001\"?",
+              "options": [
+                "List<Item> com um laço for",
+                "Queue<Item> ordenada por código",
+                "Item[] ordenado por código",
+                "Dictionary<string, Item>"
+              ],
+              "answerIndex": 3,
+              "explanation": "O Dictionary acha o valor pela chave quase instantaneamente. Numa lista, seria preciso percorrer item por item."
+            },
+            {
+              "id": "cs-generics-colecoes-2",
+              "question": "Para que serve o método TryGetValue de um Dictionary?",
+              "options": [
+                "Converter todos os valores do dicionário para texto",
+                "Buscar uma chave sem lançar exceção se ela não existir",
+                "Somar os valores das chaves que começam com a letra T",
+                "Tentar adicionar a chave e falhar quando ela já existir"
+              ],
+              "answerIndex": 1,
+              "explanation": "dicionario[chave] lança KeyNotFoundException quando a chave falta. TryGetValue devolve false e entrega o valor por out."
+            },
+            {
+              "id": "cs-generics-colecoes-3",
+              "question": "O que garante a restrição where T : IComparable<T> num método genérico?",
+              "options": [
+                "Que só tipos comparáveis entre si possam ser usados como T",
+                "Que T seja sempre um número inteiro ou um valor decimal",
+                "Que o método rode mais rápido quando a lista é grande",
+                "Que T seja convertido para texto antes da comparação"
+              ],
+              "answerIndex": 0,
+              "explanation": "A restrição deixa o método chamar CompareTo, e o compilador recusa tipos que não implementam a interface."
+            },
+            {
+              "id": "cs-generics-colecoes-4",
+              "question": "Qual a vantagem de List<int> sobre o antigo ArrayList?",
+              "options": [
+                "A List<int> aceita qualquer tipo de valor misturado",
+                "O ArrayList não pode ser percorrido com foreach",
+                "O compilador garante que só entram valores int",
+                "A List<int> salva os dados em disco sozinha"
+              ],
+              "answerIndex": 2,
+              "explanation": "Com generics, o tipo é conferido na compilação e não há conversões em toda leitura, como no ArrayList."
+            }
+          ],
+          "videos": [
+            {
+              "title": "C# - Apresentando Generics e as coleções Genéricas - I",
+              "url": "https://www.youtube.com/watch?v=xlq2hGoeA0g",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "C# Generics - Aqui você aprenderá definitivamente.",
+              "url": "https://www.youtube.com/watch?v=HexgKTZ1UiE",
+              "channel": "C# PRÁTICO - Maurício Pires"
+            }
+          ]
+        },
+        {
+          "slug": "cs-linq-lambdas",
+          "title": "LINQ e expressões lambda em C#",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-generics-colecoes"
+          ],
+          "searchQuery": "linq c# where select lambda",
+          "docs": [
+            {
+              "title": "Consulta integrada à linguagem (LINQ)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/"
+            },
+            {
+              "title": "Introdução às consultas LINQ",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/linq/get-started/introduction-to-linq-queries"
+            },
+            {
+              "title": "Expressões lambda",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/operators/lambda-expressions"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-linq-lambdas-1",
+              "question": "Com numeros = [1, 2, 3, 4], o que devolve numeros.Where(n => n % 2 == 0)?",
+              "options": [
+                "Os números pares: 2 e 4",
+                "Os números ímpares: 1 e 3",
+                "A quantidade de pares: 2",
+                "true, pois há números pares"
+              ],
+              "answerIndex": 0,
+              "explanation": "Where mantém os itens para os quais a lambda devolve true. Para contar, use Count(n => n % 2 == 0)."
+            },
+            {
+              "id": "cs-linq-lambdas-2",
+              "question": "Qual a diferença entre Where e Select?",
+              "options": [
+                "Select filtra os itens; Where transforma cada item",
+                "Where filtra os itens; Select transforma cada item",
+                "Where ordena os itens; Select remove os repetidos",
+                "Os dois filtram, mas Select devolve uma lista"
+              ],
+              "answerIndex": 1,
+              "explanation": "Where decide quais itens ficam; Select produz um novo valor para cada um, como pegar só o título."
+            },
+            {
+              "id": "cs-linq-lambdas-3",
+              "question": "Por que First() pode lançar exceção e FirstOrDefault() não?",
+              "options": [
+                "First() só funciona em arrays; FirstOrDefault() em qualquer lista",
+                "FirstOrDefault() ignora os itens nulos da lista e First() não ignora",
+                "First() roda em paralelo e pode dar conflito entre as threads",
+                "First() exige ao menos um item; FirstOrDefault() devolve o padrão"
+              ],
+              "answerIndex": 3,
+              "explanation": "Sem nenhum item que combine, First() lança InvalidOperationException e FirstOrDefault() devolve null ou 0."
+            },
+            {
+              "id": "cs-linq-lambdas-4",
+              "question": "O que significa dizer que uma consulta LINQ tem execução adiada?",
+              "options": [
+                "Ela roda num horário agendado pelo sistema operacional do servidor",
+                "Ela espera o banco de dados liberar a tabela antes de começar",
+                "Ela só roda quando o resultado é percorrido, como num foreach",
+                "Ela roda uma vez e guarda o resultado para todas as próximas"
+              ],
+              "answerIndex": 2,
+              "explanation": "A consulta descreve o que fazer. Ela executa ao ser percorrida, ou na hora com ToList() ou Count()."
+            }
+          ],
+          "videos": [
+            {
+              "title": "LINQ  - Apresentando os fundamentos - I",
+              "url": "https://www.youtube.com/watch?v=Mi2_wpcawGw",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "Desvendando o PODER do LINQ em C# | Tudo em Detalhes....",
+              "url": "https://www.youtube.com/watch?v=5qpXQIlL2Wc",
+              "channel": "Giaretta"
+            },
+            {
+              "title": "Funções Lambda no C#",
+              "url": "https://www.youtube.com/watch?v=hlgoq2Js5G8",
+              "channel": "Milton Sampaio - Programação"
+            }
+          ]
+        },
+        {
+          "slug": "cs-excecoes-nulos-records",
+          "title": "Exceções, tratamento de null e records em C#",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-classes-propriedades"
+          ],
+          "searchQuery": "c# exceções try catch nullable records",
+          "docs": [
+            {
+              "title": "Exceções e tratamento de exceções",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/exceptions/"
+            },
+            {
+              "title": "Tipos de referência anuláveis",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/null-safety/nullable-reference-types"
+            },
+            {
+              "title": "Tipos de registro (records)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/records"
+            },
+            {
+              "title": "Tipos de enumeração",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/language-reference/builtin-types/enum"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-excecoes-nulos-records-1",
+              "question": "Em que ordem os blocos catch devem aparecer?",
+              "options": [
+                "Do tipo mais genérico para o mais específico",
+                "Em ordem alfabética pelo nome da exceção",
+                "A ordem não importa: o C# escolhe o melhor",
+                "Do tipo mais específico para o mais genérico"
+              ],
+              "answerIndex": 3,
+              "explanation": "O primeiro catch compatível é o que roda. Um catch (Exception) no topo esconderia todos os outros, e o compilador avisa."
+            },
+            {
+              "id": "cs-excecoes-nulos-records-2",
+              "question": "Com tipos de referência anuláveis ativados, o que string? nome indica?",
+              "options": [
+                "Que nome é opcional e já começa preenchido com um texto vazio",
+                "Que nome pode ser null e o compilador avisa antes de usar",
+                "Que nome nunca pode receber o valor null em nenhum momento",
+                "Que nome é convertido em texto automaticamente ao ser lido"
+              ],
+              "answerIndex": 1,
+              "explanation": "Projetos novos já ativam o recurso. string diz que nunca é null; string? diz que pode ser, e o compilador cobra a checagem."
+            },
+            {
+              "id": "cs-excecoes-nulos-records-3",
+              "question": "Quando nome é null, o que mostra nome ?? \"Visitante\"?",
+              "options": [
+                "null",
+                "Uma exceção NullReferenceException",
+                "Visitante",
+                "Um texto vazio (\"\")"
+              ],
+              "answerIndex": 2,
+              "explanation": "O operador ?? devolve o lado direito quando o esquerdo é null. Já o ?. chama um membro só se o objeto não for null."
+            },
+            {
+              "id": "cs-excecoes-nulos-records-4",
+              "question": "Dois records Cliente(\"Ana\", \"123\") criados separadamente: o que dá a comparação com ==?",
+              "options": [
+                "true, pois records comparam os valores",
+                "false, pois são dois objetos diferentes",
+                "Erro de compilação: records não usam ==",
+                "true só se forem criados com with"
+              ],
+              "answerIndex": 0,
+              "explanation": "Records têm igualdade por valor: mesmos dados, iguais. Em classes comuns, == compara se é o mesmo objeto."
+            }
+          ],
+          "videos": [
+            {
+              "title": "TRY CATCH - Aprenda a utilizar no seu CÓDIGO (Tratamento de Exceções)",
+              "url": "https://www.youtube.com/watch?v=j1T800-3Gow",
+              "channel": "Sharpax"
+            },
+            {
+              "title": "Records no C# | Desvendando o PODER que um Record tem | (MELHORE seu código agora)",
+              "url": "https://www.youtube.com/watch?v=AuEbExQsC9g",
+              "channel": "Giaretta"
+            },
+            {
+              "title": "C# 9.0 - Usando o tipo Record",
+              "url": "https://www.youtube.com/watch?v=naH_KB5joaU",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        },
+        {
+          "slug": "cs-async-await",
+          "title": "Programação assíncrona em C#: async, await e Task",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": "csharp",
+          "prerequisites": [
+            "cs-linq-lambdas"
+          ],
+          "searchQuery": "c# async await task",
+          "docs": [
+            {
+              "title": "Programação assíncrona com async e await",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/"
+            },
+            {
+              "title": "O modelo TAP com async e await",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "cs-async-await-1",
+              "question": "O que o await faz em await File.ReadAllTextAsync(caminho)?",
+              "options": [
+                "Bloqueia a thread inteira até o arquivo terminar de ser lido",
+                "Libera a thread até a operação terminar e depois continua dali",
+                "Roda a leitura numa nova thread e ignora o resultado que vier",
+                "Cancela a leitura do arquivo se ela demorar mais de trinta segundos"
+              ],
+              "answerIndex": 1,
+              "explanation": "Enquanto o disco ou a rede trabalham, a thread fica livre para outras tarefas. Numa API, isso permite atender mais requisições."
+            },
+            {
+              "id": "cs-async-await-2",
+              "question": "Qual o tipo de retorno de um método assíncrono que devolve um int?",
+              "options": [
+                "async int",
+                "Promise<int>",
+                "void",
+                "Task<int>"
+              ],
+              "answerIndex": 3,
+              "explanation": "async Task<int> CalcularAsync() devolve a promessa de um int. Sem valor de retorno, use Task; async void só em eventos."
+            },
+            {
+              "id": "cs-async-await-3",
+              "question": "Por que evitar .Result ou .Wait() numa Task?",
+              "options": [
+                "Descartam o resultado e devolvem sempre o valor padrão",
+                "Fazem a Task rodar duas vezes seguidas sem necessidade",
+                "Bloqueiam a thread e podem causar travamentos (deadlocks)",
+                "Só funcionam em métodos marcados como static void Main"
+              ],
+              "answerIndex": 2,
+              "explanation": "Esperar de forma síncrona joga fora a vantagem do assíncrono. Use await em toda a cadeia de chamadas."
+            },
+            {
+              "id": "cs-async-await-4",
+              "question": "Para iniciar três downloads juntos e esperar todos terminarem, o que usar?",
+              "options": [
+                "await Task.WhenAll(t1, t2, t3)",
+                "Task.Run(t1, t2, t3).Wait()",
+                "await Task.WhenAny(t1, t2, t3)",
+                "Parallel.Await(t1, t2, t3)"
+              ],
+              "answerIndex": 0,
+              "explanation": "WhenAll termina quando todas as tarefas acabam. WhenAny termina na primeira."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Async/Await no C# | Como melhorar a performance do seu código?",
+              "url": "https://www.youtube.com/watch?v=_rvVFgRWSX4",
+              "channel": "Giaretta"
+            },
+            {
+              "title": "C# - Usando async/await",
+              "url": "https://www.youtube.com/watch?v=sYBhpA-ZEHI",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "Sistema de locadora no terminal",
+        "description": "Construa o sistema de uma locadora de filmes e jogos que roda no terminal, com cadastro de itens e clientes, aluguel, devolução, relatórios e os dados salvos num arquivo JSON. Exercita classes, herança, interfaces, coleções, exceções, records, enums, LINQ e async/await.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com o código separado em classes, um arquivo por classe, e um README explicando como rodar",
+          "Um menu no terminal para cadastrar itens e clientes, alugar, devolver e ver relatórios",
+          "Uma exceção própria para as regras do negócio, como alugar um item que já está alugado",
+          "Um relatório com os itens alugados agora e o faturamento por tipo de item"
+        ],
+        "steps": [
+          "Crie uma classe abstrata Item com código, título e um método abstrato que calcula o preço de uma diária, e as subclasses Filme e Jogo com preços diferentes.",
+          "Represente o cliente com um record (nome e CPF) e o estado do item com um enum (Disponivel, Alugado).",
+          "Guarde os itens num Dictionary<string, Item>, indexado pelo código, e os aluguéis numa List.",
+          "Escreva a busca por código com TryGetValue, devolvendo Item? (anulável), e trate o caso de item inexistente onde a busca é usada.",
+          "Crie a exceção ItemIndisponivelException e lance-a ao alugar um item já alugado ou devolver um item que não está alugado.",
+          "No menu, capture as exceções e mostre a mensagem, sem encerrar o programa; trate também a entrada que não é número.",
+          "Monte os relatórios com LINQ: Where para os itens alugados, GroupBy e Sum para o faturamento por tipo, e OrderBy para listar por título.",
+          "Salve os dados num arquivo JSON ao sair e carregue-os ao abrir, com System.Text.Json e os métodos assíncronos File.WriteAllTextAsync e File.ReadAllTextAsync."
+        ],
+        "doneWhen": [
+          "O programa compila sem avisos de null e roda com dotnet run, com os arquivos separados por classe",
+          "Alugar duas vezes o mesmo item mostra a mensagem da exceção própria e o programa continua",
+          "O preço do aluguel muda conforme o tipo do item sem nenhum if que teste o tipo",
+          "O faturamento por tipo bate com a soma feita à mão dos aluguéis de teste",
+          "Os dados cadastrados continuam lá depois de fechar e abrir o programa",
+          "As propriedades das classes só mudam por métodos ou construtores que validam o valor"
+        ]
+      }
+    }
+  ]
+}
