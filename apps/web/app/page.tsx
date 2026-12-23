@@ -1,24 +1,25 @@
 import Link from "next/link";
-import { ArrowRight, Check, FileText, Play } from "lucide-react";
+import { ArrowRight, FileText, Play, type LucideIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ForkIcon } from "@/components/brand/icons";
-import { RouteLine } from "@/components/brand/route-line";
 import { Wordmark } from "@/components/brand/wordmark";
-import { EntryMoments } from "@/components/landing/entry-moments";
+import { EXAMPLE_TOPICS } from "@/components/landing/example-topics";
+import { HeroStage } from "@/components/landing/hero-stage";
+import { Station } from "@/components/landing/station";
+import { MiniDiagnostic } from "@/components/landing/mini-diagnostic";
 import { StudyFeatures } from "@/components/landing/study-features";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { trackPath } from "@/lib/site";
 import { trackFactsLine } from "@/lib/tracks/facts";
-import { LANDING_STEPS, STEP_SHORT_LABELS } from "@/lib/wizard/steps";
 
 /**
  * Landing desenhada como uma LINHA de mapa (docs/REDESIGN.md §4.1): um trilho
- * vertical atravessa a página e cada seção é uma estação. O trecho até "Como
- * funciona" já vem percorrido; o resto é tracejado e termina no destino, onde
- * está o CTA final.
+ * vertical atravessa a página e cada seção é uma estação. O trilho se preenche
+ * com a rolagem até o destino, onde está o CTA final. Sem suporte a isso (ou
+ * com "reduzir movimento"), só o trecho até "Como funciona" vem percorrido.
  *
- * As perguntas e opções de "Como funciona" saem de `WIZARD_STEPS` — a landing
+ * As perguntas e opções de "Como funciona" saem de `LANDING_STEPS` — a landing
  * não pode prometer uma opção que o diagnóstico não tem.
  */
 
@@ -53,26 +54,13 @@ const TRACKS = [
   },
 ] as const;
 
-/** Quantas opções de uma pergunta a landing mostra antes de resumir em "+N". */
-const MAX_OPTIONS_SHOWN = 6;
-
-/** Módulo de exemplo da seção "O que você recebe". Ilustrativo, não é dado real. */
-const EXAMPLE_TOPICS = [
-  { title: "Box model e unidades", hours: 2, done: true },
-  {
-    title: "Flexbox na prática",
-    hours: 3,
-    done: true,
-    resource: { icon: Play, title: "Flexbox do zero em um projeto", host: "youtube.com" },
-  },
-  {
-    title: "CSS Grid",
-    hours: 3,
-    done: false,
-    resource: { icon: FileText, title: "Guia de layout em grade", host: "developer.mozilla.org" },
-  },
-  { title: "Layout responsivo", hours: 4, done: false },
-] as const;
+/** Material sugerido em alguns tópicos do módulo de exemplo. Ilustrativo. */
+const EXAMPLE_RESOURCES: Partial<
+  Record<(typeof EXAMPLE_TOPICS)[number]["title"], { icon: LucideIcon; title: string; host: string }>
+> = {
+  "Flexbox na prática": { icon: Play, title: "Flexbox do zero em um projeto", host: "youtube.com" },
+  "CSS Grid": { icon: FileText, title: "Guia de layout em grade", host: "developer.mozilla.org" },
+};
 
 const DELIVERABLES = [
   {
@@ -92,6 +80,21 @@ const DELIVERABLES = [
 
 type StationState = "done" | "upcoming" | "destination";
 
+/**
+ * Trecho do trilho: o tracejado fica por baixo e `rail-fill` o cobre. Sem
+ * animação por rolagem, só o trecho `reached` aparece preenchido.
+ */
+function RailTrack({ reached = false, className }: { reached?: boolean; className?: string }) {
+  return (
+    <span className={cn("relative w-[3px]", className)}>
+      <span className="border-input absolute inset-0 border-l-[3px] border-dashed" />
+      <span
+        className={cn("rail-fill bg-brand absolute inset-0", reached && "rail-fill-reached")}
+      />
+    </span>
+  );
+}
+
 /** Uma seção-estação: desenha seu trecho do trilho e o marcador ao lado do título. */
 function RailSection({
   id,
@@ -104,27 +107,19 @@ function RailSection({
   isLast?: boolean;
   children: React.ReactNode;
 }) {
-  const reached = state === "done";
-
   return (
     <section id={id} className="flex scroll-mt-4 gap-4 sm:gap-8">
       <div className="flex w-6 shrink-0 flex-col items-center" aria-hidden="true">
+        <RailTrack reached={state === "done"} className="h-16" />
         <span
           className={cn(
-            "h-16 w-0 border-l-[3px]",
-            reached ? "border-brand rail-grow" : "border-input border-dashed",
+            "rail-station size-6 shrink-0 rounded-full border-[3px]",
+            state === "done" && "border-brand bg-brand",
+            state === "upcoming" && "border-foreground bg-background",
+            state === "destination" && "border-foreground bg-background border-dashed",
           )}
         />
-        <span
-          className={cn(
-            "size-6 shrink-0 rounded-full",
-            state === "done" && "bg-brand",
-            state === "upcoming" && "border-foreground bg-background border-[3px]",
-            state === "destination" &&
-              "border-foreground bg-background border-[3px] border-dashed",
-          )}
-        />
-        {!isLast && <span className="border-input w-0 flex-1 border-l-[3px] border-dashed" />}
+        {!isLast && <RailTrack className="flex-1" />}
       </div>
       <div className={cn("min-w-0 flex-1 pt-15", isLast ? "pb-24" : "pb-10")}>
         {children}
@@ -160,22 +155,17 @@ export default function Home() {
 
       <main className="flex flex-1 flex-col">
         {/* Hero */}
-        <section className="mx-auto grid w-full max-w-6xl items-center gap-14 px-5 pt-10 pb-16 sm:px-10 sm:pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-          <div className="flex flex-col items-start gap-7">
-            <h1 className="text-display font-extrabold tracking-[-0.035em]">
-              Saiba exatamente o que estudar{" "}
-              <span className="text-brand">amanhã.</span>
-            </h1>
-            <p className="text-muted-foreground max-w-xl text-lg">
-              Algumas perguntas sobre seu objetivo, seu tempo e o que você já
-              sabe. Você recebe uma trilha de programação em módulos, com horas
-              estimadas e links gratuitos para estudar cada tópico.
-            </p>
-            <EntryMoments />
-          </div>
-
-          <HeroPreview />
-        </section>
+        <HeroStage>
+          <h1 className="text-display font-extrabold tracking-[-0.035em]">
+            Saiba exatamente o que estudar{" "}
+            <span className="text-brand">amanhã.</span>
+          </h1>
+          <p className="text-muted-foreground max-w-xl text-lg">
+            Algumas perguntas sobre seu objetivo, seu tempo e o que você já
+            sabe. Você recebe uma trilha de programação em módulos, com horas
+            estimadas e links gratuitos para estudar cada tópico.
+          </p>
+        </HeroStage>
 
         {/* A linha: cada seção é uma estação */}
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-10">
@@ -188,47 +178,7 @@ export default function Home() {
               </p>
             </div>
 
-            <ol className="mt-10 grid gap-x-0 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
-              {LANDING_STEPS.map((step, index) => (
-                <li key={step.field} className="flex flex-col gap-4 pr-6">
-                  <div className="flex items-center" aria-hidden="true">
-                    <span className="bg-foreground text-background data-label flex size-7 shrink-0 items-center justify-center rounded-full">
-                      {index + 1}
-                    </span>
-                    <span
-                      className={cn(
-                        "border-foreground -mr-6 flex-1 border-t-[3px]",
-                        index === LANDING_STEPS.length - 1 && "border-input border-dashed",
-                      )}
-                    />
-                  </div>
-                  <div className="flex flex-col gap-1">
-                    <span className="data-label text-ink-faint">
-                      {STEP_SHORT_LABELS[step.field]}
-                    </span>
-                    <h3>{step.title}</h3>
-                    {"note" in step && (
-                      <p className="text-ink-faint text-sm">{step.note}</p>
-                    )}
-                  </div>
-                  <ul className="flex flex-wrap gap-1.5">
-                    {step.options.slice(0, MAX_OPTIONS_SHOWN).map((option) => (
-                      <li
-                        key={option.value}
-                        className="border-input bg-card rounded-sm border px-2 py-1 text-sm"
-                      >
-                        {option.label}
-                      </li>
-                    ))}
-                    {step.options.length > MAX_OPTIONS_SHOWN && (
-                      <li className="text-ink-faint data-label px-1 py-1.5">
-                        +{step.options.length - MAX_OPTIONS_SHOWN}
-                      </li>
-                    )}
-                  </ul>
-                </li>
-              ))}
-            </ol>
+            <MiniDiagnostic />
 
             <p className="border-border mt-10 flex max-w-2xl items-start gap-3 border-t pt-6">
               <ForkIcon className="text-brand-ink mt-0.5 size-6" />
@@ -305,11 +255,11 @@ export default function Home() {
                     </Link>
                   </div>
 
-                  <ol className="border-line ml-2 border-l-[3px] sm:mt-2.5 sm:ml-0 sm:grid sm:grid-cols-5 sm:border-l-0">
+                  <ol className="track-draw relative ml-2 pl-[3px] sm:mt-2.5 sm:ml-0 sm:grid sm:grid-cols-5 sm:pt-[3px] sm:pl-0">
                     {track.stops.map((stop) => (
                       <li
                         key={stop}
-                        className="sm:border-line relative py-1.5 pl-5 text-sm font-medium sm:border-t-[3px] sm:py-0 sm:pt-4 sm:pr-3 sm:pl-0"
+                        className="relative py-1.5 pl-5 text-sm font-medium sm:py-0 sm:pt-4 sm:pr-3 sm:pl-0"
                       >
                         <span
                           className="border-line bg-background absolute top-1/2 -left-[9px] size-[15px] -translate-y-1/2 rounded-full border-[3px] sm:-top-[9px] sm:left-0 sm:translate-y-0"
@@ -375,53 +325,6 @@ export default function Home() {
   );
 }
 
-/** Prévia do produto no hero: um roadmap em andamento, do jeito que ele aparece. */
-function HeroPreview() {
-  return (
-    <div
-      role="img"
-      aria-label="Prévia de um roadmap: trilha Frontend com 38% concluído, parada atual CSS e layout, próxima parada JavaScript"
-      className="track-frontend border-foreground bg-card flex flex-col gap-6 rounded-lg border-2 p-6 shadow-[6px_6px_0_var(--brand)] sm:p-7 lg:rotate-1"
-    >
-      <div className="flex items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <span className="flex items-center gap-2.5">
-            <span className="bg-line size-3 rounded-full" />
-            <span className="font-heading text-xl font-bold">Trilha Frontend</span>
-          </span>
-          <span className="data-label text-ink-faint">2/6 módulos · ~41h pela frente</span>
-        </div>
-        <span className="font-heading text-3xl leading-none font-extrabold">
-          38<span className="text-xl">%</span>
-        </span>
-      </div>
-
-      <RouteLine stops={7} reached={2} />
-
-      <div className="border-border flex flex-col gap-3 border-t pt-5">
-        <span className="text-brand-ink text-xs font-semibold">Você está aqui</span>
-        <span className="font-heading text-xl font-bold">CSS e layout</span>
-        <ul className="flex flex-col">
-          {EXAMPLE_TOPICS.slice(0, 3).map((topic) => (
-            <li
-              key={topic.title}
-              className="border-border flex items-center gap-3 border-b py-2.5 last:border-0"
-            >
-              <Station done={topic.done} />
-              <span className={cn("flex-1", topic.done && "text-muted-foreground line-through")}>
-                {topic.title}
-              </span>
-              <span className="data-label text-ink-faint">~{topic.hours}h</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <span className="data-label text-ink-faint">próxima parada: JavaScript</span>
-    </div>
-  );
-}
-
 /** Um módulo inteiro, com recursos, como na tela de detalhe. */
 function ExampleModule() {
   return (
@@ -442,30 +345,31 @@ function ExampleModule() {
           </div>
 
           <ul className="flex flex-col">
-            {EXAMPLE_TOPICS.map((topic) => (
-              <li key={topic.title} className="border-border border-b py-2.5 last:border-0">
-                <div className="flex items-center gap-3">
-                  <Station done={topic.done} />
-                  <span className={cn("flex-1", topic.done && "text-muted-foreground line-through")}>
-                    {topic.title}
-                  </span>
-                  <span className="data-label text-ink-faint">~{topic.hours}h</span>
-                </div>
-                {"resource" in topic && (
-                  <div className="mt-2 ml-9 flex items-center gap-3">
-                    <span className="bg-muted text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-sm">
-                      <topic.resource.icon className="size-4" />
+            {EXAMPLE_TOPICS.map((topic) => {
+              const resource = EXAMPLE_RESOURCES[topic.title];
+              return (
+                <li key={topic.title} className="border-border border-b py-2.5 last:border-0">
+                  <div className="flex items-center gap-3">
+                    <Station done={topic.done} />
+                    <span className={cn("flex-1", topic.done && "text-muted-foreground line-through")}>
+                      {topic.title}
                     </span>
-                    <span className="flex min-w-0 flex-col">
-                      <span className="truncate text-sm">{topic.resource.title}</span>
-                      <span className="text-ink-faint font-mono text-xs">
-                        {topic.resource.host}
-                      </span>
-                    </span>
+                    <span className="data-label text-ink-faint">~{topic.hours}h</span>
                   </div>
-                )}
-              </li>
-            ))}
+                  {resource && (
+                    <div className="mt-2 ml-9 flex items-center gap-3">
+                      <span className="bg-muted text-muted-foreground flex size-10 shrink-0 items-center justify-center rounded-sm">
+                        <resource.icon className="size-4" />
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate text-sm">{resource.title}</span>
+                        <span className="text-ink-faint font-mono text-xs">{resource.host}</span>
+                      </span>
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>
@@ -473,19 +377,5 @@ function ExampleModule() {
         Exemplo ilustrativo de um módulo da trilha Frontend.
       </figcaption>
     </figure>
-  );
-}
-
-/** Marcador de tópico (parada), igual ao do produto, sem interação. */
-function Station({ done }: { done: boolean }) {
-  return (
-    <span
-      className={cn(
-        "flex size-6 shrink-0 items-center justify-center rounded-full border-2",
-        done ? "border-line bg-line text-white" : "border-input bg-card",
-      )}
-    >
-      {done && <Check className="size-3.5" strokeWidth={3.5} />}
-    </span>
   );
 }

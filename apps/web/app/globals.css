@@ -76,7 +76,7 @@
   --text-2xl--line-height: 1.1;
   --text-3xl: 2.5rem; /* 40 — h1 */
   --text-3xl--line-height: 1.05;
-  --text-display: clamp(2.75rem, 7.5vw, 5.5rem); /* hero */
+  --text-display: clamp(2.375rem, 1.625rem + 3.2vw, 4rem); /* hero: até 3 linhas */
   --text-display--line-height: 0.95;
   /* Campos de formulário: 16px evita o zoom automático do iOS ao focar. */
   --text-field: 1rem;
@@ -319,10 +319,35 @@
     stroke-dashoffset: 1;
     animation: route-draw 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
   }
-  /* Trilho vertical da landing crescendo a partir do topo. */
+  /* Trecho de trilho vertical crescendo a partir do topo. */
   .rail-grow {
     transform-origin: top;
     animation: rail-grow 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  /* Trilho da landing: preenchimento sobre o tracejado. A versão que segue a
+     rolagem está no bloco `animation-timeline`, no fim do arquivo. */
+  .rail-fill {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  .rail-fill-reached {
+    transform: none;
+    animation: rail-grow 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+  /* Linha de uma trilha na landing: vertical no celular, horizontal do `sm` em
+     diante. É um pseudo-elemento, e não borda, para poder se desenhar. */
+  .track-draw::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--line);
+    transform-origin: top left;
+    @variant sm {
+      inset: 0 0 auto;
+      width: auto;
+      height: 3px;
+    }
   }
   /* Estação que "acende" ao ser alcançada. */
   .station-pop {
@@ -417,6 +442,71 @@
 @keyframes station-pop {
   50% {
     transform: scale(1.25);
+  }
+}
+
+@keyframes rail-fill {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes track-draw {
+  from {
+    transform: var(--track-draw-from);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes rail-station-reach {
+  from {
+    background-color: var(--background);
+    border-color: var(--foreground);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+  to {
+    background-color: var(--brand);
+    border-color: var(--brand);
+  }
+}
+
+/* Landing que acompanha a rolagem. Sem suporte ou com "reduzir movimento",
+   nada daqui vale e a página fica no estado estático. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* A área de visão é reduzida a uma única linha horizontal: o preenchimento
+       avança exatamente até ela, e a estação acende ao cruzá-la. Ela fica a 40%
+       do fim da tela, no máximo a 240px, senão a última estação, perto do
+       rodapé, nunca a alcançaria em telas altas.
+       A duração é ignorada numa linha do tempo de rolagem; o 1ms só existe
+       porque o Firefox não anima com duração zero. */
+    .rail-fill,
+    .rail-station {
+      animation: rail-fill 1ms linear both;
+      animation-timeline: view(block max(60%, 100% - 240px) min(40%, 240px));
+    }
+    .rail-station {
+      animation-name: rail-station-reach;
+    }
+    /* O fim é em pixels, não em % da tela, para a última linha terminar de se
+       desenhar mesmo em telas altas, onde ela não sobe muito. */
+    .track-draw {
+      --track-draw-from: scaleY(0);
+      view-timeline: --track-draw block;
+      @variant sm {
+        --track-draw-from: scaleX(0);
+      }
+    }
+    .track-draw::before {
+      animation: track-draw 1ms linear both;
+      animation-timeline: --track-draw;
+      animation-range: entry 50% entry calc(100% + 200px);
+    }
   }
 }
 
