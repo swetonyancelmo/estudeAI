@@ -1226,6 +1226,1049 @@
           "As propriedades das classes só mudam por métodos ou construtores que validam o valor"
         ]
       }
+    },
+    {
+      "slug": "http-e-apis-rest",
+      "title": "HTTP e APIs REST com ASP.NET Core",
+      "description": "O protocolo HTTP em detalhe, boas práticas de design REST e as primeiras APIs com ASP.NET Core: a CLI do .NET e o NuGet, injeção de dependência, controllers, validação e tratamento de erros.",
+      "topics": [
+        {
+          "use": "http-metodos-status-headers"
+        },
+        {
+          "use": "rest-boas-praticas"
+        },
+        {
+          "slug": "dotnet-cli-projetos-nuget",
+          "title": "CLI do .NET, projetos e pacotes NuGet",
+          "level": "iniciante",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "ambiente-dotnet"
+          ],
+          "searchQuery": "dotnet cli projeto pacotes nuget",
+          "docs": [
+            {
+              "title": "dotnet new",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/tools/dotnet-new"
+            },
+            {
+              "title": "dotnet package add",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/tools/dotnet-package-add"
+            },
+            {
+              "title": "Instalar e usar um pacote NuGet com a CLI do dotnet",
+              "url": "https://learn.microsoft.com/pt-br/nuget/quickstart/install-and-use-a-package-using-the-dotnet-cli"
+            },
+            {
+              "title": "Visão geral do SDK de projeto do .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/project-sdk/overview"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "dotnet-cli-projetos-nuget-1",
+              "question": "Qual comando do .NET 10 adiciona o pacote Npgsql.EntityFrameworkCore.PostgreSQL ao projeto?",
+              "options": [
+                "npm install Npgsql.EntityFrameworkCore.PostgreSQL",
+                "dotnet restore Npgsql.EntityFrameworkCore.PostgreSQL",
+                "dotnet package add Npgsql.EntityFrameworkCore.PostgreSQL",
+                "nuget install Npgsql.EntityFrameworkCore.PostgreSQL --save"
+              ],
+              "answerIndex": 2,
+              "explanation": "O comando baixa o pacote do NuGet e grava a referência no .csproj. Com --version, você escolhe uma versão específica."
+            },
+            {
+              "id": "dotnet-cli-projetos-nuget-2",
+              "question": "Onde fica registrada a lista de pacotes NuGet de um projeto?",
+              "options": [
+                "Num arquivo packages.json na raiz da pasta do projeto",
+                "No arquivo .csproj, em elementos PackageReference",
+                "Na pasta bin, junto com as DLLs compiladas",
+                "No Program.cs, nas linhas de using do topo"
+              ],
+              "answerIndex": 1,
+              "explanation": "O .csproj descreve o projeto: SDK, versão do .NET (TargetFramework) e pacotes. Ele vai para o Git; bin e obj não."
+            },
+            {
+              "id": "dotnet-cli-projetos-nuget-3",
+              "question": "O que o comando dotnet restore faz?",
+              "options": [
+                "Baixa os pacotes NuGet que o projeto declara",
+                "Desfaz as últimas mudanças feitas no código do projeto",
+                "Volta o SDK do .NET para a versão anterior",
+                "Apaga as pastas bin e obj do projeto"
+              ],
+              "answerIndex": 0,
+              "explanation": "dotnet build e dotnet run já fazem o restore sozinhos. Chamá-lo à parte é comum no CI e no Dockerfile."
+            },
+            {
+              "id": "dotnet-cli-projetos-nuget-4",
+              "question": "Para que serve um arquivo de solução (.sln ou .slnx)?",
+              "options": [
+                "Guardar as senhas e as chaves de API usadas pelos projetos",
+                "Listar as respostas dos exercícios do projeto",
+                "Definir qual versão do C# cada arquivo usa",
+                "Agrupar vários projetos para compilar e abrir juntos"
+              ],
+              "answerIndex": 3,
+              "explanation": "Uma API costuma ter o projeto da aplicação e o de testes na mesma solução. dotnet sln add inclui um projeto nela."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Nuget e pacotes  .Net",
+              "url": "https://www.youtube.com/watch?v=6GYcRJbOJYk",
+              "channel": "Milton Sampaio - Programação"
+            },
+            {
+              "title": "API com ASP.NET Core 5 | 06 - Utilizando o NuGet",
+              "url": "https://www.youtube.com/watch?v=9YMDgvsSnzk",
+              "channel": "Ralf Lima"
+            }
+          ]
+        },
+        {
+          "slug": "aspnet-injecao-dependencias",
+          "title": "Injeção de dependência no ASP.NET Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "dotnet-cli-projetos-nuget",
+            "cs-heranca-interfaces"
+          ],
+          "searchQuery": "injeção de dependência asp.net core scoped singleton transient",
+          "docs": [
+            {
+              "title": "Injeção de dependência no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/dependency-injection?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Injeção de dependência no .NET",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/core/extensions/dependency-injection/overview"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "aspnet-injecao-dependencias-1",
+              "question": "No ASP.NET Core, onde os serviços são registrados para a injeção de dependência?",
+              "options": [
+                "Em builder.Services, no Program.cs",
+                "No appsettings.json, na seção Services",
+                "Num atributo [Service] em cada classe",
+                "No .csproj, com a tag ServiceReference"
+              ],
+              "answerIndex": 0,
+              "explanation": "Antes de builder.Build(), você registra cada serviço, como builder.Services.AddScoped<IProdutoService, ProdutoService>()."
+            },
+            {
+              "id": "aspnet-injecao-dependencias-2",
+              "question": "Qual tempo de vida cria uma instância por requisição HTTP?",
+              "options": [
+                "Singleton",
+                "Scoped",
+                "Transient",
+                "Static"
+              ],
+              "answerIndex": 1,
+              "explanation": "Singleton é uma instância para toda a aplicação; Transient, uma nova a cada vez que alguém pede; Scoped, uma por requisição."
+            },
+            {
+              "id": "aspnet-injecao-dependencias-3",
+              "question": "Por que o controller recebe ITarefaRepositorio pelo construtor em vez de criar um com new?",
+              "options": [
+                "Porque o C# não permite usar new dentro de um controller da API",
+                "Para o repositório ser criado só uma vez em toda a vida do servidor",
+                "Porque o new deixa a API mais lenta a cada requisição recebida",
+                "Para trocar a implementação, como num teste, sem mudar o controller"
+              ],
+              "answerIndex": 3,
+              "explanation": "O controller depende da interface, e o contêiner entrega a implementação registrada. Num teste, basta registrar outra."
+            },
+            {
+              "id": "aspnet-injecao-dependencias-4",
+              "question": "Qual o problema de registrar o DbContext como Singleton?",
+              "options": [
+                "O EF Core passaria a criar uma tabela nova a cada requisição",
+                "O banco de dados recusaria conexões vindas do ASP.NET Core",
+                "Uma só instância seria compartilhada por requisições simultâneas",
+                "O compilador não aceita AddSingleton com classes do EF Core"
+              ],
+              "answerIndex": 2,
+              "explanation": "O DbContext não é seguro para uso simultâneo por várias threads. AddDbContext já o registra como Scoped."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Como funciona a Injeção de Dependência no .NET",
+              "url": "https://www.youtube.com/watch?v=9n0jOl7L9oM",
+              "channel": "balta"
+            },
+            {
+              "title": ".NET Core - Injeção de dependência",
+              "url": "https://www.youtube.com/watch?v=bw-OlSchyWU",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "Injeção de Dependência Singleton, Scoped e Transient Como utilizar a melhor estratégia com C# .Net",
+              "url": "https://www.youtube.com/watch?v=5Q58pBL1ZFM",
+              "channel": "Alexandre Brandão Lustosa (ABrandaoL)"
+            }
+          ]
+        },
+        {
+          "slug": "aspnet-controllers-crud",
+          "title": "APIs REST com controllers no ASP.NET Core: rotas, ações e CRUD",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-injecao-dependencias",
+            "rest-boas-praticas"
+          ],
+          "searchQuery": "web api asp.net core controllers crud",
+          "docs": [
+            {
+              "title": "Tutorial: criar uma API Web baseada em controlador",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/tutorials/first-web-api?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Criar APIs Web com o ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/web-api/?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Tipos de retorno de ação do controlador",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/web-api/action-return-types?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Roteamento para ações do controlador",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/mvc/controllers/routing?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "aspnet-controllers-crud-1",
+              "question": "Qual comando cria uma API com controllers no .NET 10?",
+              "options": [
+                "dotnet new webapi --use-controllers",
+                "dotnet new webapi --minimal",
+                "dotnet new mvc --api-only",
+                "dotnet new webapi --add-controllers"
+              ],
+              "answerIndex": 0,
+              "explanation": "Sem a opção --use-controllers, o modelo webapi gera uma API mínima, com as rotas direto no Program.cs."
+            },
+            {
+              "id": "aspnet-controllers-crud-2",
+              "question": "Num POST que cria uma tarefa, qual retorno segue o padrão REST?",
+              "options": [
+                "Ok, que responde 200 com a lista inteira de tarefas cadastradas",
+                "NoContent, que responde 204 sem corpo na resposta",
+                "Accepted, que responde 202 e cria a tarefa depois",
+                "CreatedAtAction, que responde 201 com o cabeçalho Location"
+              ],
+              "answerIndex": 3,
+              "explanation": "CreatedAtAction devolve 201, o recurso criado e, no Location, a URL para buscá-lo."
+            },
+            {
+              "id": "aspnet-controllers-crud-3",
+              "question": "Em [HttpGet(\"{id}\")] public ActionResult<Tarefa> Buscar(int id), de onde vem o id?",
+              "options": [
+                "Do corpo JSON enviado na requisição",
+                "Do cabeçalho Authorization da requisição",
+                "Do trecho da rota, como em /tarefas/5",
+                "De um campo oculto do formulário HTML"
+              ],
+              "answerIndex": 2,
+              "explanation": "O {id} do modelo de rota é ligado ao parâmetro de mesmo nome. Filtros como ?concluida=true vêm da query string."
+            },
+            {
+              "id": "aspnet-controllers-crud-4",
+              "question": "O que o atributo [ApiController] acrescenta a um controller?",
+              "options": [
+                "Gera as tabelas do banco a partir das classes do controller",
+                "Responde 400 sozinho quando o modelo recebido é inválido",
+                "Exige login em todas as rotas do controller",
+                "Transforma cada método público num serviço Singleton"
+              ],
+              "answerIndex": 1,
+              "explanation": "Com [ApiController], erros de validação viram 400 com ValidationProblemDetails, sem um if em cada ação."
+            }
+          ],
+          "videos": [
+            {
+              "title": "API CRUD completa com C# e .NET 8 do Zero | Passo a Passo",
+              "url": "https://www.youtube.com/watch?v=UXMKOgmQ7zI",
+              "channel": "Giaretta"
+            },
+            {
+              "title": "ASP.NET Web API com C#: API REST do Zero (CRUD Completo)",
+              "url": "https://www.youtube.com/watch?v=2TxePNK0kc8",
+              "channel": "Programador Tech"
+            },
+            {
+              "title": "Curso Completo | WEB API com .NET 10 - Visual Studio 2026 e SQL Server | CRUD 💻",
+              "url": "https://www.youtube.com/watch?v=2ksCqCCpGK0",
+              "channel": "Crislaine D'Paula"
+            }
+          ]
+        },
+        {
+          "slug": "aspnet-validacao-erros",
+          "title": "Validação e tratamento de erros em APIs ASP.NET Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-controllers-crud"
+          ],
+          "searchQuery": "asp.net core validação data annotations tratamento de erros problem details",
+          "docs": [
+            {
+              "title": "Validação de modelo",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/mvc/models/validation?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Manipular erros em APIs do ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/error-handling-api?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "aspnet-validacao-erros-1",
+              "question": "Como exigir que Titulo não venha vazio num modelo de entrada?",
+              "options": [
+                "Com um if no Program.cs antes de app.Run()",
+                "Declarando a propriedade como string? no modelo",
+                "Com o atributo [Required] na propriedade",
+                "Com o atributo [NotEmpty] da biblioteca padrão"
+              ],
+              "answerIndex": 2,
+              "explanation": "[Required] recusa null e texto vazio. Outros atributos, como [StringLength] e [Range], limitam tamanho e valores."
+            },
+            {
+              "id": "aspnet-validacao-erros-2",
+              "question": "Qual formato o ASP.NET Core usa para descrever erros nas respostas de uma API?",
+              "options": [
+                "Uma página HTML com o stack trace completo",
+                "Problem Details, um JSON com type, title e status",
+                "Um XML com o código e a mensagem do erro",
+                "Um texto simples com a palavra Error no corpo da resposta"
+              ],
+              "answerIndex": 1,
+              "explanation": "Problem Details é um padrão (RFC 7807) que o cliente sabe ler. Nos erros de validação, ele traz também os campos errados."
+            },
+            {
+              "id": "aspnet-validacao-erros-3",
+              "question": "Como tratar num só lugar as exceções que escapam dos controllers?",
+              "options": [
+                "Com app.UseExceptionHandler() e um IExceptionHandler registrado",
+                "Com um try/catch em volta do app.Run() no Program.cs",
+                "Com o atributo [IgnoreExceptions] aplicado em cada controller da API",
+                "Com uma rota GET /erros que o navegador chama sozinho"
+              ],
+              "answerIndex": 0,
+              "explanation": "O handler registrado com AddExceptionHandler recebe a exceção e escreve a resposta. Com AddProblemDetails, ela sai no formato padrão."
+            },
+            {
+              "id": "aspnet-validacao-erros-4",
+              "question": "Quando o produto pedido não existe, qual resposta a API deve dar?",
+              "options": [
+                "200 com o corpo vazio e nenhuma mensagem",
+                "500, pois a busca no banco não achou nada",
+                "400, pois o id enviado pelo cliente está errado",
+                "404 com um Problem Details explicando o erro"
+              ],
+              "answerIndex": 3,
+              "explanation": "Não encontrar é um resultado esperado, não uma falha do servidor. Em controllers com [ApiController], NotFound() já sai como Problem Details."
+            }
+          ],
+          "videos": [
+            {
+              "title": ".NET 8 + Validações: todas as melhorias envolvendo Data Annotations em exemplos",
+              "url": "https://www.youtube.com/watch?v=CtpeTKqU3yQ",
+              "channel": "Canal dotNET"
+            },
+            {
+              "title": "ASP.NET - Tratamento Global de erros : IExceptionHandler",
+              "url": "https://www.youtube.com/watch?v=U6Wyq2a_xpk",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "Middleware de Exceptions na API ASP NET Core C# | Aula 29",
+              "url": "https://www.youtube.com/watch?v=Ns3gMixgPoA",
+              "channel": "Café com Bug"
+            }
+          ]
+        },
+        {
+          "use": "documentacao-openapi-swagger"
+        }
+      ],
+      "project": {
+        "title": "API de tarefas em memória",
+        "description": "Construa uma API REST de tarefas com ASP.NET Core e controllers, com CRUD completo, códigos de status corretos, validação e respostas de erro padronizadas. Exercita HTTP, design REST, rotas, injeção de dependência e validação.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com o projeto criado pelo dotnet new e um README explicando como rodar",
+          "Rotas para criar, listar, buscar por id, atualizar e excluir tarefas",
+          "Respostas de erro em JSON (Problem Details) para dados inválidos e para tarefa não encontrada",
+          "O documento OpenAPI em /openapi/v1.json listando todas as rotas"
+        ],
+        "steps": [
+          "Crie o projeto com dotnet new webapi --use-controllers -o TarefasApi, rode-o com dotnet run e abra /openapi/v1.json no navegador.",
+          "Crie o record CriarTarefaRequest (título e descrição) e a classe Tarefa (com id e concluída).",
+          "Escreva a interface ITarefaRepositorio e uma implementação em memória com Dictionary<int, Tarefa>, que também gera os ids.",
+          "Registre o repositório com AddSingleton, para os dados durarem entre requisições, e receba-o pelo construtor do controller.",
+          "Implemente GET /tarefas, GET /tarefas/{id}, POST /tarefas, PUT /tarefas/{id} e DELETE /tarefas/{id} num TarefasController com [ApiController].",
+          "Responda 201 com CreatedAtAction ao criar, 204 com NoContent ao excluir e 404 com NotFound quando o id não existir.",
+          "Valide o título com [Required] e [StringLength(100)] e aceite um filtro ?concluida=true na listagem com [FromQuery].",
+          "Teste todas as rotas pelo arquivo .http que o modelo cria (ou com curl) e registre exemplos de requisição no README."
+        ],
+        "doneWhen": [
+          "Criar uma tarefa responde 201 com a tarefa criada, já com id, e o cabeçalho Location",
+          "Buscar um id que não existe responde 404 com um JSON de erro, não uma página HTML",
+          "Enviar um título vazio responde 400 dizendo qual campo está errado",
+          "O controller recebe o repositório pelo construtor e não cria nenhum com new",
+          "Reiniciar a aplicação apaga as tarefas, e isso está explicado no README"
+        ]
+      }
+    },
+    {
+      "slug": "bancos-de-dados-sql",
+      "title": "Bancos de Dados com PostgreSQL",
+      "description": "Modelagem relacional e SQL na prática com PostgreSQL rodando em container, das consultas básicas a índices e transações.",
+      "topics": [
+        {
+          "use": "modelagem-relacional"
+        },
+        {
+          "use": "docker-postgres-local"
+        },
+        {
+          "use": "sql-crud-consultas"
+        },
+        {
+          "use": "sql-joins-agregacoes"
+        },
+        {
+          "use": "postgres-indices-transacoes"
+        },
+        {
+          "use": "sql-views-funcoes-janela"
+        }
+      ],
+      "project": {
+        "title": "Banco de dados de uma biblioteca",
+        "description": "Modele e crie no PostgreSQL o banco de uma biblioteca com livros, autores, leitores e empréstimos, populando dados de exemplo e escrevendo consultas de relatório. Exercita modelagem, Docker, CRUD em SQL, JOINs, agregações e índices.",
+        "estimatedHours": 8,
+        "deliverables": [
+          "Um repositório com um docker-compose.yml que sobe o PostgreSQL",
+          "Um arquivo schema.sql que cria as tabelas, e um seed.sql com dados de exemplo",
+          "Um arquivo relatorios.sql com as consultas de relatório, cada uma com um comentário dizendo o que responde",
+          "Um diagrama das tabelas e dos relacionamentos no README"
+        ],
+        "steps": [
+          "Desenhe as entidades (livro, autor, leitor e empréstimo) e decida a cardinalidade de cada relacionamento.",
+          "Suba o PostgreSQL com Docker Compose, usando um volume para os dados não sumirem.",
+          "Escreva o schema.sql com chaves primárias, chaves estrangeiras, NOT NULL e UNIQUE onde fizer sentido.",
+          "Resolva o relacionamento muitos-para-muitos entre livro e autor com uma tabela de ligação.",
+          "Popule as tabelas com o seed.sql: pelo menos 10 livros, 5 leitores e 15 empréstimos.",
+          "Escreva as consultas: livros emprestados agora, leitores com empréstimo atrasado e os 5 livros mais emprestados.",
+          "Registre um empréstimo e a baixa no estoque numa transação e veja o ROLLBACK desfazer tudo quando algo falha.",
+          "Rode EXPLAIN na consulta de atrasados, crie um índice e compare o plano antes e depois."
+        ],
+        "doneWhen": [
+          "docker compose up seguido do schema.sql e do seed.sql monta o banco do zero sem erros",
+          "Tentar emprestar um livro com um id de leitor que não existe é recusado pelo banco",
+          "As consultas de relatório usam JOIN e GROUP BY e devolvem o que o comentário promete",
+          "O EXPLAIN da consulta de atrasados mostra o índice sendo usado",
+          "Apagar e recriar o container não perde os dados, por causa do volume"
+        ]
+      }
+    },
+    {
+      "slug": "persistencia-com-ef-core",
+      "title": "Persistência com Entity Framework Core",
+      "description": "Como a API conversa com o banco: entidades e DbContext do EF Core com PostgreSQL, relacionamentos e consultas, migrations, camadas de serviços e DTOs, configuração por ambiente e desempenho.",
+      "topics": [
+        {
+          "slug": "efcore-modelos-dbcontext",
+          "title": "Entity Framework Core com PostgreSQL: entidades e DbContext",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-controllers-crud",
+            "sql-joins-agregacoes",
+            "cs-async-await"
+          ],
+          "searchQuery": "entity framework core postgresql dbcontext",
+          "docs": [
+            {
+              "title": "Introdução ao EF Core",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/get-started/overview/first-app"
+            },
+            {
+              "title": "Tempo de vida, configuração e inicialização do DbContext",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/dbcontext-configuration/"
+            },
+            {
+              "title": "Provedor Npgsql para o EF Core",
+              "url": "https://www.npgsql.org/efcore/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "efcore-modelos-dbcontext-1",
+              "question": "O que é o DbContext no EF Core?",
+              "options": [
+                "Um arquivo SQL com o script de criação das tabelas",
+                "A sessão com o banco, com um DbSet para cada tabela",
+                "O driver de rede que fala o protocolo do PostgreSQL",
+                "Uma classe que guarda o cache de todas as consultas"
+              ],
+              "answerIndex": 1,
+              "explanation": "Você consulta pelos DbSet, como context.Produtos, e o DbContext acompanha as mudanças para salvá-las depois."
+            },
+            {
+              "id": "efcore-modelos-dbcontext-2",
+              "question": "Qual pacote liga o EF Core ao PostgreSQL?",
+              "options": [
+                "Microsoft.EntityFrameworkCore.SqlServer",
+                "Microsoft.Data.Postgres.Core",
+                "EntityFramework.PostgreSQL.Driver",
+                "Npgsql.EntityFrameworkCore.PostgreSQL"
+              ],
+              "answerIndex": 3,
+              "explanation": "É o provedor oficial da comunidade Npgsql. No Program.cs, ele entra com options.UseNpgsql(connectionString)."
+            },
+            {
+              "id": "efcore-modelos-dbcontext-3",
+              "question": "O que acontece no banco quando você chama context.Produtos.Add(produto)?",
+              "options": [
+                "O INSERT roda na hora e o id já volta preenchido",
+                "O EF Core cria a tabela Produtos se ela não existir",
+                "Nada ainda: o INSERT só roda no SaveChangesAsync()",
+                "O produto é salvo num arquivo local até o próximo deploy"
+              ],
+              "answerIndex": 2,
+              "explanation": "Add só marca a entidade como nova. SaveChangesAsync grava todas as mudanças pendentes de uma vez, numa transação."
+            },
+            {
+              "id": "efcore-modelos-dbcontext-4",
+              "question": "Por que preferir ToListAsync() a ToList() numa API?",
+              "options": [
+                "Para não bloquear a thread enquanto o banco responde",
+                "Porque ToList() não funciona com o PostgreSQL",
+                "Para o resultado vir já ordenado pelo id da tabela",
+                "Porque ToListAsync() guarda o resultado num cache"
+              ],
+              "answerIndex": 0,
+              "explanation": "Enquanto espera o banco, a thread fica livre para atender outras requisições."
+            }
+          ],
+          "videos": [
+            {
+              "title": "#09 - PostgreSQL e Entity Framework | .NET WebAPI",
+              "url": "https://www.youtube.com/watch?v=pCIy29W6ZXg",
+              "channel": "Pablo Codes"
+            },
+            {
+              "title": "Entity Framework Core - Conceitos Básicos",
+              "url": "https://www.youtube.com/watch?v=V3UpcVTeMhQ",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "Criando Projeto com Entity Framework em C# na Prática | Code First com PostgreSQL",
+              "url": "https://www.youtube.com/watch?v=Sw0paXnkJgc",
+              "channel": "Manual do Programador"
+            }
+          ]
+        },
+        {
+          "slug": "efcore-relacionamentos-consultas",
+          "title": "Relacionamentos e consultas com LINQ no EF Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 6,
+          "knownSkill": null,
+          "prerequisites": [
+            "efcore-modelos-dbcontext"
+          ],
+          "searchQuery": "entity framework core relacionamentos include",
+          "docs": [
+            {
+              "title": "Introdução aos relacionamentos",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/modeling/relationships"
+            },
+            {
+              "title": "Carregando dados relacionados",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/querying/related-data/"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "efcore-relacionamentos-consultas-1",
+              "question": "Como representar que um Pedido tem vários itens no modelo do EF Core?",
+              "options": [
+                "Uma coluna de texto em Pedido com os ids dos itens separados por vírgula",
+                "Um campo int[] em Pedido, que o EF Core grava em uma tabela única",
+                "Uma classe estática ItensDoPedido com um Dictionary global de itens",
+                "Uma List<ItemPedido> em Pedido e um PedidoId em ItemPedido"
+              ],
+              "answerIndex": 3,
+              "explanation": "A coleção é a navegação de um para muitos, e PedidoId vira a chave estrangeira na tabela de itens."
+            },
+            {
+              "id": "efcore-relacionamentos-consultas-2",
+              "question": "Sem Include, o que vem em pedido.Itens ao buscar um pedido?",
+              "options": [
+                "Todos os itens, pois o EF Core sempre carrega tudo",
+                "Só o primeiro item, para economizar memória",
+                "Nada: a navegação não é carregada sozinha",
+                "Uma exceção, pois a lista é obrigatória"
+              ],
+              "answerIndex": 2,
+              "explanation": "O EF Core não traz dados relacionados sem você pedir. Use Include ou projete com Select o que precisa."
+            },
+            {
+              "id": "efcore-relacionamentos-consultas-3",
+              "question": "O que Include(p => p.Itens).ThenInclude(i => i.Produto) faz?",
+              "options": [
+                "Carrega os itens de cada pedido e o produto de cada item",
+                "Filtra os pedidos que têm pelo menos um produto",
+                "Cria as tabelas Itens e Produto no banco se elas ainda não existirem",
+                "Ordena os itens do pedido pelo nome do produto"
+              ],
+              "answerIndex": 0,
+              "explanation": "Include traz uma navegação, e ThenInclude desce mais um nível a partir dela."
+            },
+            {
+              "id": "efcore-relacionamentos-consultas-4",
+              "question": "Por que aplicar o Where antes do ToListAsync()?",
+              "options": [
+                "Porque Where não funciona depois que a lista está na memória",
+                "Para o filtro virar SQL e o banco devolver só o necessário",
+                "Para o EF Core guardar a consulta e não rodar de novo",
+                "Porque o PostgreSQL só aceita uma condição por consulta"
+              ],
+              "answerIndex": 1,
+              "explanation": "Antes do ToListAsync, a consulta ainda é traduzida para SQL. Depois, o filtro rodaria na memória sobre a tabela inteira."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Entitiy Framework Core para Iniciantes - Parte 4 - Relacionamentos e Configurações",
+              "url": "https://www.youtube.com/watch?v=vJd1nxsMpNY",
+              "channel": "Milton Sampaio - Programação"
+            },
+            {
+              "title": "MiniCurso Entity Framework Core - Consultando dados relacionados",
+              "url": "https://www.youtube.com/watch?v=R_5OEW12NDM",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        },
+        {
+          "slug": "efcore-migrations",
+          "title": "Migrations com o EF Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "efcore-modelos-dbcontext"
+          ],
+          "searchQuery": "entity framework core migrations dotnet ef",
+          "docs": [
+            {
+              "title": "Visão geral das migrações",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/managing-schemas/migrations/"
+            },
+            {
+              "title": "Ferramentas do EF Core (CLI do .NET)",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/cli/dotnet"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "efcore-migrations-1",
+              "question": "Qual comando cria uma migration a partir das mudanças no modelo?",
+              "options": [
+                "dotnet ef database update NomeDaMudanca",
+                "dotnet migrations new NomeDaMudanca",
+                "dotnet ef migrations add NomeDaMudanca",
+                "dotnet ef model sync NomeDaMudanca"
+              ],
+              "answerIndex": 2,
+              "explanation": "O comando compara o modelo atual com o último snapshot e gera uma classe com Up e Down. Ele precisa do pacote Microsoft.EntityFrameworkCore.Design."
+            },
+            {
+              "id": "efcore-migrations-2",
+              "question": "O que dotnet ef database update faz?",
+              "options": [
+                "Gera uma migration nova com as diferenças do modelo",
+                "Apaga o banco e recria todas as tabelas do zero",
+                "Atualiza o pacote do EF Core para a última versão",
+                "Aplica no banco as migrations que ainda não rodaram"
+              ],
+              "answerIndex": 3,
+              "explanation": "Ele roda o Up de cada migration pendente, em ordem. Com um nome de migration, volta ou avança até ela."
+            },
+            {
+              "id": "efcore-migrations-3",
+              "question": "Por que revisar o arquivo da migration antes de aplicar?",
+              "options": [
+                "Porque o arquivo vem em branco e precisa ser escrito",
+                "Uma renomeação pode ter virado apagar e criar a coluna",
+                "Para trocar o nome da migration pela data do dia",
+                "Porque a migration só roda depois de aprovada no GitHub"
+              ],
+              "answerIndex": 1,
+              "explanation": "Se o EF Core não reconhecer a renomeação, gera DropColumn e AddColumn, e os dados daquela coluna se perdem."
+            },
+            {
+              "id": "efcore-migrations-4",
+              "question": "Onde fica registrado quais migrations já foram aplicadas num banco?",
+              "options": [
+                "Na tabela __EFMigrationsHistory do próprio banco",
+                "Num arquivo migrations.lock na raiz do projeto",
+                "No appsettings.json, na seção Migrations",
+                "Na pasta obj, gerada a cada build do projeto"
+              ],
+              "answerIndex": 0,
+              "explanation": "Por isso cada ambiente (sua máquina, testes, produção) sabe quais migrations ainda faltam."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Migrations no Entity Framework Core | Guia Completo",
+              "url": "https://www.youtube.com/watch?v=lcizRvzO5MA",
+              "channel": "Luis Felipe (LuisDev)"
+            },
+            {
+              "title": "Minicurso EF Core 2.1 - Usando o EF Core - Code-First - Migrations",
+              "url": "https://www.youtube.com/watch?v=ACneiZa3A74",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        },
+        {
+          "slug": "aspnet-servicos-dtos",
+          "title": "Camada de serviços e DTOs em APIs ASP.NET Core",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 5,
+          "knownSkill": null,
+          "prerequisites": [
+            "efcore-modelos-dbcontext"
+          ],
+          "searchQuery": "asp.net core dto camada de serviço",
+          "docs": [
+            {
+              "title": "Evitar o excesso de postagem (DTOs)",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/tutorials/first-web-api?view=aspnetcore-10.0#prevent-over-posting"
+            },
+            {
+              "title": "Tipos de registro (records)",
+              "url": "https://learn.microsoft.com/pt-br/dotnet/csharp/fundamentals/types/records"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "aspnet-servicos-dtos-1",
+              "question": "Por que a API não deve devolver a entidade do EF Core direto no JSON?",
+              "options": [
+                "Porque o ASP.NET Core não sabe transformar classes do EF Core em JSON",
+                "Porque a entidade fica mais lenta quando sai do DbContext",
+                "Porque o EF Core apaga a entidade depois de cada requisição",
+                "Pode expor campos internos e prender o contrato ao formato da tabela"
+              ],
+              "answerIndex": 3,
+              "explanation": "Com um DTO de saída, você escolhe o que o cliente vê e pode mudar a tabela sem quebrar quem usa a API."
+            },
+            {
+              "id": "aspnet-servicos-dtos-2",
+              "question": "O que é over-posting?",
+              "options": [
+                "Enviar mais requisições por minuto do que a API permite para cada cliente",
+                "O cliente enviar campos que não deveria alterar, como o preço pago",
+                "Postar o mesmo pedido duas vezes por clicar duas vezes",
+                "Enviar um JSON maior do que o limite de tamanho da API"
+              ],
+              "answerIndex": 1,
+              "explanation": "Se a ação recebe a entidade inteira, qualquer campo enviado é gravado. Um DTO de entrada só com os campos permitidos evita isso."
+            },
+            {
+              "id": "aspnet-servicos-dtos-3",
+              "question": "Onde deve ficar a regra \"não vender sem estoque\"?",
+              "options": [
+                "No serviço de pedidos, chamado pelo controller",
+                "No controller, junto com a leitura do JSON",
+                "No DTO de entrada, como um atributo de validação",
+                "No appsettings.json, como uma configuração"
+              ],
+              "answerIndex": 0,
+              "explanation": "O controller cuida do HTTP; o serviço guarda as regras de negócio e pode ser testado sem subir a API."
+            },
+            {
+              "id": "aspnet-servicos-dtos-4",
+              "question": "Por que declarar DTOs como records, como record ProdutoResposta(int Id, string Nome, decimal Preco)?",
+              "options": [
+                "São os únicos tipos que o JSON consegue serializar",
+                "Viram tabelas no banco sem precisar de migration",
+                "São imutáveis, curtos de escrever e comparados por valor",
+                "Fazem a API validar todos os campos sem precisar de nenhum atributo"
+              ],
+              "answerIndex": 2,
+              "explanation": "Um DTO só carrega dados. O record posicional declara construtor e propriedades numa linha."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Data Transfer Objects REALMENTE são importantes? Veja DTO na prática!",
+              "url": "https://www.youtube.com/watch?v=-fTx5bI379I",
+              "channel": "Giaretta"
+            },
+            {
+              "title": "Criando camada Service - API em C# .NET / ASP.NET Core",
+              "url": "https://www.youtube.com/watch?v=ciMXSH8C3js",
+              "channel": "João Vitor Carvalho"
+            }
+          ]
+        },
+        {
+          "slug": "aspnet-configuracao-ambientes",
+          "title": "Configuração e ambientes no ASP.NET Core: appsettings, variáveis e segredos",
+          "level": "intermediario",
+          "required": true,
+          "estimatedHours": 3,
+          "knownSkill": null,
+          "prerequisites": [
+            "aspnet-injecao-dependencias"
+          ],
+          "searchQuery": "appsettings ambientes user secrets asp.net core",
+          "docs": [
+            {
+              "title": "Configuração no ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/configuration/?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Ambientes de runtime do ASP.NET Core",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/environments?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Armazenamento seguro de segredos no desenvolvimento",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/security/app-secrets?view=aspnetcore-10.0"
+            },
+            {
+              "title": "Padrão de opções",
+              "url": "https://learn.microsoft.com/pt-br/aspnet/core/fundamentals/configuration/options?view=aspnetcore-10.0"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "aspnet-configuracao-ambientes-1",
+              "question": "Como ler a connection string \"Default\" da seção ConnectionStrings?",
+              "options": [
+                "Environment.GetConnectionString(\"Default\")",
+                "AppSettings.Read(\"ConnectionStrings.Default\").ToString()",
+                "builder.Configuration.GetConnectionString(\"Default\")",
+                "builder.Services.GetConnection(\"Default\")"
+              ],
+              "answerIndex": 2,
+              "explanation": "GetConnectionString é um atalho para a chave ConnectionStrings:Default, venha ela do JSON, de uma variável de ambiente ou dos segredos."
+            },
+            {
+              "id": "aspnet-configuracao-ambientes-2",
+              "question": "Qual variável de ambiente define se a aplicação roda como Development ou Production?",
+              "options": [
+                "ASPNETCORE_RUNTIME_MODE",
+                "ASPNETCORE_ENVIRONMENT",
+                "DOTNET_APP_STAGE_NAME",
+                "ASPNETCORE_PROFILE_NAME"
+              ],
+              "answerIndex": 1,
+              "explanation": "Sem ela, o padrão é Production. O ambiente decide, por exemplo, se o appsettings.Development.json é carregado."
+            },
+            {
+              "id": "aspnet-configuracao-ambientes-3",
+              "question": "Para que serve o dotnet user-secrets no desenvolvimento?",
+              "options": [
+                "Criptografar o banco de dados de desenvolvimento local",
+                "Gerar senhas fortes para os usuários cadastrados",
+                "Esconder o código-fonte compilado na pasta bin",
+                "Guardar senhas fora da pasta do projeto, longe do Git"
+              ],
+              "answerIndex": 3,
+              "explanation": "Os segredos ficam no seu perfil de usuário e só são lidos em Development. Em produção, use variáveis de ambiente."
+            },
+            {
+              "id": "aspnet-configuracao-ambientes-4",
+              "question": "A variável de ambiente ConnectionStrings__Default equivale a qual configuração?",
+              "options": [
+                "A chave Default dentro da seção ConnectionStrings do JSON",
+                "Uma connection string chamada ConnectionStrings__Default no JSON",
+                "A primeira connection string do appsettings.Development.json",
+                "Nenhuma: variáveis de ambiente não são lidas pelo ASP.NET Core"
+              ],
+              "answerIndex": 0,
+              "explanation": "O __ separa os níveis da configuração. Variáveis de ambiente vencem o appsettings.json, o que permite trocar valores por ambiente."
+            }
+          ],
+          "videos": [
+            {
+              "title": "Tutorial | Como usar o appsettings em aplicações ASP.NET Core",
+              "url": "https://www.youtube.com/watch?v=IGs5uOgAppo",
+              "channel": "Luis Felipe (LuisDev)"
+            },
+            {
+              "title": "User Secrets - Dica de segurança para seu projeto .Net",
+              "url": "https://www.youtube.com/watch?v=0SkkEUmcC5s",
+              "channel": "Wilson Neto"
+            },
+            {
+              "title": "Configuração por ambiente no .NET: o JEITO CERTO de usar o appsettings.json",
+              "url": "https://www.youtube.com/watch?v=cH9Ei1gwFPU",
+              "channel": "Andre Okazaki"
+            }
+          ]
+        },
+        {
+          "slug": "efcore-desempenho",
+          "title": "Desempenho no EF Core: rastreamento, projeções, N+1 e paginação",
+          "level": "avancado",
+          "required": false,
+          "estimatedHours": 4,
+          "knownSkill": null,
+          "prerequisites": [
+            "efcore-relacionamentos-consultas"
+          ],
+          "searchQuery": "entity framework core performance asnotracking",
+          "docs": [
+            {
+              "title": "Introdução ao desempenho",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/performance/"
+            },
+            {
+              "title": "Consulta eficiente",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/performance/efficient-querying"
+            },
+            {
+              "title": "Consultas com e sem acompanhamento",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/querying/tracking"
+            },
+            {
+              "title": "Paginação",
+              "url": "https://learn.microsoft.com/pt-br/ef/core/querying/pagination"
+            }
+          ],
+          "quiz": [
+            {
+              "id": "efcore-desempenho-1",
+              "question": "Quando usar AsNoTracking() numa consulta?",
+              "options": [
+                "Em toda consulta que depois chama SaveChangesAsync()",
+                "Quando a tabela não tem chave primária definida",
+                "Em leituras que não vão alterar e salvar as entidades",
+                "Para o EF Core criar índices na coluna consultada"
+              ],
+              "answerIndex": 2,
+              "explanation": "Sem o rastreamento, o EF Core não guarda cópias para detectar mudanças, e a leitura fica mais leve."
+            },
+            {
+              "id": "efcore-desempenho-2",
+              "question": "O que é o problema N+1?",
+              "options": [
+                "Uma consulta que devolve um registro a mais que o pedido",
+                "Uma consulta para a lista e mais uma para cada item dela",
+                "Uma tabela com N colunas e uma chave primária extra",
+                "Um índice que fica maior que a própria tabela"
+              ],
+              "answerIndex": 1,
+              "explanation": "Buscar o produto de cada pedido dentro de um laço gera uma ida ao banco por pedido. Include ou Select resolvem numa consulta."
+            },
+            {
+              "id": "efcore-desempenho-3",
+              "question": "Por que projetar com Select para um DTO ajuda no desempenho?",
+              "options": [
+                "O SQL busca só as colunas usadas, e nada é rastreado",
+                "O Select faz o banco guardar o resultado em cache",
+                "O Select roda a consulta em paralelo em várias threads",
+                "O Select dispensa o uso de índices nas colunas da tabela"
+              ],
+              "answerIndex": 0,
+              "explanation": "Projetar para um tipo que não é entidade gera um SELECT só com as colunas pedidas, sem rastreamento."
+            },
+            {
+              "id": "efcore-desempenho-4",
+              "question": "Como paginar a listagem de produtos com o EF Core?",
+              "options": [
+                "ToListAsync() e depois cortar a lista na memória com um for",
+                "Take(tamanho) e depois Skip(pagina), sem ordenar antes",
+                "Where(p => p.Id < tamanho), trocando o tamanho a cada página",
+                "OrderBy, depois Skip((pagina - 1) * tamanho) e Take(tamanho)"
+              ],
+              "answerIndex": 3,
+              "explanation": "Sem OrderBy, a ordem das linhas não é garantida e itens podem se repetir entre páginas."
+            }
+          ],
+          "videos": [
+            {
+              "title": "AsNoTracking Entity Framework Core - Dicas de performance",
+              "url": "https://www.youtube.com/watch?v=ejKkOJRqJpw",
+              "channel": "DevSenior"
+            },
+            {
+              "title": "EF Core - Consultando Dados - XV",
+              "url": "https://www.youtube.com/watch?v=6IKtBaWNvHk",
+              "channel": "Jose Carlos Macoratti"
+            },
+            {
+              "title": "EF Core - Usando AsNoTrackingWithIdentityResolution",
+              "url": "https://www.youtube.com/watch?v=IHwAa3eVSe0",
+              "channel": "Jose Carlos Macoratti"
+            }
+          ]
+        }
+      ],
+      "project": {
+        "title": "API de e-commerce com pedidos e estoque",
+        "description": "Construa a API de uma loja com produtos, clientes e pedidos, persistida no PostgreSQL com o EF Core e migrations. Um pedido baixa o estoque numa única transação. Exercita entidades, relacionamentos, migrations, DTOs, camada de serviços e configuração por ambiente.",
+        "estimatedHours": 12,
+        "deliverables": [
+          "Um repositório com a API ASP.NET Core, um docker-compose.yml com o PostgreSQL e um README explicando como rodar",
+          "Migrations do EF Core que criam todas as tabelas, sem EnsureCreated",
+          "Rotas de produtos e clientes com CRUD, e rotas para criar e consultar pedidos",
+          "Uma listagem de produtos paginada e filtrável por nome"
+        ],
+        "steps": [
+          "Adicione os pacotes Npgsql.EntityFrameworkCore.PostgreSQL e Microsoft.EntityFrameworkCore.Design com dotnet package add, e instale a ferramenta com dotnet tool install --global dotnet-ef.",
+          "Guarde a connection string com dotnet user-secrets na chave ConnectionStrings:Default e leia-a com GetConnectionString; o appsettings.json do repositório fica sem senha.",
+          "Declare as entidades Produto, Cliente, Pedido e ItemPedido com as navegações, e um LojaDbContext registrado com AddDbContext e UseNpgsql.",
+          "Gere a primeira migration com dotnet ef migrations add Inicial, revise o arquivo e aplique com dotnet ef database update.",
+          "Crie serviços registrados com AddScoped que recebem o DbContext; os controllers só chamam os serviços.",
+          "Use DTOs de entrada e de saída (records), para que a API nunca devolva uma entidade do EF Core diretamente.",
+          "No serviço de pedidos, confira o estoque, baixe a quantidade e salve o pedido num único SaveChangesAsync, e responda 409 se faltar produto.",
+          "Ligue o log de SQL do EF Core, liste os pedidos com seus itens e produtos, e confira que sai uma consulta só, com Include ou projeção com Select."
+        ],
+        "doneWhen": [
+          "dotnet ef database update num banco vazio cria todas as tabelas",
+          "Um pedido com mais itens do que há em estoque é recusado e nenhum estoque muda",
+          "A listagem de produtos aceita página, tamanho e um filtro por nome",
+          "Nenhuma resposta expõe uma entidade do EF Core: todas usam DTOs",
+          "Usuário e senha do banco não estão escritos no repositório",
+          "Listar pedidos com seus itens faz um número fixo de consultas, não uma por pedido"
+        ]
+      }
     }
   ]
 }
