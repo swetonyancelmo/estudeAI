@@ -243,6 +243,7 @@ export const OFFICIAL_DOC_HOSTS = [
   'authlib.org',
   'xunit.net',
   'npgsql.org',
+  'nsubstitute.github.io',
   'yaml.org',
   'json.org',
   'about.gitlab.com',
